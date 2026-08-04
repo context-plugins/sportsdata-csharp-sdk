@@ -1,0 +1,46 @@
+using System.Net.Http;
+using System.Threading;
+using System.Threading.Tasks;
+using Sportsdata.Core.ErrorResponse;
+using Sportsdata.Core.Models;
+using Sportsdata.Models;
+
+namespace Sportsdata.Errors;
+
+public sealed class CbbV3StatsBoxScoreLiveFinalError : ApiError
+{
+    private readonly Optional<Unauthorized> _unauthorizedValue;
+
+    private CbbV3StatsBoxScoreLiveFinalError(Optional<Unauthorized> unauthorizedValue, Optional<RawError> fallback) : base(fallback)
+    {
+        _unauthorizedValue = unauthorizedValue;
+    }
+
+    private static CbbV3StatsBoxScoreLiveFinalError AsUnauthorized(Unauthorized value) =>
+        new(Optional<Unauthorized>.Some(value), default);
+
+    private static CbbV3StatsBoxScoreLiveFinalError AsFallback(RawError value) =>
+        new(default, Optional<RawError>.Some(value));
+
+    public bool TryGetUnauthorized(out Unauthorized value) => _unauthorizedValue.TryGetValue(out value);
+
+    internal static Task<CbbV3StatsBoxScoreLiveFinalError> Create(HttpResponseMessage response,
+        CancellationToken ct) =>
+        (int)response.StatusCode switch
+        {
+            401 => FromJson<Unauthorized>(response, ct).As(AsUnauthorized),
+            _ => FromRawBody(response, ct).As(AsFallback)
+        };
+}
+
+internal sealed class CbbV3StatsBoxScoreLiveFinalErrorResponse : IErrorResponse<CbbV3StatsBoxScoreLiveFinalError>
+{
+    public static CbbV3StatsBoxScoreLiveFinalErrorResponse Instance { get; } = new();
+
+    private CbbV3StatsBoxScoreLiveFinalErrorResponse()
+    {
+    }
+
+    public Task<CbbV3StatsBoxScoreLiveFinalError> Map(HttpResponseMessage response, CancellationToken ct) =>
+        CbbV3StatsBoxScoreLiveFinalError.Create(response, ct);
+}

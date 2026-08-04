@@ -1,0 +1,105 @@
+using System.Collections.Generic;
+using System.Text.Json.Serialization;
+
+namespace Sportsdata.Models;
+
+public record DfsSlate4
+{
+    /// <summary>
+    /// Unique ID of a Slate (assigned by SportsDataIO).
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("SlateID")]
+    public int? SlateId { get; init; }
+
+    /// <summary>
+    /// The name of the operator who is running contests for this slate. (possible values: FanDuel; DraftKings; Yahoo; FantasyDraft; etc.)
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Operator")]
+    public string? Operator { get; init; }
+
+    /// <summary>
+    /// The unique ID of a slate as assigned by the operator
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("OperatorSlateID")]
+    public int? OperatorSlateId { get; init; }
+
+    /// <summary>
+    /// The name of the slate (assigned by the operator) (possible values: Main; Express; Arcade; Late Night; etc.)
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("OperatorName")]
+    public string? OperatorName { get; init; }
+
+    /// <summary>
+    /// The day (in EST/EDT) that the slate begins (assigned by the operator)
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("OperatorDay")]
+    public string? OperatorDay { get; init; }
+
+    /// <summary>
+    /// The date &amp; time (in EST/EDT) that the slate begins as assigned by the operator
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("OperatorStartTime")]
+    public string? OperatorStartTime { get; init; }
+
+    /// <summary>
+    /// The number of actual games that this slate covers
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("NumberOfGames")]
+    public int? NumberOfGames { get; init; }
+
+    /// <summary>
+    /// Whether this slate uses games that take place on different days
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("IsMultiDaySlate")]
+    public bool? IsMultiDaySlate { get; init; }
+
+    /// <summary>
+    /// Indicates whether this slate was removed/deleted by the operator
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("RemovedByOperator")]
+    public bool? RemovedByOperator { get; init; }
+
+    /// <summary>
+    /// The game type of the slate. NOTE: will often be null as most operators only have one game type
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("OperatorGameType")]
+    public string? OperatorGameType { get; init; }
+
+    /// <summary>
+    /// The games that are included in this slate
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("DfsSlateGames")]
+    public IReadOnlyList<DfsSlateGame3>? DfsSlateGames { get; init; }
+
+    /// <summary>
+    /// The players that are included in this slate
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("DfsSlatePlayers")]
+    public IReadOnlyList<DfsSlatePlayer1>? DfsSlatePlayers { get; init; }
+
+    /// <summary>
+    /// The positions that need to be filled for this particular slate
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("SlateRosterSlots")]
+    public IReadOnlyList<string>? SlateRosterSlots { get; init; }
+
+    /// <summary>
+    /// The salary cap for the current slate (is null for slates with no salary cap such a Tiers gametypes)
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("SalaryCap")]
+    public int? SalaryCap { get; init; }
+}

@@ -1,0 +1,47 @@
+using System.Net.Http;
+using System.Threading;
+using System.Threading.Tasks;
+using Sportsdata.Core.ErrorResponse;
+using Sportsdata.Core.Models;
+using Sportsdata.Models;
+
+namespace Sportsdata.Errors;
+
+public sealed class NbaV3OddsBettingFuturesBySeasonError : ApiError
+{
+    private readonly Optional<Unauthorized> _unauthorizedValue;
+
+    private NbaV3OddsBettingFuturesBySeasonError(Optional<Unauthorized> unauthorizedValue,
+        Optional<RawError> fallback) : base(fallback)
+    {
+        _unauthorizedValue = unauthorizedValue;
+    }
+
+    private static NbaV3OddsBettingFuturesBySeasonError AsUnauthorized(Unauthorized value) =>
+        new(Optional<Unauthorized>.Some(value), default);
+
+    private static NbaV3OddsBettingFuturesBySeasonError AsFallback(RawError value) =>
+        new(default, Optional<RawError>.Some(value));
+
+    public bool TryGetUnauthorized(out Unauthorized value) => _unauthorizedValue.TryGetValue(out value);
+
+    internal static Task<NbaV3OddsBettingFuturesBySeasonError> Create(HttpResponseMessage response,
+        CancellationToken ct) =>
+        (int)response.StatusCode switch
+        {
+            401 => FromJson<Unauthorized>(response, ct).As(AsUnauthorized),
+            _ => FromRawBody(response, ct).As(AsFallback)
+        };
+}
+
+internal sealed class NbaV3OddsBettingFuturesBySeasonErrorResponse : IErrorResponse<NbaV3OddsBettingFuturesBySeasonError>
+{
+    public static NbaV3OddsBettingFuturesBySeasonErrorResponse Instance { get; } = new();
+
+    private NbaV3OddsBettingFuturesBySeasonErrorResponse()
+    {
+    }
+
+    public Task<NbaV3OddsBettingFuturesBySeasonError> Map(HttpResponseMessage response, CancellationToken ct) =>
+        NbaV3OddsBettingFuturesBySeasonError.Create(response, ct);
+}

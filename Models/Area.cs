@@ -1,0 +1,35 @@
+using System.Collections.Generic;
+using System.Text.Json.Serialization;
+
+namespace Sportsdata.Models;
+
+public record Area
+{
+    /// <summary>
+    /// The unique ID of the area
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("AreaId")]
+    public int? AreaId { get; init; }
+
+    /// <summary>
+    /// The 3-digit country or continent code where the area is located
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("CountryCode")]
+    public string? CountryCode { get; init; }
+
+    /// <summary>
+    /// The display name of the area
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Name")]
+    public string? Name { get; init; }
+
+    /// <summary>
+    /// The competitions that are associated with and/or played in the area
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Competitions")]
+    public IReadOnlyList<Competition>? Competitions { get; init; }
+}

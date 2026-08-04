@@ -1,0 +1,47 @@
+using System.Net.Http;
+using System.Threading;
+using System.Threading.Tasks;
+using Sportsdata.Core.ErrorResponse;
+using Sportsdata.Core.Models;
+using Sportsdata.Models;
+
+namespace Sportsdata.Errors;
+
+public sealed class SoccerV4ScoresGamesBasicByDateFinalError : ApiError
+{
+    private readonly Optional<Unauthorized> _unauthorizedValue;
+
+    private SoccerV4ScoresGamesBasicByDateFinalError(Optional<Unauthorized> unauthorizedValue,
+        Optional<RawError> fallback) : base(fallback)
+    {
+        _unauthorizedValue = unauthorizedValue;
+    }
+
+    private static SoccerV4ScoresGamesBasicByDateFinalError AsUnauthorized(Unauthorized value) =>
+        new(Optional<Unauthorized>.Some(value), default);
+
+    private static SoccerV4ScoresGamesBasicByDateFinalError AsFallback(RawError value) =>
+        new(default, Optional<RawError>.Some(value));
+
+    public bool TryGetUnauthorized(out Unauthorized value) => _unauthorizedValue.TryGetValue(out value);
+
+    internal static Task<SoccerV4ScoresGamesBasicByDateFinalError> Create(HttpResponseMessage response,
+        CancellationToken ct) =>
+        (int)response.StatusCode switch
+        {
+            401 => FromJson<Unauthorized>(response, ct).As(AsUnauthorized),
+            _ => FromRawBody(response, ct).As(AsFallback)
+        };
+}
+
+internal sealed class SoccerV4ScoresGamesBasicByDateFinalErrorResponse : IErrorResponse<SoccerV4ScoresGamesBasicByDateFinalError>
+{
+    public static SoccerV4ScoresGamesBasicByDateFinalErrorResponse Instance { get; } = new();
+
+    private SoccerV4ScoresGamesBasicByDateFinalErrorResponse()
+    {
+    }
+
+    public Task<SoccerV4ScoresGamesBasicByDateFinalError> Map(HttpResponseMessage response, CancellationToken ct) =>
+        SoccerV4ScoresGamesBasicByDateFinalError.Create(response, ct);
+}

@@ -1,0 +1,45 @@
+using System.Net.Http;
+using System.Threading;
+using System.Threading.Tasks;
+using Sportsdata.Core.ErrorResponse;
+using Sportsdata.Core.Models;
+using Sportsdata.Models;
+
+namespace Sportsdata.Errors;
+
+public sealed class MlbV3ScoresNewsError : ApiError
+{
+    private readonly Optional<Unauthorized> _unauthorizedValue;
+
+    private MlbV3ScoresNewsError(Optional<Unauthorized> unauthorizedValue, Optional<RawError> fallback) : base(fallback)
+    {
+        _unauthorizedValue = unauthorizedValue;
+    }
+
+    private static MlbV3ScoresNewsError AsUnauthorized(Unauthorized value) =>
+        new(Optional<Unauthorized>.Some(value), default);
+
+    private static MlbV3ScoresNewsError AsFallback(RawError value) =>
+        new(default, Optional<RawError>.Some(value));
+
+    public bool TryGetUnauthorized(out Unauthorized value) => _unauthorizedValue.TryGetValue(out value);
+
+    internal static Task<MlbV3ScoresNewsError> Create(HttpResponseMessage response, CancellationToken ct) =>
+        (int)response.StatusCode switch
+        {
+            401 => FromJson<Unauthorized>(response, ct).As(AsUnauthorized),
+            _ => FromRawBody(response, ct).As(AsFallback)
+        };
+}
+
+internal sealed class MlbV3ScoresNewsErrorResponse : IErrorResponse<MlbV3ScoresNewsError>
+{
+    public static MlbV3ScoresNewsErrorResponse Instance { get; } = new();
+
+    private MlbV3ScoresNewsErrorResponse()
+    {
+    }
+
+    public Task<MlbV3ScoresNewsError> Map(HttpResponseMessage response, CancellationToken ct) =>
+        MlbV3ScoresNewsError.Create(response, ct);
+}

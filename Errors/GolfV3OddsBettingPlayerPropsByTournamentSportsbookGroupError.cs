@@ -1,0 +1,48 @@
+using System.Net.Http;
+using System.Threading;
+using System.Threading.Tasks;
+using Sportsdata.Core.ErrorResponse;
+using Sportsdata.Core.Models;
+using Sportsdata.Models;
+
+namespace Sportsdata.Errors;
+
+public sealed class GolfV3OddsBettingPlayerPropsByTournamentSportsbookGroupError : ApiError
+{
+    private readonly Optional<Unauthorized> _unauthorizedValue;
+
+    private GolfV3OddsBettingPlayerPropsByTournamentSportsbookGroupError(Optional<Unauthorized> unauthorizedValue,
+        Optional<RawError> fallback) : base(fallback)
+    {
+        _unauthorizedValue = unauthorizedValue;
+    }
+
+    private static GolfV3OddsBettingPlayerPropsByTournamentSportsbookGroupError AsUnauthorized(Unauthorized value) =>
+        new(Optional<Unauthorized>.Some(value), default);
+
+    private static GolfV3OddsBettingPlayerPropsByTournamentSportsbookGroupError AsFallback(RawError value) =>
+        new(default, Optional<RawError>.Some(value));
+
+    public bool TryGetUnauthorized(out Unauthorized value) => _unauthorizedValue.TryGetValue(out value);
+
+    internal static Task<GolfV3OddsBettingPlayerPropsByTournamentSportsbookGroupError> Create(HttpResponseMessage response,
+        CancellationToken ct) =>
+        (int)response.StatusCode switch
+        {
+            401 => FromJson<Unauthorized>(response, ct).As(AsUnauthorized),
+            _ => FromRawBody(response, ct).As(AsFallback)
+        };
+}
+
+internal sealed class GolfV3OddsBettingPlayerPropsByTournamentSportsbookGroupErrorResponse : IErrorResponse<GolfV3OddsBettingPlayerPropsByTournamentSportsbookGroupError>
+{
+    public static GolfV3OddsBettingPlayerPropsByTournamentSportsbookGroupErrorResponse Instance { get; } = new();
+
+    private GolfV3OddsBettingPlayerPropsByTournamentSportsbookGroupErrorResponse()
+    {
+    }
+
+    public Task<GolfV3OddsBettingPlayerPropsByTournamentSportsbookGroupError> Map(HttpResponseMessage response,
+        CancellationToken ct) =>
+        GolfV3OddsBettingPlayerPropsByTournamentSportsbookGroupError.Create(response, ct);
+}

@@ -1,0 +1,28 @@
+using System.Collections.Generic;
+using System.Text.Json.Serialization;
+
+namespace Sportsdata.Models;
+
+public record PlayByPlay1
+{
+    /// <summary>
+    /// The details of the game associated with this play-by-play
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Game")]
+    public Game52? Game { get; init; }
+
+    /// <summary>
+    /// The details of the quarters associated with this play-by-play
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Quarters")]
+    public IReadOnlyList<Quarter>? Quarters { get; init; }
+
+    /// <summary>
+    /// The details of the plays associated with this play-by-play
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Plays")]
+    public IReadOnlyList<Play1>? Plays { get; init; }
+}

@@ -1,0 +1,62 @@
+using System.Text.Json.Serialization;
+
+namespace Sportsdata.Models;
+
+public record BettingSplit
+{
+    /// <summary>
+    /// The unique ID associated with the betting split
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("BettingMarketSplitID")]
+    public int? BettingMarketSplitId { get; init; }
+
+    /// <summary>
+    /// The unique ID associated with the betting market
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("BettingMarketID")]
+    public int? BettingMarketId { get; init; }
+
+    /// <summary>
+    /// The BettingOutcomeTypeID of this outcome
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("BettingOutcomeTypeID")]
+    public int? BettingOutcomeTypeId { get; init; }
+
+    /// <summary>
+    /// The name of betting outcome type (e.g. Home; Away; Under; Over)
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("BettingOutcomeType")]
+    public string? BettingOutcomeType { get; init; }
+
+    /// <summary>
+    /// Percentage of bets placed on a specific outcome
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("BetPercentage")]
+    public int? BetPercentage { get; init; }
+
+    /// <summary>
+    /// Percentage of money bet on this outcome
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("MoneyPercentage")]
+    public int? MoneyPercentage { get; init; }
+
+    /// <summary>
+    /// The date and time when this betting split was created (in US Eastern Time)
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Created")]
+    public string? Created { get; init; }
+
+    /// <summary>
+    /// Timestamp of when a specific betting split was last updated (in US Eastern Time)
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("LastSeen")]
+    public string? LastSeen { get; init; }
+}

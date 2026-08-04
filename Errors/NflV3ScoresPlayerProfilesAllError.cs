@@ -1,0 +1,46 @@
+using System.Net.Http;
+using System.Threading;
+using System.Threading.Tasks;
+using Sportsdata.Core.ErrorResponse;
+using Sportsdata.Core.Models;
+using Sportsdata.Models;
+
+namespace Sportsdata.Errors;
+
+public sealed class NflV3ScoresPlayerProfilesAllError : ApiError
+{
+    private readonly Optional<Unauthorized> _unauthorizedValue;
+
+    private NflV3ScoresPlayerProfilesAllError(Optional<Unauthorized> unauthorizedValue, Optional<RawError> fallback) : base(fallback)
+    {
+        _unauthorizedValue = unauthorizedValue;
+    }
+
+    private static NflV3ScoresPlayerProfilesAllError AsUnauthorized(Unauthorized value) =>
+        new(Optional<Unauthorized>.Some(value), default);
+
+    private static NflV3ScoresPlayerProfilesAllError AsFallback(RawError value) =>
+        new(default, Optional<RawError>.Some(value));
+
+    public bool TryGetUnauthorized(out Unauthorized value) => _unauthorizedValue.TryGetValue(out value);
+
+    internal static Task<NflV3ScoresPlayerProfilesAllError> Create(HttpResponseMessage response,
+        CancellationToken ct) =>
+        (int)response.StatusCode switch
+        {
+            401 => FromJson<Unauthorized>(response, ct).As(AsUnauthorized),
+            _ => FromRawBody(response, ct).As(AsFallback)
+        };
+}
+
+internal sealed class NflV3ScoresPlayerProfilesAllErrorResponse : IErrorResponse<NflV3ScoresPlayerProfilesAllError>
+{
+    public static NflV3ScoresPlayerProfilesAllErrorResponse Instance { get; } = new();
+
+    private NflV3ScoresPlayerProfilesAllErrorResponse()
+    {
+    }
+
+    public Task<NflV3ScoresPlayerProfilesAllError> Map(HttpResponseMessage response, CancellationToken ct) =>
+        NflV3ScoresPlayerProfilesAllError.Create(response, ct);
+}

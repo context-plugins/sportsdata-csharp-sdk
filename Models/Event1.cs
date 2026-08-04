@@ -1,0 +1,72 @@
+using System.Text.Json.Serialization;
+
+namespace Sportsdata.Models;
+
+/// <summary>
+/// The Event as an object - including the EventID, LeagueID, Name (and ShortName)of the Event, Season, Day, DateTime, &amp; Status
+/// </summary>
+public record Event1
+{
+    /// <summary>
+    /// The unique ID of this event
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("EventId")]
+    public int? EventId { get; init; }
+
+    /// <summary>
+    /// The unique ID of this event's MMA league
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("LeagueId")]
+    public int? LeagueId { get; init; }
+
+    /// <summary>
+    /// The full name of the event
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Name")]
+    public string? Name { get; init; }
+
+    /// <summary>
+    /// The short name of the event
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("ShortName")]
+    public string? ShortName { get; init; }
+
+    /// <summary>
+    /// The season the event took place
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Season")]
+    public int? Season { get; init; }
+
+    /// <summary>
+    /// The date of the event
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Day")]
+    public string? Day { get; init; }
+
+    /// <summary>
+    /// The start time and day of the event
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("DateTime")]
+    public string? DateTime { get; init; }
+
+    /// <summary>
+    /// Indicates the event's status. Possible values include: Scheduled, In Progress, Final, Suspended, Postponed, Canceled
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Status")]
+    public string? Status { get; init; }
+
+    /// <summary>
+    /// Indicates if the event is active
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Active")]
+    public bool? Active { get; init; }
+}

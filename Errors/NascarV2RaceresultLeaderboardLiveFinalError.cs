@@ -1,0 +1,47 @@
+using System.Net.Http;
+using System.Threading;
+using System.Threading.Tasks;
+using Sportsdata.Core.ErrorResponse;
+using Sportsdata.Core.Models;
+using Sportsdata.Models;
+
+namespace Sportsdata.Errors;
+
+public sealed class NascarV2RaceresultLeaderboardLiveFinalError : ApiError
+{
+    private readonly Optional<Unauthorized> _unauthorizedValue;
+
+    private NascarV2RaceresultLeaderboardLiveFinalError(Optional<Unauthorized> unauthorizedValue,
+        Optional<RawError> fallback) : base(fallback)
+    {
+        _unauthorizedValue = unauthorizedValue;
+    }
+
+    private static NascarV2RaceresultLeaderboardLiveFinalError AsUnauthorized(Unauthorized value) =>
+        new(Optional<Unauthorized>.Some(value), default);
+
+    private static NascarV2RaceresultLeaderboardLiveFinalError AsFallback(RawError value) =>
+        new(default, Optional<RawError>.Some(value));
+
+    public bool TryGetUnauthorized(out Unauthorized value) => _unauthorizedValue.TryGetValue(out value);
+
+    internal static Task<NascarV2RaceresultLeaderboardLiveFinalError> Create(HttpResponseMessage response,
+        CancellationToken ct) =>
+        (int)response.StatusCode switch
+        {
+            401 => FromJson<Unauthorized>(response, ct).As(AsUnauthorized),
+            _ => FromRawBody(response, ct).As(AsFallback)
+        };
+}
+
+internal sealed class NascarV2RaceresultLeaderboardLiveFinalErrorResponse : IErrorResponse<NascarV2RaceresultLeaderboardLiveFinalError>
+{
+    public static NascarV2RaceresultLeaderboardLiveFinalErrorResponse Instance { get; } = new();
+
+    private NascarV2RaceresultLeaderboardLiveFinalErrorResponse()
+    {
+    }
+
+    public Task<NascarV2RaceresultLeaderboardLiveFinalError> Map(HttpResponseMessage response, CancellationToken ct) =>
+        NascarV2RaceresultLeaderboardLiveFinalError.Create(response, ct);
+}

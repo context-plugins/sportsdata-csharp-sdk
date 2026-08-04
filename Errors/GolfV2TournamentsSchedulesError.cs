@@ -1,0 +1,45 @@
+using System.Net.Http;
+using System.Threading;
+using System.Threading.Tasks;
+using Sportsdata.Core.ErrorResponse;
+using Sportsdata.Core.Models;
+using Sportsdata.Models;
+
+namespace Sportsdata.Errors;
+
+public sealed class GolfV2TournamentsSchedulesError : ApiError
+{
+    private readonly Optional<Unauthorized> _unauthorizedValue;
+
+    private GolfV2TournamentsSchedulesError(Optional<Unauthorized> unauthorizedValue, Optional<RawError> fallback) : base(fallback)
+    {
+        _unauthorizedValue = unauthorizedValue;
+    }
+
+    private static GolfV2TournamentsSchedulesError AsUnauthorized(Unauthorized value) =>
+        new(Optional<Unauthorized>.Some(value), default);
+
+    private static GolfV2TournamentsSchedulesError AsFallback(RawError value) =>
+        new(default, Optional<RawError>.Some(value));
+
+    public bool TryGetUnauthorized(out Unauthorized value) => _unauthorizedValue.TryGetValue(out value);
+
+    internal static Task<GolfV2TournamentsSchedulesError> Create(HttpResponseMessage response, CancellationToken ct) =>
+        (int)response.StatusCode switch
+        {
+            401 => FromJson<Unauthorized>(response, ct).As(AsUnauthorized),
+            _ => FromRawBody(response, ct).As(AsFallback)
+        };
+}
+
+internal sealed class GolfV2TournamentsSchedulesErrorResponse : IErrorResponse<GolfV2TournamentsSchedulesError>
+{
+    public static GolfV2TournamentsSchedulesErrorResponse Instance { get; } = new();
+
+    private GolfV2TournamentsSchedulesErrorResponse()
+    {
+    }
+
+    public Task<GolfV2TournamentsSchedulesError> Map(HttpResponseMessage response, CancellationToken ct) =>
+        GolfV2TournamentsSchedulesError.Create(response, ct);
+}

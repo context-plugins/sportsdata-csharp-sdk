@@ -1,0 +1,45 @@
+using System.Net.Http;
+using System.Threading;
+using System.Threading.Tasks;
+using Sportsdata.Core.ErrorResponse;
+using Sportsdata.Core.Models;
+using Sportsdata.Models;
+
+namespace Sportsdata.Errors;
+
+public sealed class MlbV3ScoresSchedulesError : ApiError
+{
+    private readonly Optional<Unauthorized> _unauthorizedValue;
+
+    private MlbV3ScoresSchedulesError(Optional<Unauthorized> unauthorizedValue, Optional<RawError> fallback) : base(fallback)
+    {
+        _unauthorizedValue = unauthorizedValue;
+    }
+
+    private static MlbV3ScoresSchedulesError AsUnauthorized(Unauthorized value) =>
+        new(Optional<Unauthorized>.Some(value), default);
+
+    private static MlbV3ScoresSchedulesError AsFallback(RawError value) =>
+        new(default, Optional<RawError>.Some(value));
+
+    public bool TryGetUnauthorized(out Unauthorized value) => _unauthorizedValue.TryGetValue(out value);
+
+    internal static Task<MlbV3ScoresSchedulesError> Create(HttpResponseMessage response, CancellationToken ct) =>
+        (int)response.StatusCode switch
+        {
+            401 => FromJson<Unauthorized>(response, ct).As(AsUnauthorized),
+            _ => FromRawBody(response, ct).As(AsFallback)
+        };
+}
+
+internal sealed class MlbV3ScoresSchedulesErrorResponse : IErrorResponse<MlbV3ScoresSchedulesError>
+{
+    public static MlbV3ScoresSchedulesErrorResponse Instance { get; } = new();
+
+    private MlbV3ScoresSchedulesErrorResponse()
+    {
+    }
+
+    public Task<MlbV3ScoresSchedulesError> Map(HttpResponseMessage response, CancellationToken ct) =>
+        MlbV3ScoresSchedulesError.Create(response, ct);
+}

@@ -1,0 +1,259 @@
+using System.Collections.Generic;
+using System.Text.Json.Serialization;
+
+namespace Sportsdata.Models;
+
+public record PlayerTournamentBasic
+{
+    /// <summary>
+    /// The unique ID of this player/tournament combination
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("PlayerTournamentID")]
+    public int? PlayerTournamentId { get; init; }
+
+    /// <summary>
+    /// The unique ID of the golfer
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("PlayerID")]
+    public int? PlayerId { get; init; }
+
+    /// <summary>
+    /// The name of the golfer
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Name")]
+    public string? Name { get; init; }
+
+    /// <summary>
+    /// The rank of this golfer in the tournament
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Rank")]
+    public int? Rank { get; init; }
+
+    /// <summary>
+    /// The country where this golfer is from
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Country")]
+    public string? Country { get; init; }
+
+    /// <summary>
+    /// The total score of the golfer for this tournament as compared to par
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("TotalScore")]
+    public double? TotalScore { get; init; }
+
+    /// <summary>
+    /// The total strokes this golfer has for this tournament
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("TotalStrokes")]
+    public double? TotalStrokes { get; init; }
+
+    /// <summary>
+    /// The current hole of this golfer for the current round
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("TotalThrough")]
+    public int? TotalThrough { get; init; }
+
+    /// <summary>
+    /// Total money earned by the golfer in this tournament
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Earnings")]
+    public double? Earnings { get; init; }
+
+    /// <summary>
+    /// Total FedEx points scored by the golfer in this tournament
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("FedExPoints")]
+    public int? FedExPoints { get; init; }
+
+    /// <summary>
+    /// Total double eagles scored by the golfer in this tournament
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("DoubleEagles")]
+    public double? DoubleEagles { get; init; }
+
+    /// <summary>
+    /// Total eagles scored by the golfer in this tournament
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Eagles")]
+    public double? Eagles { get; init; }
+
+    /// <summary>
+    /// Total birdies scored by the golfer for this tournament
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Birdies")]
+    public double? Birdies { get; init; }
+
+    /// <summary>
+    /// Total pars scored by the player in this tournament
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Pars")]
+    public double? Pars { get; init; }
+
+    /// <summary>
+    /// Total bogeys scored by the golfer in this tournament
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Bogeys")]
+    public double? Bogeys { get; init; }
+
+    /// <summary>
+    /// Total double bogeys scored by the golfer in this tournament
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("DoubleBogeys")]
+    public double? DoubleBogeys { get; init; }
+
+    /// <summary>
+    /// Total holes the golfer scored worse than a double bogey for the tournament
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("WorseThanDoubleBogey")]
+    public double? WorseThanDoubleBogey { get; init; }
+
+    /// <summary>
+    /// Total holes-in-one scored by the golfer in this tournament
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("HoleInOnes")]
+    public double? HoleInOnes { get; init; }
+
+    /// <summary>
+    /// Total streaks of three birdies (or better) this golfer scored
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("StreaksOfThreeBirdiesOrBetter")]
+    public double? StreaksOfThreeBirdiesOrBetter { get; init; }
+
+    /// <summary>
+    /// Total bogey-free rounds by the golfer in this tournament
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("BogeyFreeRounds")]
+    public double? BogeyFreeRounds { get; init; }
+
+    /// <summary>
+    /// Total rounds this golfer finished scoring under 70 strokes
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("RoundsUnderSeventy")]
+    public double? RoundsUnderSeventy { get; init; }
+
+    /// <summary>
+    /// Total triple bogeys this golfer scored for the tournament
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("TripleBogeys")]
+    public double? TripleBogeys { get; init; }
+
+    /// <summary>
+    /// Total holes the golfer scored worse than a triple bogey for the tournament
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("WorseThanTripleBogey")]
+    public double? WorseThanTripleBogey { get; init; }
+
+    /// <summary>
+    /// The time that this golfer tees off for the upcoming round (in US Eastern Time)
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("TeeTime")]
+    public string? TeeTime { get; init; }
+
+    /// <summary>
+    /// Indicates whether this golfer made the cut. This field defaults to 1 at tournament start, then flips to 0 once a golfer has been cut
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("MadeCut")]
+    public double? MadeCut { get; init; }
+
+    /// <summary>
+    /// Indicates whether this golfer won the tournament (for tournament projections, this value will be a decimal between 0 and 1 of the likelihood that the golfer wins the tournament)
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Win")]
+    public double? Win { get; init; }
+
+    /// <summary>
+    /// Indicates if a golfer is in the regular playing field or if they are an alternate for this tournament
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("IsAlternate")]
+    public bool? IsAlternate { get; init; }
+
+    /// <summary>
+    /// Indicates whether this golfer made the cut but did not finish the tournament
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("MadeCutDidNotFinish")]
+    public bool? MadeCutDidNotFinish { get; init; }
+
+    /// <summary>
+    /// Total streaks of four birdies (or better) this golfer scored
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("StreaksOfFourBirdiesOrBetter")]
+    public double? StreaksOfFourBirdiesOrBetter { get; init; }
+
+    /// <summary>
+    /// Total streaks of five birdies (or better) this golfer scored
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("StreaksOfFiveBirdiesOrBetter")]
+    public double? StreaksOfFiveBirdiesOrBetter { get; init; }
+
+    /// <summary>
+    /// The sum of all back to back birdies (or better) by the golfer in this tournament
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("ConsecutiveBirdieOrBetterCount")]
+    public double? ConsecutiveBirdieOrBetterCount { get; init; }
+
+    /// <summary>
+    /// The total bounce back holes for the golfer across all rounds of the tournament. Note: a bounce back hole is an under par hole following an over par hole
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("BounceBackCount")]
+    public double? BounceBackCount { get; init; }
+
+    /// <summary>
+    /// Total rounds that the golfer scored five or more birdies or better
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("RoundsWithFiveOrMoreBirdiesOrBetter")]
+    public double? RoundsWithFiveOrMoreBirdiesOrBetter { get; init; }
+
+    /// <summary>
+    /// Indicates whether the player has withdrawn from the tournament
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("IsWithdrawn")]
+    public bool? IsWithdrawn { get; init; }
+
+    /// <summary>
+    /// Total streaks of six birdies (or better) this golfer scored
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("StreaksOfSixBirdiesOrBetter")]
+    public double? StreaksOfSixBirdiesOrBetter { get; init; }
+
+    /// <summary>
+    /// The details of the rounds this golfer played
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Rounds")]
+    public IReadOnlyList<PlayerRound>? Rounds { get; init; }
+}

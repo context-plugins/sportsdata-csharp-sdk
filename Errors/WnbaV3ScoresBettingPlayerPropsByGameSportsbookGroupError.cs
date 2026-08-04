@@ -1,0 +1,47 @@
+using System.Net.Http;
+using System.Threading;
+using System.Threading.Tasks;
+using Sportsdata.Core.ErrorResponse;
+using Sportsdata.Core.Models;
+using Sportsdata.Models;
+
+namespace Sportsdata.Errors;
+
+public sealed class WnbaV3ScoresBettingPlayerPropsByGameSportsbookGroupError : ApiError
+{
+    private readonly Optional<Unauthorized> _unauthorizedValue;
+
+    private WnbaV3ScoresBettingPlayerPropsByGameSportsbookGroupError(Optional<Unauthorized> unauthorizedValue,
+        Optional<RawError> fallback) : base(fallback)
+    {
+        _unauthorizedValue = unauthorizedValue;
+    }
+
+    private static WnbaV3ScoresBettingPlayerPropsByGameSportsbookGroupError AsUnauthorized(Unauthorized value) =>
+        new(Optional<Unauthorized>.Some(value), default);
+
+    private static WnbaV3ScoresBettingPlayerPropsByGameSportsbookGroupError AsFallback(RawError value) =>
+        new(default, Optional<RawError>.Some(value));
+
+    public bool TryGetUnauthorized(out Unauthorized value) => _unauthorizedValue.TryGetValue(out value);
+
+    internal static Task<WnbaV3ScoresBettingPlayerPropsByGameSportsbookGroupError> Create(HttpResponseMessage response,
+        CancellationToken ct) =>
+        (int)response.StatusCode switch
+        {
+            401 => FromJson<Unauthorized>(response, ct).As(AsUnauthorized),
+            _ => FromRawBody(response, ct).As(AsFallback)
+        };
+}
+
+internal sealed class WnbaV3ScoresBettingPlayerPropsByGameSportsbookGroupErrorResponse : IErrorResponse<WnbaV3ScoresBettingPlayerPropsByGameSportsbookGroupError>
+{
+    public static WnbaV3ScoresBettingPlayerPropsByGameSportsbookGroupErrorResponse Instance { get; } = new();
+
+    private WnbaV3ScoresBettingPlayerPropsByGameSportsbookGroupErrorResponse()
+    {
+    }
+
+    public Task<WnbaV3ScoresBettingPlayerPropsByGameSportsbookGroupError> Map(HttpResponseMessage response,
+        CancellationToken ct) => WnbaV3ScoresBettingPlayerPropsByGameSportsbookGroupError.Create(response, ct);
+}

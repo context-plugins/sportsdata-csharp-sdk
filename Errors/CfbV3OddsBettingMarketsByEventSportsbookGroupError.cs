@@ -1,0 +1,47 @@
+using System.Net.Http;
+using System.Threading;
+using System.Threading.Tasks;
+using Sportsdata.Core.ErrorResponse;
+using Sportsdata.Core.Models;
+using Sportsdata.Models;
+
+namespace Sportsdata.Errors;
+
+public sealed class CfbV3OddsBettingMarketsByEventSportsbookGroupError : ApiError
+{
+    private readonly Optional<Unauthorized> _unauthorizedValue;
+
+    private CfbV3OddsBettingMarketsByEventSportsbookGroupError(Optional<Unauthorized> unauthorizedValue,
+        Optional<RawError> fallback) : base(fallback)
+    {
+        _unauthorizedValue = unauthorizedValue;
+    }
+
+    private static CfbV3OddsBettingMarketsByEventSportsbookGroupError AsUnauthorized(Unauthorized value) =>
+        new(Optional<Unauthorized>.Some(value), default);
+
+    private static CfbV3OddsBettingMarketsByEventSportsbookGroupError AsFallback(RawError value) =>
+        new(default, Optional<RawError>.Some(value));
+
+    public bool TryGetUnauthorized(out Unauthorized value) => _unauthorizedValue.TryGetValue(out value);
+
+    internal static Task<CfbV3OddsBettingMarketsByEventSportsbookGroupError> Create(HttpResponseMessage response,
+        CancellationToken ct) =>
+        (int)response.StatusCode switch
+        {
+            401 => FromJson<Unauthorized>(response, ct).As(AsUnauthorized),
+            _ => FromRawBody(response, ct).As(AsFallback)
+        };
+}
+
+internal sealed class CfbV3OddsBettingMarketsByEventSportsbookGroupErrorResponse : IErrorResponse<CfbV3OddsBettingMarketsByEventSportsbookGroupError>
+{
+    public static CfbV3OddsBettingMarketsByEventSportsbookGroupErrorResponse Instance { get; } = new();
+
+    private CfbV3OddsBettingMarketsByEventSportsbookGroupErrorResponse()
+    {
+    }
+
+    public Task<CfbV3OddsBettingMarketsByEventSportsbookGroupError> Map(HttpResponseMessage response,
+        CancellationToken ct) => CfbV3OddsBettingMarketsByEventSportsbookGroupError.Create(response, ct);
+}

@@ -1,0 +1,55 @@
+using System.Text.Json.Serialization;
+
+namespace Sportsdata.Models;
+
+public record GameOddOutcome1
+{
+    /// <summary>
+    /// Unique ID of this odd
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("GameOddId")]
+    public int? GameOddId { get; init; }
+
+    /// <summary>
+    /// The unique ID of this GameOddResultType
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("GameOddResultTypeId")]
+    public int? GameOddResultTypeId { get; init; }
+
+    /// <summary>
+    /// The result/outcome of a bet (e.g. Won; Lost; Push; Not Resulted; Incomplete)
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("GameOddResultType")]
+    public string? GameOddResultType { get; init; }
+
+    /// <summary>
+    /// The market type of the odd (ex: live; pregame; 1st inning; etc)
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("OddType")]
+    public string? OddType { get; init; }
+
+    /// <summary>
+    /// The GameOddResultType of an outcome in the form of a string
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("GameOddType")]
+    public string? GameOddType { get; init; }
+
+    /// <summary>
+    /// The offered betting line from a sportsbook for a game (i.e. If a team won a game by 2 and the run line was -1.5, the actual value would be 2 and the bet value would be -1.5)
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("BetValue")]
+    public double? BetValue { get; init; }
+
+    /// <summary>
+    /// The value of the actual result that occured in game (i.e. If a team won a game by 2 and the spread was -1.5, the actual value would be 2 and the bet value would be -1.5)
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("ActualValue")]
+    public double? ActualValue { get; init; }
+}
