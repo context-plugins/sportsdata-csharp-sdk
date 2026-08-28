@@ -1,6 +1,7 @@
 using System.Text.Json.Serialization;
+using SportsData.Core.Models;
 
-namespace Sportsdata.Models;
+namespace SportsData.Models;
 
 /// <summary>
 /// The details of this team's home stadium
@@ -76,4 +77,7 @@ public record Stadium41
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Type")]
     public string? Type { get; init; }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
 }

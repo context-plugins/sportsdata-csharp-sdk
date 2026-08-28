@@ -1,6 +1,7 @@
 using System.Text.Json.Serialization;
+using SportsData.Core.Models;
 
-namespace Sportsdata.Models;
+namespace SportsData.Models;
 
 /// <summary>
 /// The details of the race including general information about the race itself (Ex: Name; DateTime; Track; WinnerID; IsInProgress; Scheduled Laps; etc.)
@@ -146,4 +147,7 @@ public record Race1
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("ActualLaps")]
     public int? ActualLaps { get; init; }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
 }

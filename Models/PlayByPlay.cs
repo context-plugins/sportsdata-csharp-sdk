@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using SportsData.Core.Models;
 
-namespace Sportsdata.Models;
+namespace SportsData.Models;
 
 public record PlayByPlay
 {
@@ -18,4 +19,7 @@ public record PlayByPlay
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Plays")]
     public IReadOnlyList<Play>? Plays { get; init; }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
 }

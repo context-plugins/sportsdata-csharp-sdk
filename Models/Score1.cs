@@ -1,6 +1,7 @@
 using System.Text.Json.Serialization;
+using SportsData.Core.Models;
 
-namespace Sportsdata.Models;
+namespace SportsData.Models;
 
 /// <summary>
 /// Upcoming game for this team
@@ -552,4 +553,7 @@ public record Score1
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("IsClosed")]
     public bool? IsClosed { get; init; }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
 }

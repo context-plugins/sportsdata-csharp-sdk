@@ -1,6 +1,7 @@
 using System.Text.Json.Serialization;
+using SportsData.Core.Models;
 
-namespace Sportsdata.Models;
+namespace SportsData.Models;
 
 public record ScheduleBasic3
 {
@@ -143,4 +144,7 @@ public record ScheduleBasic3
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("SuspensionResumeDateTime")]
     public string? SuspensionResumeDateTime { get; init; }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
 }

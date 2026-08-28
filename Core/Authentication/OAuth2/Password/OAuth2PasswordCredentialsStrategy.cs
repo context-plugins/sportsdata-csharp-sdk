@@ -4,12 +4,12 @@ using System.Net.Http;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using Sportsdata.Core.ErrorResponse;
-using Sportsdata.Core.Models;
-using Sportsdata.Core.Request;
-using Sportsdata.Core.Response;
+using SportsData.Core.ErrorResponse;
+using SportsData.Core.Models;
+using SportsData.Core.Request;
+using SportsData.Core.Response;
 
-namespace Sportsdata.Core.Authentication.OAuth2.Password;
+namespace SportsData.Core.Authentication.OAuth2.Password;
 
 internal sealed class OAuth2PasswordCredentialsStrategy : IOAuth2TokenStrategy<OAuth2PasswordCredentials>
 {
@@ -34,7 +34,10 @@ internal sealed class OAuth2PasswordCredentialsStrategy : IOAuth2TokenStrategy<O
     public Task<OAuthToken> GetToken(OAuth2PasswordCredentials credentials, CancellationToken ct) =>
         _rawClient.Execute(
             _tokenUrl, [], [],
-            _headerParams(credentials.ClientId, credentials.ClientSecret),
+            [
+                .. _headerParams(credentials.ClientId, credentials.ClientSecret),
+                new HeaderParam("Idempotency-Key", Guid.NewGuid())
+            ],
             HttpMethod.Post,
             FormUrlEncodedRequest.Create([
                 new Param("grant_type", "password"),
@@ -50,7 +53,7 @@ internal sealed class OAuth2PasswordCredentialsStrategy : IOAuth2TokenStrategy<O
             ct);
 
     private static IReadOnlyList<Param> ScopeParams(string? scope) =>
-        string.IsNullOrEmpty(scope) ? [] : [new Param("scope", scope!)];
+        scope is null or "" ? [] : [new Param("scope", scope)];
 
     private static IReadOnlyList<HeaderParam> HeaderParams(string clientId, string? clientSecret)
     {
@@ -59,11 +62,6 @@ internal sealed class OAuth2PasswordCredentialsStrategy : IOAuth2TokenStrategy<O
         return [new HeaderParam("Authorization", $"Basic {encoded}")];
     }
 
-    private static IReadOnlyList<Param> BodyParams(string clientId, string? clientSecret)
-    {
-        List<Param> parameters = [new("client_id", clientId)];
-        if (clientSecret != null)
-            parameters.Add(new Param("client_secret", clientSecret));
-        return parameters;
-    }
+    private static IReadOnlyList<Param> BodyParams(string clientId, string? clientSecret) =>
+        [new("client_id", clientId), new("client_secret", clientSecret)];
 }

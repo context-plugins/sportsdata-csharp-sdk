@@ -1,6 +1,6 @@
-using Sportsdata.Core.Models;
+using SportsData.Core.Models;
 
-namespace Sportsdata.Servers;
+namespace SportsData.Servers;
 
 public class DefaultOptions
 {

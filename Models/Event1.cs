@@ -1,6 +1,7 @@
 using System.Text.Json.Serialization;
+using SportsData.Core.Models;
 
-namespace Sportsdata.Models;
+namespace SportsData.Models;
 
 /// <summary>
 /// The Event as an object - including the EventID, LeagueID, Name (and ShortName)of the Event, Season, Day, DateTime, &amp; Status
@@ -69,4 +70,7 @@ public record Event1
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Active")]
     public bool? Active { get; init; }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
 }

@@ -1,6 +1,6 @@
 using System.Net.Http.Headers;
 
-namespace Sportsdata.Core.Pagination.States;
+namespace SportsData.Core.Pagination.States;
 
 internal interface IPageState<in TResponse, out TState>
 {

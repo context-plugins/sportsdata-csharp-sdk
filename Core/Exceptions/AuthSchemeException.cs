@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 
-namespace Sportsdata.Core.Exceptions;
+namespace SportsData.Core.Exceptions;
 
 public sealed class AuthSchemeException : Exception
 {

@@ -6,7 +6,7 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace Sportsdata.Core.Webhooks;
+namespace SportsData.Core.Webhooks;
 
 public sealed class WebhookRequest
 {

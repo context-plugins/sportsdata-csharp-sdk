@@ -1,6 +1,6 @@
 using System.Diagnostics;
 
-namespace Sportsdata.Core.Models;
+namespace SportsData.Core.Models;
 
 [DebuggerDisplay("{GetDebuggerDisplay(),nq}")]
 internal readonly record struct Optional<TValue>

@@ -2,17 +2,17 @@ using System.Collections.Generic;
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
-using Sportsdata.Core;
-using Sportsdata.Core.Authentication;
-using Sportsdata.Core.Exceptions;
-using Sportsdata.Core.Models;
-using Sportsdata.Core.Request;
-using Sportsdata.Core.Response;
-using Sportsdata.Errors;
-using Sportsdata.Models;
-using Sportsdata.Models.Enums;
+using SportsData.Core;
+using SportsData.Core.Authentication;
+using SportsData.Core.Exceptions;
+using SportsData.Core.Models;
+using SportsData.Core.Request;
+using SportsData.Core.Response;
+using SportsData.Errors;
+using SportsData.Models;
+using SportsData.Models.Enums;
 
-namespace Sportsdata.Api;
+namespace SportsData.Api;
 
 public sealed class NflV3Scores
 {
@@ -1131,7 +1131,7 @@ public sealed class NflV3Scores
     /// Timeframes for the NFL refer to current weeks, season status etc.
     /// </remarks>
     public Task<IReadOnlyList<Timeframe>> NflV3ScoresTimeframes(Format format,
-        TypeModel type,
+        TypeEnum type,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
         _rawClient.Execute(_server.Default("/v3/nfl/scores/{format}/Timeframes/{type}"),

@@ -2,7 +2,7 @@ using System;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace Sportsdata.Core;
+namespace SportsData.Core;
 
 internal sealed class AsyncLock
 {

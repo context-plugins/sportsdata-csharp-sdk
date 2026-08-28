@@ -2,7 +2,7 @@ using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace Sportsdata.Core.ErrorResponse;
+namespace SportsData.Core.ErrorResponse;
 
 public interface IErrorResponse<TError>
 {

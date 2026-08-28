@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace Sportsdata.Core.Authentication.OAuth2;
+namespace SportsData.Core.Authentication.OAuth2;
 
 /// <summary>
 /// Extends <see cref="OAuthToken"/> with an optional refresh token for grant types that may

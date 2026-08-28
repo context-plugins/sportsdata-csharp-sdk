@@ -1,6 +1,6 @@
 using System;
 
-namespace Sportsdata.Core.Exceptions;
+namespace SportsData.Core.Exceptions;
 
 public abstract class SseException : Exception
 {

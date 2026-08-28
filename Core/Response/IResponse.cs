@@ -2,7 +2,7 @@ using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace Sportsdata.Core.Response;
+namespace SportsData.Core.Response;
 
 internal interface IResponse<TResponse>
 {

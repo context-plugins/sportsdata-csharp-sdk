@@ -1,9 +1,9 @@
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
-using Sportsdata.Core.Models;
+using SportsData.Core.Models;
 
-namespace Sportsdata.Core.Response;
+namespace SportsData.Core.Response;
 
 internal sealed class ErrorByteResponse : IResponse<ErrorByteContent>
 {

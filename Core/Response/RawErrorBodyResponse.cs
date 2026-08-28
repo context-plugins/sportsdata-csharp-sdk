@@ -1,11 +1,11 @@
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
-using Sportsdata.Core.ErrorResponse;
+using SportsData.Core.ErrorResponse;
 
-namespace Sportsdata.Core.Response;
+namespace SportsData.Core.Response;
 
-public sealed class RawErrorBodyResponse : IResponse<RawError>
+internal sealed class RawErrorBodyResponse : IResponse<RawError>
 {
     public static RawErrorBodyResponse Instance { get; } = new();
 

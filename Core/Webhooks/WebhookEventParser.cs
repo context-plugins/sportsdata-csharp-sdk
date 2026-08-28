@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace Sportsdata.Core.Webhooks;
+namespace SportsData.Core.Webhooks;
 
 public abstract class WebhookEventParser<TEvent>
     where TEvent : class

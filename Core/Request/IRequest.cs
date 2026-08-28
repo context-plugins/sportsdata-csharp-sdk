@@ -1,6 +1,6 @@
 using System.Net.Http;
 
-namespace Sportsdata.Core.Request;
+namespace SportsData.Core.Request;
 
 internal interface IRequest
 {

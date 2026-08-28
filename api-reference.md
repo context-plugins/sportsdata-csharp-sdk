@@ -1,6 +1,6 @@
 # Reference
 
-> Source: [SportsdataClient](SportsdataClient.cs)
+> Source: [SportsDataClient](SportsDataClient.cs)
 
 ## CbbV3Odds
 
@@ -35,9 +35,9 @@ try
 }
 catch (SdkException<CbbV3OddsAlternateMarketPreGameOddsByDateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3OddsAlternateMarketPreGameOddsByDateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -104,9 +104,9 @@ try
 }
 catch (SdkException<CbbV3OddsAlternateMarketPreGameOddsLineMovementError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3OddsAlternateMarketPreGameOddsLineMovementError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -173,9 +173,9 @@ try
 }
 catch (SdkException<CbbV3OddsBettingEventsByDateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3OddsBettingEventsByDateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -242,9 +242,9 @@ try
 }
 catch (SdkException<CbbV3OddsBettingEventsBySeasonError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3OddsBettingEventsBySeasonError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -311,9 +311,9 @@ try
 }
 catch (SdkException<CbbV3OddsBettingFuturesBySeasonError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3OddsBettingFuturesBySeasonError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -382,9 +382,9 @@ try
 }
 catch (SdkException<CbbV3OddsBettingFuturesBySeasonSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3OddsBettingFuturesBySeasonSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -452,9 +452,9 @@ try
 }
 catch (SdkException<CbbV3OddsBettingMarketError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3OddsBettingMarketError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -521,9 +521,9 @@ try
 }
 catch (SdkException<CbbV3OddsBettingMarketSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3OddsBettingMarketSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -591,9 +591,9 @@ try
 }
 catch (SdkException<CbbV3OddsBettingMarketsByEventError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3OddsBettingMarketsByEventError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -664,9 +664,9 @@ try
 }
 catch (SdkException<CbbV3OddsBettingMarketsByEventSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3OddsBettingMarketsByEventSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -735,9 +735,9 @@ try
 }
 catch (SdkException<CbbV3OddsBettingMarketsByGameError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3OddsBettingMarketsByGameError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -808,9 +808,9 @@ try
 }
 catch (SdkException<CbbV3OddsBettingMarketsByGameSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3OddsBettingMarketsByGameSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -879,9 +879,9 @@ try
 }
 catch (SdkException<CbbV3OddsBettingMarketsByMarketTypeError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3OddsBettingMarketsByMarketTypeError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -954,9 +954,9 @@ try
 }
 catch (SdkException<CbbV3OddsBettingMarketsByMarketTypeSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3OddsBettingMarketsByMarketTypeSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -1026,9 +1026,9 @@ try
 }
 catch (SdkException<CbbV3OddsBettingMetadataError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3OddsBettingMetadataError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -1094,9 +1094,9 @@ try
 }
 catch (SdkException<CbbV3OddsBettingPlayerPropsByGameError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3OddsBettingPlayerPropsByGameError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -1167,9 +1167,9 @@ try
 }
 catch (SdkException<CbbV3OddsBettingPlayerPropsByGameSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3OddsBettingPlayerPropsByGameSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -1238,9 +1238,9 @@ try
 }
 catch (SdkException<CbbV3OddsBettingResultsByMarketError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3OddsBettingResultsByMarketError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -1309,9 +1309,9 @@ try
 }
 catch (SdkException<CbbV3OddsBettingResultsByMarketSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3OddsBettingResultsByMarketSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -1379,9 +1379,9 @@ try
 }
 catch (SdkException<CbbV3OddsBettingSplitsByBettingMarketError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3OddsBettingSplitsByBettingMarketError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -1448,9 +1448,9 @@ try
 }
 catch (SdkException<CbbV3OddsBettingSplitsByGameError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3OddsBettingSplitsByGameError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -1517,9 +1517,9 @@ try
 }
 catch (SdkException<CbbV3OddsBettingTrendsByMatchupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3OddsBettingTrendsByMatchupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -1587,9 +1587,9 @@ try
 }
 catch (SdkException<CbbV3OddsBettingTrendsByTeamError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3OddsBettingTrendsByTeamError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -1656,9 +1656,9 @@ try
 }
 catch (SdkException<CbbV3OddsInGameOddsByDateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3OddsInGameOddsByDateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -1725,9 +1725,9 @@ try
 }
 catch (SdkException<CbbV3OddsInGameOddsByDateSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3OddsInGameOddsByDateSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -1795,9 +1795,9 @@ try
 }
 catch (SdkException<CbbV3OddsInGameOddsLineMovementError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3OddsInGameOddsLineMovementError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -1866,9 +1866,9 @@ try
 }
 catch (SdkException<CbbV3OddsInGameOddsLineMovementSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3OddsInGameOddsLineMovementSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -1938,9 +1938,9 @@ try
 }
 catch (SdkException<CbbV3OddsInGameOddsLineMovementWithResultingSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3OddsInGameOddsLineMovementWithResultingSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -2010,9 +2010,9 @@ try
 }
 catch (SdkException<CbbV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -2082,9 +2082,9 @@ try
 }
 catch (SdkException<CbbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -2154,9 +2154,9 @@ try
 }
 catch (SdkException<CbbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -2224,9 +2224,9 @@ try
 }
 catch (SdkException<CbbV3OddsPreGameOddsByDateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3OddsPreGameOddsByDateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -2293,9 +2293,9 @@ try
 }
 catch (SdkException<CbbV3OddsPreGameOddsLineMovementError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3OddsPreGameOddsLineMovementError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -2362,9 +2362,9 @@ try
 }
 catch (SdkException<CbbV3OddsSportsbooksByActiveError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3OddsSportsbooksByActiveError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -2434,9 +2434,9 @@ try
 }
 catch (SdkException<CbbV3ScoresAreGamesInProgressError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3ScoresAreGamesInProgressError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -2502,9 +2502,9 @@ try
 }
 catch (SdkException<CbbV3ScoresGamesByDateFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3ScoresGamesByDateFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -2571,9 +2571,9 @@ try
 }
 catch (SdkException<CbbV3ScoresGamesByDateLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3ScoresGamesByDateLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -2640,9 +2640,9 @@ try
 }
 catch (SdkException<CbbV3ScoresGamesBySeasonError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3ScoresGamesBySeasonError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -2709,9 +2709,9 @@ try
 }
 catch (SdkException<CbbV3ScoresGamesBySeasonFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3ScoresGamesBySeasonFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -2778,9 +2778,9 @@ try
 }
 catch (SdkException<CbbV3ScoresGamesBasicByDateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3ScoresGamesBasicByDateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -2847,9 +2847,9 @@ try
 }
 catch (SdkException<CbbV3ScoresLeagueHierarchyError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3ScoresLeagueHierarchyError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -2915,9 +2915,9 @@ try
 }
 catch (SdkException<CbbV3ScoresPlayerDetailsByActiveError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3ScoresPlayerDetailsByActiveError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -2983,9 +2983,9 @@ try
 }
 catch (SdkException<CbbV3ScoresPlayerDetailsByActive2Error> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3ScoresPlayerDetailsByActive2Error
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -3051,9 +3051,9 @@ try
 }
 catch (SdkException<CbbV3ScoresPlayerDetailsByInjuredError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3ScoresPlayerDetailsByInjuredError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -3119,9 +3119,9 @@ try
 }
 catch (SdkException<CbbV3ScoresPlayerDetailsByTeamError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3ScoresPlayerDetailsByTeamError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -3188,9 +3188,9 @@ try
 }
 catch (SdkException<CbbV3ScoresPlayerProfilesByTeamError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3ScoresPlayerProfilesByTeamError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -3257,9 +3257,9 @@ try
 }
 catch (SdkException<CbbV3ScoresSchedulesByTeamError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3ScoresSchedulesByTeamError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -3327,9 +3327,9 @@ try
 }
 catch (SdkException<CbbV3ScoresSchedulesBasicError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3ScoresSchedulesBasicError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -3396,9 +3396,9 @@ try
 }
 catch (SdkException<CbbV3ScoresSeasonCurrentError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3ScoresSeasonCurrentError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -3464,9 +3464,9 @@ try
 }
 catch (SdkException<CbbV3ScoresStadiumsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3ScoresStadiumsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -3532,9 +3532,9 @@ try
 }
 catch (SdkException<CbbV3ScoresTeamGameLogsBySeasonError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3ScoresTeamGameLogsBySeasonError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -3603,9 +3603,9 @@ try
 }
 catch (SdkException<CbbV3ScoresTeamGameStatsByDateLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3ScoresTeamGameStatsByDateLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -3672,9 +3672,9 @@ try
 }
 catch (SdkException<CbbV3ScoresTeamProfilesAllError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3ScoresTeamProfilesAllError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -3740,9 +3740,9 @@ try
 }
 catch (SdkException<CbbV3ScoresTeamSeasonStatsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3ScoresTeamSeasonStatsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -3809,9 +3809,9 @@ try
 }
 catch (SdkException<CbbV3ScoresTeamsBasicAllError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3ScoresTeamsBasicAllError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -3877,9 +3877,9 @@ try
 }
 catch (SdkException<CbbV3ScoresTournamentHierarchyError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3ScoresTournamentHierarchyError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -3950,9 +3950,9 @@ try
 }
 catch (SdkException<CbbV3StatsBoxScoreFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3StatsBoxScoreFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -4019,9 +4019,9 @@ try
 }
 catch (SdkException<CbbV3StatsBoxScoreLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3StatsBoxScoreLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -4088,9 +4088,9 @@ try
 }
 catch (SdkException<CbbV3StatsBoxScoresByDateFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3StatsBoxScoresByDateFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -4157,9 +4157,9 @@ try
 }
 catch (SdkException<CbbV3StatsBoxScoresByDateLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3StatsBoxScoresByDateLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -4226,9 +4226,9 @@ try
 }
 catch (SdkException<CbbV3StatsBoxScoresDeltaByDateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3StatsBoxScoresDeltaByDateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -4296,9 +4296,9 @@ try
 }
 catch (SdkException<CbbV3StatsPlayerGameLogsBySeasonError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3StatsPlayerGameLogsBySeasonError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -4367,9 +4367,9 @@ try
 }
 catch (SdkException<CbbV3StatsPlayerGameStatsByDateFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3StatsPlayerGameStatsByDateFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -4436,9 +4436,9 @@ try
 }
 catch (SdkException<CbbV3StatsPlayerGameStatsByDateLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3StatsPlayerGameStatsByDateLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -4505,9 +4505,9 @@ try
 }
 catch (SdkException<CbbV3StatsPlayerSeasonStatsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3StatsPlayerSeasonStatsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -4574,9 +4574,9 @@ try
 }
 catch (SdkException<CbbV3StatsPlayerSeasonStatsByTeamError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3StatsPlayerSeasonStatsByTeamError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -4644,9 +4644,9 @@ try
 }
 catch (SdkException<CbbV3StatsTeamGameStatsByDateFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CbbV3StatsTeamGameStatsByDateFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -4717,9 +4717,9 @@ try
 }
 catch (SdkException<CfbV3OddsBettingEventsByDateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3OddsBettingEventsByDateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -4786,9 +4786,9 @@ try
 }
 catch (SdkException<CfbV3OddsBettingEventsBySeasonError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3OddsBettingEventsBySeasonError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -4855,9 +4855,9 @@ try
 }
 catch (SdkException<CfbV3OddsBettingFuturesBySeasonError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3OddsBettingFuturesBySeasonError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -4926,9 +4926,9 @@ try
 }
 catch (SdkException<CfbV3OddsBettingFuturesBySeasonSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3OddsBettingFuturesBySeasonSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -4996,9 +4996,9 @@ try
 }
 catch (SdkException<CfbV3OddsBettingMarketError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3OddsBettingMarketError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -5065,9 +5065,9 @@ try
 }
 catch (SdkException<CfbV3OddsBettingMarketSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3OddsBettingMarketSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -5135,9 +5135,9 @@ try
 }
 catch (SdkException<CfbV3OddsBettingMarketsByEventError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3OddsBettingMarketsByEventError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -5208,9 +5208,9 @@ try
 }
 catch (SdkException<CfbV3OddsBettingMarketsByEventSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3OddsBettingMarketsByEventSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -5279,9 +5279,9 @@ try
 }
 catch (SdkException<CfbV3OddsBettingMarketsByGameError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3OddsBettingMarketsByGameError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -5352,9 +5352,9 @@ try
 }
 catch (SdkException<CfbV3OddsBettingMarketsByGameSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3OddsBettingMarketsByGameSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -5423,9 +5423,9 @@ try
 }
 catch (SdkException<CfbV3OddsBettingMarketsByMarketTypeError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3OddsBettingMarketsByMarketTypeError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -5498,9 +5498,9 @@ try
 }
 catch (SdkException<CfbV3OddsBettingMarketsByMarketTypeSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3OddsBettingMarketsByMarketTypeSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -5570,9 +5570,9 @@ try
 }
 catch (SdkException<CfbV3OddsBettingMetadataError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3OddsBettingMetadataError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -5638,9 +5638,9 @@ try
 }
 catch (SdkException<CfbV3OddsBettingPlayerPropsByGameError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3OddsBettingPlayerPropsByGameError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -5711,9 +5711,9 @@ try
 }
 catch (SdkException<CfbV3OddsBettingPlayerPropsByGameSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3OddsBettingPlayerPropsByGameSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -5782,9 +5782,9 @@ try
 }
 catch (SdkException<CfbV3OddsBettingResultsByMarketError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3OddsBettingResultsByMarketError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -5853,9 +5853,9 @@ try
 }
 catch (SdkException<CfbV3OddsBettingResultsByMarketSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3OddsBettingResultsByMarketSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -5923,9 +5923,9 @@ try
 }
 catch (SdkException<CfbV3OddsBettingSplitsByBettingMarketError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3OddsBettingSplitsByBettingMarketError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -5992,9 +5992,9 @@ try
 }
 catch (SdkException<CfbV3OddsBettingSplitsByGameError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3OddsBettingSplitsByGameError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -6061,9 +6061,9 @@ try
 }
 catch (SdkException<CfbV3OddsBettingTrendsByMatchupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3OddsBettingTrendsByMatchupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -6131,9 +6131,9 @@ try
 }
 catch (SdkException<CfbV3OddsBettingTrendsByTeamError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3OddsBettingTrendsByTeamError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -6200,9 +6200,9 @@ try
 }
 catch (SdkException<CfbV3OddsInGameOddsByWeekError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3OddsInGameOddsByWeekError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -6273,9 +6273,9 @@ try
 }
 catch (SdkException<CfbV3OddsInGameOddsByWeekSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3OddsInGameOddsByWeekSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -6344,9 +6344,9 @@ try
 }
 catch (SdkException<CfbV3OddsInGameOddsLineMovementError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3OddsInGameOddsLineMovementError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -6415,9 +6415,9 @@ try
 }
 catch (SdkException<CfbV3OddsInGameOddsLineMovementSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3OddsInGameOddsLineMovementSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -6487,9 +6487,9 @@ try
 }
 catch (SdkException<CfbV3OddsInGameOddsLineMovementWithResultingSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3OddsInGameOddsLineMovementWithResultingSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -6557,9 +6557,9 @@ try
 }
 catch (SdkException<CfbV3OddsPeriodGameOddsByWeekError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3OddsPeriodGameOddsByWeekError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -6627,9 +6627,9 @@ try
 }
 catch (SdkException<CfbV3OddsPeriodGameOddsLineMovementError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3OddsPeriodGameOddsLineMovementError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -6699,9 +6699,9 @@ try
 }
 catch (SdkException<CfbV3OddsPreGameAndPeriodGameOddsByWeekSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3OddsPreGameAndPeriodGameOddsByWeekSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -6772,9 +6772,9 @@ try
 }
 catch (SdkException<CfbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -6844,9 +6844,9 @@ try
 }
 catch (SdkException<CfbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -6914,9 +6914,9 @@ try
 }
 catch (SdkException<CfbV3OddsPreGameOddsByWeekError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3OddsPreGameOddsByWeekError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -6984,9 +6984,9 @@ try
 }
 catch (SdkException<CfbV3OddsPreGameOddsLineMovementError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3OddsPreGameOddsLineMovementError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -7053,9 +7053,9 @@ try
 }
 catch (SdkException<CfbV3OddsSportsbooksByActiveError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3OddsSportsbooksByActiveError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -7125,9 +7125,9 @@ try
 }
 catch (SdkException<CfbV3ScoresAreGamesInProgressError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3ScoresAreGamesInProgressError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -7193,9 +7193,9 @@ try
 }
 catch (SdkException<CfbV3ScoresConferenceHierarchyError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3ScoresConferenceHierarchyError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -7261,9 +7261,9 @@ try
 }
 catch (SdkException<CfbV3ScoresGamesByDateLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3ScoresGamesByDateLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -7330,9 +7330,9 @@ try
 }
 catch (SdkException<CfbV3ScoresGamesByWeekFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3ScoresGamesByWeekFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -7400,9 +7400,9 @@ try
 }
 catch (SdkException<CfbV3ScoresGamesByWeekLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3ScoresGamesByWeekLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -7470,9 +7470,9 @@ try
 }
 catch (SdkException<CfbV3ScoresGamesBasicByDateLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3ScoresGamesBasicByDateLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -7539,9 +7539,9 @@ try
 }
 catch (SdkException<CfbV3ScoresGamesBasicByWeekFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3ScoresGamesBasicByWeekFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -7609,9 +7609,9 @@ try
 }
 catch (SdkException<CfbV3ScoresGamesBasicByDateFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3ScoresGamesBasicByDateFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -7678,9 +7678,9 @@ try
 }
 catch (SdkException<CfbV3ScoresGamesByDateFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3ScoresGamesByDateFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -7747,9 +7747,9 @@ try
 }
 catch (SdkException<CfbV3ScoresPlayerDetailsByActiveError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3ScoresPlayerDetailsByActiveError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -7815,9 +7815,9 @@ try
 }
 catch (SdkException<CfbV3ScoresPlayerDetailsByActive2Error> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3ScoresPlayerDetailsByActive2Error
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -7883,9 +7883,9 @@ try
 }
 catch (SdkException<CfbV3ScoresPlayerDetailsByInjuredError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3ScoresPlayerDetailsByInjuredError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -7951,9 +7951,9 @@ try
 }
 catch (SdkException<CfbV3ScoresPlayerDetailsByTeamError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3ScoresPlayerDetailsByTeamError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -8020,9 +8020,9 @@ try
 }
 catch (SdkException<CfbV3ScoresPlayerProfilesByTeamError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3ScoresPlayerProfilesByTeamError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -8089,9 +8089,9 @@ try
 }
 catch (SdkException<CfbV3ScoresSchedulesError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3ScoresSchedulesError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -8158,9 +8158,9 @@ try
 }
 catch (SdkException<CfbV3ScoresSchedulesBasicError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3ScoresSchedulesBasicError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -8227,9 +8227,9 @@ try
 }
 catch (SdkException<CfbV3ScoresSeasonCurrentError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3ScoresSeasonCurrentError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -8295,9 +8295,9 @@ try
 }
 catch (SdkException<CfbV3ScoresSeasonCurrentDetailsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3ScoresSeasonCurrentDetailsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -8363,9 +8363,9 @@ try
 }
 catch (SdkException<CfbV3ScoresSeasonTypeCurrentError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3ScoresSeasonTypeCurrentError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -8431,9 +8431,9 @@ try
 }
 catch (SdkException<CfbV3ScoresStadiumsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3ScoresStadiumsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -8499,9 +8499,9 @@ try
 }
 catch (SdkException<CfbV3ScoresTeamGameLogsBySeasonError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3ScoresTeamGameLogsBySeasonError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -8570,9 +8570,9 @@ try
 }
 catch (SdkException<CfbV3ScoresTeamGameStatsByWeekLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3ScoresTeamGameStatsByWeekLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -8640,9 +8640,9 @@ try
 }
 catch (SdkException<CfbV3ScoresTeamProfilesAllError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3ScoresTeamProfilesAllError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -8708,9 +8708,9 @@ try
 }
 catch (SdkException<CfbV3ScoresTeamSeasonStatsStandingsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3ScoresTeamSeasonStatsStandingsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -8777,9 +8777,9 @@ try
 }
 catch (SdkException<CfbV3ScoresTeamsBasicAllError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3ScoresTeamsBasicAllError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -8845,9 +8845,9 @@ try
 }
 catch (SdkException<CfbV3ScoresWeekCurrentError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3ScoresWeekCurrentError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -8917,9 +8917,9 @@ try
 }
 catch (SdkException<CfbV3StatsBoxScoreFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3StatsBoxScoreFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -8986,9 +8986,9 @@ try
 }
 catch (SdkException<CfbV3StatsBoxScoreLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3StatsBoxScoreLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -9055,9 +9055,9 @@ try
 }
 catch (SdkException<CfbV3StatsBoxScoresByDateFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3StatsBoxScoresByDateFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -9124,9 +9124,9 @@ try
 }
 catch (SdkException<CfbV3StatsBoxScoresByDateLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3StatsBoxScoresByDateLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -9193,9 +9193,9 @@ try
 }
 catch (SdkException<CfbV3StatsBoxScoresByWeekFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3StatsBoxScoresByWeekFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -9263,9 +9263,9 @@ try
 }
 catch (SdkException<CfbV3StatsBoxScoresByWeekLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3StatsBoxScoresByWeekLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -9333,9 +9333,9 @@ try
 }
 catch (SdkException<CfbV3StatsBoxScoresDeltaByWeekError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3StatsBoxScoresDeltaByWeekError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -9404,9 +9404,9 @@ try
 }
 catch (SdkException<CfbV3StatsPlayerGameLogsBySeasonError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3StatsPlayerGameLogsBySeasonError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -9475,9 +9475,9 @@ try
 }
 catch (SdkException<CfbV3StatsPlayerGameStatsByWeekFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3StatsPlayerGameStatsByWeekFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -9545,9 +9545,9 @@ try
 }
 catch (SdkException<CfbV3StatsPlayerGameStatsByWeekLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3StatsPlayerGameStatsByWeekLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -9615,9 +9615,9 @@ try
 }
 catch (SdkException<CfbV3StatsPlayerSeasonStatsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3StatsPlayerSeasonStatsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -9684,9 +9684,9 @@ try
 }
 catch (SdkException<CfbV3StatsPlayerSeasonStatsByTeamError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3StatsPlayerSeasonStatsByTeamError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -9754,9 +9754,9 @@ try
 }
 catch (SdkException<CfbV3StatsTeamGameStatsByWeekFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CfbV3StatsTeamGameStatsByWeekFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -9828,9 +9828,9 @@ try
 }
 catch (SdkException<CwbbV3ScoresAreAnyGamesInProgressError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CwbbV3ScoresAreAnyGamesInProgressError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -9896,9 +9896,9 @@ try
 }
 catch (SdkException<CwbbV3ScoresGamesByDateFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CwbbV3ScoresGamesByDateFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -9965,9 +9965,9 @@ try
 }
 catch (SdkException<CwbbV3ScoresGamesByDateLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CwbbV3ScoresGamesByDateLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -10034,9 +10034,9 @@ try
 }
 catch (SdkException<CwbbV3ScoresLeagueHierarchyError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CwbbV3ScoresLeagueHierarchyError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -10102,9 +10102,9 @@ try
 }
 catch (SdkException<CwbbV3ScoresSchedulesError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CwbbV3ScoresSchedulesError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -10171,9 +10171,9 @@ try
 }
 catch (SdkException<CwbbV3ScoresSchedulesBasicError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CwbbV3ScoresSchedulesBasicError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -10240,9 +10240,9 @@ try
 }
 catch (SdkException<CwbbV3ScoresSeasonCurrentError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CwbbV3ScoresSeasonCurrentError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -10308,9 +10308,9 @@ try
 }
 catch (SdkException<CwbbV3ScoresTeamProfilesAllError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type CwbbV3ScoresTeamProfilesAllError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -10380,9 +10380,9 @@ try
 }
 catch (SdkException<GolfV2CoursesCoursesError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type GolfV2CoursesCoursesError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -10448,9 +10448,9 @@ try
 }
 catch (SdkException<GolfV2CurrentseasonSeasonCurrentError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type GolfV2CurrentseasonSeasonCurrentError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -10517,9 +10517,9 @@ try
 }
 catch (SdkException<GolfV2DfsslateownershipprojectionsbyslateidDfsSlateOwnershipProjectionsBySlateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type GolfV2DfsslateownershipprojectionsbyslateidDfsSlateOwnershipProjectionsBySlateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -10586,9 +10586,9 @@ try
 }
 catch (SdkException<GolfV2DfsslatesbytournamentDfsSlatesByTournamentError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type GolfV2DfsslatesbytournamentDfsSlatesByTournamentError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -10656,9 +10656,9 @@ try
 }
 catch (SdkException<GolfV2FantasygamestatsbytournamentFantasyPointsByTournamentError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type GolfV2FantasygamestatsbytournamentFantasyPointsByTournamentError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -10725,9 +10725,9 @@ try
 }
 catch (SdkException<GolfV2LeaderboardLeaderboardLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type GolfV2LeaderboardLeaderboardLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -10794,9 +10794,9 @@ try
 }
 catch (SdkException<GolfV2LeaderboardbasicLeaderboardBasicError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type GolfV2LeaderboardbasicLeaderboardBasicError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -10863,9 +10863,9 @@ try
 }
 catch (SdkException<GolfV2LeaderboardbasicfinalLeaderboardBasicFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type GolfV2LeaderboardbasicfinalLeaderboardBasicFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -10932,9 +10932,9 @@ try
 }
 catch (SdkException<GolfV2LeaderboardfinalLeaderboardFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type GolfV2LeaderboardfinalLeaderboardFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -11001,9 +11001,9 @@ try
 }
 catch (SdkException<GolfV2NewsNewsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type GolfV2NewsNewsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -11069,9 +11069,9 @@ try
 }
 catch (SdkException<GolfV2NewsbydateNewsByDateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type GolfV2NewsbydateNewsByDateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -11138,9 +11138,9 @@ try
 }
 catch (SdkException<GolfV2PlayerPlayerError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type GolfV2PlayerPlayerError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -11207,9 +11207,9 @@ try
 }
 catch (SdkException<GolfV2PlayersPlayerProfilesAllError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type GolfV2PlayersPlayerProfilesAllError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -11275,9 +11275,9 @@ try
 }
 catch (SdkException<GolfV2PlayerseasonstatsPlayerSeasonStatsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type GolfV2PlayerseasonstatsPlayerSeasonStatsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -11345,9 +11345,9 @@ try
 }
 catch (SdkException<GolfV2PlayertournamentholescoresPlayerHoleScoresByTournamentLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type GolfV2PlayertournamentholescoresPlayerHoleScoresByTournamentLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -11415,9 +11415,9 @@ try
 }
 catch (SdkException<GolfV2PlayertournamentholescoresfinalPlayerHoleScoresByTournamentFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type GolfV2PlayertournamentholescoresfinalPlayerHoleScoresByTournamentFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -11485,9 +11485,9 @@ try
 }
 catch (SdkException<GolfV2PlayertournamentprojectionstatsPlayerProjectedStatsByTournamentError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type GolfV2PlayertournamentprojectionstatsPlayerProjectedStatsByTournamentError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -11555,9 +11555,9 @@ try
 }
 catch (SdkException<GolfV2PlayertournamentroundscoresScoresByTournamentLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type GolfV2PlayertournamentroundscoresScoresByTournamentLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -11625,9 +11625,9 @@ try
 }
 catch (SdkException<GolfV2PlayertournamentroundscoresfinalScoresByTournamentFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type GolfV2PlayertournamentroundscoresfinalScoresByTournamentFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -11694,9 +11694,9 @@ try
 }
 catch (SdkException<GolfV2RankingsRankingsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type GolfV2RankingsRankingsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -11763,9 +11763,9 @@ try
 }
 catch (SdkException<GolfV2TournamentsScheduleBySeasonError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type GolfV2TournamentsScheduleBySeasonError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -11832,9 +11832,9 @@ try
 }
 catch (SdkException<GolfV2TournamentsSchedulesError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type GolfV2TournamentsSchedulesError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -11900,9 +11900,9 @@ try
 }
 catch (SdkException<GolfV2UpcomingdfsslateownershipprojectionsDfsSlateOwnershipProjectionsUpcomingError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type GolfV2UpcomingdfsslateownershipprojectionsDfsSlateOwnershipProjectionsUpcomingError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -11972,9 +11972,9 @@ try
 }
 catch (SdkException<GolfV3HeadshotsHeadshotsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type GolfV3HeadshotsHeadshotsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -12044,9 +12044,9 @@ try
 }
 catch (SdkException<GolfV3OddsBettingEventsByDateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type GolfV3OddsBettingEventsByDateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -12113,9 +12113,9 @@ try
 }
 catch (SdkException<GolfV3OddsBettingEventsBySeasonError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type GolfV3OddsBettingEventsBySeasonError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -12182,9 +12182,9 @@ try
 }
 catch (SdkException<GolfV3OddsBettingMarketError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type GolfV3OddsBettingMarketError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -12251,9 +12251,9 @@ try
 }
 catch (SdkException<GolfV3OddsBettingMarketSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type GolfV3OddsBettingMarketSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -12321,9 +12321,9 @@ try
 }
 catch (SdkException<GolfV3OddsBettingMarketsByEventError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type GolfV3OddsBettingMarketsByEventError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -12394,9 +12394,9 @@ try
 }
 catch (SdkException<GolfV3OddsBettingMarketsByEventSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type GolfV3OddsBettingMarketsByEventSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -12465,9 +12465,9 @@ try
 }
 catch (SdkException<GolfV3OddsBettingMarketsByMarketTypeError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type GolfV3OddsBettingMarketsByMarketTypeError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -12540,9 +12540,9 @@ try
 }
 catch (SdkException<GolfV3OddsBettingMarketsByMarketTypeSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type GolfV3OddsBettingMarketsByMarketTypeSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -12612,9 +12612,9 @@ try
 }
 catch (SdkException<GolfV3OddsBettingMarketsByTournamentError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type GolfV3OddsBettingMarketsByTournamentError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -12685,9 +12685,9 @@ try
 }
 catch (SdkException<GolfV3OddsBettingMarketsByTournamentSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type GolfV3OddsBettingMarketsByTournamentSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -12756,9 +12756,9 @@ try
 }
 catch (SdkException<GolfV3OddsBettingMetadataError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type GolfV3OddsBettingMetadataError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -12827,9 +12827,9 @@ try
 }
 catch (SdkException<GolfV3OddsBettingPlayerPropsByTournamentSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type GolfV3OddsBettingPlayerPropsByTournamentSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -12898,9 +12898,9 @@ try
 }
 catch (SdkException<GolfV3OddsInPlayTournamentOddsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type GolfV3OddsInPlayTournamentOddsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -12969,9 +12969,9 @@ try
 }
 catch (SdkException<GolfV3OddsInPlayTournamentOddsSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type GolfV3OddsInPlayTournamentOddsSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -13039,9 +13039,9 @@ try
 }
 catch (SdkException<GolfV3OddsInPlayTournamentOddsLineMovementError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type GolfV3OddsInPlayTournamentOddsLineMovementError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -13110,9 +13110,9 @@ try
 }
 catch (SdkException<GolfV3OddsInPlayTournamentOddsLineMovementSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type GolfV3OddsInPlayTournamentOddsLineMovementSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -13180,9 +13180,9 @@ try
 }
 catch (SdkException<GolfV3OddsSportsbooksByActiveError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type GolfV3OddsSportsbooksByActiveError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -13248,9 +13248,9 @@ try
 }
 catch (SdkException<GolfV3OddsTournamentOddsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type GolfV3OddsTournamentOddsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -13319,9 +13319,9 @@ try
 }
 catch (SdkException<GolfV3OddsTournamentOddsSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type GolfV3OddsTournamentOddsSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -13389,9 +13389,9 @@ try
 }
 catch (SdkException<GolfV3OddsTournamentOddsLineMovementError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type GolfV3OddsTournamentOddsLineMovementError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -13460,9 +13460,9 @@ try
 }
 catch (SdkException<GolfV3OddsTournamentOddsLineMovementSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type GolfV3OddsTournamentOddsLineMovementSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -13534,9 +13534,9 @@ try
 }
 catch (SdkException<GolfV3NewsRotoballerPremiumNewsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type GolfV3NewsRotoballerPremiumNewsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -13602,9 +13602,9 @@ try
 }
 catch (SdkException<GolfV3NewsRotoballerPremiumNewsByDateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type GolfV3NewsRotoballerPremiumNewsByDateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -13675,9 +13675,9 @@ try
 }
 catch (SdkException<MlbV3HeadshotsHeadshotsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3HeadshotsHeadshotsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -13747,9 +13747,9 @@ try
 }
 catch (SdkException<MlbV3OddsBettingEventsByDateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3OddsBettingEventsByDateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -13816,9 +13816,9 @@ try
 }
 catch (SdkException<MlbV3OddsBettingEventsBySeasonError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3OddsBettingEventsBySeasonError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -13885,9 +13885,9 @@ try
 }
 catch (SdkException<MlbV3OddsBettingFuturesBySeasonError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3OddsBettingFuturesBySeasonError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -13956,9 +13956,9 @@ try
 }
 catch (SdkException<MlbV3OddsBettingFuturesBySeasonSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3OddsBettingFuturesBySeasonSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -14026,9 +14026,9 @@ try
 }
 catch (SdkException<MlbV3OddsBettingMarketError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3OddsBettingMarketError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -14098,9 +14098,9 @@ try
 }
 catch (SdkException<MlbV3OddsBettingMarketSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3OddsBettingMarketSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -14169,9 +14169,9 @@ try
 }
 catch (SdkException<MlbV3OddsBettingMarketsByEventError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3OddsBettingMarketsByEventError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -14242,9 +14242,9 @@ try
 }
 catch (SdkException<MlbV3OddsBettingMarketsByEventSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3OddsBettingMarketsByEventSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -14313,9 +14313,9 @@ try
 }
 catch (SdkException<MlbV3OddsBettingMarketsByGameError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3OddsBettingMarketsByGameError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -14386,9 +14386,9 @@ try
 }
 catch (SdkException<MlbV3OddsBettingMarketsByGameSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3OddsBettingMarketsByGameSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -14457,9 +14457,9 @@ try
 }
 catch (SdkException<MlbV3OddsBettingMarketsByMarketTypeError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3OddsBettingMarketsByMarketTypeError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -14532,9 +14532,9 @@ try
 }
 catch (SdkException<MlbV3OddsBettingMarketsByMarketTypeSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3OddsBettingMarketsByMarketTypeSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -14604,9 +14604,9 @@ try
 }
 catch (SdkException<MlbV3OddsBettingMetadataError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3OddsBettingMetadataError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -14672,9 +14672,9 @@ try
 }
 catch (SdkException<MlbV3OddsBettingPlayerPropsByGameError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3OddsBettingPlayerPropsByGameError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -14745,9 +14745,9 @@ try
 }
 catch (SdkException<MlbV3OddsBettingPlayerPropsByGameSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3OddsBettingPlayerPropsByGameSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -14816,9 +14816,9 @@ try
 }
 catch (SdkException<MlbV3OddsBettingResultsByMarketError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3OddsBettingResultsByMarketError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -14887,9 +14887,9 @@ try
 }
 catch (SdkException<MlbV3OddsBettingResultsByMarketSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3OddsBettingResultsByMarketSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -14957,9 +14957,9 @@ try
 }
 catch (SdkException<MlbV3OddsBettingSplitsByGameError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3OddsBettingSplitsByGameError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -15026,9 +15026,9 @@ try
 }
 catch (SdkException<MlbV3OddsBettingSplitsByBettingMarketError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3OddsBettingSplitsByBettingMarketError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -15095,9 +15095,9 @@ try
 }
 catch (SdkException<MlbV3OddsBettingTrendsByMatchupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3OddsBettingTrendsByMatchupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -15165,9 +15165,9 @@ try
 }
 catch (SdkException<MlbV3OddsBettingTrendsByTeamError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3OddsBettingTrendsByTeamError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -15234,9 +15234,9 @@ try
 }
 catch (SdkException<MlbV3OddsInGameOddsByDateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3OddsInGameOddsByDateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -15303,9 +15303,9 @@ try
 }
 catch (SdkException<MlbV3OddsInGameOddsByDateSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3OddsInGameOddsByDateSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -15373,9 +15373,9 @@ try
 }
 catch (SdkException<MlbV3OddsInGameOddsLineMovementError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3OddsInGameOddsLineMovementError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -15444,9 +15444,9 @@ try
 }
 catch (SdkException<MlbV3OddsInGameOddsLineMovementSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3OddsInGameOddsLineMovementSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -15516,9 +15516,9 @@ try
 }
 catch (SdkException<MlbV3OddsInGameOddsLineMovementWithResultingSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3OddsInGameOddsLineMovementWithResultingSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -15586,9 +15586,9 @@ try
 }
 catch (SdkException<MlbV3OddsPeriodGameOddsByDateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3OddsPeriodGameOddsByDateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -15655,9 +15655,9 @@ try
 }
 catch (SdkException<MlbV3OddsPeriodGameOddsLineMovementError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3OddsPeriodGameOddsLineMovementError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -15726,9 +15726,9 @@ try
 }
 catch (SdkException<MlbV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -15798,9 +15798,9 @@ try
 }
 catch (SdkException<MlbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -15870,9 +15870,9 @@ try
 }
 catch (SdkException<MlbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -15940,9 +15940,9 @@ try
 }
 catch (SdkException<MlbV3OddsPreGameOddsByDateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3OddsPreGameOddsByDateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -16009,9 +16009,9 @@ try
 }
 catch (SdkException<MlbV3OddsPreGameOddsLineMovementError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3OddsPreGameOddsLineMovementError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -16078,9 +16078,9 @@ try
 }
 catch (SdkException<MlbV3OddsSportsbooksByActiveError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3OddsSportsbooksByActiveError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -16150,9 +16150,9 @@ try
 }
 catch (SdkException<MlbV3PbpPlayByPlayFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3PbpPlayByPlayFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -16219,9 +16219,9 @@ try
 }
 catch (SdkException<MlbV3PbpPlayByPlayLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3PbpPlayByPlayLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -16288,9 +16288,9 @@ try
 }
 catch (SdkException<MlbV3PbpPlayByPlayDeltaError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3PbpPlayByPlayDeltaError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -16362,9 +16362,9 @@ try
 }
 catch (SdkException<MlbV3ProjectionsDepthChartsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3ProjectionsDepthChartsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -16430,9 +16430,9 @@ try
 }
 catch (SdkException<MlbV3ProjectionsDfsSlateOwnershipProjectionsBySlateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3ProjectionsDfsSlateOwnershipProjectionsBySlateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -16499,9 +16499,9 @@ try
 }
 catch (SdkException<MlbV3ProjectionsDfsSlateOwnershipProjectionsUpcomingError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3ProjectionsDfsSlateOwnershipProjectionsUpcomingError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -16567,9 +16567,9 @@ try
 }
 catch (SdkException<MlbV3ProjectionsDfsSlatesByDateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3ProjectionsDfsSlatesByDateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -16636,9 +16636,9 @@ try
 }
 catch (SdkException<MlbV3ProjectionsPlayerDetailsByInjuredError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3ProjectionsPlayerDetailsByInjuredError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -16704,9 +16704,9 @@ try
 }
 catch (SdkException<MlbV3ProjectionsProjectedPlayerGameStatsByDateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3ProjectionsProjectedPlayerGameStatsByDateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -16773,9 +16773,9 @@ try
 }
 catch (SdkException<MlbV3ProjectionsProjectedPlayerSeasonStatsWithAdpError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3ProjectionsProjectedPlayerSeasonStatsWithAdpError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -16842,9 +16842,9 @@ try
 }
 catch (SdkException<MlbV3ProjectionsStartingLineupsByDateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3ProjectionsStartingLineupsByDateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -16915,9 +16915,9 @@ try
 }
 catch (SdkException<MlbV3NewsRotoballerPremiumNewsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3NewsRotoballerPremiumNewsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -16983,9 +16983,9 @@ try
 }
 catch (SdkException<MlbV3NewsRotoballerPremiumNewsByDateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3NewsRotoballerPremiumNewsByDateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -17056,9 +17056,9 @@ try
 }
 catch (SdkException<MlbV3ScoresAreGamesInProgressError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3ScoresAreGamesInProgressError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -17124,9 +17124,9 @@ try
 }
 catch (SdkException<MlbV3ScoresGamesByDateFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3ScoresGamesByDateFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -17193,9 +17193,9 @@ try
 }
 catch (SdkException<MlbV3ScoresGamesByDateLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3ScoresGamesByDateLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -17262,9 +17262,9 @@ try
 }
 catch (SdkException<MlbV3ScoresGamesBasicByDateFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3ScoresGamesBasicByDateFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -17331,9 +17331,9 @@ try
 }
 catch (SdkException<MlbV3ScoresGamesBasicByDateLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3ScoresGamesBasicByDateLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -17400,9 +17400,9 @@ try
 }
 catch (SdkException<MlbV3ScoresNewsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3ScoresNewsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -17468,9 +17468,9 @@ try
 }
 catch (SdkException<MlbV3ScoresNewsByDateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3ScoresNewsByDateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -17537,9 +17537,9 @@ try
 }
 catch (SdkException<MlbV3ScoresPlayerDetailsByActiveError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3ScoresPlayerDetailsByActiveError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -17605,9 +17605,9 @@ try
 }
 catch (SdkException<MlbV3ScoresPlayerDetailsByFreeAgentsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3ScoresPlayerDetailsByFreeAgentsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -17673,9 +17673,9 @@ try
 }
 catch (SdkException<MlbV3ScoresPlayerProfilesByActiveError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3ScoresPlayerProfilesByActiveError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -17741,9 +17741,9 @@ try
 }
 catch (SdkException<MlbV3ScoresPlayerProfilesByFreeAgentsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3ScoresPlayerProfilesByFreeAgentsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -17809,9 +17809,9 @@ try
 }
 catch (SdkException<MlbV3ScoresPlayerProfilesByTeamError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3ScoresPlayerProfilesByTeamError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -17878,9 +17878,9 @@ try
 }
 catch (SdkException<MlbV3ScoresPlayersDetailsByTeamError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3ScoresPlayersDetailsByTeamError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -17947,9 +17947,9 @@ try
 }
 catch (SdkException<MlbV3ScoresSchedulesError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3ScoresSchedulesError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -18016,9 +18016,9 @@ try
 }
 catch (SdkException<MlbV3ScoresSchedulesBasicError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3ScoresSchedulesBasicError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -18085,9 +18085,9 @@ try
 }
 catch (SdkException<MlbV3ScoresSeasonCurrentError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3ScoresSeasonCurrentError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -18153,9 +18153,9 @@ try
 }
 catch (SdkException<MlbV3ScoresStadiumsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3ScoresStadiumsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -18221,9 +18221,9 @@ try
 }
 catch (SdkException<MlbV3ScoresStandingsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3ScoresStandingsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -18290,9 +18290,9 @@ try
 }
 catch (SdkException<MlbV3ScoresTeamGameLogsBySeasonError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3ScoresTeamGameLogsBySeasonError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -18361,9 +18361,9 @@ try
 }
 catch (SdkException<MlbV3ScoresTeamGameStatsByDateFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3ScoresTeamGameStatsByDateFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -18430,9 +18430,9 @@ try
 }
 catch (SdkException<MlbV3ScoresTeamGameStatsByDateLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3ScoresTeamGameStatsByDateLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -18499,9 +18499,9 @@ try
 }
 catch (SdkException<MlbV3ScoresTeamProfilesAllError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3ScoresTeamProfilesAllError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -18567,9 +18567,9 @@ try
 }
 catch (SdkException<MlbV3ScoresTeamProfilesByActiveError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3ScoresTeamProfilesByActiveError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -18635,9 +18635,9 @@ try
 }
 catch (SdkException<MlbV3ScoresTeamProfilesBySeasonError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3ScoresTeamProfilesBySeasonError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -18704,9 +18704,9 @@ try
 }
 catch (SdkException<MlbV3ScoresTeamSeasonStatsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3ScoresTeamSeasonStatsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -18773,9 +18773,9 @@ try
 }
 catch (SdkException<MlbV3ScoresTransactionsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3ScoresTransactionsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -18846,9 +18846,9 @@ try
 }
 catch (SdkException<MlbV3StatsBatterVsPitcherStatsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3StatsBatterVsPitcherStatsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -18916,9 +18916,9 @@ try
 }
 catch (SdkException<MlbV3StatsBoxScoreFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3StatsBoxScoreFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -18985,9 +18985,9 @@ try
 }
 catch (SdkException<MlbV3StatsBoxScoreLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3StatsBoxScoreLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -19054,9 +19054,9 @@ try
 }
 catch (SdkException<MlbV3StatsBoxScoresByDateFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3StatsBoxScoresByDateFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -19123,9 +19123,9 @@ try
 }
 catch (SdkException<MlbV3StatsBoxScoresByDateLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3StatsBoxScoresByDateLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -19192,9 +19192,9 @@ try
 }
 catch (SdkException<MlbV3StatsBoxScoresDeltaByDateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3StatsBoxScoresDeltaByDateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -19262,9 +19262,9 @@ try
 }
 catch (SdkException<MlbV3StatsFantasyPointsByDateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3StatsFantasyPointsByDateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -19331,9 +19331,9 @@ try
 }
 catch (SdkException<MlbV3StatsPlayerGameLogsBySeasonError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3StatsPlayerGameLogsBySeasonError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -19402,9 +19402,9 @@ try
 }
 catch (SdkException<MlbV3StatsPlayerGameStatsByDateFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3StatsPlayerGameStatsByDateFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -19471,9 +19471,9 @@ try
 }
 catch (SdkException<MlbV3StatsPlayerGameStatsByDateLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3StatsPlayerGameStatsByDateLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -19540,9 +19540,9 @@ try
 }
 catch (SdkException<MlbV3StatsPlayerSeasonSplitStatsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3StatsPlayerSeasonSplitStatsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -19610,9 +19610,9 @@ try
 }
 catch (SdkException<MlbV3StatsPlayerSeasonStatsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3StatsPlayerSeasonStatsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -19679,9 +19679,9 @@ try
 }
 catch (SdkException<MlbV3StatsPlayerSeasonStatsByAwayError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3StatsPlayerSeasonStatsByAwayError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -19748,9 +19748,9 @@ try
 }
 catch (SdkException<MlbV3StatsPlayerSeasonStatsByHomeError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3StatsPlayerSeasonStatsByHomeError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -19817,9 +19817,9 @@ try
 }
 catch (SdkException<MlbV3StatsPlayerSeasonStatsByTeamError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3StatsPlayerSeasonStatsByTeamError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -19887,9 +19887,9 @@ try
 }
 catch (SdkException<MlbV3StatsPlayerSeasonStatsSplitByTeamError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3StatsPlayerSeasonStatsSplitByTeamError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -19956,9 +19956,9 @@ try
 }
 catch (SdkException<MlbV3StatsTeamHittingVsStartingPitcherError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MlbV3StatsTeamHittingVsStartingPitcherError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -20030,9 +20030,9 @@ try
 }
 catch (SdkException<MmaV3OddsBettingEventsByEventError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MmaV3OddsBettingEventsByEventError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -20099,9 +20099,9 @@ try
 }
 catch (SdkException<MmaV3OddsBettingEventsUpcomingError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MmaV3OddsBettingEventsUpcomingError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -20167,9 +20167,9 @@ try
 }
 catch (SdkException<MmaV3OddsBettingFighterPropsByEventError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MmaV3OddsBettingFighterPropsByEventError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -20237,9 +20237,9 @@ try
 }
 catch (SdkException<MmaV3OddsBettingMarketError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MmaV3OddsBettingMarketError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -20306,9 +20306,9 @@ try
 }
 catch (SdkException<MmaV3OddsBettingMarketsByEventError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MmaV3OddsBettingMarketsByEventError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -20376,9 +20376,9 @@ try
 }
 catch (SdkException<MmaV3OddsBettingMarketsByMarketTypeError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MmaV3OddsBettingMarketsByMarketTypeError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -20447,9 +20447,9 @@ try
 }
 catch (SdkException<MmaV3OddsBettingMetadataError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MmaV3OddsBettingMetadataError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -20515,9 +20515,9 @@ try
 }
 catch (SdkException<MmaV3OddsEventFightOddsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MmaV3OddsEventFightOddsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -20584,9 +20584,9 @@ try
 }
 catch (SdkException<MmaV3OddsEventFightOddsLineMovementError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MmaV3OddsEventFightOddsLineMovementError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -20653,9 +20653,9 @@ try
 }
 catch (SdkException<MmaV3OddsSportsbooksByActiveError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MmaV3OddsSportsbooksByActiveError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -20725,9 +20725,9 @@ try
 }
 catch (SdkException<MmaV3ScoresEventError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MmaV3ScoresEventError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -20794,9 +20794,9 @@ try
 }
 catch (SdkException<MmaV3ScoresFighterProfileByFighterError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MmaV3ScoresFighterProfileByFighterError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -20863,9 +20863,9 @@ try
 }
 catch (SdkException<MmaV3ScoresFighterProfilesAllError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MmaV3ScoresFighterProfilesAllError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -20931,9 +20931,9 @@ try
 }
 catch (SdkException<MmaV3ScoresFighterProfilesBasicAllError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MmaV3ScoresFighterProfilesBasicAllError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -20999,9 +20999,9 @@ try
 }
 catch (SdkException<MmaV3ScoresLeaguesError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MmaV3ScoresLeaguesError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -21067,9 +21067,9 @@ try
 }
 catch (SdkException<MmaV3ScoresSchedulesError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MmaV3ScoresSchedulesError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -21141,9 +21141,9 @@ try
 }
 catch (SdkException<MmaV3StatsFightBasicFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MmaV3StatsFightBasicFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -21210,9 +21210,9 @@ try
 }
 catch (SdkException<MmaV3StatsFightBasicLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MmaV3StatsFightBasicLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -21279,9 +21279,9 @@ try
 }
 catch (SdkException<MmaV3StatsFightFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MmaV3StatsFightFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -21348,9 +21348,9 @@ try
 }
 catch (SdkException<MmaV3StatsFightLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type MmaV3StatsFightLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -21421,9 +21421,9 @@ try
 }
 catch (SdkException<NascarV2DriverDriverProfilesByDriverError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NascarV2DriverDriverProfilesByDriverError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -21490,9 +21490,9 @@ try
 }
 catch (SdkException<NascarV2DriverraceprojectionsProjectedPlayerRaceStatsByRaceError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NascarV2DriverraceprojectionsProjectedPlayerRaceStatsByRaceError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -21559,9 +21559,9 @@ try
 }
 catch (SdkException<NascarV2DriversDriverProfilesAllError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NascarV2DriversDriverProfilesAllError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -21627,9 +21627,9 @@ try
 }
 catch (SdkException<NascarV2DriversbyactiveDriversByActiveError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NascarV2DriversbyactiveDriversByActiveError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -21695,9 +21695,9 @@ try
 }
 catch (SdkException<NascarV2EntrylistbyraceEntryListByRaceError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NascarV2EntrylistbyraceEntryListByRaceError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -21764,9 +21764,9 @@ try
 }
 catch (SdkException<NascarV2FantasygamestatsbyraceFantasyPointsByRaceError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NascarV2FantasygamestatsbyraceFantasyPointsByRaceError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -21833,9 +21833,9 @@ try
 }
 catch (SdkException<NascarV2LeaderboardbasicLeaderboardBasicError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NascarV2LeaderboardbasicLeaderboardBasicError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -21902,9 +21902,9 @@ try
 }
 catch (SdkException<NascarV2LeaderboardbasicfinalLeaderboardBasicFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NascarV2LeaderboardbasicfinalLeaderboardBasicFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -21971,9 +21971,9 @@ try
 }
 catch (SdkException<NascarV2RaceresultLeaderboardLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NascarV2RaceresultLeaderboardLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -22040,9 +22040,9 @@ try
 }
 catch (SdkException<NascarV2RaceresultfinalLeaderboardFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NascarV2RaceresultfinalLeaderboardFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -22109,9 +22109,9 @@ try
 }
 catch (SdkException<NascarV2RacesSchedulesError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NascarV2RacesSchedulesError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -22178,9 +22178,9 @@ try
 }
 catch (SdkException<NascarV2SeriesSeriesError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NascarV2SeriesSeriesError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -22246,9 +22246,9 @@ try
 }
 catch (SdkException<NascarV2TracksTracksError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NascarV2TracksTracksError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -22319,9 +22319,9 @@ try
 }
 catch (SdkException<NascarV3OddsBettingEventsByDateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NascarV3OddsBettingEventsByDateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -22388,9 +22388,9 @@ try
 }
 catch (SdkException<NascarV3OddsBettingEventsBySeasonError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NascarV3OddsBettingEventsBySeasonError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -22457,9 +22457,9 @@ try
 }
 catch (SdkException<NascarV3OddsBettingMarketError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NascarV3OddsBettingMarketError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -22526,9 +22526,9 @@ try
 }
 catch (SdkException<NascarV3OddsBettingMarketsByEventError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NascarV3OddsBettingMarketsByEventError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -22599,9 +22599,9 @@ try
 }
 catch (SdkException<NascarV3OddsBettingMarketsByMarketTypeError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NascarV3OddsBettingMarketsByMarketTypeError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -22670,9 +22670,9 @@ try
 }
 catch (SdkException<NascarV3OddsBettingMarketsByRaceError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NascarV3OddsBettingMarketsByRaceError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -22740,9 +22740,9 @@ try
 }
 catch (SdkException<NascarV3OddsBettingMetadataError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NascarV3OddsBettingMetadataError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -22808,9 +22808,9 @@ try
 }
 catch (SdkException<NascarV3OddsRaceOddsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NascarV3OddsRaceOddsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -22877,9 +22877,9 @@ try
 }
 catch (SdkException<NascarV3OddsRaceOddsLineMovementError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NascarV3OddsRaceOddsLineMovementError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -22946,9 +22946,9 @@ try
 }
 catch (SdkException<NascarV3OddsSportsbooksByActiveError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NascarV3OddsSportsbooksByActiveError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -23018,9 +23018,9 @@ try
 }
 catch (SdkException<NbaV3HeadshotsHeadshotsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3HeadshotsHeadshotsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -23090,9 +23090,9 @@ try
 }
 catch (SdkException<NbaV3OddsBettingEventsByDateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3OddsBettingEventsByDateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -23159,9 +23159,9 @@ try
 }
 catch (SdkException<NbaV3OddsBettingEventsBySeasonError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3OddsBettingEventsBySeasonError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -23228,9 +23228,9 @@ try
 }
 catch (SdkException<NbaV3OddsBettingFuturesBySeasonError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3OddsBettingFuturesBySeasonError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -23299,9 +23299,9 @@ try
 }
 catch (SdkException<NbaV3OddsBettingFuturesBySeasonSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3OddsBettingFuturesBySeasonSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -23369,9 +23369,9 @@ try
 }
 catch (SdkException<NbaV3OddsBettingMarketError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3OddsBettingMarketError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -23438,9 +23438,9 @@ try
 }
 catch (SdkException<NbaV3OddsBettingMarketSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3OddsBettingMarketSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -23508,9 +23508,9 @@ try
 }
 catch (SdkException<NbaV3OddsBettingMarketsByEventError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3OddsBettingMarketsByEventError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -23581,9 +23581,9 @@ try
 }
 catch (SdkException<NbaV3OddsBettingMarketsByEventSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3OddsBettingMarketsByEventSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -23652,9 +23652,9 @@ try
 }
 catch (SdkException<NbaV3OddsBettingMarketsByGameError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3OddsBettingMarketsByGameError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -23725,9 +23725,9 @@ try
 }
 catch (SdkException<NbaV3OddsBettingMarketsByGameSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3OddsBettingMarketsByGameSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -23796,9 +23796,9 @@ try
 }
 catch (SdkException<NbaV3OddsBettingMarketsByMarketTypeError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3OddsBettingMarketsByMarketTypeError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -23871,9 +23871,9 @@ try
 }
 catch (SdkException<NbaV3OddsBettingMarketsByMarketTypeSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3OddsBettingMarketsByMarketTypeSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -23943,9 +23943,9 @@ try
 }
 catch (SdkException<NbaV3OddsBettingMetadataError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3OddsBettingMetadataError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -24011,9 +24011,9 @@ try
 }
 catch (SdkException<NbaV3OddsBettingPlayerPropsByGameError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3OddsBettingPlayerPropsByGameError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -24084,9 +24084,9 @@ try
 }
 catch (SdkException<NbaV3OddsBettingPlayerPropsByGameSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3OddsBettingPlayerPropsByGameSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -24155,9 +24155,9 @@ try
 }
 catch (SdkException<NbaV3OddsBettingResultsByMarketError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3OddsBettingResultsByMarketError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -24226,9 +24226,9 @@ try
 }
 catch (SdkException<NbaV3OddsBettingResultsByMarketSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3OddsBettingResultsByMarketSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -24296,9 +24296,9 @@ try
 }
 catch (SdkException<NbaV3OddsBettingSplitsByBettingMarketError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3OddsBettingSplitsByBettingMarketError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -24365,9 +24365,9 @@ try
 }
 catch (SdkException<NbaV3OddsBettingSplitsByGameError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3OddsBettingSplitsByGameError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -24434,9 +24434,9 @@ try
 }
 catch (SdkException<NbaV3OddsBettingTrendsByMatchupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3OddsBettingTrendsByMatchupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -24504,9 +24504,9 @@ try
 }
 catch (SdkException<NbaV3OddsBettingTrendsByTeamError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3OddsBettingTrendsByTeamError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -24573,9 +24573,9 @@ try
 }
 catch (SdkException<NbaV3OddsInGameOddsByDateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3OddsInGameOddsByDateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -24642,9 +24642,9 @@ try
 }
 catch (SdkException<NbaV3OddsInGameOddsByDateSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3OddsInGameOddsByDateSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -24712,9 +24712,9 @@ try
 }
 catch (SdkException<NbaV3OddsInGameOddsLineMovementError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3OddsInGameOddsLineMovementError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -24783,9 +24783,9 @@ try
 }
 catch (SdkException<NbaV3OddsInGameOddsLineMovementSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3OddsInGameOddsLineMovementSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -24855,9 +24855,9 @@ try
 }
 catch (SdkException<NbaV3OddsInGameOddsLineMovementWithResultingSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3OddsInGameOddsLineMovementWithResultingSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -24925,9 +24925,9 @@ try
 }
 catch (SdkException<NbaV3OddsPeriodGameOddsByDateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3OddsPeriodGameOddsByDateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -24994,9 +24994,9 @@ try
 }
 catch (SdkException<NbaV3OddsPeriodGameOddsLineMovementError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3OddsPeriodGameOddsLineMovementError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -25065,9 +25065,9 @@ try
 }
 catch (SdkException<NbaV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -25137,9 +25137,9 @@ try
 }
 catch (SdkException<NbaV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -25209,9 +25209,9 @@ try
 }
 catch (SdkException<NbaV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -25279,9 +25279,9 @@ try
 }
 catch (SdkException<NbaV3OddsPreGameOddsByDateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3OddsPreGameOddsByDateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -25348,9 +25348,9 @@ try
 }
 catch (SdkException<NbaV3OddsPreGameOddsLineMovementError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3OddsPreGameOddsLineMovementError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -25417,9 +25417,9 @@ try
 }
 catch (SdkException<NbaV3OddsSportsbooksByActiveError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3OddsSportsbooksByActiveError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -25489,9 +25489,9 @@ try
 }
 catch (SdkException<NbaV3PbpPlayByPlayFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3PbpPlayByPlayFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -25558,9 +25558,9 @@ try
 }
 catch (SdkException<NbaV3PbpPlayByPlayLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3PbpPlayByPlayLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -25627,9 +25627,9 @@ try
 }
 catch (SdkException<NbaV3PbpPlayByPlayDeltaError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3PbpPlayByPlayDeltaError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -25701,9 +25701,9 @@ try
 }
 catch (SdkException<NbaV3ProjectionsDfsSlatesByDateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3ProjectionsDfsSlatesByDateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -25770,9 +25770,9 @@ try
 }
 catch (SdkException<NbaV3ProjectionsPlayerDetailsByInjuredError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3ProjectionsPlayerDetailsByInjuredError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -25838,9 +25838,9 @@ try
 }
 catch (SdkException<NbaV3ProjectionsProjectedPlayerGameStatsByDateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3ProjectionsProjectedPlayerGameStatsByDateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -25907,9 +25907,9 @@ try
 }
 catch (SdkException<NbaV3ProjectionsProjectedPlayerSeasonStatsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3ProjectionsProjectedPlayerSeasonStatsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -25976,9 +25976,9 @@ try
 }
 catch (SdkException<NbaV3ProjectionsProjectedPlayerSeasonStatsByTeamError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3ProjectionsProjectedPlayerSeasonStatsByTeamError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -26046,9 +26046,9 @@ try
 }
 catch (SdkException<NbaV3ProjectionsStartingLineupsByDateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3ProjectionsStartingLineupsByDateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -26119,9 +26119,9 @@ try
 }
 catch (SdkException<NbaV3NewsRotoballerPremiumNewsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3NewsRotoballerPremiumNewsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -26187,9 +26187,9 @@ try
 }
 catch (SdkException<NbaV3NewsRotoballerPremiumNewsByDateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3NewsRotoballerPremiumNewsByDateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -26260,9 +26260,9 @@ try
 }
 catch (SdkException<NbaV3ScoresAreGamesInProgressError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3ScoresAreGamesInProgressError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -26328,9 +26328,9 @@ try
 }
 catch (SdkException<NbaV3ScoresDepthChartsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3ScoresDepthChartsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -26396,9 +26396,9 @@ try
 }
 catch (SdkException<NbaV3ScoresGamesByDateFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3ScoresGamesByDateFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -26465,9 +26465,9 @@ try
 }
 catch (SdkException<NbaV3ScoresGamesByDateLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3ScoresGamesByDateLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -26534,9 +26534,9 @@ try
 }
 catch (SdkException<NbaV3ScoresGamesBasicByDateFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3ScoresGamesBasicByDateFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -26603,9 +26603,9 @@ try
 }
 catch (SdkException<NbaV3ScoresGamesBasicByDateLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3ScoresGamesBasicByDateLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -26672,9 +26672,9 @@ try
 }
 catch (SdkException<NbaV3ScoresNewsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3ScoresNewsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -26740,9 +26740,9 @@ try
 }
 catch (SdkException<NbaV3ScoresNewsByDateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3ScoresNewsByDateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -26809,9 +26809,9 @@ try
 }
 catch (SdkException<NbaV3ScoresPlayerDetailsByActiveError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3ScoresPlayerDetailsByActiveError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -26877,9 +26877,9 @@ try
 }
 catch (SdkException<NbaV3ScoresPlayerDetailsByFreeAgentError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3ScoresPlayerDetailsByFreeAgentError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -26945,9 +26945,9 @@ try
 }
 catch (SdkException<NbaV3ScoresPlayerDetailsByTeamError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3ScoresPlayerDetailsByTeamError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -27014,9 +27014,9 @@ try
 }
 catch (SdkException<NbaV3ScoresPlayerProfilesByActiveError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3ScoresPlayerProfilesByActiveError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -27082,9 +27082,9 @@ try
 }
 catch (SdkException<NbaV3ScoresPlayerProfilesByFreeAgentError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3ScoresPlayerProfilesByFreeAgentError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -27150,9 +27150,9 @@ try
 }
 catch (SdkException<NbaV3ScoresPlayersProfilesByTeamError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3ScoresPlayersProfilesByTeamError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -27219,9 +27219,9 @@ try
 }
 catch (SdkException<NbaV3ScoresRefereesError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3ScoresRefereesError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -27287,9 +27287,9 @@ try
 }
 catch (SdkException<NbaV3ScoresSchedulesError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3ScoresSchedulesError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -27356,9 +27356,9 @@ try
 }
 catch (SdkException<NbaV3ScoresSchedulesBasicError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3ScoresSchedulesBasicError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -27425,9 +27425,9 @@ try
 }
 catch (SdkException<NbaV3ScoresSeasonCurrentError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3ScoresSeasonCurrentError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -27493,9 +27493,9 @@ try
 }
 catch (SdkException<NbaV3ScoresStadiumsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3ScoresStadiumsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -27561,9 +27561,9 @@ try
 }
 catch (SdkException<NbaV3ScoresStandingsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3ScoresStandingsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -27630,9 +27630,9 @@ try
 }
 catch (SdkException<NbaV3ScoresTeamGameLogsBySeasonError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3ScoresTeamGameLogsBySeasonError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -27701,9 +27701,9 @@ try
 }
 catch (SdkException<NbaV3ScoresTeamGameStatsByDateLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3ScoresTeamGameStatsByDateLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -27770,9 +27770,9 @@ try
 }
 catch (SdkException<NbaV3ScoresTeamProfilesAllError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3ScoresTeamProfilesAllError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -27838,9 +27838,9 @@ try
 }
 catch (SdkException<NbaV3ScoresTeamProfilesByActiveError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3ScoresTeamProfilesByActiveError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -27906,9 +27906,9 @@ try
 }
 catch (SdkException<NbaV3ScoresTeamProfilesBySeasonError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3ScoresTeamProfilesBySeasonError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -27975,9 +27975,9 @@ try
 }
 catch (SdkException<NbaV3ScoresTeamSeasonStatsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3ScoresTeamSeasonStatsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -28044,9 +28044,9 @@ try
 }
 catch (SdkException<NbaV3ScoresTransactionsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3ScoresTransactionsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -28117,9 +28117,9 @@ try
 }
 catch (SdkException<NbaV3StatsAllStarsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3StatsAllStarsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -28186,9 +28186,9 @@ try
 }
 catch (SdkException<NbaV3StatsBoxScoreFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3StatsBoxScoreFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -28255,9 +28255,9 @@ try
 }
 catch (SdkException<NbaV3StatsBoxScoreLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3StatsBoxScoreLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -28324,9 +28324,9 @@ try
 }
 catch (SdkException<NbaV3StatsBoxScoresByDateFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3StatsBoxScoresByDateFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -28393,9 +28393,9 @@ try
 }
 catch (SdkException<NbaV3StatsBoxScoresByDateLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3StatsBoxScoresByDateLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -28462,9 +28462,9 @@ try
 }
 catch (SdkException<NbaV3StatsBoxScoresDeltaByDateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3StatsBoxScoresDeltaByDateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -28532,9 +28532,9 @@ try
 }
 catch (SdkException<NbaV3StatsFantasyPointsByDateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3StatsFantasyPointsByDateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -28601,9 +28601,9 @@ try
 }
 catch (SdkException<NbaV3StatsPlayerGameLogsBySeasonError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3StatsPlayerGameLogsBySeasonError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -28672,9 +28672,9 @@ try
 }
 catch (SdkException<NbaV3StatsPlayerGameStatsByDateFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3StatsPlayerGameStatsByDateFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -28741,9 +28741,9 @@ try
 }
 catch (SdkException<NbaV3StatsPlayerGameStatsByDateLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3StatsPlayerGameStatsByDateLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -28810,9 +28810,9 @@ try
 }
 catch (SdkException<NbaV3StatsPlayerSeasonStatsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3StatsPlayerSeasonStatsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -28879,9 +28879,9 @@ try
 }
 catch (SdkException<NbaV3StatsPlayerSeasonStatsByTeamError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3StatsPlayerSeasonStatsByTeamError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -28949,9 +28949,9 @@ try
 }
 catch (SdkException<NbaV3StatsTeamGameStatsByDateFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3StatsTeamGameStatsByDateFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -29018,9 +29018,9 @@ try
 }
 catch (SdkException<NbaV3StatsTeamStatsAllowedByPositionError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NbaV3StatsTeamStatsAllowedByPositionError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -29091,9 +29091,9 @@ try
 }
 catch (SdkException<NflV3HeadshotsHeadshotsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3HeadshotsHeadshotsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -29163,9 +29163,9 @@ try
 }
 catch (SdkException<NflV3OddsBettingEventsByDateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3OddsBettingEventsByDateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -29232,9 +29232,9 @@ try
 }
 catch (SdkException<NflV3OddsBettingEventsBySeasonError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3OddsBettingEventsBySeasonError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -29301,9 +29301,9 @@ try
 }
 catch (SdkException<NflV3OddsBettingFuturesBySeasonError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3OddsBettingFuturesBySeasonError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -29372,9 +29372,9 @@ try
 }
 catch (SdkException<NflV3OddsBettingFuturesBySeasonSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3OddsBettingFuturesBySeasonSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -29442,9 +29442,9 @@ try
 }
 catch (SdkException<NflV3OddsBettingMarketError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3OddsBettingMarketError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -29511,9 +29511,9 @@ try
 }
 catch (SdkException<NflV3OddsBettingMarketSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3OddsBettingMarketSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -29581,9 +29581,9 @@ try
 }
 catch (SdkException<NflV3OddsBettingMarketsByEventError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3OddsBettingMarketsByEventError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -29654,9 +29654,9 @@ try
 }
 catch (SdkException<NflV3OddsBettingMarketsByEventSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3OddsBettingMarketsByEventSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -29725,9 +29725,9 @@ try
 }
 catch (SdkException<NflV3OddsBettingMarketsByGameError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3OddsBettingMarketsByGameError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -29798,9 +29798,9 @@ try
 }
 catch (SdkException<NflV3OddsBettingMarketsByGameSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3OddsBettingMarketsByGameSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -29869,9 +29869,9 @@ try
 }
 catch (SdkException<NflV3OddsBettingMarketsByMarketTypeError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3OddsBettingMarketsByMarketTypeError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -29944,9 +29944,9 @@ try
 }
 catch (SdkException<NflV3OddsBettingMarketsByMarketTypeSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3OddsBettingMarketsByMarketTypeSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -30016,9 +30016,9 @@ try
 }
 catch (SdkException<NflV3OddsBettingMetadataError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3OddsBettingMetadataError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -30084,9 +30084,9 @@ try
 }
 catch (SdkException<NflV3OddsBettingPlayerPropsByGameError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3OddsBettingPlayerPropsByGameError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -30157,9 +30157,9 @@ try
 }
 catch (SdkException<NflV3OddsBettingPlayerPropsByGameSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3OddsBettingPlayerPropsByGameSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -30228,9 +30228,9 @@ try
 }
 catch (SdkException<NflV3OddsBettingResultsByMarketError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3OddsBettingResultsByMarketError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -30299,9 +30299,9 @@ try
 }
 catch (SdkException<NflV3OddsBettingResultsByMarketSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3OddsBettingResultsByMarketSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -30369,9 +30369,9 @@ try
 }
 catch (SdkException<NflV3OddsBettingSplitsByBettingMarketError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3OddsBettingSplitsByBettingMarketError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -30438,9 +30438,9 @@ try
 }
 catch (SdkException<NflV3OddsBettingSplitsByGameError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3OddsBettingSplitsByGameError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -30507,9 +30507,9 @@ try
 }
 catch (SdkException<NflV3OddsBettingTrendsByMatchupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3OddsBettingTrendsByMatchupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -30577,9 +30577,9 @@ try
 }
 catch (SdkException<NflV3OddsBettingTrendsByTeamError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3OddsBettingTrendsByTeamError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -30646,9 +30646,9 @@ try
 }
 catch (SdkException<NflV3OddsInGameOddsByWeekError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3OddsInGameOddsByWeekError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -30719,9 +30719,9 @@ try
 }
 catch (SdkException<NflV3OddsInGameOddsByWeekSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3OddsInGameOddsByWeekSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -30790,9 +30790,9 @@ try
 }
 catch (SdkException<NflV3OddsInGameOddsLineMovementError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3OddsInGameOddsLineMovementError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -30861,9 +30861,9 @@ try
 }
 catch (SdkException<NflV3OddsInGameOddsLineMovementSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3OddsInGameOddsLineMovementSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -30933,9 +30933,9 @@ try
 }
 catch (SdkException<NflV3OddsInGameOddsLineMovementWithResultingSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3OddsInGameOddsLineMovementWithResultingSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -31003,9 +31003,9 @@ try
 }
 catch (SdkException<NflV3OddsPeriodGameOddsByWeekError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3OddsPeriodGameOddsByWeekError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -31073,9 +31073,9 @@ try
 }
 catch (SdkException<NflV3OddsPeriodGameOddsLineMovementError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3OddsPeriodGameOddsLineMovementError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -31145,9 +31145,9 @@ try
 }
 catch (SdkException<NflV3OddsPreGameAndPeriodGameOddsByWeekSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3OddsPreGameAndPeriodGameOddsByWeekSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -31218,9 +31218,9 @@ try
 }
 catch (SdkException<NflV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -31290,9 +31290,9 @@ try
 }
 catch (SdkException<NflV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -31360,9 +31360,9 @@ try
 }
 catch (SdkException<NflV3OddsPreGameOddsByWeekError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3OddsPreGameOddsByWeekError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -31430,9 +31430,9 @@ try
 }
 catch (SdkException<NflV3OddsPreGameOddsLineMovementError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3OddsPreGameOddsLineMovementError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -31499,9 +31499,9 @@ try
 }
 catch (SdkException<NflV3OddsSportsbooksActiveError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3OddsSportsbooksActiveError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -31571,9 +31571,9 @@ try
 }
 catch (SdkException<NflV3PbpPlayByPlayByTeamFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3PbpPlayByPlayByTeamFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -31642,9 +31642,9 @@ try
 }
 catch (SdkException<NflV3PbpPlayByPlayByTeamLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3PbpPlayByPlayByTeamLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -31713,9 +31713,9 @@ try
 }
 catch (SdkException<NflV3PbpPlayByPlayFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3PbpPlayByPlayFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -31782,9 +31782,9 @@ try
 }
 catch (SdkException<NflV3PbpPlayByPlayLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3PbpPlayByPlayLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -31851,9 +31851,9 @@ try
 }
 catch (SdkException<NflV3PbpPlayByPlayDeltaError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3PbpPlayByPlayDeltaError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -31922,9 +31922,9 @@ try
 }
 catch (SdkException<NflV3PbpPlayByPlaySimulationError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3PbpPlayByPlaySimulationError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -31995,9 +31995,9 @@ try
 }
 catch (SdkException<NflV3ProjectionsDfsSlateOwnershipProjectionsBySlateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3ProjectionsDfsSlateOwnershipProjectionsBySlateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -32064,9 +32064,9 @@ try
 }
 catch (SdkException<NflV3ProjectionsDfsSlateOwnershipProjectionsUpcomingError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3ProjectionsDfsSlateOwnershipProjectionsUpcomingError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -32132,9 +32132,9 @@ try
 }
 catch (SdkException<NflV3ProjectionsDfsSlatesByDateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3ProjectionsDfsSlatesByDateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -32201,9 +32201,9 @@ try
 }
 catch (SdkException<NflV3ProjectionsDfsSlatesByWeekError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3ProjectionsDfsSlatesByWeekError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -32274,9 +32274,9 @@ try
 }
 catch (SdkException<NflV3ProjectionsIdpProjectedPlayerGameStatsByTeamError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3ProjectionsIdpProjectedPlayerGameStatsByTeamError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -32347,9 +32347,9 @@ try
 }
 catch (SdkException<NflV3ProjectionsIdpProjectedPlayerGameStatsByWeekError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3ProjectionsIdpProjectedPlayerGameStatsByWeekError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -32417,9 +32417,9 @@ try
 }
 catch (SdkException<NflV3ProjectionsPlayerDetailsByInjuredError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3ProjectionsPlayerDetailsByInjuredError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -32487,9 +32487,9 @@ try
 }
 catch (SdkException<NflV3ProjectionsProjectedFantasyDefenseGameStatsWithDfsSalariesError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3ProjectionsProjectedFantasyDefenseGameStatsWithDfsSalariesError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -32558,9 +32558,9 @@ try
 }
 catch (SdkException<NflV3ProjectionsProjectedFantasyDefenseSeasonStatsWithAdpError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3ProjectionsProjectedFantasyDefenseSeasonStatsWithAdpError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -32630,9 +32630,9 @@ try
 }
 catch (SdkException<NflV3ProjectionsProjectedPlayerGameStatsByTeamError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3ProjectionsProjectedPlayerGameStatsByTeamError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -32701,9 +32701,9 @@ try
 }
 catch (SdkException<NflV3ProjectionsProjectedPlayerGameStatsByWeekError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3ProjectionsProjectedPlayerGameStatsByWeekError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -32771,9 +32771,9 @@ try
 }
 catch (SdkException<NflV3ProjectionsProjectedPlayerSeasonStatsWithAdpError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3ProjectionsProjectedPlayerSeasonStatsWithAdpError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -32842,9 +32842,9 @@ try
 }
 catch (SdkException<NflV3ProjectionsProjectedPlayerSeasonStatsWithAdpByTeamError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3ProjectionsProjectedPlayerSeasonStatsWithAdpByTeamError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -32916,9 +32916,9 @@ try
 }
 catch (SdkException<NflV3NewsRotoballerPremiumNewsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3NewsRotoballerPremiumNewsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -32984,9 +32984,9 @@ try
 }
 catch (SdkException<NflV3NewsRotoballerPremiumNewsByDateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3NewsRotoballerPremiumNewsByDateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -33053,9 +33053,9 @@ try
 }
 catch (SdkException<NflV3NewsRotoballerPremiumNewsByTeamError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3NewsRotoballerPremiumNewsByTeamError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -33126,9 +33126,9 @@ try
 }
 catch (SdkException<NflV3ScoresAreGamesInProgressError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3ScoresAreGamesInProgressError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -33194,9 +33194,9 @@ try
 }
 catch (SdkException<NflV3ScoresByeWeeksError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3ScoresByeWeeksError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -33263,9 +33263,9 @@ try
 }
 catch (SdkException<NflV3ScoresDepthChartsAllError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3ScoresDepthChartsAllError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -33331,9 +33331,9 @@ try
 }
 catch (SdkException<NflV3ScoresDepthChartsByActiveError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3ScoresDepthChartsByActiveError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -33399,9 +33399,9 @@ try
 }
 catch (SdkException<NflV3ScoresDepthChartsByWeekError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3ScoresDepthChartsByWeekError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -33469,9 +33469,9 @@ try
 }
 catch (SdkException<NflV3ScoresGamesByDateFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3ScoresGamesByDateFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -33538,9 +33538,9 @@ try
 }
 catch (SdkException<NflV3ScoresGamesByDateLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3ScoresGamesByDateLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -33607,9 +33607,9 @@ try
 }
 catch (SdkException<NflV3ScoresGamesBySeasonLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3ScoresGamesBySeasonLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -33676,9 +33676,9 @@ try
 }
 catch (SdkException<NflV3ScoresGamesByWeekFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3ScoresGamesByWeekFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -33746,9 +33746,9 @@ try
 }
 catch (SdkException<NflV3ScoresGamesByWeekLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3ScoresGamesByWeekLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -33816,9 +33816,9 @@ try
 }
 catch (SdkException<NflV3ScoresGamesBasicByWeekFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3ScoresGamesBasicByWeekFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -33886,9 +33886,9 @@ try
 }
 catch (SdkException<NflV3ScoresGamesBasicByWeekLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3ScoresGamesBasicByWeekLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -33956,9 +33956,9 @@ try
 }
 catch (SdkException<NflV3ScoresNewsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3ScoresNewsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -34024,9 +34024,9 @@ try
 }
 catch (SdkException<NflV3ScoresNewsByDateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3ScoresNewsByDateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -34093,9 +34093,9 @@ try
 }
 catch (SdkException<NflV3ScoresNewsByTeamError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3ScoresNewsByTeamError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -34162,9 +34162,9 @@ try
 }
 catch (SdkException<NflV3ScoresPlayerDetailsAllError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3ScoresPlayerDetailsAllError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -34230,9 +34230,9 @@ try
 }
 catch (SdkException<NflV3ScoresPlayerDetailsByFreeAgentsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3ScoresPlayerDetailsByFreeAgentsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -34298,9 +34298,9 @@ try
 }
 catch (SdkException<NflV3ScoresPlayerDetailsByRookieDraftYearError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3ScoresPlayerDetailsByRookieDraftYearError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -34367,9 +34367,9 @@ try
 }
 catch (SdkException<NflV3ScoresPlayerDetailsByTeamError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3ScoresPlayerDetailsByTeamError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -34436,9 +34436,9 @@ try
 }
 catch (SdkException<NflV3ScoresPlayerGameLogsBySeasonError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3ScoresPlayerGameLogsBySeasonError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -34507,9 +34507,9 @@ try
 }
 catch (SdkException<NflV3ScoresPlayerProfilesAllError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3ScoresPlayerProfilesAllError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -34575,9 +34575,9 @@ try
 }
 catch (SdkException<NflV3ScoresPlayerProfilesByFreeAgentError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3ScoresPlayerProfilesByFreeAgentError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -34643,9 +34643,9 @@ try
 }
 catch (SdkException<NflV3ScoresPlayerProfilesByRookieDraftYearError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3ScoresPlayerProfilesByRookieDraftYearError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -34712,9 +34712,9 @@ try
 }
 catch (SdkException<NflV3ScoresPlayerProfilesByTeamError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3ScoresPlayerProfilesByTeamError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -34781,9 +34781,9 @@ try
 }
 catch (SdkException<NflV3ScoresRefereesError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3ScoresRefereesError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -34849,9 +34849,9 @@ try
 }
 catch (SdkException<NflV3ScoresSchedulesError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3ScoresSchedulesError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -34918,9 +34918,9 @@ try
 }
 catch (SdkException<NflV3ScoresSchedulesBasicError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3ScoresSchedulesBasicError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -34987,9 +34987,9 @@ try
 }
 catch (SdkException<NflV3ScoresScoresByWeekSimulationError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3ScoresScoresByWeekSimulationError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -35056,9 +35056,9 @@ try
 }
 catch (SdkException<NflV3ScoresSeasonCurrentError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3ScoresSeasonCurrentError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -35124,9 +35124,9 @@ try
 }
 catch (SdkException<NflV3ScoresSeasonLastCompletedError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3ScoresSeasonLastCompletedError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -35192,9 +35192,9 @@ try
 }
 catch (SdkException<NflV3ScoresSeasonUpcomingError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3ScoresSeasonUpcomingError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -35260,9 +35260,9 @@ try
 }
 catch (SdkException<NflV3ScoresStadiumsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3ScoresStadiumsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -35328,9 +35328,9 @@ try
 }
 catch (SdkException<NflV3ScoresStandingsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3ScoresStandingsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -35397,9 +35397,9 @@ try
 }
 catch (SdkException<NflV3ScoresTeamGameStatsLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3ScoresTeamGameStatsLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -35467,9 +35467,9 @@ try
 }
 catch (SdkException<NflV3ScoresTeamProfilesAllError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3ScoresTeamProfilesAllError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -35535,9 +35535,9 @@ try
 }
 catch (SdkException<NflV3ScoresTeamProfilesByActiveError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3ScoresTeamProfilesByActiveError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -35603,9 +35603,9 @@ try
 }
 catch (SdkException<NflV3ScoresTeamProfilesBySeasonError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3ScoresTeamProfilesBySeasonError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -35672,9 +35672,9 @@ try
 }
 catch (SdkException<NflV3ScoresTeamProfilesBasicAllError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3ScoresTeamProfilesBasicAllError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -35740,9 +35740,9 @@ try
 }
 catch (SdkException<NflV3ScoresTeamSeasonStatsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3ScoresTeamSeasonStatsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -35781,7 +35781,7 @@ catch (SdkException<NflV3ScoresTeamSeasonStatsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Timeframe&gt;&gt; NflV3ScoresTimeframes(Format format, TypeModel type, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Timeframe&gt;&gt; NflV3ScoresTimeframes(Format format, TypeEnum type, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -35809,9 +35809,9 @@ try
 }
 catch (SdkException<NflV3ScoresTimeframesError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3ScoresTimeframesError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -35827,7 +35827,7 @@ catch (SdkException<NflV3ScoresTimeframesError> ex)
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>format</code> | <code>[Format](Models/Enums/Format.cs)</code> | Desired response format. Valid entries are <code>JSON</code> or <code>XML</code>. |
-| <code>type</code> | <code>[TypeModel](Models/Enums/TypeModel.cs)</code> | The type of timeframes to return.  Valid entries are <code>current</code> or <code>upcoming</code> or <code>completed</code> or <code>recent</code> or <code>all</code>. |
+| <code>type</code> | <code>[TypeEnum](Models/Enums/TypeEnum.cs)</code> | The type of timeframes to return.  Valid entries are <code>current</code> or <code>upcoming</code> or <code>completed</code> or <code>recent</code> or <code>all</code>. |
 
 </dd>
 </dl>
@@ -35878,9 +35878,9 @@ try
 }
 catch (SdkException<NflV3ScoresTransactionsByDateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3ScoresTransactionsByDateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -35947,9 +35947,9 @@ try
 }
 catch (SdkException<NflV3ScoresWeekCurrentError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3ScoresWeekCurrentError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -36015,9 +36015,9 @@ try
 }
 catch (SdkException<NflV3ScoresWeekLastCompletedError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3ScoresWeekLastCompletedError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -36083,9 +36083,9 @@ try
 }
 catch (SdkException<NflV3ScoresWeekUpcomingError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3ScoresWeekUpcomingError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -36155,9 +36155,9 @@ try
 }
 catch (SdkException<NflV3StatsBoxScoreByTeamFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3StatsBoxScoreByTeamFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -36226,9 +36226,9 @@ try
 }
 catch (SdkException<NflV3StatsBoxScoreByTeamLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3StatsBoxScoreByTeamLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -36297,9 +36297,9 @@ try
 }
 catch (SdkException<NflV3StatsBoxScoreFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3StatsBoxScoreFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -36366,9 +36366,9 @@ try
 }
 catch (SdkException<NflV3StatsBoxScoreLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3StatsBoxScoreLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -36435,9 +36435,9 @@ try
 }
 catch (SdkException<NflV3StatsBoxScoresByWeekFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3StatsBoxScoresByWeekFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -36509,9 +36509,9 @@ try
 }
 catch (SdkException<NflV3StatsBoxScoresDeltaByWeekError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3StatsBoxScoresDeltaByWeekError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -36581,9 +36581,9 @@ try
 }
 catch (SdkException<NflV3StatsBoxScoresSimulationError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3StatsBoxScoresSimulationError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -36650,9 +36650,9 @@ try
 }
 catch (SdkException<NflV3StatsFantasyDefenseGameStatsAllError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3StatsFantasyDefenseGameStatsAllError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -36720,9 +36720,9 @@ try
 }
 catch (SdkException<NflV3StatsFantasyDefenseGameStatsByTeamError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3StatsFantasyDefenseGameStatsByTeamError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -36791,9 +36791,9 @@ try
 }
 catch (SdkException<NflV3StatsFantasyDefenseSeasonStatsAllError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3StatsFantasyDefenseSeasonStatsAllError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -36860,9 +36860,9 @@ try
 }
 catch (SdkException<NflV3StatsFantasyDefenseSeasonStatsByTeamError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3StatsFantasyDefenseSeasonStatsByTeamError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -36932,9 +36932,9 @@ try
 }
 catch (SdkException<NflV3StatsFantasyPlayerOwnershipPercentagesSeasonLongByWeekError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3StatsFantasyPlayerOwnershipPercentagesSeasonLongByWeekError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -37002,9 +37002,9 @@ try
 }
 catch (SdkException<NflV3StatsFantasyPointsByWeekError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3StatsFantasyPointsByWeekError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -37072,9 +37072,9 @@ try
 }
 catch (SdkException<NflV3StatsGamesBySeasonFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3StatsGamesBySeasonFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -37141,9 +37141,9 @@ try
 }
 catch (SdkException<NflV3StatsInjuriesAllError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3StatsInjuriesAllError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -37211,9 +37211,9 @@ try
 }
 catch (SdkException<NflV3StatsInjuriesByTeamError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3StatsInjuriesByTeamError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -37282,9 +37282,9 @@ try
 }
 catch (SdkException<NflV3StatsPlayerGameLogsBySeasonError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3StatsPlayerGameLogsBySeasonError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -37353,9 +37353,9 @@ try
 }
 catch (SdkException<NflV3StatsPlayerGameRedZoneStatsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3StatsPlayerGameRedZoneStatsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -37423,9 +37423,9 @@ try
 }
 catch (SdkException<NflV3StatsPlayerGameRedZoneStatsInsideFiveError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3StatsPlayerGameRedZoneStatsInsideFiveError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -37493,9 +37493,9 @@ try
 }
 catch (SdkException<NflV3StatsPlayerGameRedZoneStatsInsideTenError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3StatsPlayerGameRedZoneStatsInsideTenError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -37563,9 +37563,9 @@ try
 }
 catch (SdkException<NflV3StatsPlayerGameStatsByTeamFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3StatsPlayerGameStatsByTeamFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -37634,9 +37634,9 @@ try
 }
 catch (SdkException<NflV3StatsPlayerGameStatsByTeamLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3StatsPlayerGameStatsByTeamLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -37705,9 +37705,9 @@ try
 }
 catch (SdkException<NflV3StatsPlayerGameStatsByWeekFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3StatsPlayerGameStatsByWeekFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -37775,9 +37775,9 @@ try
 }
 catch (SdkException<NflV3StatsPlayerGameStatsByWeekLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3StatsPlayerGameStatsByWeekLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -37845,9 +37845,9 @@ try
 }
 catch (SdkException<NflV3StatsPlayerGameStatsDeltaError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3StatsPlayerGameStatsDeltaError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -37914,9 +37914,9 @@ try
 }
 catch (SdkException<NflV3StatsPlayerGameStatsDeltaByWeekError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3StatsPlayerGameStatsDeltaByWeekError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -37985,9 +37985,9 @@ try
 }
 catch (SdkException<NflV3StatsPlayerSeasonRedZoneStatsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3StatsPlayerSeasonRedZoneStatsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -38054,9 +38054,9 @@ try
 }
 catch (SdkException<NflV3StatsPlayerSeasonRedZoneStatsInsideFiveError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3StatsPlayerSeasonRedZoneStatsInsideFiveError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -38123,9 +38123,9 @@ try
 }
 catch (SdkException<NflV3StatsPlayerSeasonRedZoneStatsInsideTenError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3StatsPlayerSeasonRedZoneStatsInsideTenError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -38192,9 +38192,9 @@ try
 }
 catch (SdkException<NflV3StatsPlayerSeasonStatsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3StatsPlayerSeasonStatsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -38261,9 +38261,9 @@ try
 }
 catch (SdkException<NflV3StatsPlayerSeasonStatsByTeamError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3StatsPlayerSeasonStatsByTeamError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -38331,9 +38331,9 @@ try
 }
 catch (SdkException<NflV3StatsPlayerSeasonThirdDownStatsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3StatsPlayerSeasonThirdDownStatsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -38400,9 +38400,9 @@ try
 }
 catch (SdkException<NflV3StatsProBowlersError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3StatsProBowlersError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -38469,9 +38469,9 @@ try
 }
 catch (SdkException<NflV3StatsTeamGameStatsByGameFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NflV3StatsTeamGameStatsByGameFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -38543,9 +38543,9 @@ try
 }
 catch (SdkException<NhlV3HeadshotsHeadshotsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3HeadshotsHeadshotsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -38615,9 +38615,9 @@ try
 }
 catch (SdkException<NhlV3OddsBettingEventsByDateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3OddsBettingEventsByDateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -38684,9 +38684,9 @@ try
 }
 catch (SdkException<NhlV3OddsBettingEventsBySeasonError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3OddsBettingEventsBySeasonError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -38753,9 +38753,9 @@ try
 }
 catch (SdkException<NhlV3OddsBettingFuturesBySeasonError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3OddsBettingFuturesBySeasonError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -38824,9 +38824,9 @@ try
 }
 catch (SdkException<NhlV3OddsBettingFuturesBySeasonSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3OddsBettingFuturesBySeasonSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -38894,9 +38894,9 @@ try
 }
 catch (SdkException<NhlV3OddsBettingMarketError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3OddsBettingMarketError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -38963,9 +38963,9 @@ try
 }
 catch (SdkException<NhlV3OddsBettingMarketSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3OddsBettingMarketSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -39033,9 +39033,9 @@ try
 }
 catch (SdkException<NhlV3OddsBettingMarketsByEventError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3OddsBettingMarketsByEventError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -39106,9 +39106,9 @@ try
 }
 catch (SdkException<NhlV3OddsBettingMarketsByEventSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3OddsBettingMarketsByEventSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -39177,9 +39177,9 @@ try
 }
 catch (SdkException<NhlV3OddsBettingMarketsByGameError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3OddsBettingMarketsByGameError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -39250,9 +39250,9 @@ try
 }
 catch (SdkException<NhlV3OddsBettingMarketsByGameSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3OddsBettingMarketsByGameSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -39321,9 +39321,9 @@ try
 }
 catch (SdkException<NhlV3OddsBettingMarketsByMarketTypeError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3OddsBettingMarketsByMarketTypeError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -39396,9 +39396,9 @@ try
 }
 catch (SdkException<NhlV3OddsBettingMarketsByMarketTypeSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3OddsBettingMarketsByMarketTypeSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -39468,9 +39468,9 @@ try
 }
 catch (SdkException<NhlV3OddsBettingMetadataError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3OddsBettingMetadataError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -39536,9 +39536,9 @@ try
 }
 catch (SdkException<NhlV3OddsBettingPlayerPropsByGameError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3OddsBettingPlayerPropsByGameError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -39609,9 +39609,9 @@ try
 }
 catch (SdkException<NhlV3OddsBettingPlayerPropsByGameSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3OddsBettingPlayerPropsByGameSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -39680,9 +39680,9 @@ try
 }
 catch (SdkException<NhlV3OddsBettingResultsByMarketError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3OddsBettingResultsByMarketError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -39751,9 +39751,9 @@ try
 }
 catch (SdkException<NhlV3OddsBettingResultsByMarketSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3OddsBettingResultsByMarketSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -39821,9 +39821,9 @@ try
 }
 catch (SdkException<NhlV3OddsBettingSplitsByBettingMarketError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3OddsBettingSplitsByBettingMarketError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -39890,9 +39890,9 @@ try
 }
 catch (SdkException<NhlV3OddsBettingSplitsByGameError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3OddsBettingSplitsByGameError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -39959,9 +39959,9 @@ try
 }
 catch (SdkException<NhlV3OddsBettingTrendsByMatchupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3OddsBettingTrendsByMatchupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -40029,9 +40029,9 @@ try
 }
 catch (SdkException<NhlV3OddsBettingTrendsByTeamError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3OddsBettingTrendsByTeamError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -40098,9 +40098,9 @@ try
 }
 catch (SdkException<NhlV3OddsInGameOddsByDateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3OddsInGameOddsByDateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -40167,9 +40167,9 @@ try
 }
 catch (SdkException<NhlV3OddsInGameOddsByDateSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3OddsInGameOddsByDateSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -40237,9 +40237,9 @@ try
 }
 catch (SdkException<NhlV3OddsInGameOddsLineMovementError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3OddsInGameOddsLineMovementError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -40308,9 +40308,9 @@ try
 }
 catch (SdkException<NhlV3OddsInGameOddsLineMovementSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3OddsInGameOddsLineMovementSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -40380,9 +40380,9 @@ try
 }
 catch (SdkException<NhlV3OddsInGameOddsLineMovementWithResultingSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3OddsInGameOddsLineMovementWithResultingSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -40450,9 +40450,9 @@ try
 }
 catch (SdkException<NhlV3OddsPeriodGameOddsByDateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3OddsPeriodGameOddsByDateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -40519,9 +40519,9 @@ try
 }
 catch (SdkException<NhlV3OddsPeriodGameOddsLineMovementError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3OddsPeriodGameOddsLineMovementError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -40590,9 +40590,9 @@ try
 }
 catch (SdkException<NhlV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -40662,9 +40662,9 @@ try
 }
 catch (SdkException<NhlV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -40734,9 +40734,9 @@ try
 }
 catch (SdkException<NhlV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -40804,9 +40804,9 @@ try
 }
 catch (SdkException<NhlV3OddsPreGameOddsByDateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3OddsPreGameOddsByDateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -40873,9 +40873,9 @@ try
 }
 catch (SdkException<NhlV3OddsPreGameOddsLineMovementError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3OddsPreGameOddsLineMovementError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -40942,9 +40942,9 @@ try
 }
 catch (SdkException<NhlV3OddsSportsbooksByActiveError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3OddsSportsbooksByActiveError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -41014,9 +41014,9 @@ try
 }
 catch (SdkException<NhlV3PbpPlayByPlayFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3PbpPlayByPlayFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -41083,9 +41083,9 @@ try
 }
 catch (SdkException<NhlV3PbpPlayByPlayLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3PbpPlayByPlayLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -41152,9 +41152,9 @@ try
 }
 catch (SdkException<NhlV3PbpPlayByPlayDeltaError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3PbpPlayByPlayDeltaError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -41226,9 +41226,9 @@ try
 }
 catch (SdkException<NhlV3ProjectionsDfsSlatesByDateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3ProjectionsDfsSlatesByDateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -41295,9 +41295,9 @@ try
 }
 catch (SdkException<NhlV3ProjectionsPlayerDetailsByInjuredError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3ProjectionsPlayerDetailsByInjuredError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -41363,9 +41363,9 @@ try
 }
 catch (SdkException<NhlV3ProjectionsProjectedPlayerGameStatsByDateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3ProjectionsProjectedPlayerGameStatsByDateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -41432,9 +41432,9 @@ try
 }
 catch (SdkException<NhlV3ProjectionsStartingGoaltendersByDateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3ProjectionsStartingGoaltendersByDateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -41505,9 +41505,9 @@ try
 }
 catch (SdkException<NhlV3NewsRotoballerPremiumNewsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3NewsRotoballerPremiumNewsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -41573,9 +41573,9 @@ try
 }
 catch (SdkException<NhlV3NewsRotoballerPremiumNewsByDateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3NewsRotoballerPremiumNewsByDateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -41646,9 +41646,9 @@ try
 }
 catch (SdkException<NhlV3ScoresAreGamesInProgressError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3ScoresAreGamesInProgressError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -41714,9 +41714,9 @@ try
 }
 catch (SdkException<NhlV3ScoresDepthChartsGoaliesError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3ScoresDepthChartsGoaliesError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -41782,9 +41782,9 @@ try
 }
 catch (SdkException<NhlV3ScoresGamesByDateFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3ScoresGamesByDateFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -41851,9 +41851,9 @@ try
 }
 catch (SdkException<NhlV3ScoresGamesByDateLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3ScoresGamesByDateLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -41920,9 +41920,9 @@ try
 }
 catch (SdkException<NhlV3ScoresGamesBasicByDateFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3ScoresGamesBasicByDateFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -41989,9 +41989,9 @@ try
 }
 catch (SdkException<NhlV3ScoresGamesBasicByDateLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3ScoresGamesBasicByDateLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -42058,9 +42058,9 @@ try
 }
 catch (SdkException<NhlV3ScoresNewsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3ScoresNewsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -42126,9 +42126,9 @@ try
 }
 catch (SdkException<NhlV3ScoresNewsByDateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3ScoresNewsByDateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -42195,9 +42195,9 @@ try
 }
 catch (SdkException<NhlV3ScoresPlayerDetailsByActiveError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3ScoresPlayerDetailsByActiveError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -42263,9 +42263,9 @@ try
 }
 catch (SdkException<NhlV3ScoresPlayerDetailsByActive2Error> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3ScoresPlayerDetailsByActive2Error
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -42331,9 +42331,9 @@ try
 }
 catch (SdkException<NhlV3ScoresPlayerDetailsByFreeAgentsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3ScoresPlayerDetailsByFreeAgentsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -42399,9 +42399,9 @@ try
 }
 catch (SdkException<NhlV3ScoresPlayerDetailsByFreeAgents2Error> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3ScoresPlayerDetailsByFreeAgents2Error
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -42467,9 +42467,9 @@ try
 }
 catch (SdkException<NhlV3ScoresPlayersDetailsByTeamError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3ScoresPlayersDetailsByTeamError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -42536,9 +42536,9 @@ try
 }
 catch (SdkException<NhlV3ScoresPlayersProfilesByTeamError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3ScoresPlayersProfilesByTeamError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -42605,9 +42605,9 @@ try
 }
 catch (SdkException<NhlV3ScoresRefereesError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3ScoresRefereesError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -42673,9 +42673,9 @@ try
 }
 catch (SdkException<NhlV3ScoresSchedulesError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3ScoresSchedulesError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -42742,9 +42742,9 @@ try
 }
 catch (SdkException<NhlV3ScoresSchedulesBasicError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3ScoresSchedulesBasicError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -42811,9 +42811,9 @@ try
 }
 catch (SdkException<NhlV3ScoresSeasonCurrentError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3ScoresSeasonCurrentError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -42879,9 +42879,9 @@ try
 }
 catch (SdkException<NhlV3ScoresStadiumsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3ScoresStadiumsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -42947,9 +42947,9 @@ try
 }
 catch (SdkException<NhlV3ScoresStandingsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3ScoresStandingsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -43016,9 +43016,9 @@ try
 }
 catch (SdkException<NhlV3ScoresTeamGameLogsBySeasonError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3ScoresTeamGameLogsBySeasonError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -43087,9 +43087,9 @@ try
 }
 catch (SdkException<NhlV3ScoresTeamGameStatsByDateLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3ScoresTeamGameStatsByDateLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -43156,9 +43156,9 @@ try
 }
 catch (SdkException<NhlV3ScoresTeamProfilesAllError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3ScoresTeamProfilesAllError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -43224,9 +43224,9 @@ try
 }
 catch (SdkException<NhlV3ScoresTeamProfilesByActiveError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3ScoresTeamProfilesByActiveError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -43292,9 +43292,9 @@ try
 }
 catch (SdkException<NhlV3ScoresTeamProfilesBySeasonError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3ScoresTeamProfilesBySeasonError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -43361,9 +43361,9 @@ try
 }
 catch (SdkException<NhlV3ScoresTeamSeasonStatsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3ScoresTeamSeasonStatsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -43430,9 +43430,9 @@ try
 }
 catch (SdkException<NhlV3ScoresTransactionsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3ScoresTransactionsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -43503,9 +43503,9 @@ try
 }
 catch (SdkException<NhlV3StatsBoxScoreFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3StatsBoxScoreFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -43572,9 +43572,9 @@ try
 }
 catch (SdkException<NhlV3StatsBoxScoreLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3StatsBoxScoreLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -43641,9 +43641,9 @@ try
 }
 catch (SdkException<NhlV3StatsBoxScoresByDateFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3StatsBoxScoresByDateFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -43710,9 +43710,9 @@ try
 }
 catch (SdkException<NhlV3StatsBoxScoresByDateLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3StatsBoxScoresByDateLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -43779,9 +43779,9 @@ try
 }
 catch (SdkException<NhlV3StatsBoxScoresDeltaByDateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3StatsBoxScoresDeltaByDateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -43849,9 +43849,9 @@ try
 }
 catch (SdkException<NhlV3StatsFantasyPointsByDateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3StatsFantasyPointsByDateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -43918,9 +43918,9 @@ try
 }
 catch (SdkException<NhlV3StatsLineCombinationsBySeasonError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3StatsLineCombinationsBySeasonError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -43987,9 +43987,9 @@ try
 }
 catch (SdkException<NhlV3StatsPlayerGameLogsBySeasonError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3StatsPlayerGameLogsBySeasonError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -44058,9 +44058,9 @@ try
 }
 catch (SdkException<NhlV3StatsPlayerGameStatsByDateFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3StatsPlayerGameStatsByDateFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -44127,9 +44127,9 @@ try
 }
 catch (SdkException<NhlV3StatsPlayerGameStatsByDateLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3StatsPlayerGameStatsByDateLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -44196,9 +44196,9 @@ try
 }
 catch (SdkException<NhlV3StatsPlayerSeasonStatsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3StatsPlayerSeasonStatsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -44265,9 +44265,9 @@ try
 }
 catch (SdkException<NhlV3StatsPlayerSeasonStatsByTeamError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3StatsPlayerSeasonStatsByTeamError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -44335,9 +44335,9 @@ try
 }
 catch (SdkException<NhlV3StatsTeamGameStatsByDateFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3StatsTeamGameStatsByDateFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -44404,9 +44404,9 @@ try
 }
 catch (SdkException<NhlV3StatsTeamStatsAllowedByPositionError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type NhlV3StatsTeamStatsAllowedByPositionError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -44477,9 +44477,9 @@ try
 }
 catch (SdkException<SoccerV4HeadshotsHeadshotsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4HeadshotsHeadshotsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -44549,9 +44549,9 @@ try
 }
 catch (SdkException<SoccerV4OddsBettingEventsByDateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4OddsBettingEventsByDateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -44619,9 +44619,9 @@ try
 }
 catch (SdkException<SoccerV4OddsBettingEventsBySeasonError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4OddsBettingEventsBySeasonError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -44689,9 +44689,9 @@ try
 }
 catch (SdkException<SoccerV4OddsBettingFuturesBySeasonError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4OddsBettingFuturesBySeasonError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -44762,9 +44762,9 @@ try
 }
 catch (SdkException<SoccerV4OddsBettingFuturesBySeasonSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4OddsBettingFuturesBySeasonSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -44833,9 +44833,9 @@ try
 }
 catch (SdkException<SoccerV4OddsBettingMarketError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4OddsBettingMarketError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -44906,9 +44906,9 @@ try
 }
 catch (SdkException<SoccerV4OddsBettingMarketSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4OddsBettingMarketSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -44977,9 +44977,9 @@ try
 }
 catch (SdkException<SoccerV4OddsBettingMarketsByEventError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4OddsBettingMarketsByEventError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -45050,9 +45050,9 @@ try
 }
 catch (SdkException<SoccerV4OddsBettingMarketsByEventSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4OddsBettingMarketsByEventSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -45121,9 +45121,9 @@ try
 }
 catch (SdkException<SoccerV4OddsBettingMarketsByGameError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4OddsBettingMarketsByGameError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -45194,9 +45194,9 @@ try
 }
 catch (SdkException<SoccerV4OddsBettingMarketsByGameSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4OddsBettingMarketsByGameSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -45268,9 +45268,9 @@ try
 }
 catch (SdkException<SoccerV4OddsBettingMarketsByMarketTypeError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4OddsBettingMarketsByMarketTypeError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -45343,9 +45343,9 @@ try
 }
 catch (SdkException<SoccerV4OddsBettingMarketsByMarketTypeSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4OddsBettingMarketsByMarketTypeSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -45415,9 +45415,9 @@ try
 }
 catch (SdkException<SoccerV4OddsBettingMetadataError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4OddsBettingMetadataError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -45483,9 +45483,9 @@ try
 }
 catch (SdkException<SoccerV4OddsBettingPlayerPropsByGameError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4OddsBettingPlayerPropsByGameError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -45556,9 +45556,9 @@ try
 }
 catch (SdkException<SoccerV4OddsBettingPlayerPropsByGameSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4OddsBettingPlayerPropsByGameSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -45627,9 +45627,9 @@ try
 }
 catch (SdkException<SoccerV4OddsInGameOddsByDateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4OddsInGameOddsByDateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -45700,9 +45700,9 @@ try
 }
 catch (SdkException<SoccerV4OddsInGameOddsByDateSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4OddsInGameOddsByDateSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -45771,9 +45771,9 @@ try
 }
 catch (SdkException<SoccerV4OddsInGameOddsLineMovementError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4OddsInGameOddsLineMovementError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -45844,9 +45844,9 @@ try
 }
 catch (SdkException<SoccerV4OddsInGameOddsLineMovementSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4OddsInGameOddsLineMovementSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -45918,9 +45918,9 @@ try
 }
 catch (SdkException<SoccerV4OddsInGameOddsLineMovementWithResultingSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4OddsInGameOddsLineMovementWithResultingSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -45989,9 +45989,9 @@ try
 }
 catch (SdkException<SoccerV4OddsPeriodGameOddsByDateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4OddsPeriodGameOddsByDateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -46059,9 +46059,9 @@ try
 }
 catch (SdkException<SoccerV4OddsPeriodGameOddsLineMovementError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4OddsPeriodGameOddsLineMovementError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -46132,9 +46132,9 @@ try
 }
 catch (SdkException<SoccerV4OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -46206,9 +46206,9 @@ try
 }
 catch (SdkException<SoccerV4OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -46280,9 +46280,9 @@ try
 }
 catch (SdkException<SoccerV4OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -46351,9 +46351,9 @@ try
 }
 catch (SdkException<SoccerV4OddsPreGameOddsByDateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4OddsPreGameOddsByDateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -46421,9 +46421,9 @@ try
 }
 catch (SdkException<SoccerV4OddsPreGameOddsLineMovementError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4OddsPreGameOddsLineMovementError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -46491,9 +46491,9 @@ try
 }
 catch (SdkException<SoccerV4OddsSportsbooksByActiveError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4OddsSportsbooksByActiveError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -46563,9 +46563,9 @@ try
 }
 catch (SdkException<SoccerV4ProjectionsDfsSlatesByDateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4ProjectionsDfsSlatesByDateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -46633,9 +46633,9 @@ try
 }
 catch (SdkException<SoccerV4ProjectionsPlayerDetailsByInjuredError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4ProjectionsPlayerDetailsByInjuredError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -46704,9 +46704,9 @@ try
 }
 catch (SdkException<SoccerV4ProjectionsProjectedPlayerGameStatsByDateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4ProjectionsProjectedPlayerGameStatsByDateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -46775,9 +46775,9 @@ try
 }
 catch (SdkException<SoccerV4ProjectionsUpcomingDfsSlatesByCompetitionError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4ProjectionsUpcomingDfsSlatesByCompetitionError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -46848,9 +46848,9 @@ try
 }
 catch (SdkException<SoccerV4ScoresAreasCountriesError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4ScoresAreasCountriesError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -46916,9 +46916,9 @@ try
 }
 catch (SdkException<SoccerV4ScoresCompetitionsLeaguesError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4ScoresCompetitionsLeaguesError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -46984,9 +46984,9 @@ try
 }
 catch (SdkException<SoccerV4ScoresGamesByCompetitionLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4ScoresGamesByCompetitionLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -47053,9 +47053,9 @@ try
 }
 catch (SdkException<SoccerV4ScoresGamesByDateFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4ScoresGamesByDateFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -47123,9 +47123,9 @@ try
 }
 catch (SdkException<SoccerV4ScoresGamesByDateLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4ScoresGamesByDateLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -47193,9 +47193,9 @@ try
 }
 catch (SdkException<SoccerV4ScoresGamesBasicByDateFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4ScoresGamesBasicByDateFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -47263,9 +47263,9 @@ try
 }
 catch (SdkException<SoccerV4ScoresGamesBasicByDateLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4ScoresGamesBasicByDateLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -47333,9 +47333,9 @@ try
 }
 catch (SdkException<SoccerV4ScoresMembershipsByActiveError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4ScoresMembershipsByActiveError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -47402,9 +47402,9 @@ try
 }
 catch (SdkException<SoccerV4ScoresMembershipsByCanceledError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4ScoresMembershipsByCanceledError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -47470,9 +47470,9 @@ try
 }
 catch (SdkException<SoccerV4ScoresMembershipsByRecentlyChangedError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4ScoresMembershipsByRecentlyChangedError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -47540,9 +47540,9 @@ try
 }
 catch (SdkException<SoccerV4ScoresMembershipsHistoricalByTeamError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4ScoresMembershipsHistoricalByTeamError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -47610,9 +47610,9 @@ try
 }
 catch (SdkException<SoccerV4ScoresPlayerDetailsByTeamError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4ScoresPlayerDetailsByTeamError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -47680,9 +47680,9 @@ try
 }
 catch (SdkException<SoccerV4ScoresPlayerProfilesByTeamError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4ScoresPlayerProfilesByTeamError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -47750,9 +47750,9 @@ try
 }
 catch (SdkException<SoccerV4ScoresSchedulesError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4ScoresSchedulesError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -47820,9 +47820,9 @@ try
 }
 catch (SdkException<SoccerV4ScoresSchedulesBasicError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4ScoresSchedulesBasicError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -47890,9 +47890,9 @@ try
 }
 catch (SdkException<SoccerV4ScoresStandingsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4ScoresStandingsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -47960,9 +47960,9 @@ try
 }
 catch (SdkException<SoccerV4ScoresTeamGameStatsByDateLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4ScoresTeamGameStatsByDateLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -48030,9 +48030,9 @@ try
 }
 catch (SdkException<SoccerV4ScoresTeamProfilesByCompetitionError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4ScoresTeamProfilesByCompetitionError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -48099,9 +48099,9 @@ try
 }
 catch (SdkException<SoccerV4ScoresTeamProfilesBySeasonError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4ScoresTeamProfilesBySeasonError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -48169,9 +48169,9 @@ try
 }
 catch (SdkException<SoccerV4ScoresTeamSeasonStatsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4ScoresTeamSeasonStatsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -48239,9 +48239,9 @@ try
 }
 catch (SdkException<SoccerV4ScoresVenuesError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4ScoresVenuesError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -48311,9 +48311,9 @@ try
 }
 catch (SdkException<SoccerV4StatsBoxScoreFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4StatsBoxScoreFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -48381,9 +48381,9 @@ try
 }
 catch (SdkException<SoccerV4StatsBoxScoreLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4StatsBoxScoreLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -48451,9 +48451,9 @@ try
 }
 catch (SdkException<SoccerV4StatsBoxScoresByDateFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4StatsBoxScoresByDateFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -48521,9 +48521,9 @@ try
 }
 catch (SdkException<SoccerV4StatsBoxScoresByDateLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4StatsBoxScoresByDateLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -48591,9 +48591,9 @@ try
 }
 catch (SdkException<SoccerV4StatsBoxScoresDeltaByDateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4StatsBoxScoresDeltaByDateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -48662,9 +48662,9 @@ try
 }
 catch (SdkException<SoccerV4StatsFantasyPointsByDateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4StatsFantasyPointsByDateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -48732,9 +48732,9 @@ try
 }
 catch (SdkException<SoccerV4StatsLineupsByDateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4StatsLineupsByDateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -48802,9 +48802,9 @@ try
 }
 catch (SdkException<SoccerV4StatsPlayerGameStatsByDateFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4StatsPlayerGameStatsByDateFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -48872,9 +48872,9 @@ try
 }
 catch (SdkException<SoccerV4StatsPlayerGameStatsByDateLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4StatsPlayerGameStatsByDateLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -48942,9 +48942,9 @@ try
 }
 catch (SdkException<SoccerV4StatsPlayerSeasonStatsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4StatsPlayerSeasonStatsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -49012,9 +49012,9 @@ try
 }
 catch (SdkException<SoccerV4StatsTeamGameStatsByDateFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type SoccerV4StatsTeamGameStatsByDateFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -49086,9 +49086,9 @@ try
 }
 catch (SdkException<WnbaV3ScoresAreGamesInProgressError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type WnbaV3ScoresAreGamesInProgressError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -49154,9 +49154,9 @@ try
 }
 catch (SdkException<WnbaV3ScoresBettingEventsByDateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type WnbaV3ScoresBettingEventsByDateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -49223,9 +49223,9 @@ try
 }
 catch (SdkException<WnbaV3ScoresBettingEventsBySeasonError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type WnbaV3ScoresBettingEventsBySeasonError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -49292,9 +49292,9 @@ try
 }
 catch (SdkException<WnbaV3ScoresBettingFuturesBySeasonError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type WnbaV3ScoresBettingFuturesBySeasonError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -49363,9 +49363,9 @@ try
 }
 catch (SdkException<WnbaV3ScoresBettingFuturesBySeasonSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type WnbaV3ScoresBettingFuturesBySeasonSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -49433,9 +49433,9 @@ try
 }
 catch (SdkException<WnbaV3ScoresBettingMarketError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type WnbaV3ScoresBettingMarketError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -49504,9 +49504,9 @@ try
 }
 catch (SdkException<WnbaV3ScoresBettingMarketSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type WnbaV3ScoresBettingMarketSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -49574,9 +49574,9 @@ try
 }
 catch (SdkException<WnbaV3ScoresBettingMarketsByEventError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type WnbaV3ScoresBettingMarketsByEventError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -49645,9 +49645,9 @@ try
 }
 catch (SdkException<WnbaV3ScoresBettingMarketsByEventSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type WnbaV3ScoresBettingMarketsByEventSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -49715,9 +49715,9 @@ try
 }
 catch (SdkException<WnbaV3ScoresBettingMarketsByGameError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type WnbaV3ScoresBettingMarketsByGameError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -49786,9 +49786,9 @@ try
 }
 catch (SdkException<WnbaV3ScoresBettingMarketsByGameSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type WnbaV3ScoresBettingMarketsByGameSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -49856,9 +49856,9 @@ try
 }
 catch (SdkException<WnbaV3ScoresBettingMarketsByMarketTypeError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type WnbaV3ScoresBettingMarketsByMarketTypeError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -49929,9 +49929,9 @@ try
 }
 catch (SdkException<WnbaV3ScoresBettingMarketsByMarketTypeSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type WnbaV3ScoresBettingMarketsByMarketTypeSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -50000,9 +50000,9 @@ try
 }
 catch (SdkException<WnbaV3ScoresBettingMetadataError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type WnbaV3ScoresBettingMetadataError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -50068,9 +50068,9 @@ try
 }
 catch (SdkException<WnbaV3ScoresBettingPlayerPropsByGameError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type WnbaV3ScoresBettingPlayerPropsByGameError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -50139,9 +50139,9 @@ try
 }
 catch (SdkException<WnbaV3ScoresBettingPlayerPropsByGameSportsbookGroupError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type WnbaV3ScoresBettingPlayerPropsByGameSportsbookGroupError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -50209,9 +50209,9 @@ try
 }
 catch (SdkException<WnbaV3ScoresBoxScoreFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type WnbaV3ScoresBoxScoreFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -50278,9 +50278,9 @@ try
 }
 catch (SdkException<WnbaV3ScoresBoxScoreLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type WnbaV3ScoresBoxScoreLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -50347,9 +50347,9 @@ try
 }
 catch (SdkException<WnbaV3ScoresBoxScoresByDateFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type WnbaV3ScoresBoxScoresByDateFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -50416,9 +50416,9 @@ try
 }
 catch (SdkException<WnbaV3ScoresBoxScoresByDateLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type WnbaV3ScoresBoxScoresByDateLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -50485,9 +50485,9 @@ try
 }
 catch (SdkException<WnbaV3ScoresGamesByDateFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type WnbaV3ScoresGamesByDateFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -50554,9 +50554,9 @@ try
 }
 catch (SdkException<WnbaV3ScoresGamesByDateLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type WnbaV3ScoresGamesByDateLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -50623,9 +50623,9 @@ try
 }
 catch (SdkException<WnbaV3ScoresGamesBasicByDateFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type WnbaV3ScoresGamesBasicByDateFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -50692,9 +50692,9 @@ try
 }
 catch (SdkException<WnbaV3ScoresGamesBasicByDateLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type WnbaV3ScoresGamesBasicByDateLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -50761,9 +50761,9 @@ try
 }
 catch (SdkException<WnbaV3ScoresPlayerDetailsByActiveError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type WnbaV3ScoresPlayerDetailsByActiveError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -50829,9 +50829,9 @@ try
 }
 catch (SdkException<WnbaV3ScoresPlayerDetailsByTeamError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type WnbaV3ScoresPlayerDetailsByTeamError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -50898,9 +50898,9 @@ try
 }
 catch (SdkException<WnbaV3ScoresPlayerSeasonStatsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type WnbaV3ScoresPlayerSeasonStatsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -50967,9 +50967,9 @@ try
 }
 catch (SdkException<WnbaV3ScoresPlayerSeasonStatsByTeamError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type WnbaV3ScoresPlayerSeasonStatsByTeamError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -51037,9 +51037,9 @@ try
 }
 catch (SdkException<WnbaV3ScoresPreGameOddsByDateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type WnbaV3ScoresPreGameOddsByDateError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -51106,9 +51106,9 @@ try
 }
 catch (SdkException<WnbaV3ScoresPreGameOddsLineMovementError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type WnbaV3ScoresPreGameOddsLineMovementError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -51175,9 +51175,9 @@ try
 }
 catch (SdkException<WnbaV3ScoresSchedulesError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type WnbaV3ScoresSchedulesError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -51244,9 +51244,9 @@ try
 }
 catch (SdkException<WnbaV3ScoresSchedulesBasicError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type WnbaV3ScoresSchedulesBasicError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -51313,9 +51313,9 @@ try
 }
 catch (SdkException<WnbaV3ScoresSeasonCurrentError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type WnbaV3ScoresSeasonCurrentError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -51381,9 +51381,9 @@ try
 }
 catch (SdkException<WnbaV3ScoresSportsbooksByActiveError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type WnbaV3ScoresSportsbooksByActiveError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -51449,9 +51449,9 @@ try
 }
 catch (SdkException<WnbaV3ScoresStadiumsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type WnbaV3ScoresStadiumsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -51516,9 +51516,9 @@ try
 }
 catch (SdkException<WnbaV3ScoresStandingsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type WnbaV3ScoresStandingsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -51585,9 +51585,9 @@ try
 }
 catch (SdkException<WnbaV3ScoresTeamGameStatsByDateFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type WnbaV3ScoresTeamGameStatsByDateFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -51654,9 +51654,9 @@ try
 }
 catch (SdkException<WnbaV3ScoresTeamGameStatsByDateLiveFinalError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type WnbaV3ScoresTeamGameStatsByDateLiveFinalError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -51723,9 +51723,9 @@ try
 }
 catch (SdkException<WnbaV3ScoresTeamProfilesAllError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type WnbaV3ScoresTeamProfilesAllError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```
@@ -51791,9 +51791,9 @@ try
 }
 catch (SdkException<WnbaV3ScoresTeamSeasonStatsError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetUnauthorized(out var error))
     {
-        // TODO: Handle 'error' of type WnbaV3ScoresTeamSeasonStatsError
+        // TODO: Handle 'error' of type Unauthorized
     }
 }
 ```

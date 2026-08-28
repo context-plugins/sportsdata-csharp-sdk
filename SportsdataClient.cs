@@ -1,17 +1,17 @@
 using System.Net.Http;
-using Sportsdata.Api;
-using Sportsdata.Core;
-using Sportsdata.Core.Logging;
-using Sportsdata.Core.Models;
+using SportsData.Api;
+using SportsData.Core;
+using SportsData.Core.Logging;
+using SportsData.Core.Models;
 
-namespace Sportsdata;
+namespace SportsData;
 
 /// <summary>
 /// CBB API - OpenAPI 3.1 Specification, CFB API - OpenAPI 3.1 Specification, CWBB API - OpenAPI 3.1 Specification, GOLF API - OpenAPI 3.1 Specification, MLB API - OpenAPI 3.1 Specification, MMA API - OpenAPI 3.1 Specification, NASCAR API - OpenAPI 3.1 Specification, NBA API - OpenAPI 3.1 Specification, NFL API - OpenAPI 3.1 Specification, NHL API - OpenAPI 3.1 Specification, SOCCER API - OpenAPI 3.1 Specification, WNBA API - OpenAPI 3.1 Specification
 /// </summary>
-public sealed class SportsdataClient
+public sealed class SportsDataClient
 {
-    public SportsdataClient(HttpClient httpClient, SportsdataClientOptions options)
+    public SportsDataClient(HttpClient httpClient, SportsDataClientOptions options)
     {
         var server = new Server(options.Environment, options.Server);
         var queryParameterFactory = new QueryParameterFactory([]);
@@ -19,16 +19,22 @@ public sealed class SportsdataClient
         var urlFactory = new UriFactory(queryParameterFactory, templateParamsFactory);
         var httpStatusPolicy = new HttpStatusPolicy([]);
         var headersFactory =
-            new HeadersFactory([new HeaderParam("User-Agent", "SportsdataClient/1.0 CSharp"),
+            new HeadersFactory([new HeaderParam("User-Agent", "SportsDataClient/1.0 CSharp"),
                     new HeaderParam("X-APIMatic-Lang", "CSharp"),
                     new HeaderParam("X-APIMatic-Package-Version", "1.0"),
                     new HeaderParam("X-APIMatic-Gen-Version", "4.0.0"),
                     new HeaderParam("X-APIMatic-OS", RuntimeEnvironment.Os),
                     new HeaderParam("X-APIMatic-Runtime", RuntimeEnvironment.Runtime)]);
         var resiliencePipelineFactory = new ResiliencePipelineFactory(options.Retry);
-        var httpLogger = new HttpLogger(options.Logging, "SportsdataClient");
+        var httpLogger = new HttpLogger(options.Logging, "SportsDataClient");
         var rawClient =
-            new RawClient(httpClient, urlFactory, httpStatusPolicy, headersFactory, resiliencePipelineFactory, httpLogger);
+            new RawClient(httpClient,
+                urlFactory,
+                httpStatusPolicy,
+                headersFactory,
+                resiliencePipelineFactory,
+                httpLogger,
+                options.Hooks);
         var auth = new AuthSchemes(options);
         CbbV3Odds = new CbbV3Odds(rawClient, server, auth);
         CbbV3Scores = new CbbV3Scores(rawClient, server, auth);

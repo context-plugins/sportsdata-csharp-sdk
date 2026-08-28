@@ -1,11 +1,11 @@
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
-using Sportsdata.Core.ErrorResponse;
-using Sportsdata.Core.Models;
-using Sportsdata.Models;
+using SportsData.Core.ErrorResponse;
+using SportsData.Core.Models;
+using SportsData.Models;
 
-namespace Sportsdata.Errors;
+namespace SportsData.Errors;
 
 public sealed class CfbV3StatsBoxScoresByWeekLiveFinalError : ApiError
 {

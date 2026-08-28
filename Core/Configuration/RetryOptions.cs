@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Net;
 using System.Net.Http;
 
-namespace Sportsdata.Core.Configuration;
+namespace SportsData.Core.Configuration;
 
 public record RetryOptions
 {

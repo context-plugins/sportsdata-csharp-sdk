@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using SportsData.Core.Models;
 
-namespace Sportsdata.Models;
+namespace SportsData.Models;
 
 public record DfsSlateWithOwnershipProjection
 {
@@ -53,4 +54,7 @@ public record DfsSlateWithOwnershipProjection
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("SlateOwnershipProjections")]
     public IReadOnlyList<DfsSlatePlayerOwnershipProjection>? SlateOwnershipProjections { get; init; }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
 }

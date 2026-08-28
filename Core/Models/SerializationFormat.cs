@@ -1,4 +1,4 @@
-namespace Sportsdata.Core.Models;
+namespace SportsData.Core.Models;
 
 internal enum SerializationFormat
 {

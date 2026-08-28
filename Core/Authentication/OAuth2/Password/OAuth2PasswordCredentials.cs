@@ -1,4 +1,4 @@
-namespace Sportsdata.Core.Authentication.OAuth2.Password;
+namespace SportsData.Core.Authentication.OAuth2.Password;
 
 public sealed class OAuth2PasswordCredentials
 {

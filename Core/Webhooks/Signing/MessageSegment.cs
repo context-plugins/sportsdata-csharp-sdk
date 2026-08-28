@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace Sportsdata.Core.Webhooks.Signing;
+namespace SportsData.Core.Webhooks.Signing;
 
 internal abstract record MessageSegment
 {

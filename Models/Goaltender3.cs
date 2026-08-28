@@ -1,6 +1,7 @@
 using System.Text.Json.Serialization;
+using SportsData.Core.Models;
 
-namespace Sportsdata.Models;
+namespace SportsData.Models;
 
 /// <summary>
 /// The information of the home goaltender (PlayerID, TeamID, Team, First &amp; Last Name, Jersey Number, Confirmed)
@@ -55,4 +56,7 @@ public record Goaltender3
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Confirmed")]
     public bool? Confirmed { get; init; }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
 }

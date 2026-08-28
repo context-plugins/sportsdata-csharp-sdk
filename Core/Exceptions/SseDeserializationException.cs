@@ -1,6 +1,6 @@
 using System;
 
-namespace Sportsdata.Core.Exceptions;
+namespace SportsData.Core.Exceptions;
 
 public sealed class SseDeserializationException : SseException
 {

@@ -1,6 +1,6 @@
 using System.Security.Cryptography;
 
-namespace Sportsdata.Core.Webhooks.Signing;
+namespace SportsData.Core.Webhooks.Signing;
 
 internal abstract record SignatureAlgorithm
 {

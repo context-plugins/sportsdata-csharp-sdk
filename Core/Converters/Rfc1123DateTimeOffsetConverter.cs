@@ -1,9 +1,9 @@
 using System;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using Sportsdata.Core.Extensions;
+using SportsData.Core.Extensions;
 
-namespace Sportsdata.Core.Converters;
+namespace SportsData.Core.Converters;
 
 internal sealed class Rfc1123DateTimeOffsetConverter : JsonConverter<DateTimeOffset>
 {

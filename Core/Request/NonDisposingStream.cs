@@ -3,7 +3,7 @@ using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace Sportsdata.Core.Request;
+namespace SportsData.Core.Request;
 
 internal sealed class NonDisposingStream : Stream
 {

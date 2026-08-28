@@ -1,7 +1,7 @@
 using System;
 using System.Globalization;
 
-namespace Sportsdata.Core.Extensions;
+namespace SportsData.Core.Extensions;
 
 internal static class DateTimeOffsetExtensions
 {

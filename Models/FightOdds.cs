@@ -1,6 +1,7 @@
 using System.Text.Json.Serialization;
+using SportsData.Core.Models;
 
-namespace Sportsdata.Models;
+namespace SportsData.Models;
 
 public record FightOdds
 {
@@ -58,14 +59,14 @@ public record FightOdds
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("FighterAMoneyline")]
-    public int? FighterAmoneyline { get; init; }
+    public int? FighterAMoneyline { get; init; }
 
     /// <summary>
     /// The sportsbook's moneyline for Fighter B
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("FighterBMoneyline")]
-    public int? FighterBmoneyline { get; init; }
+    public int? FighterBMoneyline { get; init; }
 
     /// <summary>
     /// The timestamp of when these odds were first created based on US Eastern Time
@@ -87,4 +88,7 @@ public record FightOdds
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("SportsbookUrl")]
     public string? SportsbookUrl { get; init; }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
 }

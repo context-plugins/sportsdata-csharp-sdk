@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using SportsData.Core.Models;
 
-namespace Sportsdata.Models;
+namespace SportsData.Models;
 
 public record BettingEntityMetadataCollection1
 {
@@ -39,4 +40,7 @@ public record BettingEntityMetadataCollection1
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("BettingOutcomeTypes")]
     public IReadOnlyList<BettingEntityMetadata>? BettingOutcomeTypes { get; init; }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
 }

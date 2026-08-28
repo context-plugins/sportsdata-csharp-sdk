@@ -2,7 +2,7 @@ using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace Sportsdata.Core.Authentication;
+namespace SportsData.Core.Authentication;
 
 internal sealed class NoneAuthScheme : IAuthScheme
 {

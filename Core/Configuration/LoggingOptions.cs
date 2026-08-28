@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using Microsoft.Extensions.Logging;
 
-namespace Sportsdata.Core.Configuration;
+namespace SportsData.Core.Configuration;
 
 public record LoggingOptions
 {

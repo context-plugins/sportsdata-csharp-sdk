@@ -1,7 +1,7 @@
 using System;
 using System.Text;
 
-namespace Sportsdata.Core.Authentication.Basic;
+namespace SportsData.Core.Authentication.Basic;
 
 public sealed class BasicAuthCredentials
 {

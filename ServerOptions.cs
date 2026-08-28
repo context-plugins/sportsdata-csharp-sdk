@@ -1,6 +1,6 @@
-using Sportsdata.Servers;
+using SportsData.Servers;
 
-namespace Sportsdata;
+namespace SportsData;
 
 public class ServerOptions
 {

@@ -3,15 +3,15 @@ using System.Net.Http;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
-namespace Sportsdata;
+namespace SportsData;
 
 public static class ServiceCollectionExtensions
 {
     extension(IServiceCollection services)
     {
-        public IServiceCollection AddSportsdataClient(Action<SportsdataClientOptions>? configure = null)
+        public IServiceCollection AddSportsDataClient(Action<SportsDataClientOptions>? configure = null)
         {
-            var options = new SportsdataClientOptions();
+            var options = new SportsDataClientOptions();
             configure?.Invoke(options);
             services.AddHttpClient();
             services.AddSingleton(sp =>
@@ -23,7 +23,7 @@ public static class ServiceCollectionExtensions
                         };
                     var httpClientFactory = sp.GetRequiredService<IHttpClientFactory>();
                     var httpClient = httpClientFactory.CreateClient();
-                    return new SportsdataClient(httpClient, options);
+                    return new SportsDataClient(httpClient, options);
                 });
             return services;
         }

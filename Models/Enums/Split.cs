@@ -1,7 +1,7 @@
 using System.Text.Json.Serialization;
-using Sportsdata.Core.Enum;
+using SportsData.Core.Enum;
 
-namespace Sportsdata.Models.Enums;
+namespace SportsData.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<Split>))]
 public sealed record Split : StringEnum<Split>

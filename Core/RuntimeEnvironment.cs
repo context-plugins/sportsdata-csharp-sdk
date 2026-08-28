@@ -1,6 +1,6 @@
 using System.Runtime.InteropServices;
 
-namespace Sportsdata.Core;
+namespace SportsData.Core;
 
 internal static class RuntimeEnvironment
 {

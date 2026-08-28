@@ -1,6 +1,7 @@
 using System.Text.Json.Serialization;
+using SportsData.Core.Models;
 
-namespace Sportsdata.Models;
+namespace SportsData.Models;
 
 public record DfsSlatePlayerOwnershipProjection
 {
@@ -24,4 +25,7 @@ public record DfsSlatePlayerOwnershipProjection
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("ProjectedOwnershipPercentage")]
     public double? ProjectedOwnershipPercentage { get; init; }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
 }

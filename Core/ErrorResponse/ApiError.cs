@@ -2,10 +2,10 @@ using System;
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
-using Sportsdata.Core.Models;
-using Sportsdata.Core.Response;
+using SportsData.Core.Models;
+using SportsData.Core.Response;
 
-namespace Sportsdata.Core.ErrorResponse;
+namespace SportsData.Core.ErrorResponse;
 
 public abstract class ApiError
 {

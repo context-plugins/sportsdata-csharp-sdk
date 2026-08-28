@@ -7,11 +7,11 @@ using System.Threading.Tasks;
 using Polly;
 using Polly.Retry;
 using Polly.Timeout;
-using Sportsdata.Core.Configuration;
-using Sportsdata.Core.Logging;
-using Sportsdata.Core.Request;
+using SportsData.Core.Configuration;
+using SportsData.Core.Logging;
+using SportsData.Core.Request;
 
-namespace Sportsdata.Core;
+namespace SportsData.Core;
 
 internal sealed class ResiliencePipelineFactory
 {

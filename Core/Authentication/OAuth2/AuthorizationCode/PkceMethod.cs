@@ -1,7 +1,7 @@
 using System.Text.Json.Serialization;
-using Sportsdata.Core.Enum;
+using SportsData.Core.Enum;
 
-namespace Sportsdata.Core.Authentication.OAuth2.AuthorizationCode;
+namespace SportsData.Core.Authentication.OAuth2.AuthorizationCode;
 
 [JsonConverter(typeof(StringEnumConverter<PkceMethod>))]
 public sealed record PkceMethod : StringEnum<PkceMethod>

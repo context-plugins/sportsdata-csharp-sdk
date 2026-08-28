@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using Sportsdata.Core.Models;
+using SportsData.Core.Models;
 
-namespace Sportsdata.Core;
+namespace SportsData.Core;
 
 internal sealed class UriFactory
 {

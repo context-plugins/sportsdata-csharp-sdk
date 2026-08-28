@@ -1,7 +1,7 @@
-using Sportsdata.Core.Models;
-using Sportsdata.Servers;
+using SportsData.Core.Models;
+using SportsData.Servers;
 
-namespace Sportsdata;
+namespace SportsData;
 
 public class Server
 {

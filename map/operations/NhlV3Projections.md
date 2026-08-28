@@ -1,0 +1,64 @@
+<!-- Generated file — do not edit; regenerated with the SDK. -->
+
+# NhlV3Projections — operations
+
+Accessor: `client.NhlV3Projections` · Source: `Api/NhlV3Projections.cs` · 4 operations
+
+**Type sources**: the file declaring each type an operation names (`RawError` excluded — see sdk-map.md).
+
+### NhlV3ProjectionsDfsSlatesByDate
+
+- **Signature**: `NhlV3ProjectionsDfsSlatesByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Returns**: `IReadOnlyList<DfsSlate4>`
+- **Error**: `SdkException<NhlV3ProjectionsDfsSlatesByDateError>` — **Case A (typed)**
+- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+
+| Type | Source |
+| --- | --- |
+| `Format` | `Models/Enums/Format.cs` |
+| `DfsSlate4` | `Models/DfsSlate4.cs` |
+| `NhlV3ProjectionsDfsSlatesByDateError` | `Errors/NhlV3ProjectionsDfsSlatesByDateError.cs` |
+| `Unauthorized` | `Models/Unauthorized.cs` |
+
+### NhlV3ProjectionsPlayerDetailsByInjured
+
+- **Signature**: `NhlV3ProjectionsPlayerDetailsByInjured(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Returns**: `IReadOnlyList<Player6>`
+- **Error**: `SdkException<NhlV3ProjectionsPlayerDetailsByInjuredError>` — **Case A (typed)**
+- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+
+| Type | Source |
+| --- | --- |
+| `Format` | `Models/Enums/Format.cs` |
+| `Player6` | `Models/Player6.cs` |
+| `NhlV3ProjectionsPlayerDetailsByInjuredError` | `Errors/NhlV3ProjectionsPlayerDetailsByInjuredError.cs` |
+| `Unauthorized` | `Models/Unauthorized.cs` |
+
+### NhlV3ProjectionsProjectedPlayerGameStatsByDate
+
+- **Signature**: `NhlV3ProjectionsProjectedPlayerGameStatsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Returns**: `IReadOnlyList<PlayerGameProjection3>`
+- **Error**: `SdkException<NhlV3ProjectionsProjectedPlayerGameStatsByDateError>` — **Case A (typed)**
+- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+
+| Type | Source |
+| --- | --- |
+| `Format` | `Models/Enums/Format.cs` |
+| `PlayerGameProjection3` | `Models/PlayerGameProjection3.cs` |
+| `NhlV3ProjectionsProjectedPlayerGameStatsByDateError` | `Errors/NhlV3ProjectionsProjectedPlayerGameStatsByDateError.cs` |
+| `Unauthorized` | `Models/Unauthorized.cs` |
+
+### NhlV3ProjectionsStartingGoaltendersByDate
+
+- **Signature**: `NhlV3ProjectionsStartingGoaltendersByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Returns**: `IReadOnlyList<StartingGoaltenders>`
+- **Error**: `SdkException<NhlV3ProjectionsStartingGoaltendersByDateError>` — **Case A (typed)**
+- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+
+| Type | Source |
+| --- | --- |
+| `Format` | `Models/Enums/Format.cs` |
+| `StartingGoaltenders` | `Models/StartingGoaltenders.cs` |
+| `NhlV3ProjectionsStartingGoaltendersByDateError` | `Errors/NhlV3ProjectionsStartingGoaltendersByDateError.cs` |
+| `Unauthorized` | `Models/Unauthorized.cs` |
+

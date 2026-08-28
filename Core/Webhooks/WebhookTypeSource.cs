@@ -1,7 +1,7 @@
 using System;
 using System.Text.Json;
 
-namespace Sportsdata.Core.Webhooks;
+namespace SportsData.Core.Webhooks;
 
 internal abstract record WebhookTypeSource
 {
