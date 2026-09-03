@@ -1,8 +1,11 @@
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
+/// <summary>
+/// The details of the scoring play attached to this play (if any).
+/// </summary>
 public record ScoringPlay1
 {
     /// <summary>

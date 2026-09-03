@@ -1,48 +1,62 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
 public record GameBettingSplit
 {
     /// <summary>
-    /// The unique ID of this game associate with relevant game
+    /// Unique ID of the score/game
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("GameID")]
-    public int? GameId { get; init; }
+    [JsonPropertyName("ScoreId")]
+    public int? ScoreId { get; init; }
 
     /// <summary>
-    /// The type of season that this record corresponds to (1=Regular Season; 2=Preseason; 3=Postseason; 4=Offseason; 5=AllStar)
+    /// A 9 digit unique code identifying the game that this record corresponds to. The GameID is composed of Season; SeasonType; Week and HomeTeam. Note: This value will be NULL for bye weeks
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("GameKey")]
+    public string? GameKey { get; init; }
+
+    /// <summary>
+    /// The type of season that this game corresponds to (1=Regular Season; 2=Preseason; 3=Postseason; 4=Offseason; 5=All-Star).
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("SeasonType")]
     public int? SeasonType { get; init; }
 
     /// <summary>
-    /// The season that this betting event occurs in. Note: season is a single year that the majority of the season occurs in.
+    /// The season of the score
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Season")]
     public int? Season { get; init; }
 
     /// <summary>
-    /// The day that the game is scheduled to be played in
+    /// The NFL week associated with this betting split (regular season: 1 to 18; preseason: 0 to 4; postseason: 1 to 4). Note: seasons after 2021 will have 3 preseason weeks
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("Day")]
-    public string? Day { get; init; }
+    [JsonPropertyName("Week")]
+    public int? Week { get; init; }
 
     /// <summary>
-    /// The abbreviation [Key] of the away team
+    /// The date and time of the game (in US Eastern Time)
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Date")]
+    public string? Date { get; init; }
+
+    /// <summary>
+    /// The abbreviation [Key} of the away team
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("AwayTeam")]
     public string? AwayTeam { get; init; }
 
     /// <summary>
-    /// The abbreviation [Key] of the home team tied to this betting split
+    /// The abbreviation [Key] of the home team
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("HomeTeam")]

@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
 public record DfsSlateWithOwnershipProjection
 {
@@ -35,7 +35,7 @@ public record DfsSlateWithOwnershipProjection
     public string? OperatorName { get; init; }
 
     /// <summary>
-    /// The day (in EST/EDT) that the slate begins (assigned by the operator).
+    /// The day that the slate begins; assigned by the operator (in US Eastern Time)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("OperatorDay")]

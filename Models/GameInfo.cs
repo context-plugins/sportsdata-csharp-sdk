@@ -1,34 +1,41 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
 public record GameInfo
 {
     /// <summary>
-    /// The unique ID of this game
+    /// Unique ID of the score/game
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("GameId")]
-    public int? GameId { get; init; }
+    [JsonPropertyName("ScoreId")]
+    public int? ScoreId { get; init; }
 
     /// <summary>
-    /// The season that the game occurs in. Note: season is a single year that the majority of the season occurs in.
+    /// The year of the season during which this game occurs.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Season")]
     public int? Season { get; init; }
 
     /// <summary>
-    /// The type of season that this record corresponds to (1=Regular Season, 2=Preseason, 3=Postseason, 4=Offseason, 5=AllStar).
+    /// The type of season that this game corresponds to (1=Regular Season; 2=Preseason; 3=Postseason; 4=Offseason; 5=All-Star).
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("SeasonType")]
     public int? SeasonType { get; init; }
 
     /// <summary>
-    /// The day that the game is scheduled to be played in
+    /// The NFL week of the game (regular season: 1 to 18; preseason: 0 to 4; postseason: 1 to 4). Note: seasons after 2021 will have only 3 preseason weeks
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Week")]
+    public int? Week { get; init; }
+
+    /// <summary>
+    /// The date of the game (in US Eastern Time)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Day")]
@@ -42,7 +49,7 @@ public record GameInfo
     public string? DateTime { get; init; }
 
     /// <summary>
-    /// Indicates the game's status. Possible values include: Scheduled, InProgress, Final, F/OT, Suspended, Postponed, Delayed, Canceled, Forfeit
+    /// The status of the game. For a description of possible values, see &lt;a href="https://support.sportsdata.io/hc/en-us/articles/14287629964567-Process-Guide-Game-Status" target="_blank"&gt;here.&lt;/a&gt; For how suspended and postponed games are handled specifically, see &lt;a href="https://support.sportsdata.io/hc/en-us/articles/4404845580567-Postponed-and-Rescheduled-Games" target="_blank"&gt;here&lt;/a&gt;.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Status")]
@@ -63,95 +70,102 @@ public record GameInfo
     public int? HomeTeamId { get; init; }
 
     /// <summary>
-    /// The full name of the away team (school &amp; mascot) (E.g. Tulane Green Wave, Memphis Tigers, Arizona State Sun Devils)
+    /// The name of the away team
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("AwayTeamName")]
     public string? AwayTeamName { get; init; }
 
     /// <summary>
-    /// The full name of the home team (school &amp; mascot) (E.g. Tulane Green Wave, Memphis Tigers, Arizona State Sun Devils)
+    /// The name of the home team.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("HomeTeamName")]
     public string? HomeTeamName { get; init; }
 
     /// <summary>
-    /// A globally unique ID for this game. This value is guaranteed to be unique across all sports/leagues.
+    /// A globally unique ID for this game. This value is guaranteed to be unique across all sports/leagues
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("GlobalGameId")]
     public int? GlobalGameId { get; init; }
 
     /// <summary>
-    /// A globally unique ID for the away team. This value is guaranteed to be unique across all sports/leagues.
+    /// A globally unique ID for the away team. This value is guaranteed to be unique across all sports/leagues
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("GlobalAwayTeamId")]
     public int? GlobalAwayTeamId { get; init; }
 
     /// <summary>
-    /// A globally unique ID for the home team. This value is guaranteed to be unique across all sports/leagues.
+    /// A globally unique ID for the home team. This value is guaranteed to be unique across all sports/leagues
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("GlobalHomeTeamId")]
     public int? GlobalHomeTeamId { get; init; }
 
     /// <summary>
-    /// List of Pregame GameOdds from different sportsbooks
+    /// List of Pregame Odds from different sportsbooks
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("PregameOdds")]
     public IReadOnlyList<GameOdd>? PregameOdds { get; init; }
 
     /// <summary>
-    /// Shows a list of live odds from different sportsbooks
+    /// List of Live Odds from different sportsbooks
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("LiveOdds")]
     public IReadOnlyList<GameOdd>? LiveOdds { get; init; }
 
     /// <summary>
-    /// Total number of points the home team scored in this game (updated after game ends to allow for resolving bets)
+    /// Score of the home team (updated after game ends to allow for resolving bets)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("HomeTeamScore")]
     public int? HomeTeamScore { get; init; }
 
     /// <summary>
-    /// Total number of points the away team scored in the game (updated after game ends to allow for resolving bets)
+    /// Score of the away team (updated after game ends to allow for resolving bets)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("AwayTeamScore")]
     public int? AwayTeamScore { get; init; }
 
     /// <summary>
-    /// The total amount of points scored in the game by both teams. Updated after the game ends to allow for resulting bets.
+    /// The total points scored by both teams in the game tied to this event (updated after game ends to allow for resulting bets)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("TotalScore")]
     public int? TotalScore { get; init; }
 
     /// <summary>
-    /// Rotation number of home team for this game
+    /// Rotation Number of home team in this game
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("HomeRotationNumber")]
     public int? HomeRotationNumber { get; init; }
 
     /// <summary>
-    /// Rotation number of away team for this game
+    /// Rotation Number of away team in this game
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("AwayRotationNumber")]
     public int? AwayRotationNumber { get; init; }
 
     /// <summary>
-    /// A list of Alternate Market Pregame GameOdds from different sportsbooks
+    /// List of Alternate Market Pregame Odds from different sportsbooks
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("AlternateMarketPregameOdds")]
     public IReadOnlyList<GameOdd>? AlternateMarketPregameOdds { get; init; }
+
+    /// <summary>
+    /// The unique ID of this game
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("GameId")]
+    public int? GameId { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using Microsoft.Extensions.Logging;
-using SportsData.Core.Hooks;
+using SportsDataIo.Core.Hooks;
 
-namespace SportsData.Core;
+namespace SportsDataIo.Core;
 
 public sealed record RequestOptions
 {

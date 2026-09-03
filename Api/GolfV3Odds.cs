@@ -2,17 +2,17 @@ using System.Collections.Generic;
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
-using SportsData.Core;
-using SportsData.Core.Authentication;
-using SportsData.Core.Exceptions;
-using SportsData.Core.Models;
-using SportsData.Core.Request;
-using SportsData.Core.Response;
-using SportsData.Errors;
-using SportsData.Models;
-using SportsData.Models.Enums;
+using SportsDataIo.Core;
+using SportsDataIo.Core.Authentication;
+using SportsDataIo.Core.Exceptions;
+using SportsDataIo.Core.Models;
+using SportsDataIo.Core.Request;
+using SportsDataIo.Core.Response;
+using SportsDataIo.Errors;
+using SportsDataIo.Models;
+using SportsDataIo.Models.Enums;
 
-namespace SportsData.Api;
+namespace SportsDataIo.Api;
 
 public sealed class GolfV3Odds
 {
@@ -34,12 +34,12 @@ public sealed class GolfV3Odds
     /// <param name="date">The date of the tournament(s).  Can be any of the dates for the span of a tournament (i.e. Thursday through Sunday). &lt;br&gt;Examples: &lt;code&gt;2020-10-17&lt;/code&gt;</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingEvent1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingEvent4"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="GolfV3OddsBettingEventsByDateError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// The list of current BettingEvents for the given date, from which Betting Market data can be gathered via the Betting Markets by Event endpoint, for all available Betting Market types (e.g. Player Props, Team Props.)
     /// </remarks>
-    public Task<IReadOnlyList<BettingEvent1>> GolfV3OddsBettingEventsByDate(Format format,
+    public Task<IReadOnlyList<BettingEvent4>> GolfV3OddsBettingEventsByDate(Format format,
         string date,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -49,7 +49,7 @@ public sealed class GolfV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingEvent1>>(),
+            JsonResponse.Create<IReadOnlyList<BettingEvent4>>(),
             GolfV3OddsBettingEventsByDateErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -62,12 +62,12 @@ public sealed class GolfV3Odds
     /// <param name="season">Year of the season&lt;br&gt;Examples: &lt;code&gt;2020&lt;/code&gt;, &lt;code&gt;2021&lt;/code&gt;, etc.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingEvent1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingEvent4"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="GolfV3OddsBettingEventsBySeasonError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// The list of current BettingEvents for the given season, from which Betting Market data can be gathered via the Betting Markets by Event endpoint, for all available Betting Market types (e.g. Player Props, Team Props.)
     /// </remarks>
-    public Task<IReadOnlyList<BettingEvent1>> GolfV3OddsBettingEventsBySeason(Format format,
+    public Task<IReadOnlyList<BettingEvent4>> GolfV3OddsBettingEventsBySeason(Format format,
         string season,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -77,7 +77,7 @@ public sealed class GolfV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingEvent1>>(),
+            JsonResponse.Create<IReadOnlyList<BettingEvent4>>(),
             GolfV3OddsBettingEventsBySeasonErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -90,12 +90,12 @@ public sealed class GolfV3Odds
     /// <param name="marketId">The MarketId of the desired market for which to pull all outcomes/bets.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="BettingMarket1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="BettingMarket2"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="GolfV3OddsBettingMarketError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Betting MarketReturns full line movement for a given BettingMarket. Due to the sheer size of the output and the level of detail, it is intended for historical data purposes and not for the most up-to-the-second lines.
     /// </remarks>
-    public Task<BettingMarket1> GolfV3OddsBettingMarket(Format format,
+    public Task<BettingMarket2> GolfV3OddsBettingMarket(Format format,
         string marketId,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -105,7 +105,7 @@ public sealed class GolfV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<BettingMarket1>(),
+            JsonResponse.Create<BettingMarket2>(),
             GolfV3OddsBettingMarketErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -119,12 +119,12 @@ public sealed class GolfV3Odds
     /// <param name="sportsbookgroup">The name of the Sportsbook grouping. &lt;br&gt;Examples: &lt;code&gt;G1100&lt;/code&gt;</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="BettingMarket1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="BettingMarket2"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="GolfV3OddsBettingMarketSportsbookGroupError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns full line movement for a given BettingMarket. Due to the sheer size of the output and the level of detail, it is intended for historical data purposes and not for the most up-to-the-second lines. A Sportsbook Group must be specified as a URL parameter.
     /// </remarks>
-    public Task<BettingMarket1> GolfV3OddsBettingMarketSportsbookGroup(Format format,
+    public Task<BettingMarket2> GolfV3OddsBettingMarketSportsbookGroup(Format format,
         string marketId,
         string sportsbookgroup,
         RequestOptions? requestOptions = null,
@@ -137,7 +137,7 @@ public sealed class GolfV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<BettingMarket1>(),
+            JsonResponse.Create<BettingMarket2>(),
             GolfV3OddsBettingMarketSportsbookGroupErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -151,12 +151,12 @@ public sealed class GolfV3Odds
     /// <param name="include">This parameter indicates which &lt;code&gt;BettingOutcome&lt;/code&gt; records to return in the payload. By default, this endpoint only returns available outcomes, excluding the unlisted bets. &lt;br&gt;&lt;br&gt;&lt;b&gt;Important Note:&lt;/b&gt; the default parameter of &lt;code&gt;available&lt;/code&gt; is much faster and provides the best performance. Passing unlisted will return unlisted odds, but these are cached for much longer and may be several minutes old. For best performance, the default parameter is highly recommended. &lt;br&gt;&lt;br&gt;Possible values include: &lt;br&gt;&lt;br&gt;&lt;code&gt;available&lt;/code&gt; - excludes any betting outcomes that have been removed/unlisted by the respective sportsbook. This is more lightweight and delivers odds much faster than using unlisted. &lt;br&gt;&lt;br&gt;&lt;code&gt;unlisted&lt;/code&gt; - includes the most recently available betting outcome per sportsbook, for each listed market, even those outcomes are expired/unlisted or otherwise unavailable from the respective sportsbook. This is a far heavier payload, and it's cached for much longer than available. &lt;br&gt;&lt;br&gt;</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarket1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarket2"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="GolfV3OddsBettingMarketsByEventError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the markets of all available types (e.g. Player Props, Team Props) and available outcomes for a given BettingEventID.
     /// </remarks>
-    public Task<IReadOnlyList<BettingMarket1>> GolfV3OddsBettingMarketsByEvent(Format format,
+    public Task<IReadOnlyList<BettingMarket2>> GolfV3OddsBettingMarketsByEvent(Format format,
         string eventId,
         Include? include,
         RequestOptions? requestOptions = null,
@@ -167,7 +167,7 @@ public sealed class GolfV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingMarket1>>(),
+            JsonResponse.Create<IReadOnlyList<BettingMarket2>>(),
             GolfV3OddsBettingMarketsByEventErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -182,12 +182,12 @@ public sealed class GolfV3Odds
     /// <param name="include">This parameter indicates which &lt;code&gt;BettingOutcome&lt;/code&gt; records to return in the payload. By default, this endpoint only returns available outcomes, excluding the unlisted bets. &lt;br&gt;&lt;br&gt;&lt;b&gt;Important Note:&lt;/b&gt; the default parameter of &lt;code&gt;available&lt;/code&gt; is much faster and provides the best performance. Passing unlisted will return unlisted odds, but these are cached for much longer and may be several minutes old. For best performance, the default parameter is highly recommended. &lt;br&gt;&lt;br&gt;Possible values include: &lt;br&gt;&lt;br&gt;&lt;code&gt;available&lt;/code&gt; - excludes any betting outcomes that have been removed/unlisted by the respective sportsbook. This is more lightweight and delivers odds much faster than using unlisted. &lt;br&gt;&lt;br&gt;&lt;code&gt;unlisted&lt;/code&gt; - includes the most recently available betting outcome per sportsbook, for each listed market, even those outcomes are expired/unlisted or otherwise unavailable from the respective sportsbook. This is a far heavier payload, and it's cached for much longer than available. &lt;br&gt;&lt;br&gt;</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarket1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarket2"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="GolfV3OddsBettingMarketsByEventSportsbookGroupError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the markets and available outcomes for a given BettingEventID. A Sportsbook Group must be specified as a URL parameter.
     /// </remarks>
-    public Task<IReadOnlyList<BettingMarket1>> GolfV3OddsBettingMarketsByEventSportsbookGroup(Format format,
+    public Task<IReadOnlyList<BettingMarket2>> GolfV3OddsBettingMarketsByEventSportsbookGroup(Format format,
         string eventId,
         string sportsbookgroup,
         Include? include,
@@ -201,7 +201,7 @@ public sealed class GolfV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingMarket1>>(),
+            JsonResponse.Create<IReadOnlyList<BettingMarket2>>(),
             GolfV3OddsBettingMarketsByEventSportsbookGroupErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -216,12 +216,12 @@ public sealed class GolfV3Odds
     /// <param name="include">This parameter indicates which &lt;code&gt;BettingOutcome&lt;/code&gt; records to return in the payload. By default, this endpoint only returns available outcomes, excluding the unlisted bets. &lt;br&gt;&lt;br&gt;&lt;b&gt;Important Note:&lt;/b&gt; the default parameter of &lt;code&gt;available&lt;/code&gt; is much faster and provides the best performance. Passing unlisted will return unlisted odds, but these are cached for much longer and may be several minutes old. For best performance, the default parameter is highly recommended. &lt;br&gt;&lt;br&gt;Possible values include: &lt;br&gt;&lt;br&gt;&lt;code&gt;available&lt;/code&gt; - excludes any betting outcomes that have been removed/unlisted by the respective sportsbook. This is more lightweight and delivers odds much faster than using unlisted. &lt;br&gt;&lt;br&gt;&lt;code&gt;unlisted&lt;/code&gt; - includes the most recently available betting outcome per sportsbook, for each listed market, even those outcomes are expired/unlisted or otherwise unavailable from the respective sportsbook. This is a far heavier payload, and it's cached for much longer than available. &lt;br&gt;&lt;br&gt;</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarket1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarket2"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="GolfV3OddsBettingMarketsByMarketTypeError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns Markets and available outcomes for a given event and market type requested. A lighter call than by BettingEventID as it only includes markets tagged with the specific MarketType, a full list of which is available for each sport in its Betting Metadata endpoint.
     /// </remarks>
-    public Task<IReadOnlyList<BettingMarket1>> GolfV3OddsBettingMarketsByMarketType(Format format,
+    public Task<IReadOnlyList<BettingMarket2>> GolfV3OddsBettingMarketsByMarketType(Format format,
         string eventId,
         string marketTypeId,
         Include? include,
@@ -235,7 +235,7 @@ public sealed class GolfV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingMarket1>>(),
+            JsonResponse.Create<IReadOnlyList<BettingMarket2>>(),
             GolfV3OddsBettingMarketsByMarketTypeErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -251,12 +251,12 @@ public sealed class GolfV3Odds
     /// <param name="include">This parameter indicates which &lt;code&gt;BettingOutcome&lt;/code&gt; records to return in the payload. By default, this endpoint only returns available outcomes, excluding the unlisted bets. &lt;br&gt;&lt;br&gt;&lt;b&gt;Important Note:&lt;/b&gt; the default parameter of &lt;code&gt;available&lt;/code&gt; is much faster and provides the best performance. Passing unlisted will return unlisted odds, but these are cached for much longer and may be several minutes old. For best performance, the default parameter is highly recommended. &lt;br&gt;&lt;br&gt;Possible values include: &lt;br&gt;&lt;br&gt;&lt;code&gt;available&lt;/code&gt; - excludes any betting outcomes that have been removed/unlisted by the respective sportsbook. This is more lightweight and delivers odds much faster than using unlisted. &lt;br&gt;&lt;br&gt;&lt;code&gt;unlisted&lt;/code&gt; - includes the most recently available betting outcome per sportsbook, for each listed market, even those outcomes are expired/unlisted or otherwise unavailable from the respective sportsbook. This is a far heavier payload, and it's cached for much longer than available. &lt;br&gt;&lt;br&gt;</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarket1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarket2"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="GolfV3OddsBettingMarketsByMarketTypeSportsbookGroupError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns Markets and available outcomes for a given event and market type requested. A lighter call than by BettingEventID as it only includes markets tagged with the specific MarketType, a full list of which is available for each sport in its Betting Metadata endpoint. A Sportsbook Group must be specified as a URL parameter.
     /// </remarks>
-    public Task<IReadOnlyList<BettingMarket1>> GolfV3OddsBettingMarketsByMarketTypeSportsbookGroup(Format format,
+    public Task<IReadOnlyList<BettingMarket2>> GolfV3OddsBettingMarketsByMarketTypeSportsbookGroup(Format format,
         string eventId,
         string marketTypeId,
         string sportsbookgroup,
@@ -272,7 +272,7 @@ public sealed class GolfV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingMarket1>>(),
+            JsonResponse.Create<IReadOnlyList<BettingMarket2>>(),
             GolfV3OddsBettingMarketsByMarketTypeSportsbookGroupErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -286,12 +286,12 @@ public sealed class GolfV3Odds
     /// <param name="include">This parameter indicates which &lt;code&gt;BettingOutcome&lt;/code&gt; records to return in the payload. By default, this endpoint only returns available outcomes, excluding the unlisted bets. &lt;br&gt;&lt;br&gt;&lt;b&gt;Important Note:&lt;/b&gt; the default parameter of &lt;code&gt;available&lt;/code&gt; is much faster and provides the best performance. Passing unlisted will return unlisted odds, but these are cached for much longer and may be several minutes old. For best performance, the default parameter is highly recommended. &lt;br&gt;&lt;br&gt;Possible values include: &lt;br&gt;&lt;br&gt;&lt;code&gt;available&lt;/code&gt; - excludes any betting outcomes that have been removed/unlisted by the respective sportsbook. This is more lightweight and delivers odds much faster than using unlisted. &lt;br&gt;&lt;br&gt;&lt;code&gt;unlisted&lt;/code&gt; - includes the most recently available betting outcome per sportsbook, for each listed market, even those outcomes are expired/unlisted or otherwise unavailable from the respective sportsbook. This is a far heavier payload, and it's cached for much longer than available. &lt;br&gt;&lt;br&gt;</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarket1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarket2"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="GolfV3OddsBettingMarketsByTournamentError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the markets of all available types (e.g. Player Props) and available outcomes for a given TournamentID.
     /// </remarks>
-    public Task<IReadOnlyList<BettingMarket1>> GolfV3OddsBettingMarketsByTournament(Format format,
+    public Task<IReadOnlyList<BettingMarket2>> GolfV3OddsBettingMarketsByTournament(Format format,
         string tournamentid,
         Include? include,
         RequestOptions? requestOptions = null,
@@ -302,7 +302,7 @@ public sealed class GolfV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingMarket1>>(),
+            JsonResponse.Create<IReadOnlyList<BettingMarket2>>(),
             GolfV3OddsBettingMarketsByTournamentErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -317,12 +317,12 @@ public sealed class GolfV3Odds
     /// <param name="include">This parameter indicates which &lt;code&gt;BettingOutcome&lt;/code&gt; records to return in the payload. By default, this endpoint only returns available outcomes, excluding the unlisted bets. &lt;br&gt;&lt;br&gt;&lt;b&gt;Important Note:&lt;/b&gt; the default parameter of &lt;code&gt;available&lt;/code&gt; is much faster and provides the best performance. Passing unlisted will return unlisted odds, but these are cached for much longer and may be several minutes old. For best performance, the default parameter is highly recommended. &lt;br&gt;&lt;br&gt;Possible values include: &lt;br&gt;&lt;br&gt;&lt;code&gt;available&lt;/code&gt; - excludes any betting outcomes that have been removed/unlisted by the respective sportsbook. This is more lightweight and delivers odds much faster than using unlisted. &lt;br&gt;&lt;br&gt;&lt;code&gt;unlisted&lt;/code&gt; - includes the most recently available betting outcome per sportsbook, for each listed market, even those outcomes are expired/unlisted or otherwise unavailable from the respective sportsbook. This is a far heavier payload, and it's cached for much longer than available. &lt;br&gt;&lt;br&gt;</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarket1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarket2"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="GolfV3OddsBettingMarketsByTournamentSportsbookGroupError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the markets of all available types (e.g. Player Props) and available outcomes for a given TournamentID. A Sportsbook Group must be specified as a URL parameter.
     /// </remarks>
-    public Task<IReadOnlyList<BettingMarket1>> GolfV3OddsBettingMarketsByTournamentSportsbookGroup(Format format,
+    public Task<IReadOnlyList<BettingMarket2>> GolfV3OddsBettingMarketsByTournamentSportsbookGroup(Format format,
         string tournamentid,
         string sportsbookgroup,
         Include? include,
@@ -336,7 +336,7 @@ public sealed class GolfV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingMarket1>>(),
+            JsonResponse.Create<IReadOnlyList<BettingMarket2>>(),
             GolfV3OddsBettingMarketsByTournamentSportsbookGroupErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -348,12 +348,12 @@ public sealed class GolfV3Odds
     /// <param name="format">Desired response format. Valid entries are &lt;code&gt;JSON&lt;/code&gt; or &lt;code&gt;XML&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="BettingEntityMetadataCollection1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="BettingEntityMetadataCollection2"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="GolfV3OddsBettingMetadataError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the list of MarketTypes, BetTypes, PeriodTypes, OutcomeTypes, and ResultTypes to map the IDs to descriptive names. Also includes a list of the MarketType, BetType &amp; PeriodType combinations which we will have resulting for.
     /// </remarks>
-    public Task<BettingEntityMetadataCollection1> GolfV3OddsBettingMetadata(Format format,
+    public Task<BettingEntityMetadataCollection2> GolfV3OddsBettingMetadata(Format format,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
         _rawClient.Execute(_server.Default("/v3/golf/odds/{format}/BettingMetadata"),
@@ -362,7 +362,7 @@ public sealed class GolfV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<BettingEntityMetadataCollection1>(),
+            JsonResponse.Create<BettingEntityMetadataCollection2>(),
             GolfV3OddsBettingMetadataErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -377,12 +377,12 @@ public sealed class GolfV3Odds
     /// <param name="include">This parameter indicates which &lt;code&gt;BettingOutcome&lt;/code&gt; records to return in the payload. By default, this endpoint only returns available outcomes, excluding the unlisted bets. &lt;br&gt;&lt;br&gt;  &lt;b&gt;Important Note:&lt;/b&gt; the default parameter of available is much faster and provides the best performance. Passing unlisted will return unlisted odds, but these are cached for much longer and may be several minutes old. For best performance, the default parameter is highly recommended. &lt;br&gt;&lt;br&gt;  Possible values include: &lt;br&gt;&lt;br&gt; &lt;code&gt;available&lt;/code&gt; - excludes any betting outcomes that have been removed/unlisted by the respective sportsbook. This is more lightweight and delivers odds much faster than using unlisted. &lt;br&gt;&lt;br&gt; &lt;code&gt;unlisted&lt;/code&gt; - includes the most recently available betting outcome per sportsbook, for each listed market, even those outcomes are expired/unlisted or otherwise unavailable from the respective sportsbook. This is a far heavier payload, and it's cached for much longer than available. &lt;br&gt;&lt;br&gt;</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarket1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarket2"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="GolfV3OddsBettingPlayerPropsByTournamentSportsbookGroupError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// This works in the same way as Betting Markets by Market Type but is prefiltered to the Player Props type only. Ideal if your application will only ever require Player Props, but if you also want other types of props it is recommended to use the by Market Type endpoint.
     /// </remarks>
-    public Task<IReadOnlyList<BettingMarket1>> GolfV3OddsBettingPlayerPropsByTournamentSportsbookGroup(Format format,
+    public Task<IReadOnlyList<BettingMarket2>> GolfV3OddsBettingPlayerPropsByTournamentSportsbookGroup(Format format,
         string tournamentid,
         string sportsbookgroup,
         Include? include,
@@ -396,7 +396,7 @@ public sealed class GolfV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingMarket1>>(),
+            JsonResponse.Create<IReadOnlyList<BettingMarket2>>(),
             GolfV3OddsBettingPlayerPropsByTournamentSportsbookGroupErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,

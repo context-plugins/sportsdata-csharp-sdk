@@ -1,7 +1,7 @@
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
 public record GameOdd4
 {
@@ -9,60 +9,39 @@ public record GameOdd4
     /// The unique ID of this odd
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("GameOddID")]
+    [JsonPropertyName("GameOddId")]
     public int? GameOddId { get; init; }
 
     /// <summary>
-    /// Name of sportsbook
+    /// The name of the sportsbook
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Sportsbook")]
     public string? Sportsbook { get; init; }
 
     /// <summary>
-    /// Unique ID of the Sportsbook
+    /// The unique ID of the game
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("SportsbookID")]
-    public int? SportsbookId { get; init; }
-
-    /// <summary>
-    /// The unique ID of this game
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("GameID")]
+    [JsonPropertyName("GameId")]
     public int? GameId { get; init; }
 
     /// <summary>
-    /// The market type of the odd (ex: live, pregame, 1st-half, 2nd-quarter)
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("OddType")]
-    public string? OddType { get; init; }
-
-    /// <summary>
-    /// The timestamp of when these odds were first created in US Eastern Time
+    /// The timestamp of when these odds were first created (in US Eastern Time)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Created")]
     public string? Created { get; init; }
 
     /// <summary>
-    /// The timestamp of when this record was last updated (in US Eastern time)
+    /// The timestamp of when these odds were last updated, based on US Eatern Time (EST/EDT). If these are the latest odds for this game, and they have not been updated within the last few minutes, then it indicates that there were problems connecting to the sportsbook.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Updated")]
     public string? Updated { get; init; }
 
     /// <summary>
-    /// The URL for the sportsbook event
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("SportsbookUrl")]
-    public string? SportsbookUrl { get; init; }
-
-    /// <summary>
-    /// The sportsbook's money line for the home team
+    /// The sportsbook's moneyline for the home team
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("HomeMoneyLine")]
@@ -74,6 +53,13 @@ public record GameOdd4
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("AwayMoneyLine")]
     public int? AwayMoneyLine { get; init; }
+
+    /// <summary>
+    /// The sportsbook's money line for a draw
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("DrawMoneyLine")]
+    public int? DrawMoneyLine { get; init; }
 
     /// <summary>
     /// The sportsbook's point spread for the home team
@@ -104,25 +90,95 @@ public record GameOdd4
     public int? AwayPointSpreadPayout { get; init; }
 
     /// <summary>
-    /// The sportsbook's total points scored over or under for the game. Note: this is also known as the Total for the game.
+    /// The sportsbook's total goals line (over/under) for the game
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("OverUnder")]
     public double? OverUnder { get; init; }
 
     /// <summary>
-    /// The sportsbook's payout for the over
+    /// The sportsbook's payout for the over bet on the total goals line
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("OverPayout")]
     public int? OverPayout { get; init; }
 
     /// <summary>
-    /// The sportsbook's payout for the under
+    /// The sportsbook's payout for the under bet on the total goals line
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("UnderPayout")]
     public int? UnderPayout { get; init; }
+
+    /// <summary>
+    /// The unique ID of the sportsbook
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("SportsbookId")]
+    public int? SportsbookId { get; init; }
+
+    /// <summary>
+    /// The URL for sportsbook event
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("SportsbookUrl")]
+    public string? SportsbookUrl { get; init; }
+
+    /// <summary>
+    /// The sportsbook's asian handicap for the home team
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("HomeTeamAsianHandicap")]
+    public double? HomeTeamAsianHandicap { get; init; }
+
+    /// <summary>
+    /// The sportsbook's asian handicap for the away team
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("AwayTeamAsianHandicap")]
+    public double? AwayTeamAsianHandicap { get; init; }
+
+    /// <summary>
+    /// The sportsbook's Asian handicap payout for the home team
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("HomeTeamAsianHandicapPayout")]
+    public int? HomeTeamAsianHandicapPayout { get; init; }
+
+    /// <summary>
+    /// The sportsbook's asian handicap payout for the away team covering
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("AwayTeamAsianHandicapPayout")]
+    public int? AwayTeamAsianHandicapPayout { get; init; }
+
+    /// <summary>
+    /// The sportsbook's asian total for the game
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("AsianTotal")]
+    public double? AsianTotal { get; init; }
+
+    /// <summary>
+    /// The sportsbook's payout for a result over the asian total
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("AsianTotalOverPayout")]
+    public int? AsianTotalOverPayout { get; init; }
+
+    /// <summary>
+    /// The sportsbook's payout for a result under the asian total
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("AsianTotalUnderPayout")]
+    public int? AsianTotalUnderPayout { get; init; }
+
+    /// <summary>
+    /// The market type of the odd (ex: live; pregame; 90 minutes + stoppage time; etc.)
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("OddType")]
+    public string? OddType { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

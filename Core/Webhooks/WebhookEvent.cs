@@ -1,6 +1,6 @@
-using SportsData.Core.Enum;
+using SportsDataIo.Core.Enum;
 
-namespace SportsData.Core.Webhooks;
+namespace SportsDataIo.Core.Webhooks;
 
 public abstract record WebhookEvent<TPayload>
 {

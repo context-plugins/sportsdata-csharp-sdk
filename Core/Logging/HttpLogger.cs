@@ -8,9 +8,9 @@ using System.Text;
 using System.Threading.Tasks;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
-using SportsData.Core.Configuration;
+using SportsDataIo.Core.Configuration;
 
-namespace SportsData.Core.Logging;
+namespace SportsDataIo.Core.Logging;
 
 internal sealed class HttpLogger
 {

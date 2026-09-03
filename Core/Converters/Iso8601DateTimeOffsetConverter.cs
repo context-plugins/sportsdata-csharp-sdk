@@ -1,9 +1,9 @@
 using System;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using SportsData.Core.Extensions;
+using SportsDataIo.Core.Extensions;
 
-namespace SportsData.Core.Converters;
+namespace SportsDataIo.Core.Converters;
 
 internal sealed class Iso8601DateTimeOffsetConverter : JsonConverter<DateTimeOffset>
 {

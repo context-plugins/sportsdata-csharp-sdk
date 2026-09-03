@@ -8,15 +8,16 @@ Accessor: `client.MlbV3Headshots` · Source: `Api/MlbV3Headshots.cs` · 1 operat
 
 ### MlbV3HeadshotsHeadshots
 
+- **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MlbV3HeadshotsHeadshots(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default)`
-- **Returns**: `IReadOnlyList<Headshot1>`
+- **Returns**: `IReadOnlyList<Headshot>`
 - **Error**: `SdkException<MlbV3HeadshotsHeadshotsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `Format` | `Models/Enums/Format.cs` |
-| `Headshot1` | `Models/Headshot1.cs` |
+| `Headshot` | `Models/Headshot.cs` |
 | `MlbV3HeadshotsHeadshotsError` | `Errors/MlbV3HeadshotsHeadshotsError.cs` |
 | `Unauthorized` | `Models/Unauthorized.cs` |
 

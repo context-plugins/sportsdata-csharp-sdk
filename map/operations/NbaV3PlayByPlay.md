@@ -8,6 +8,7 @@ Accessor: `client.NbaV3PlayByPlay` · Source: `Api/NbaV3PlayByPlay.cs` · 3 oper
 
 ### NbaV3PbpPlayByPlayDelta
 
+- **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NbaV3PbpPlayByPlayDelta(Format format, string date, string minutes, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `IReadOnlyList<PlayByPlay1>`
 - **Error**: `SdkException<NbaV3PbpPlayByPlayDeltaError>` — **Case A (typed)**
@@ -22,6 +23,7 @@ Accessor: `client.NbaV3PlayByPlay` · Source: `Api/NbaV3PlayByPlay.cs` · 3 oper
 
 ### NbaV3PbpPlayByPlayFinal
 
+- **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NbaV3PbpPlayByPlayFinal(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `PlayByPlay1`
 - **Error**: `SdkException<NbaV3PbpPlayByPlayFinalError>` — **Case A (typed)**
@@ -36,6 +38,7 @@ Accessor: `client.NbaV3PlayByPlay` · Source: `Api/NbaV3PlayByPlay.cs` · 3 oper
 
 ### NbaV3PbpPlayByPlayLiveFinal
 
+- **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NbaV3PbpPlayByPlayLiveFinal(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `PlayByPlay1`
 - **Error**: `SdkException<NbaV3PbpPlayByPlayLiveFinalError>` — **Case A (typed)**

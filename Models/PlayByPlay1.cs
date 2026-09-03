@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
 public record PlayByPlay1
 {
@@ -11,14 +11,14 @@ public record PlayByPlay1
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Game")]
-    public Game52? Game { get; init; }
+    public Game5? Game { get; init; }
 
     /// <summary>
     /// The details of the quarters associated with this play-by-play
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Quarters")]
-    public IReadOnlyList<Quarter>? Quarters { get; init; }
+    public IReadOnlyList<Quarter1>? Quarters { get; init; }
 
     /// <summary>
     /// The details of the plays associated with this play-by-play

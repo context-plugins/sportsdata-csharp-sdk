@@ -1,3 +1,3 @@
-namespace SportsData.Core.Models;
+namespace SportsDataIo.Core.Models;
 
 internal readonly record struct UrlTemplate(string BaseUrl, string Path, TemplateParam[] Variables);

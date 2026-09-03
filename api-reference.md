@@ -1,13 +1,13 @@
 # Reference
 
-> Source: [SportsDataClient](SportsDataClient.cs)
+> Source: [SportsDataIoClient](SportsDataIoClient.cs)
 
 ## CbbV3Odds
 
 > Source: [CbbV3Odds](Api/CbbV3Odds.cs)
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo&gt;&gt; CbbV3OddsAlternateMarketPreGameOddsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo5&gt;&gt; CbbV3OddsAlternateMarketPreGameOddsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -31,7 +31,7 @@ Returns the non-full-game odds for games on a given date. This means odds such a
 try
 {
     var response = await client.CbbV3Odds.CbbV3OddsAlternateMarketPreGameOddsByDate(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo5>
 }
 catch (SdkException<CbbV3OddsAlternateMarketPreGameOddsByDateError> ex)
 {
@@ -63,7 +63,7 @@ catch (SdkException<CbbV3OddsAlternateMarketPreGameOddsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo](Models/GameInfo.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo5](Models/GameInfo5.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CbbV3OddsAlternateMarketPreGameOddsByDateError](Errors/CbbV3OddsAlternateMarketPreGameOddsByDateError.cs)&gt;</code>
 
@@ -76,7 +76,7 @@ catch (SdkException<CbbV3OddsAlternateMarketPreGameOddsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo&gt;&gt; CbbV3OddsAlternateMarketPreGameOddsLineMovement(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo5&gt;&gt; CbbV3OddsAlternateMarketPreGameOddsLineMovement(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -100,7 +100,7 @@ Returns the non-full-game odds for games in a given GameID. This means odds such
 try
 {
     var response = await client.CbbV3Odds.CbbV3OddsAlternateMarketPreGameOddsLineMovement(format, gameid);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo5>
 }
 catch (SdkException<CbbV3OddsAlternateMarketPreGameOddsLineMovementError> ex)
 {
@@ -132,7 +132,7 @@ catch (SdkException<CbbV3OddsAlternateMarketPreGameOddsLineMovementError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo](Models/GameInfo.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo5](Models/GameInfo5.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CbbV3OddsAlternateMarketPreGameOddsLineMovementError](Errors/CbbV3OddsAlternateMarketPreGameOddsLineMovementError.cs)&gt;</code>
 
@@ -145,7 +145,7 @@ catch (SdkException<CbbV3OddsAlternateMarketPreGameOddsLineMovementError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent&gt;&gt; CbbV3OddsBettingEventsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent2&gt;&gt; CbbV3OddsBettingEventsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -169,7 +169,7 @@ The list of current BettingEvents for the given date, from which Betting Market 
 try
 {
     var response = await client.CbbV3Odds.CbbV3OddsBettingEventsByDate(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent2>
 }
 catch (SdkException<CbbV3OddsBettingEventsByDateError> ex)
 {
@@ -201,7 +201,7 @@ catch (SdkException<CbbV3OddsBettingEventsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent](Models/BettingEvent.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent2](Models/BettingEvent2.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CbbV3OddsBettingEventsByDateError](Errors/CbbV3OddsBettingEventsByDateError.cs)&gt;</code>
 
@@ -214,7 +214,7 @@ catch (SdkException<CbbV3OddsBettingEventsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent&gt;&gt; CbbV3OddsBettingEventsBySeason(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent2&gt;&gt; CbbV3OddsBettingEventsBySeason(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -238,7 +238,7 @@ The list of current BettingEvents for the given season, from which Betting Marke
 try
 {
     var response = await client.CbbV3Odds.CbbV3OddsBettingEventsBySeason(format, season);
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent2>
 }
 catch (SdkException<CbbV3OddsBettingEventsBySeasonError> ex)
 {
@@ -270,7 +270,7 @@ catch (SdkException<CbbV3OddsBettingEventsBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent](Models/BettingEvent.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent2](Models/BettingEvent2.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CbbV3OddsBettingEventsBySeasonError](Errors/CbbV3OddsBettingEventsBySeasonError.cs)&gt;</code>
 
@@ -283,7 +283,7 @@ catch (SdkException<CbbV3OddsBettingEventsBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent&gt;&gt; CbbV3OddsBettingFuturesBySeason(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent2&gt;&gt; CbbV3OddsBettingFuturesBySeason(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -307,7 +307,7 @@ Returns available Futures markets for the given season. Does not include line mo
 try
 {
     var response = await client.CbbV3Odds.CbbV3OddsBettingFuturesBySeason(format, season);
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent2>
 }
 catch (SdkException<CbbV3OddsBettingFuturesBySeasonError> ex)
 {
@@ -339,7 +339,7 @@ catch (SdkException<CbbV3OddsBettingFuturesBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent](Models/BettingEvent.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent2](Models/BettingEvent2.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CbbV3OddsBettingFuturesBySeasonError](Errors/CbbV3OddsBettingFuturesBySeasonError.cs)&gt;</code>
 
@@ -352,7 +352,7 @@ catch (SdkException<CbbV3OddsBettingFuturesBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent&gt;&gt; CbbV3OddsBettingFuturesBySeasonSportsbookGroup(Format format, string season, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent2&gt;&gt; CbbV3OddsBettingFuturesBySeasonSportsbookGroup(Format format, string season, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -378,7 +378,7 @@ try
     var response = await client.CbbV3Odds.CbbV3OddsBettingFuturesBySeasonSportsbookGroup(format,
         season,
         sportsbookgroup);
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent2>
 }
 catch (SdkException<CbbV3OddsBettingFuturesBySeasonSportsbookGroupError> ex)
 {
@@ -411,7 +411,7 @@ catch (SdkException<CbbV3OddsBettingFuturesBySeasonSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent](Models/BettingEvent.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent2](Models/BettingEvent2.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CbbV3OddsBettingFuturesBySeasonSportsbookGroupError](Errors/CbbV3OddsBettingFuturesBySeasonSportsbookGroupError.cs)&gt;</code>
 
@@ -1420,7 +1420,7 @@ catch (SdkException<CbbV3OddsBettingSplitsByBettingMarketError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;GameBettingSplit&gt; CbbV3OddsBettingSplitsByGame(Format format, string gameId, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;GameBettingSplit1&gt; CbbV3OddsBettingSplitsByGame(Format format, string gameId, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -1444,7 +1444,7 @@ List of Money and Bet Percentage splits for each market and their respective out
 try
 {
     var response = await client.CbbV3Odds.CbbV3OddsBettingSplitsByGame(format, gameId);
-    // TODO: Handle 'response' of type GameBettingSplit
+    // TODO: Handle 'response' of type GameBettingSplit1
 }
 catch (SdkException<CbbV3OddsBettingSplitsByGameError> ex)
 {
@@ -1476,7 +1476,7 @@ catch (SdkException<CbbV3OddsBettingSplitsByGameError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[GameBettingSplit](Models/GameBettingSplit.cs)</code>
+**OnSuccess**: <code>[GameBettingSplit1](Models/GameBettingSplit1.cs)</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CbbV3OddsBettingSplitsByGameError](Errors/CbbV3OddsBettingSplitsByGameError.cs)&gt;</code>
 
@@ -1489,7 +1489,7 @@ catch (SdkException<CbbV3OddsBettingSplitsByGameError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;MatchupTrends&gt; CbbV3OddsBettingTrendsByMatchup(Format format, string team, string opponent, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;MatchupTrends5&gt; CbbV3OddsBettingTrendsByMatchup(Format format, string team, string opponent, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -1513,7 +1513,7 @@ Returns trends data for a given pairing of teams. Will return data even if the t
 try
 {
     var response = await client.CbbV3Odds.CbbV3OddsBettingTrendsByMatchup(format, team, opponent);
-    // TODO: Handle 'response' of type MatchupTrends
+    // TODO: Handle 'response' of type MatchupTrends5
 }
 catch (SdkException<CbbV3OddsBettingTrendsByMatchupError> ex)
 {
@@ -1546,7 +1546,7 @@ catch (SdkException<CbbV3OddsBettingTrendsByMatchupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[MatchupTrends](Models/MatchupTrends.cs)</code>
+**OnSuccess**: <code>[MatchupTrends5](Models/MatchupTrends5.cs)</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CbbV3OddsBettingTrendsByMatchupError](Errors/CbbV3OddsBettingTrendsByMatchupError.cs)&gt;</code>
 
@@ -1559,7 +1559,7 @@ catch (SdkException<CbbV3OddsBettingTrendsByMatchupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;TeamTrends&gt; CbbV3OddsBettingTrendsByTeam(Format format, string team, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;TeamTrends3&gt; CbbV3OddsBettingTrendsByTeam(Format format, string team, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -1583,7 +1583,7 @@ Describes recent team trends and performance against betting data in recent sets
 try
 {
     var response = await client.CbbV3Odds.CbbV3OddsBettingTrendsByTeam(format, team);
-    // TODO: Handle 'response' of type TeamTrends
+    // TODO: Handle 'response' of type TeamTrends3
 }
 catch (SdkException<CbbV3OddsBettingTrendsByTeamError> ex)
 {
@@ -1615,7 +1615,7 @@ catch (SdkException<CbbV3OddsBettingTrendsByTeamError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[TeamTrends](Models/TeamTrends.cs)</code>
+**OnSuccess**: <code>[TeamTrends3](Models/TeamTrends3.cs)</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CbbV3OddsBettingTrendsByTeamError](Errors/CbbV3OddsBettingTrendsByTeamError.cs)&gt;</code>
 
@@ -1628,7 +1628,7 @@ catch (SdkException<CbbV3OddsBettingTrendsByTeamError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo&gt;&gt; CbbV3OddsInGameOddsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo5&gt;&gt; CbbV3OddsInGameOddsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -1652,7 +1652,7 @@ Provides in-play odds data for a given date. This means odds for games which are
 try
 {
     var response = await client.CbbV3Odds.CbbV3OddsInGameOddsByDate(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo5>
 }
 catch (SdkException<CbbV3OddsInGameOddsByDateError> ex)
 {
@@ -1684,7 +1684,7 @@ catch (SdkException<CbbV3OddsInGameOddsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo](Models/GameInfo.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo5](Models/GameInfo5.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CbbV3OddsInGameOddsByDateError](Errors/CbbV3OddsInGameOddsByDateError.cs)&gt;</code>
 
@@ -1697,7 +1697,7 @@ catch (SdkException<CbbV3OddsInGameOddsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo&gt;&gt; CbbV3OddsInGameOddsByDateSportsbookGroup(Format format, string date, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo5&gt;&gt; CbbV3OddsInGameOddsByDateSportsbookGroup(Format format, string date, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -1721,7 +1721,7 @@ Returns in-play game odds (spread, moneyline, total) for games on a given date. 
 try
 {
     var response = await client.CbbV3Odds.CbbV3OddsInGameOddsByDateSportsbookGroup(format, date, sportsbookgroup);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo5>
 }
 catch (SdkException<CbbV3OddsInGameOddsByDateSportsbookGroupError> ex)
 {
@@ -1754,7 +1754,7 @@ catch (SdkException<CbbV3OddsInGameOddsByDateSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo](Models/GameInfo.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo5](Models/GameInfo5.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CbbV3OddsInGameOddsByDateSportsbookGroupError](Errors/CbbV3OddsInGameOddsByDateSportsbookGroupError.cs)&gt;</code>
 
@@ -1767,7 +1767,7 @@ catch (SdkException<CbbV3OddsInGameOddsByDateSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo&gt;&gt; CbbV3OddsInGameOddsLineMovement(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo5&gt;&gt; CbbV3OddsInGameOddsLineMovement(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -1791,7 +1791,7 @@ Returns in-play game odds (spread, moneyline, total) for games on a given date. 
 try
 {
     var response = await client.CbbV3Odds.CbbV3OddsInGameOddsLineMovement(format, gameid);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo5>
 }
 catch (SdkException<CbbV3OddsInGameOddsLineMovementError> ex)
 {
@@ -1823,7 +1823,7 @@ catch (SdkException<CbbV3OddsInGameOddsLineMovementError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo](Models/GameInfo.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo5](Models/GameInfo5.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CbbV3OddsInGameOddsLineMovementError](Errors/CbbV3OddsInGameOddsLineMovementError.cs)&gt;</code>
 
@@ -1836,7 +1836,7 @@ catch (SdkException<CbbV3OddsInGameOddsLineMovementError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo&gt;&gt; CbbV3OddsInGameOddsLineMovementSportsbookGroup(Format format, string gameid, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo5&gt;&gt; CbbV3OddsInGameOddsLineMovementSportsbookGroup(Format format, string gameid, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -1862,7 +1862,7 @@ try
     var response = await client.CbbV3Odds.CbbV3OddsInGameOddsLineMovementSportsbookGroup(format,
         gameid,
         sportsbookgroup);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo5>
 }
 catch (SdkException<CbbV3OddsInGameOddsLineMovementSportsbookGroupError> ex)
 {
@@ -1895,7 +1895,7 @@ catch (SdkException<CbbV3OddsInGameOddsLineMovementSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo](Models/GameInfo.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo5](Models/GameInfo5.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CbbV3OddsInGameOddsLineMovementSportsbookGroupError](Errors/CbbV3OddsInGameOddsLineMovementSportsbookGroupError.cs)&gt;</code>
 
@@ -1908,7 +1908,7 @@ catch (SdkException<CbbV3OddsInGameOddsLineMovementSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfoResult&gt;&gt; CbbV3OddsInGameOddsLineMovementWithResultingSportsbookGroup(Format format, string gameid, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoResult5&gt;&gt; CbbV3OddsInGameOddsLineMovementWithResultingSportsbookGroup(Format format, string gameid, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -1934,7 +1934,7 @@ try
     var response = await client.CbbV3Odds.CbbV3OddsInGameOddsLineMovementWithResultingSportsbookGroup(format,
         gameid,
         sportsbookgroup);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfoResult>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoResult5>
 }
 catch (SdkException<CbbV3OddsInGameOddsLineMovementWithResultingSportsbookGroupError> ex)
 {
@@ -1967,7 +1967,7 @@ catch (SdkException<CbbV3OddsInGameOddsLineMovementWithResultingSportsbookGroupE
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoResult](Models/GameInfoResult.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoResult5](Models/GameInfoResult5.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CbbV3OddsInGameOddsLineMovementWithResultingSportsbookGroupError](Errors/CbbV3OddsInGameOddsLineMovementWithResultingSportsbookGroupError.cs)&gt;</code>
 
@@ -1980,7 +1980,7 @@ catch (SdkException<CbbV3OddsInGameOddsLineMovementWithResultingSportsbookGroupE
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo&gt;&gt; CbbV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroup(Format format, string date, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo5&gt;&gt; CbbV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroup(Format format, string date, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -2006,7 +2006,7 @@ try
     var response = await client.CbbV3Odds.CbbV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroup(format,
         date,
         sportsbookgroup);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo5>
 }
 catch (SdkException<CbbV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError> ex)
 {
@@ -2039,7 +2039,7 @@ catch (SdkException<CbbV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError>
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo](Models/GameInfo.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo5](Models/GameInfo5.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CbbV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError](Errors/CbbV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError.cs)&gt;</code>
 
@@ -2052,7 +2052,7 @@ catch (SdkException<CbbV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError>
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo&gt;&gt; CbbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup(Format format, string gameid, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo5&gt;&gt; CbbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup(Format format, string gameid, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -2078,7 +2078,7 @@ try
     var response = await client.CbbV3Odds.CbbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup(format,
         gameid,
         sportsbookgroup);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo5>
 }
 catch (SdkException<CbbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError> ex)
 {
@@ -2111,7 +2111,7 @@ catch (SdkException<CbbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo](Models/GameInfo.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo5](Models/GameInfo5.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CbbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError](Errors/CbbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError.cs)&gt;</code>
 
@@ -2124,7 +2124,7 @@ catch (SdkException<CbbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfoResult&gt;&gt; CbbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroup(Format format, string gameid, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoResult5&gt;&gt; CbbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroup(Format format, string gameid, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -2150,7 +2150,7 @@ try
     var response = await client.CbbV3Odds.CbbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroup(format,
         gameid,
         sportsbookgroup);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfoResult>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoResult5>
 }
 catch (SdkException<CbbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError> ex)
 {
@@ -2183,7 +2183,7 @@ catch (SdkException<CbbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSp
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoResult](Models/GameInfoResult.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoResult5](Models/GameInfoResult5.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CbbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError](Errors/CbbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError.cs)&gt;</code>
 
@@ -2196,7 +2196,7 @@ catch (SdkException<CbbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSp
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo&gt;&gt; CbbV3OddsPreGameOddsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo5&gt;&gt; CbbV3OddsPreGameOddsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -2220,7 +2220,7 @@ Returns the full-game core odds for games in a given date. This means moneyline,
 try
 {
     var response = await client.CbbV3Odds.CbbV3OddsPreGameOddsByDate(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo5>
 }
 catch (SdkException<CbbV3OddsPreGameOddsByDateError> ex)
 {
@@ -2252,7 +2252,7 @@ catch (SdkException<CbbV3OddsPreGameOddsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo](Models/GameInfo.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo5](Models/GameInfo5.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CbbV3OddsPreGameOddsByDateError](Errors/CbbV3OddsPreGameOddsByDateError.cs)&gt;</code>
 
@@ -2265,7 +2265,7 @@ catch (SdkException<CbbV3OddsPreGameOddsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo&gt;&gt; CbbV3OddsPreGameOddsLineMovement(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo5&gt;&gt; CbbV3OddsPreGameOddsLineMovement(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -2289,7 +2289,7 @@ Returns the full-game core odds for a given GameID. This means moneyline, spread
 try
 {
     var response = await client.CbbV3Odds.CbbV3OddsPreGameOddsLineMovement(format, gameid);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo5>
 }
 catch (SdkException<CbbV3OddsPreGameOddsLineMovementError> ex)
 {
@@ -2321,7 +2321,7 @@ catch (SdkException<CbbV3OddsPreGameOddsLineMovementError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo](Models/GameInfo.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo5](Models/GameInfo5.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CbbV3OddsPreGameOddsLineMovementError](Errors/CbbV3OddsPreGameOddsLineMovementError.cs)&gt;</code>
 
@@ -2474,7 +2474,7 @@ catch (SdkException<CbbV3ScoresAreGamesInProgressError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Game&gt;&gt; CbbV3ScoresGamesByDateFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Game9&gt;&gt; CbbV3ScoresGamesByDateFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -2498,7 +2498,7 @@ Full scores and gameday info, including half scores, delivered after the game en
 try
 {
     var response = await client.CbbV3Scores.CbbV3ScoresGamesByDateFinal(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<Game>
+    // TODO: Handle 'response' of type IReadOnlyList<Game9>
 }
 catch (SdkException<CbbV3ScoresGamesByDateFinalError> ex)
 {
@@ -2530,7 +2530,7 @@ catch (SdkException<CbbV3ScoresGamesByDateFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Game](Models/Game.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Game9](Models/Game9.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CbbV3ScoresGamesByDateFinalError](Errors/CbbV3ScoresGamesByDateFinalError.cs)&gt;</code>
 
@@ -2543,7 +2543,7 @@ catch (SdkException<CbbV3ScoresGamesByDateFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Game&gt;&gt; CbbV3ScoresGamesByDateLiveFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Game9&gt;&gt; CbbV3ScoresGamesByDateLiveFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -2567,7 +2567,7 @@ Full scores and gameday info delivered live and post-game. Live data includes ha
 try
 {
     var response = await client.CbbV3Scores.CbbV3ScoresGamesByDateLiveFinal(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<Game>
+    // TODO: Handle 'response' of type IReadOnlyList<Game9>
 }
 catch (SdkException<CbbV3ScoresGamesByDateLiveFinalError> ex)
 {
@@ -2599,7 +2599,7 @@ catch (SdkException<CbbV3ScoresGamesByDateLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Game](Models/Game.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Game9](Models/Game9.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CbbV3ScoresGamesByDateLiveFinalError](Errors/CbbV3ScoresGamesByDateLiveFinalError.cs)&gt;</code>
 
@@ -2612,7 +2612,7 @@ catch (SdkException<CbbV3ScoresGamesByDateLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Game&gt;&gt; CbbV3ScoresGamesBySeason(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Game9&gt;&gt; CbbV3ScoresGamesBySeason(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -2636,7 +2636,7 @@ A full schedule of games for a given season.
 try
 {
     var response = await client.CbbV3Scores.CbbV3ScoresGamesBySeason(format, season);
-    // TODO: Handle 'response' of type IReadOnlyList<Game>
+    // TODO: Handle 'response' of type IReadOnlyList<Game9>
 }
 catch (SdkException<CbbV3ScoresGamesBySeasonError> ex)
 {
@@ -2668,7 +2668,7 @@ catch (SdkException<CbbV3ScoresGamesBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Game](Models/Game.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Game9](Models/Game9.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CbbV3ScoresGamesBySeasonError](Errors/CbbV3ScoresGamesBySeasonError.cs)&gt;</code>
 
@@ -2681,7 +2681,7 @@ catch (SdkException<CbbV3ScoresGamesBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Game&gt;&gt; CbbV3ScoresGamesBySeasonFinal(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Game9&gt;&gt; CbbV3ScoresGamesBySeasonFinal(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -2705,7 +2705,7 @@ Full scores and gameday info, including half scores, for all games of a given se
 try
 {
     var response = await client.CbbV3Scores.CbbV3ScoresGamesBySeasonFinal(format, season);
-    // TODO: Handle 'response' of type IReadOnlyList<Game>
+    // TODO: Handle 'response' of type IReadOnlyList<Game9>
 }
 catch (SdkException<CbbV3ScoresGamesBySeasonFinalError> ex)
 {
@@ -2737,7 +2737,7 @@ catch (SdkException<CbbV3ScoresGamesBySeasonFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Game](Models/Game.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Game9](Models/Game9.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CbbV3ScoresGamesBySeasonFinalError](Errors/CbbV3ScoresGamesBySeasonFinalError.cs)&gt;</code>
 
@@ -2750,7 +2750,7 @@ catch (SdkException<CbbV3ScoresGamesBySeasonFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;ScoreBasic&gt;&gt; CbbV3ScoresGamesBasicByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;ScoreBasic5&gt;&gt; CbbV3ScoresGamesBasicByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -2774,7 +2774,7 @@ A slimmed-down score endpoint, giving just the quarter scores and final score, f
 try
 {
     var response = await client.CbbV3Scores.CbbV3ScoresGamesBasicByDate(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<ScoreBasic>
+    // TODO: Handle 'response' of type IReadOnlyList<ScoreBasic5>
 }
 catch (SdkException<CbbV3ScoresGamesBasicByDateError> ex)
 {
@@ -2806,7 +2806,7 @@ catch (SdkException<CbbV3ScoresGamesBasicByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[ScoreBasic](Models/ScoreBasic.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[ScoreBasic5](Models/ScoreBasic5.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CbbV3ScoresGamesBasicByDateError](Errors/CbbV3ScoresGamesBasicByDateError.cs)&gt;</code>
 
@@ -2819,7 +2819,7 @@ catch (SdkException<CbbV3ScoresGamesBasicByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Conference&gt;&gt; CbbV3ScoresLeagueHierarchy(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Conference1&gt;&gt; CbbV3ScoresLeagueHierarchy(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -2843,7 +2843,7 @@ Returns the list of conferences, their teams, and standings.
 try
 {
     var response = await client.CbbV3Scores.CbbV3ScoresLeagueHierarchy(format);
-    // TODO: Handle 'response' of type IReadOnlyList<Conference>
+    // TODO: Handle 'response' of type IReadOnlyList<Conference1>
 }
 catch (SdkException<CbbV3ScoresLeagueHierarchyError> ex)
 {
@@ -2874,7 +2874,7 @@ catch (SdkException<CbbV3ScoresLeagueHierarchyError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Conference](Models/Conference.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Conference1](Models/Conference1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CbbV3ScoresLeagueHierarchyError](Errors/CbbV3ScoresLeagueHierarchyError.cs)&gt;</code>
 
@@ -2887,7 +2887,7 @@ catch (SdkException<CbbV3ScoresLeagueHierarchyError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Player&gt;&gt; CbbV3ScoresPlayerDetailsByActive(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Player5&gt;&gt; CbbV3ScoresPlayerDetailsByActive(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -2911,7 +2911,7 @@ Full player bio and details, including injury notes, for all active players.
 try
 {
     var response = await client.CbbV3Scores.CbbV3ScoresPlayerDetailsByActive(format);
-    // TODO: Handle 'response' of type IReadOnlyList<Player>
+    // TODO: Handle 'response' of type IReadOnlyList<Player5>
 }
 catch (SdkException<CbbV3ScoresPlayerDetailsByActiveError> ex)
 {
@@ -2942,7 +2942,7 @@ catch (SdkException<CbbV3ScoresPlayerDetailsByActiveError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Player](Models/Player.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Player5](Models/Player5.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CbbV3ScoresPlayerDetailsByActiveError](Errors/CbbV3ScoresPlayerDetailsByActiveError.cs)&gt;</code>
 
@@ -2955,7 +2955,7 @@ catch (SdkException<CbbV3ScoresPlayerDetailsByActiveError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerBasic&gt;&gt; CbbV3ScoresPlayerDetailsByActive2(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerBasic5&gt;&gt; CbbV3ScoresPlayerDetailsByActive2(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -2979,7 +2979,7 @@ Full player bio and details, including injury notes, for all active players.
 try
 {
     var response = await client.CbbV3Scores.CbbV3ScoresPlayerDetailsByActive2(format);
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerBasic>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerBasic5>
 }
 catch (SdkException<CbbV3ScoresPlayerDetailsByActive2Error> ex)
 {
@@ -3010,7 +3010,7 @@ catch (SdkException<CbbV3ScoresPlayerDetailsByActive2Error> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerBasic](Models/PlayerBasic.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerBasic5](Models/PlayerBasic5.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CbbV3ScoresPlayerDetailsByActive2Error](Errors/CbbV3ScoresPlayerDetailsByActive2Error.cs)&gt;</code>
 
@@ -3023,7 +3023,7 @@ catch (SdkException<CbbV3ScoresPlayerDetailsByActive2Error> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Player&gt;&gt; CbbV3ScoresPlayerDetailsByInjured(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Player5&gt;&gt; CbbV3ScoresPlayerDetailsByInjured(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -3047,7 +3047,7 @@ This endpoint provides all currently injured college basketball players, along w
 try
 {
     var response = await client.CbbV3Scores.CbbV3ScoresPlayerDetailsByInjured(format);
-    // TODO: Handle 'response' of type IReadOnlyList<Player>
+    // TODO: Handle 'response' of type IReadOnlyList<Player5>
 }
 catch (SdkException<CbbV3ScoresPlayerDetailsByInjuredError> ex)
 {
@@ -3078,7 +3078,7 @@ catch (SdkException<CbbV3ScoresPlayerDetailsByInjuredError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Player](Models/Player.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Player5](Models/Player5.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CbbV3ScoresPlayerDetailsByInjuredError](Errors/CbbV3ScoresPlayerDetailsByInjuredError.cs)&gt;</code>
 
@@ -3091,7 +3091,7 @@ catch (SdkException<CbbV3ScoresPlayerDetailsByInjuredError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Player&gt;&gt; CbbV3ScoresPlayerDetailsByTeam(Format format, string team, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Player5&gt;&gt; CbbV3ScoresPlayerDetailsByTeam(Format format, string team, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -3115,7 +3115,7 @@ Full player bio and details, including injury notes, for all available players b
 try
 {
     var response = await client.CbbV3Scores.CbbV3ScoresPlayerDetailsByTeam(format, team);
-    // TODO: Handle 'response' of type IReadOnlyList<Player>
+    // TODO: Handle 'response' of type IReadOnlyList<Player5>
 }
 catch (SdkException<CbbV3ScoresPlayerDetailsByTeamError> ex)
 {
@@ -3147,7 +3147,7 @@ catch (SdkException<CbbV3ScoresPlayerDetailsByTeamError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Player](Models/Player.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Player5](Models/Player5.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CbbV3ScoresPlayerDetailsByTeamError](Errors/CbbV3ScoresPlayerDetailsByTeamError.cs)&gt;</code>
 
@@ -3160,7 +3160,7 @@ catch (SdkException<CbbV3ScoresPlayerDetailsByTeamError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerBasic&gt;&gt; CbbV3ScoresPlayerProfilesByTeam(Format format, string team, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerBasic5&gt;&gt; CbbV3ScoresPlayerProfilesByTeam(Format format, string team, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -3184,7 +3184,7 @@ Roster information for a given team. Player profiles include basic biographical 
 try
 {
     var response = await client.CbbV3Scores.CbbV3ScoresPlayerProfilesByTeam(format, team);
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerBasic>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerBasic5>
 }
 catch (SdkException<CbbV3ScoresPlayerProfilesByTeamError> ex)
 {
@@ -3216,7 +3216,7 @@ catch (SdkException<CbbV3ScoresPlayerProfilesByTeamError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerBasic](Models/PlayerBasic.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerBasic5](Models/PlayerBasic5.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CbbV3ScoresPlayerProfilesByTeamError](Errors/CbbV3ScoresPlayerProfilesByTeamError.cs)&gt;</code>
 
@@ -3229,7 +3229,7 @@ catch (SdkException<CbbV3ScoresPlayerProfilesByTeamError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Game&gt;&gt; CbbV3ScoresSchedulesByTeam(Format format, string season, string team, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Game9&gt;&gt; CbbV3ScoresSchedulesByTeam(Format format, string season, string team, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -3253,7 +3253,7 @@ A list of all a team's games for a given season.
 try
 {
     var response = await client.CbbV3Scores.CbbV3ScoresSchedulesByTeam(format, season, team);
-    // TODO: Handle 'response' of type IReadOnlyList<Game>
+    // TODO: Handle 'response' of type IReadOnlyList<Game9>
 }
 catch (SdkException<CbbV3ScoresSchedulesByTeamError> ex)
 {
@@ -3286,7 +3286,7 @@ catch (SdkException<CbbV3ScoresSchedulesByTeamError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Game](Models/Game.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Game9](Models/Game9.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CbbV3ScoresSchedulesByTeamError](Errors/CbbV3ScoresSchedulesByTeamError.cs)&gt;</code>
 
@@ -3299,7 +3299,7 @@ catch (SdkException<CbbV3ScoresSchedulesByTeamError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;ScheduleBasic&gt;&gt; CbbV3ScoresSchedulesBasic(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;ScheduleBasic5&gt;&gt; CbbV3ScoresSchedulesBasic(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -3323,7 +3323,7 @@ A lightweight schedule endpoint without gameday information. Home and away teams
 try
 {
     var response = await client.CbbV3Scores.CbbV3ScoresSchedulesBasic(format, season);
-    // TODO: Handle 'response' of type IReadOnlyList<ScheduleBasic>
+    // TODO: Handle 'response' of type IReadOnlyList<ScheduleBasic5>
 }
 catch (SdkException<CbbV3ScoresSchedulesBasicError> ex)
 {
@@ -3355,7 +3355,7 @@ catch (SdkException<CbbV3ScoresSchedulesBasicError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[ScheduleBasic](Models/ScheduleBasic.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[ScheduleBasic5](Models/ScheduleBasic5.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CbbV3ScoresSchedulesBasicError](Errors/CbbV3ScoresSchedulesBasicError.cs)&gt;</code>
 
@@ -3368,7 +3368,7 @@ catch (SdkException<CbbV3ScoresSchedulesBasicError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;Season&gt; CbbV3ScoresSeasonCurrent(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;Season3&gt; CbbV3ScoresSeasonCurrent(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -3392,7 +3392,7 @@ Year of the current season. This value changes at the start of the new league ye
 try
 {
     var response = await client.CbbV3Scores.CbbV3ScoresSeasonCurrent(format);
-    // TODO: Handle 'response' of type Season
+    // TODO: Handle 'response' of type Season3
 }
 catch (SdkException<CbbV3ScoresSeasonCurrentError> ex)
 {
@@ -3423,7 +3423,7 @@ catch (SdkException<CbbV3ScoresSeasonCurrentError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[Season](Models/Season.cs)</code>
+**OnSuccess**: <code>[Season3](Models/Season3.cs)</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CbbV3ScoresSeasonCurrentError](Errors/CbbV3ScoresSeasonCurrentError.cs)&gt;</code>
 
@@ -3436,7 +3436,7 @@ catch (SdkException<CbbV3ScoresSeasonCurrentError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Stadium&gt;&gt; CbbV3ScoresStadiums(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Stadium1&gt;&gt; CbbV3ScoresStadiums(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -3460,7 +3460,7 @@ Returns all stadiums in CBB with school, capacity, latitude/longitude, city and 
 try
 {
     var response = await client.CbbV3Scores.CbbV3ScoresStadiums(format);
-    // TODO: Handle 'response' of type IReadOnlyList<Stadium>
+    // TODO: Handle 'response' of type IReadOnlyList<Stadium1>
 }
 catch (SdkException<CbbV3ScoresStadiumsError> ex)
 {
@@ -3491,7 +3491,7 @@ catch (SdkException<CbbV3ScoresStadiumsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Stadium](Models/Stadium.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Stadium1](Models/Stadium1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CbbV3ScoresStadiumsError](Errors/CbbV3ScoresStadiumsError.cs)&gt;</code>
 
@@ -3504,7 +3504,7 @@ catch (SdkException<CbbV3ScoresStadiumsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamGame&gt;&gt; CbbV3ScoresTeamGameLogsBySeason(Format format, string season, string teamid, string numberofgames, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamGame5&gt;&gt; CbbV3ScoresTeamGameLogsBySeason(Format format, string season, string teamid, string numberofgames, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -3528,7 +3528,7 @@ Game by game log of total team statistics.
 try
 {
     var response = await client.CbbV3Scores.CbbV3ScoresTeamGameLogsBySeason(format, season, teamid, numberofgames);
-    // TODO: Handle 'response' of type IReadOnlyList<TeamGame>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamGame5>
 }
 catch (SdkException<CbbV3ScoresTeamGameLogsBySeasonError> ex)
 {
@@ -3562,7 +3562,7 @@ catch (SdkException<CbbV3ScoresTeamGameLogsBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamGame](Models/TeamGame.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamGame5](Models/TeamGame5.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CbbV3ScoresTeamGameLogsBySeasonError](Errors/CbbV3ScoresTeamGameLogsBySeasonError.cs)&gt;</code>
 
@@ -3575,7 +3575,7 @@ catch (SdkException<CbbV3ScoresTeamGameLogsBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamGame&gt;&gt; CbbV3ScoresTeamGameStatsByDateLiveFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamGame5&gt;&gt; CbbV3ScoresTeamGameStatsByDateLiveFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -3599,7 +3599,7 @@ Returns the box score statistical record team-wide (aggregated from all players)
 try
 {
     var response = await client.CbbV3Scores.CbbV3ScoresTeamGameStatsByDateLiveFinal(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<TeamGame>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamGame5>
 }
 catch (SdkException<CbbV3ScoresTeamGameStatsByDateLiveFinalError> ex)
 {
@@ -3631,7 +3631,7 @@ catch (SdkException<CbbV3ScoresTeamGameStatsByDateLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamGame](Models/TeamGame.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamGame5](Models/TeamGame5.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CbbV3ScoresTeamGameStatsByDateLiveFinalError](Errors/CbbV3ScoresTeamGameStatsByDateLiveFinalError.cs)&gt;</code>
 
@@ -3644,7 +3644,7 @@ catch (SdkException<CbbV3ScoresTeamGameStatsByDateLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Team&gt;&gt; CbbV3ScoresTeamProfilesAll(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Team5&gt;&gt; CbbV3ScoresTeamProfilesAll(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -3668,7 +3668,7 @@ Full team information: team name and city, school, conference, and colors. Also 
 try
 {
     var response = await client.CbbV3Scores.CbbV3ScoresTeamProfilesAll(format);
-    // TODO: Handle 'response' of type IReadOnlyList<Team>
+    // TODO: Handle 'response' of type IReadOnlyList<Team5>
 }
 catch (SdkException<CbbV3ScoresTeamProfilesAllError> ex)
 {
@@ -3699,7 +3699,7 @@ catch (SdkException<CbbV3ScoresTeamProfilesAllError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Team](Models/Team.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Team5](Models/Team5.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CbbV3ScoresTeamProfilesAllError](Errors/CbbV3ScoresTeamProfilesAllError.cs)&gt;</code>
 
@@ -3712,7 +3712,7 @@ catch (SdkException<CbbV3ScoresTeamProfilesAllError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamSeason&gt;&gt; CbbV3ScoresTeamSeasonStats(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamSeason5&gt;&gt; CbbV3ScoresTeamSeasonStats(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -3736,7 +3736,7 @@ Returns all season-long stats (i.e. the season total, not each individual game r
 try
 {
     var response = await client.CbbV3Scores.CbbV3ScoresTeamSeasonStats(format, season);
-    // TODO: Handle 'response' of type IReadOnlyList<TeamSeason>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamSeason5>
 }
 catch (SdkException<CbbV3ScoresTeamSeasonStatsError> ex)
 {
@@ -3768,7 +3768,7 @@ catch (SdkException<CbbV3ScoresTeamSeasonStatsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamSeason](Models/TeamSeason.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamSeason5](Models/TeamSeason5.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CbbV3ScoresTeamSeasonStatsError](Errors/CbbV3ScoresTeamSeasonStatsError.cs)&gt;</code>
 
@@ -3781,7 +3781,7 @@ catch (SdkException<CbbV3ScoresTeamSeasonStatsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamBasic&gt;&gt; CbbV3ScoresTeamsBasicAll(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamBasic2&gt;&gt; CbbV3ScoresTeamsBasicAll(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -3805,7 +3805,7 @@ The most basic top-line team information, such as team name, school and city, co
 try
 {
     var response = await client.CbbV3Scores.CbbV3ScoresTeamsBasicAll(format);
-    // TODO: Handle 'response' of type IReadOnlyList<TeamBasic>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamBasic2>
 }
 catch (SdkException<CbbV3ScoresTeamsBasicAllError> ex)
 {
@@ -3836,7 +3836,7 @@ catch (SdkException<CbbV3ScoresTeamsBasicAllError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamBasic](Models/TeamBasic.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamBasic2](Models/TeamBasic2.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CbbV3ScoresTeamsBasicAllError](Errors/CbbV3ScoresTeamsBasicAllError.cs)&gt;</code>
 
@@ -3922,7 +3922,7 @@ catch (SdkException<CbbV3ScoresTournamentHierarchyError> ex)
 > Source: [CbbV3Stats](Api/CbbV3Stats.cs)
 
 <details>
-<summary><code>Task&lt;BoxScore&gt; CbbV3StatsBoxScoreFinal(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;BoxScore4&gt; CbbV3StatsBoxScoreFinal(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -3946,7 +3946,7 @@ Full statistical information for a specified game, down to the team and player s
 try
 {
     var response = await client.CbbV3Stats.CbbV3StatsBoxScoreFinal(format, gameid);
-    // TODO: Handle 'response' of type BoxScore
+    // TODO: Handle 'response' of type BoxScore4
 }
 catch (SdkException<CbbV3StatsBoxScoreFinalError> ex)
 {
@@ -3978,7 +3978,7 @@ catch (SdkException<CbbV3StatsBoxScoreFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BoxScore](Models/BoxScore.cs)</code>
+**OnSuccess**: <code>[BoxScore4](Models/BoxScore4.cs)</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CbbV3StatsBoxScoreFinalError](Errors/CbbV3StatsBoxScoreFinalError.cs)&gt;</code>
 
@@ -3991,7 +3991,7 @@ catch (SdkException<CbbV3StatsBoxScoreFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BoxScore&gt; CbbV3StatsBoxScoreLiveFinal(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;BoxScore4&gt; CbbV3StatsBoxScoreLiveFinal(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -4015,7 +4015,7 @@ Full statistical information for a specified game, down to the team and player s
 try
 {
     var response = await client.CbbV3Stats.CbbV3StatsBoxScoreLiveFinal(format, gameid);
-    // TODO: Handle 'response' of type BoxScore
+    // TODO: Handle 'response' of type BoxScore4
 }
 catch (SdkException<CbbV3StatsBoxScoreLiveFinalError> ex)
 {
@@ -4047,7 +4047,7 @@ catch (SdkException<CbbV3StatsBoxScoreLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BoxScore](Models/BoxScore.cs)</code>
+**OnSuccess**: <code>[BoxScore4](Models/BoxScore4.cs)</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CbbV3StatsBoxScoreLiveFinalError](Errors/CbbV3StatsBoxScoreLiveFinalError.cs)&gt;</code>
 
@@ -4060,7 +4060,7 @@ catch (SdkException<CbbV3StatsBoxScoreLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BoxScore&gt;&gt; CbbV3StatsBoxScoresByDateFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BoxScore4&gt;&gt; CbbV3StatsBoxScoresByDateFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -4084,7 +4084,7 @@ Full statistical information for all games on a given date, down to the team and
 try
 {
     var response = await client.CbbV3Stats.CbbV3StatsBoxScoresByDateFinal(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<BoxScore>
+    // TODO: Handle 'response' of type IReadOnlyList<BoxScore4>
 }
 catch (SdkException<CbbV3StatsBoxScoresByDateFinalError> ex)
 {
@@ -4116,7 +4116,7 @@ catch (SdkException<CbbV3StatsBoxScoresByDateFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore](Models/BoxScore.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore4](Models/BoxScore4.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CbbV3StatsBoxScoresByDateFinalError](Errors/CbbV3StatsBoxScoresByDateFinalError.cs)&gt;</code>
 
@@ -4129,7 +4129,7 @@ catch (SdkException<CbbV3StatsBoxScoresByDateFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BoxScore&gt;&gt; CbbV3StatsBoxScoresByDateLiveFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BoxScore4&gt;&gt; CbbV3StatsBoxScoresByDateLiveFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -4153,7 +4153,7 @@ Full statistical information for games, down to the team and player stat level, 
 try
 {
     var response = await client.CbbV3Stats.CbbV3StatsBoxScoresByDateLiveFinal(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<BoxScore>
+    // TODO: Handle 'response' of type IReadOnlyList<BoxScore4>
 }
 catch (SdkException<CbbV3StatsBoxScoresByDateLiveFinalError> ex)
 {
@@ -4185,7 +4185,7 @@ catch (SdkException<CbbV3StatsBoxScoresByDateLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore](Models/BoxScore.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore4](Models/BoxScore4.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CbbV3StatsBoxScoresByDateLiveFinalError](Errors/CbbV3StatsBoxScoresByDateLiveFinalError.cs)&gt;</code>
 
@@ -4198,7 +4198,7 @@ catch (SdkException<CbbV3StatsBoxScoresByDateLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BoxScore&gt;&gt; CbbV3StatsBoxScoresDeltaByDate(Format format, string date, string minutes, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BoxScore4&gt;&gt; CbbV3StatsBoxScoresDeltaByDate(Format format, string date, string minutes, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -4222,7 +4222,7 @@ This method returns all box scores for a given season and week, but only returns
 try
 {
     var response = await client.CbbV3Stats.CbbV3StatsBoxScoresDeltaByDate(format, date, minutes);
-    // TODO: Handle 'response' of type IReadOnlyList<BoxScore>
+    // TODO: Handle 'response' of type IReadOnlyList<BoxScore4>
 }
 catch (SdkException<CbbV3StatsBoxScoresDeltaByDateError> ex)
 {
@@ -4255,7 +4255,7 @@ catch (SdkException<CbbV3StatsBoxScoresDeltaByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore](Models/BoxScore.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore4](Models/BoxScore4.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CbbV3StatsBoxScoresDeltaByDateError](Errors/CbbV3StatsBoxScoresDeltaByDateError.cs)&gt;</code>
 
@@ -4268,7 +4268,7 @@ catch (SdkException<CbbV3StatsBoxScoresDeltaByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerGame&gt;&gt; CbbV3StatsPlayerGameLogsBySeason(Format format, string season, string playerid, string numberofgames, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerGame5&gt;&gt; CbbV3StatsPlayerGameLogsBySeason(Format format, string season, string playerid, string numberofgames, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -4292,7 +4292,7 @@ Specify a season, a player, and number of games (either an integer or <code>all<
 try
 {
     var response = await client.CbbV3Stats.CbbV3StatsPlayerGameLogsBySeason(format, season, playerid, numberofgames);
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerGame>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerGame5>
 }
 catch (SdkException<CbbV3StatsPlayerGameLogsBySeasonError> ex)
 {
@@ -4326,7 +4326,7 @@ catch (SdkException<CbbV3StatsPlayerGameLogsBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGame](Models/PlayerGame.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGame5](Models/PlayerGame5.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CbbV3StatsPlayerGameLogsBySeasonError](Errors/CbbV3StatsPlayerGameLogsBySeasonError.cs)&gt;</code>
 
@@ -4339,7 +4339,7 @@ catch (SdkException<CbbV3StatsPlayerGameLogsBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerGame&gt;&gt; CbbV3StatsPlayerGameStatsByDateFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerGame5&gt;&gt; CbbV3StatsPlayerGameStatsByDateFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -4363,7 +4363,7 @@ Returns the box score statistical record for all involved players across all tea
 try
 {
     var response = await client.CbbV3Stats.CbbV3StatsPlayerGameStatsByDateFinal(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerGame>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerGame5>
 }
 catch (SdkException<CbbV3StatsPlayerGameStatsByDateFinalError> ex)
 {
@@ -4395,7 +4395,7 @@ catch (SdkException<CbbV3StatsPlayerGameStatsByDateFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGame](Models/PlayerGame.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGame5](Models/PlayerGame5.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CbbV3StatsPlayerGameStatsByDateFinalError](Errors/CbbV3StatsPlayerGameStatsByDateFinalError.cs)&gt;</code>
 
@@ -4408,7 +4408,7 @@ catch (SdkException<CbbV3StatsPlayerGameStatsByDateFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerGame&gt;&gt; CbbV3StatsPlayerGameStatsByDateLiveFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerGame5&gt;&gt; CbbV3StatsPlayerGameStatsByDateLiveFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -4432,7 +4432,7 @@ Returns the box score statistical record for all involved players across a given
 try
 {
     var response = await client.CbbV3Stats.CbbV3StatsPlayerGameStatsByDateLiveFinal(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerGame>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerGame5>
 }
 catch (SdkException<CbbV3StatsPlayerGameStatsByDateLiveFinalError> ex)
 {
@@ -4464,7 +4464,7 @@ catch (SdkException<CbbV3StatsPlayerGameStatsByDateLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGame](Models/PlayerGame.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGame5](Models/PlayerGame5.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CbbV3StatsPlayerGameStatsByDateLiveFinalError](Errors/CbbV3StatsPlayerGameStatsByDateLiveFinalError.cs)&gt;</code>
 
@@ -4477,7 +4477,7 @@ catch (SdkException<CbbV3StatsPlayerGameStatsByDateLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeason&gt;&gt; CbbV3StatsPlayerSeasonStats(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeason6&gt;&gt; CbbV3StatsPlayerSeasonStats(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -4501,7 +4501,7 @@ Returns all season-long stats (i.e. the season total, not each individual game r
 try
 {
     var response = await client.CbbV3Stats.CbbV3StatsPlayerSeasonStats(format, season);
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeason>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeason6>
 }
 catch (SdkException<CbbV3StatsPlayerSeasonStatsError> ex)
 {
@@ -4533,7 +4533,7 @@ catch (SdkException<CbbV3StatsPlayerSeasonStatsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeason](Models/PlayerSeason.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeason6](Models/PlayerSeason6.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CbbV3StatsPlayerSeasonStatsError](Errors/CbbV3StatsPlayerSeasonStatsError.cs)&gt;</code>
 
@@ -4546,7 +4546,7 @@ catch (SdkException<CbbV3StatsPlayerSeasonStatsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeason&gt;&gt; CbbV3StatsPlayerSeasonStatsByTeam(Format format, string season, string team, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeason6&gt;&gt; CbbV3StatsPlayerSeasonStatsByTeam(Format format, string season, string team, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -4570,7 +4570,7 @@ Returns all season-long stats (i.e. the season total, not each individual game r
 try
 {
     var response = await client.CbbV3Stats.CbbV3StatsPlayerSeasonStatsByTeam(format, season, team);
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeason>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeason6>
 }
 catch (SdkException<CbbV3StatsPlayerSeasonStatsByTeamError> ex)
 {
@@ -4603,7 +4603,7 @@ catch (SdkException<CbbV3StatsPlayerSeasonStatsByTeamError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeason](Models/PlayerSeason.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeason6](Models/PlayerSeason6.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CbbV3StatsPlayerSeasonStatsByTeamError](Errors/CbbV3StatsPlayerSeasonStatsByTeamError.cs)&gt;</code>
 
@@ -4616,7 +4616,7 @@ catch (SdkException<CbbV3StatsPlayerSeasonStatsByTeamError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamGame&gt;&gt; CbbV3StatsTeamGameStatsByDateFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamGame5&gt;&gt; CbbV3StatsTeamGameStatsByDateFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -4640,7 +4640,7 @@ Returns the box score statistical record team-wide (aggregated from all players)
 try
 {
     var response = await client.CbbV3Stats.CbbV3StatsTeamGameStatsByDateFinal(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<TeamGame>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamGame5>
 }
 catch (SdkException<CbbV3StatsTeamGameStatsByDateFinalError> ex)
 {
@@ -4672,7 +4672,7 @@ catch (SdkException<CbbV3StatsTeamGameStatsByDateFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamGame](Models/TeamGame.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamGame5](Models/TeamGame5.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CbbV3StatsTeamGameStatsByDateFinalError](Errors/CbbV3StatsTeamGameStatsByDateFinalError.cs)&gt;</code>
 
@@ -4689,7 +4689,7 @@ catch (SdkException<CbbV3StatsTeamGameStatsByDateFinalError> ex)
 > Source: [CfbV3Odds](Api/CfbV3Odds.cs)
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent&gt;&gt; CfbV3OddsBettingEventsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent2&gt;&gt; CfbV3OddsBettingEventsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -4713,7 +4713,7 @@ The list of current BettingEvents for the given date, from which Betting Market 
 try
 {
     var response = await client.CfbV3Odds.CfbV3OddsBettingEventsByDate(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent2>
 }
 catch (SdkException<CfbV3OddsBettingEventsByDateError> ex)
 {
@@ -4745,7 +4745,7 @@ catch (SdkException<CfbV3OddsBettingEventsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent](Models/BettingEvent.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent2](Models/BettingEvent2.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CfbV3OddsBettingEventsByDateError](Errors/CfbV3OddsBettingEventsByDateError.cs)&gt;</code>
 
@@ -4758,7 +4758,7 @@ catch (SdkException<CfbV3OddsBettingEventsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent&gt;&gt; CfbV3OddsBettingEventsBySeason(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent2&gt;&gt; CfbV3OddsBettingEventsBySeason(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -4782,7 +4782,7 @@ The list of current BettingEvents for the given season, from which Betting Marke
 try
 {
     var response = await client.CfbV3Odds.CfbV3OddsBettingEventsBySeason(format, season);
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent2>
 }
 catch (SdkException<CfbV3OddsBettingEventsBySeasonError> ex)
 {
@@ -4814,7 +4814,7 @@ catch (SdkException<CfbV3OddsBettingEventsBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent](Models/BettingEvent.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent2](Models/BettingEvent2.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CfbV3OddsBettingEventsBySeasonError](Errors/CfbV3OddsBettingEventsBySeasonError.cs)&gt;</code>
 
@@ -4827,7 +4827,7 @@ catch (SdkException<CfbV3OddsBettingEventsBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent&gt;&gt; CfbV3OddsBettingFuturesBySeason(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent2&gt;&gt; CfbV3OddsBettingFuturesBySeason(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -4851,7 +4851,7 @@ Returns available Futures markets for the given season. Does not include line mo
 try
 {
     var response = await client.CfbV3Odds.CfbV3OddsBettingFuturesBySeason(format, season);
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent2>
 }
 catch (SdkException<CfbV3OddsBettingFuturesBySeasonError> ex)
 {
@@ -4883,7 +4883,7 @@ catch (SdkException<CfbV3OddsBettingFuturesBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent](Models/BettingEvent.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent2](Models/BettingEvent2.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CfbV3OddsBettingFuturesBySeasonError](Errors/CfbV3OddsBettingFuturesBySeasonError.cs)&gt;</code>
 
@@ -4896,7 +4896,7 @@ catch (SdkException<CfbV3OddsBettingFuturesBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent&gt;&gt; CfbV3OddsBettingFuturesBySeasonSportsbookGroup(Format format, string season, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent2&gt;&gt; CfbV3OddsBettingFuturesBySeasonSportsbookGroup(Format format, string season, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -4922,7 +4922,7 @@ try
     var response = await client.CfbV3Odds.CfbV3OddsBettingFuturesBySeasonSportsbookGroup(format,
         season,
         sportsbookgroup);
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent2>
 }
 catch (SdkException<CfbV3OddsBettingFuturesBySeasonSportsbookGroupError> ex)
 {
@@ -4955,7 +4955,7 @@ catch (SdkException<CfbV3OddsBettingFuturesBySeasonSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent](Models/BettingEvent.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent2](Models/BettingEvent2.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CfbV3OddsBettingFuturesBySeasonSportsbookGroupError](Errors/CfbV3OddsBettingFuturesBySeasonSportsbookGroupError.cs)&gt;</code>
 
@@ -5964,7 +5964,7 @@ catch (SdkException<CfbV3OddsBettingSplitsByBettingMarketError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;GameBettingSplit1&gt; CfbV3OddsBettingSplitsByGame(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;GameBettingSplit2&gt; CfbV3OddsBettingSplitsByGame(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -5988,7 +5988,7 @@ List of Money and Bet Percentage splits for each market and their respective out
 try
 {
     var response = await client.CfbV3Odds.CfbV3OddsBettingSplitsByGame(format, gameid);
-    // TODO: Handle 'response' of type GameBettingSplit1
+    // TODO: Handle 'response' of type GameBettingSplit2
 }
 catch (SdkException<CfbV3OddsBettingSplitsByGameError> ex)
 {
@@ -6020,7 +6020,7 @@ catch (SdkException<CfbV3OddsBettingSplitsByGameError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[GameBettingSplit1](Models/GameBettingSplit1.cs)</code>
+**OnSuccess**: <code>[GameBettingSplit2](Models/GameBettingSplit2.cs)</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CfbV3OddsBettingSplitsByGameError](Errors/CfbV3OddsBettingSplitsByGameError.cs)&gt;</code>
 
@@ -6033,7 +6033,7 @@ catch (SdkException<CfbV3OddsBettingSplitsByGameError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;MatchupTrends&gt; CfbV3OddsBettingTrendsByMatchup(Format format, string team, string opponent, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;MatchupTrends4&gt; CfbV3OddsBettingTrendsByMatchup(Format format, string team, string opponent, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -6057,7 +6057,7 @@ Returns trends data for a given pairing of teams. Will return data even if the t
 try
 {
     var response = await client.CfbV3Odds.CfbV3OddsBettingTrendsByMatchup(format, team, opponent);
-    // TODO: Handle 'response' of type MatchupTrends
+    // TODO: Handle 'response' of type MatchupTrends4
 }
 catch (SdkException<CfbV3OddsBettingTrendsByMatchupError> ex)
 {
@@ -6090,7 +6090,7 @@ catch (SdkException<CfbV3OddsBettingTrendsByMatchupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[MatchupTrends](Models/MatchupTrends.cs)</code>
+**OnSuccess**: <code>[MatchupTrends4](Models/MatchupTrends4.cs)</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CfbV3OddsBettingTrendsByMatchupError](Errors/CfbV3OddsBettingTrendsByMatchupError.cs)&gt;</code>
 
@@ -6103,7 +6103,7 @@ catch (SdkException<CfbV3OddsBettingTrendsByMatchupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;TeamTrends&gt; CfbV3OddsBettingTrendsByTeam(Format format, string team, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;TeamTrends2&gt; CfbV3OddsBettingTrendsByTeam(Format format, string team, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -6127,7 +6127,7 @@ Describes recent team trends and performance against betting data in recent sets
 try
 {
     var response = await client.CfbV3Odds.CfbV3OddsBettingTrendsByTeam(format, team);
-    // TODO: Handle 'response' of type TeamTrends
+    // TODO: Handle 'response' of type TeamTrends2
 }
 catch (SdkException<CfbV3OddsBettingTrendsByTeamError> ex)
 {
@@ -6159,7 +6159,7 @@ catch (SdkException<CfbV3OddsBettingTrendsByTeamError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[TeamTrends](Models/TeamTrends.cs)</code>
+**OnSuccess**: <code>[TeamTrends2](Models/TeamTrends2.cs)</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CfbV3OddsBettingTrendsByTeamError](Errors/CfbV3OddsBettingTrendsByTeamError.cs)&gt;</code>
 
@@ -6172,7 +6172,7 @@ catch (SdkException<CfbV3OddsBettingTrendsByTeamError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo1&gt;&gt; CfbV3OddsInGameOddsByWeek(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo4&gt;&gt; CfbV3OddsInGameOddsByWeek(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -6196,7 +6196,7 @@ Returns in-play game odds (spread, moneyline, total) for games in a given week a
 try
 {
     var response = await client.CfbV3Odds.CfbV3OddsInGameOddsByWeek(format, season, week);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo1>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo4>
 }
 catch (SdkException<CfbV3OddsInGameOddsByWeekError> ex)
 {
@@ -6229,7 +6229,7 @@ catch (SdkException<CfbV3OddsInGameOddsByWeekError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo1](Models/GameInfo1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo4](Models/GameInfo4.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CfbV3OddsInGameOddsByWeekError](Errors/CfbV3OddsInGameOddsByWeekError.cs)&gt;</code>
 
@@ -6242,7 +6242,7 @@ catch (SdkException<CfbV3OddsInGameOddsByWeekError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo1&gt;&gt; CfbV3OddsInGameOddsByWeekSportsbookGroup(Format format, string season, string week, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo4&gt;&gt; CfbV3OddsInGameOddsByWeekSportsbookGroup(Format format, string season, string week, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -6269,7 +6269,7 @@ try
         season,
         week,
         sportsbookgroup);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo1>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo4>
 }
 catch (SdkException<CfbV3OddsInGameOddsByWeekSportsbookGroupError> ex)
 {
@@ -6303,7 +6303,7 @@ catch (SdkException<CfbV3OddsInGameOddsByWeekSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo1](Models/GameInfo1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo4](Models/GameInfo4.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CfbV3OddsInGameOddsByWeekSportsbookGroupError](Errors/CfbV3OddsInGameOddsByWeekSportsbookGroupError.cs)&gt;</code>
 
@@ -6316,7 +6316,7 @@ catch (SdkException<CfbV3OddsInGameOddsByWeekSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo1&gt;&gt; CfbV3OddsInGameOddsLineMovement(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo4&gt;&gt; CfbV3OddsInGameOddsLineMovement(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -6340,7 +6340,7 @@ Returns in-play game odds (spread, moneyline, total) for games in a given week a
 try
 {
     var response = await client.CfbV3Odds.CfbV3OddsInGameOddsLineMovement(format, gameid);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo1>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo4>
 }
 catch (SdkException<CfbV3OddsInGameOddsLineMovementError> ex)
 {
@@ -6372,7 +6372,7 @@ catch (SdkException<CfbV3OddsInGameOddsLineMovementError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo1](Models/GameInfo1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo4](Models/GameInfo4.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CfbV3OddsInGameOddsLineMovementError](Errors/CfbV3OddsInGameOddsLineMovementError.cs)&gt;</code>
 
@@ -6385,7 +6385,7 @@ catch (SdkException<CfbV3OddsInGameOddsLineMovementError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo1&gt;&gt; CfbV3OddsInGameOddsLineMovementSportsbookGroup(Format format, string gameid, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo4&gt;&gt; CfbV3OddsInGameOddsLineMovementSportsbookGroup(Format format, string gameid, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -6411,7 +6411,7 @@ try
     var response = await client.CfbV3Odds.CfbV3OddsInGameOddsLineMovementSportsbookGroup(format,
         gameid,
         sportsbookgroup);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo1>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo4>
 }
 catch (SdkException<CfbV3OddsInGameOddsLineMovementSportsbookGroupError> ex)
 {
@@ -6444,7 +6444,7 @@ catch (SdkException<CfbV3OddsInGameOddsLineMovementSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo1](Models/GameInfo1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo4](Models/GameInfo4.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CfbV3OddsInGameOddsLineMovementSportsbookGroupError](Errors/CfbV3OddsInGameOddsLineMovementSportsbookGroupError.cs)&gt;</code>
 
@@ -6457,7 +6457,7 @@ catch (SdkException<CfbV3OddsInGameOddsLineMovementSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfoResult1&gt;&gt; CfbV3OddsInGameOddsLineMovementWithResultingSportsbookGroup(Format format, string gameid, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoResult4&gt;&gt; CfbV3OddsInGameOddsLineMovementWithResultingSportsbookGroup(Format format, string gameid, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -6483,7 +6483,7 @@ try
     var response = await client.CfbV3Odds.CfbV3OddsInGameOddsLineMovementWithResultingSportsbookGroup(format,
         gameid,
         sportsbookgroup);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfoResult1>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoResult4>
 }
 catch (SdkException<CfbV3OddsInGameOddsLineMovementWithResultingSportsbookGroupError> ex)
 {
@@ -6516,7 +6516,7 @@ catch (SdkException<CfbV3OddsInGameOddsLineMovementWithResultingSportsbookGroupE
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoResult1](Models/GameInfoResult1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoResult4](Models/GameInfoResult4.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CfbV3OddsInGameOddsLineMovementWithResultingSportsbookGroupError](Errors/CfbV3OddsInGameOddsLineMovementWithResultingSportsbookGroupError.cs)&gt;</code>
 
@@ -6529,7 +6529,7 @@ catch (SdkException<CfbV3OddsInGameOddsLineMovementWithResultingSportsbookGroupE
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo1&gt;&gt; CfbV3OddsPeriodGameOddsByWeek(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo4&gt;&gt; CfbV3OddsPeriodGameOddsByWeek(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -6553,7 +6553,7 @@ Returns the non-full-game odds (spread, moneyline, total) for games in a given w
 try
 {
     var response = await client.CfbV3Odds.CfbV3OddsPeriodGameOddsByWeek(format, season, week);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo1>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo4>
 }
 catch (SdkException<CfbV3OddsPeriodGameOddsByWeekError> ex)
 {
@@ -6586,7 +6586,7 @@ catch (SdkException<CfbV3OddsPeriodGameOddsByWeekError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo1](Models/GameInfo1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo4](Models/GameInfo4.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CfbV3OddsPeriodGameOddsByWeekError](Errors/CfbV3OddsPeriodGameOddsByWeekError.cs)&gt;</code>
 
@@ -6599,7 +6599,7 @@ catch (SdkException<CfbV3OddsPeriodGameOddsByWeekError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo1&gt;&gt; CfbV3OddsPeriodGameOddsLineMovement(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo4&gt;&gt; CfbV3OddsPeriodGameOddsLineMovement(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -6623,7 +6623,7 @@ Returns the non-full-game odds (spread, moneyline, total) for games in a given w
 try
 {
     var response = await client.CfbV3Odds.CfbV3OddsPeriodGameOddsLineMovement(format, gameid);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo1>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo4>
 }
 catch (SdkException<CfbV3OddsPeriodGameOddsLineMovementError> ex)
 {
@@ -6655,7 +6655,7 @@ catch (SdkException<CfbV3OddsPeriodGameOddsLineMovementError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo1](Models/GameInfo1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo4](Models/GameInfo4.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CfbV3OddsPeriodGameOddsLineMovementError](Errors/CfbV3OddsPeriodGameOddsLineMovementError.cs)&gt;</code>
 
@@ -6668,7 +6668,7 @@ catch (SdkException<CfbV3OddsPeriodGameOddsLineMovementError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo1&gt;&gt; CfbV3OddsPreGameAndPeriodGameOddsByWeekSportsbookGroup(Format format, string season, string week, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo4&gt;&gt; CfbV3OddsPreGameAndPeriodGameOddsByWeekSportsbookGroup(Format format, string season, string week, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -6695,7 +6695,7 @@ try
         season,
         week,
         sportsbookgroup);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo1>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo4>
 }
 catch (SdkException<CfbV3OddsPreGameAndPeriodGameOddsByWeekSportsbookGroupError> ex)
 {
@@ -6729,7 +6729,7 @@ catch (SdkException<CfbV3OddsPreGameAndPeriodGameOddsByWeekSportsbookGroupError>
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo1](Models/GameInfo1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo4](Models/GameInfo4.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CfbV3OddsPreGameAndPeriodGameOddsByWeekSportsbookGroupError](Errors/CfbV3OddsPreGameAndPeriodGameOddsByWeekSportsbookGroupError.cs)&gt;</code>
 
@@ -6742,7 +6742,7 @@ catch (SdkException<CfbV3OddsPreGameAndPeriodGameOddsByWeekSportsbookGroupError>
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo1&gt;&gt; CfbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup(Format format, string gameid, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo4&gt;&gt; CfbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup(Format format, string gameid, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -6768,7 +6768,7 @@ try
     var response = await client.CfbV3Odds.CfbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup(format,
         gameid,
         sportsbookgroup);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo1>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo4>
 }
 catch (SdkException<CfbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError> ex)
 {
@@ -6801,7 +6801,7 @@ catch (SdkException<CfbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo1](Models/GameInfo1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo4](Models/GameInfo4.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CfbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError](Errors/CfbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError.cs)&gt;</code>
 
@@ -6814,7 +6814,7 @@ catch (SdkException<CfbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfoResult1&gt;&gt; CfbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroup(Format format, string gameid, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoResult4&gt;&gt; CfbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroup(Format format, string gameid, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -6840,7 +6840,7 @@ try
     var response = await client.CfbV3Odds.CfbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroup(format,
         gameid,
         sportsbookgroup);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfoResult1>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoResult4>
 }
 catch (SdkException<CfbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError> ex)
 {
@@ -6873,7 +6873,7 @@ catch (SdkException<CfbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSp
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoResult1](Models/GameInfoResult1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoResult4](Models/GameInfoResult4.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CfbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError](Errors/CfbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError.cs)&gt;</code>
 
@@ -6886,7 +6886,7 @@ catch (SdkException<CfbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSp
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo1&gt;&gt; CfbV3OddsPreGameOddsByWeek(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo4&gt;&gt; CfbV3OddsPreGameOddsByWeek(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -6910,7 +6910,7 @@ Returns full game odds (spread, moneyline, total) for games in a given week and 
 try
 {
     var response = await client.CfbV3Odds.CfbV3OddsPreGameOddsByWeek(format, season, week);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo1>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo4>
 }
 catch (SdkException<CfbV3OddsPreGameOddsByWeekError> ex)
 {
@@ -6943,7 +6943,7 @@ catch (SdkException<CfbV3OddsPreGameOddsByWeekError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo1](Models/GameInfo1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo4](Models/GameInfo4.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CfbV3OddsPreGameOddsByWeekError](Errors/CfbV3OddsPreGameOddsByWeekError.cs)&gt;</code>
 
@@ -6956,7 +6956,7 @@ catch (SdkException<CfbV3OddsPreGameOddsByWeekError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo1&gt;&gt; CfbV3OddsPreGameOddsLineMovement(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo4&gt;&gt; CfbV3OddsPreGameOddsLineMovement(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -6980,7 +6980,7 @@ Returns the non-full-game odds (spread, moneyline, total) for games in a given w
 try
 {
     var response = await client.CfbV3Odds.CfbV3OddsPreGameOddsLineMovement(format, gameid);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo1>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo4>
 }
 catch (SdkException<CfbV3OddsPreGameOddsLineMovementError> ex)
 {
@@ -7012,7 +7012,7 @@ catch (SdkException<CfbV3OddsPreGameOddsLineMovementError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo1](Models/GameInfo1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo4](Models/GameInfo4.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CfbV3OddsPreGameOddsLineMovementError](Errors/CfbV3OddsPreGameOddsLineMovementError.cs)&gt;</code>
 
@@ -7165,7 +7165,7 @@ catch (SdkException<CfbV3ScoresAreGamesInProgressError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Conference1&gt;&gt; CfbV3ScoresConferenceHierarchy(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Conference&gt;&gt; CfbV3ScoresConferenceHierarchy(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -7189,7 +7189,7 @@ A list of all conferences and their associated teams. Standings can be found her
 try
 {
     var response = await client.CfbV3Scores.CfbV3ScoresConferenceHierarchy(format);
-    // TODO: Handle 'response' of type IReadOnlyList<Conference1>
+    // TODO: Handle 'response' of type IReadOnlyList<Conference>
 }
 catch (SdkException<CfbV3ScoresConferenceHierarchyError> ex)
 {
@@ -7220,7 +7220,7 @@ catch (SdkException<CfbV3ScoresConferenceHierarchyError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Conference1](Models/Conference1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Conference](Models/Conference.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CfbV3ScoresConferenceHierarchyError](Errors/CfbV3ScoresConferenceHierarchyError.cs)&gt;</code>
 
@@ -7233,7 +7233,7 @@ catch (SdkException<CfbV3ScoresConferenceHierarchyError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Game4&gt;&gt; CfbV3ScoresGamesByDateLiveFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Game8&gt;&gt; CfbV3ScoresGamesByDateLiveFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -7257,7 +7257,7 @@ Full scores and gameday info delivered live and post-game for a given date. Live
 try
 {
     var response = await client.CfbV3Scores.CfbV3ScoresGamesByDateLiveFinal(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<Game4>
+    // TODO: Handle 'response' of type IReadOnlyList<Game8>
 }
 catch (SdkException<CfbV3ScoresGamesByDateLiveFinalError> ex)
 {
@@ -7289,7 +7289,7 @@ catch (SdkException<CfbV3ScoresGamesByDateLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Game4](Models/Game4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Game8](Models/Game8.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CfbV3ScoresGamesByDateLiveFinalError](Errors/CfbV3ScoresGamesByDateLiveFinalError.cs)&gt;</code>
 
@@ -7302,7 +7302,7 @@ catch (SdkException<CfbV3ScoresGamesByDateLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Game4&gt;&gt; CfbV3ScoresGamesByWeekFinal(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Game8&gt;&gt; CfbV3ScoresGamesByWeekFinal(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -7326,7 +7326,7 @@ Full scores and gameday info, including weather, referee, infotainment odds, as 
 try
 {
     var response = await client.CfbV3Scores.CfbV3ScoresGamesByWeekFinal(format, season, week);
-    // TODO: Handle 'response' of type IReadOnlyList<Game4>
+    // TODO: Handle 'response' of type IReadOnlyList<Game8>
 }
 catch (SdkException<CfbV3ScoresGamesByWeekFinalError> ex)
 {
@@ -7359,7 +7359,7 @@ catch (SdkException<CfbV3ScoresGamesByWeekFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Game4](Models/Game4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Game8](Models/Game8.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CfbV3ScoresGamesByWeekFinalError](Errors/CfbV3ScoresGamesByWeekFinalError.cs)&gt;</code>
 
@@ -7372,7 +7372,7 @@ catch (SdkException<CfbV3ScoresGamesByWeekFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Game4&gt;&gt; CfbV3ScoresGamesByWeekLiveFinal(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Game8&gt;&gt; CfbV3ScoresGamesByWeekLiveFinal(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -7396,7 +7396,7 @@ Full scores and gameday info delivered live and post-game for a given gameweek. 
 try
 {
     var response = await client.CfbV3Scores.CfbV3ScoresGamesByWeekLiveFinal(format, season, week);
-    // TODO: Handle 'response' of type IReadOnlyList<Game4>
+    // TODO: Handle 'response' of type IReadOnlyList<Game8>
 }
 catch (SdkException<CfbV3ScoresGamesByWeekLiveFinalError> ex)
 {
@@ -7429,7 +7429,7 @@ catch (SdkException<CfbV3ScoresGamesByWeekLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Game4](Models/Game4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Game8](Models/Game8.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CfbV3ScoresGamesByWeekLiveFinalError](Errors/CfbV3ScoresGamesByWeekLiveFinalError.cs)&gt;</code>
 
@@ -7442,7 +7442,7 @@ catch (SdkException<CfbV3ScoresGamesByWeekLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;ScoreBasic1&gt;&gt; CfbV3ScoresGamesBasicByDateLiveFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;ScoreBasic4&gt;&gt; CfbV3ScoresGamesBasicByDateLiveFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -7466,7 +7466,7 @@ This endpoint simply delivers quarter, clock, and total score live; no down and 
 try
 {
     var response = await client.CfbV3Scores.CfbV3ScoresGamesBasicByDateLiveFinal(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<ScoreBasic1>
+    // TODO: Handle 'response' of type IReadOnlyList<ScoreBasic4>
 }
 catch (SdkException<CfbV3ScoresGamesBasicByDateLiveFinalError> ex)
 {
@@ -7498,7 +7498,7 @@ catch (SdkException<CfbV3ScoresGamesBasicByDateLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[ScoreBasic1](Models/ScoreBasic1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[ScoreBasic4](Models/ScoreBasic4.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CfbV3ScoresGamesBasicByDateLiveFinalError](Errors/CfbV3ScoresGamesBasicByDateLiveFinalError.cs)&gt;</code>
 
@@ -7511,7 +7511,7 @@ catch (SdkException<CfbV3ScoresGamesBasicByDateLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;ScoreBasic1&gt;&gt; CfbV3ScoresGamesBasicByWeekFinal(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;ScoreBasic4&gt;&gt; CfbV3ScoresGamesBasicByWeekFinal(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -7535,7 +7535,7 @@ A slimmed-down score endpoint, giving just the quarter scores and final score, f
 try
 {
     var response = await client.CfbV3Scores.CfbV3ScoresGamesBasicByWeekFinal(format, season, week);
-    // TODO: Handle 'response' of type IReadOnlyList<ScoreBasic1>
+    // TODO: Handle 'response' of type IReadOnlyList<ScoreBasic4>
 }
 catch (SdkException<CfbV3ScoresGamesBasicByWeekFinalError> ex)
 {
@@ -7568,7 +7568,7 @@ catch (SdkException<CfbV3ScoresGamesBasicByWeekFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[ScoreBasic1](Models/ScoreBasic1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[ScoreBasic4](Models/ScoreBasic4.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CfbV3ScoresGamesBasicByWeekFinalError](Errors/CfbV3ScoresGamesBasicByWeekFinalError.cs)&gt;</code>
 
@@ -7581,7 +7581,7 @@ catch (SdkException<CfbV3ScoresGamesBasicByWeekFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;ScoreBasic1&gt;&gt; CfbV3ScoresGamesBasicByDateFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;ScoreBasic4&gt;&gt; CfbV3ScoresGamesBasicByDateFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -7605,7 +7605,7 @@ A slimmed-down score endpoint, giving just the quarter scores and final score, f
 try
 {
     var response = await client.CfbV3Scores.CfbV3ScoresGamesBasicByDateFinal(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<ScoreBasic1>
+    // TODO: Handle 'response' of type IReadOnlyList<ScoreBasic4>
 }
 catch (SdkException<CfbV3ScoresGamesBasicByDateFinalError> ex)
 {
@@ -7637,7 +7637,7 @@ catch (SdkException<CfbV3ScoresGamesBasicByDateFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[ScoreBasic1](Models/ScoreBasic1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[ScoreBasic4](Models/ScoreBasic4.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CfbV3ScoresGamesBasicByDateFinalError](Errors/CfbV3ScoresGamesBasicByDateFinalError.cs)&gt;</code>
 
@@ -7650,7 +7650,7 @@ catch (SdkException<CfbV3ScoresGamesBasicByDateFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Game4&gt;&gt; CfbV3ScoresGamesByDateFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Game8&gt;&gt; CfbV3ScoresGamesByDateFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -7674,7 +7674,7 @@ Full scores and gameday info, including weather, referee, infotainment odds, as 
 try
 {
     var response = await client.CfbV3Scores.CfbV3ScoresGamesByDateFinal(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<Game4>
+    // TODO: Handle 'response' of type IReadOnlyList<Game8>
 }
 catch (SdkException<CfbV3ScoresGamesByDateFinalError> ex)
 {
@@ -7706,7 +7706,7 @@ catch (SdkException<CfbV3ScoresGamesByDateFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Game4](Models/Game4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Game8](Models/Game8.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CfbV3ScoresGamesByDateFinalError](Errors/CfbV3ScoresGamesByDateFinalError.cs)&gt;</code>
 
@@ -7719,7 +7719,7 @@ catch (SdkException<CfbV3ScoresGamesByDateFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Player1&gt;&gt; CfbV3ScoresPlayerDetailsByActive(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Player4&gt;&gt; CfbV3ScoresPlayerDetailsByActive(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -7743,7 +7743,7 @@ Full player bio and details, including injury notes, for all active players.
 try
 {
     var response = await client.CfbV3Scores.CfbV3ScoresPlayerDetailsByActive(format);
-    // TODO: Handle 'response' of type IReadOnlyList<Player1>
+    // TODO: Handle 'response' of type IReadOnlyList<Player4>
 }
 catch (SdkException<CfbV3ScoresPlayerDetailsByActiveError> ex)
 {
@@ -7774,7 +7774,7 @@ catch (SdkException<CfbV3ScoresPlayerDetailsByActiveError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Player1](Models/Player1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Player4](Models/Player4.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CfbV3ScoresPlayerDetailsByActiveError](Errors/CfbV3ScoresPlayerDetailsByActiveError.cs)&gt;</code>
 
@@ -7787,7 +7787,7 @@ catch (SdkException<CfbV3ScoresPlayerDetailsByActiveError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerBasic1&gt;&gt; CfbV3ScoresPlayerDetailsByActive2(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerBasic4&gt;&gt; CfbV3ScoresPlayerDetailsByActive2(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -7811,7 +7811,7 @@ Full player bio and details, including injury notes, for all active players.
 try
 {
     var response = await client.CfbV3Scores.CfbV3ScoresPlayerDetailsByActive2(format);
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerBasic1>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerBasic4>
 }
 catch (SdkException<CfbV3ScoresPlayerDetailsByActive2Error> ex)
 {
@@ -7842,7 +7842,7 @@ catch (SdkException<CfbV3ScoresPlayerDetailsByActive2Error> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerBasic1](Models/PlayerBasic1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerBasic4](Models/PlayerBasic4.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CfbV3ScoresPlayerDetailsByActive2Error](Errors/CfbV3ScoresPlayerDetailsByActive2Error.cs)&gt;</code>
 
@@ -7855,7 +7855,7 @@ catch (SdkException<CfbV3ScoresPlayerDetailsByActive2Error> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Player1&gt;&gt; CfbV3ScoresPlayerDetailsByInjured(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Player4&gt;&gt; CfbV3ScoresPlayerDetailsByInjured(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -7879,7 +7879,7 @@ This endpoint provides all currently injured college football players, along wit
 try
 {
     var response = await client.CfbV3Scores.CfbV3ScoresPlayerDetailsByInjured(format);
-    // TODO: Handle 'response' of type IReadOnlyList<Player1>
+    // TODO: Handle 'response' of type IReadOnlyList<Player4>
 }
 catch (SdkException<CfbV3ScoresPlayerDetailsByInjuredError> ex)
 {
@@ -7910,7 +7910,7 @@ catch (SdkException<CfbV3ScoresPlayerDetailsByInjuredError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Player1](Models/Player1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Player4](Models/Player4.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CfbV3ScoresPlayerDetailsByInjuredError](Errors/CfbV3ScoresPlayerDetailsByInjuredError.cs)&gt;</code>
 
@@ -7923,7 +7923,7 @@ catch (SdkException<CfbV3ScoresPlayerDetailsByInjuredError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Player1&gt;&gt; CfbV3ScoresPlayerDetailsByTeam(Format format, string team, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Player4&gt;&gt; CfbV3ScoresPlayerDetailsByTeam(Format format, string team, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -7947,7 +7947,7 @@ Full player bio and details, including injury notes, for all available players b
 try
 {
     var response = await client.CfbV3Scores.CfbV3ScoresPlayerDetailsByTeam(format, team);
-    // TODO: Handle 'response' of type IReadOnlyList<Player1>
+    // TODO: Handle 'response' of type IReadOnlyList<Player4>
 }
 catch (SdkException<CfbV3ScoresPlayerDetailsByTeamError> ex)
 {
@@ -7979,7 +7979,7 @@ catch (SdkException<CfbV3ScoresPlayerDetailsByTeamError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Player1](Models/Player1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Player4](Models/Player4.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CfbV3ScoresPlayerDetailsByTeamError](Errors/CfbV3ScoresPlayerDetailsByTeamError.cs)&gt;</code>
 
@@ -7992,7 +7992,7 @@ catch (SdkException<CfbV3ScoresPlayerDetailsByTeamError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerBasic1&gt;&gt; CfbV3ScoresPlayerProfilesByTeam(Format format, string team, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerBasic4&gt;&gt; CfbV3ScoresPlayerProfilesByTeam(Format format, string team, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -8016,7 +8016,7 @@ Roster information for a given team. Player profiles include basic biographical 
 try
 {
     var response = await client.CfbV3Scores.CfbV3ScoresPlayerProfilesByTeam(format, team);
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerBasic1>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerBasic4>
 }
 catch (SdkException<CfbV3ScoresPlayerProfilesByTeamError> ex)
 {
@@ -8048,7 +8048,7 @@ catch (SdkException<CfbV3ScoresPlayerProfilesByTeamError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerBasic1](Models/PlayerBasic1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerBasic4](Models/PlayerBasic4.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CfbV3ScoresPlayerProfilesByTeamError](Errors/CfbV3ScoresPlayerProfilesByTeamError.cs)&gt;</code>
 
@@ -8061,7 +8061,7 @@ catch (SdkException<CfbV3ScoresPlayerProfilesByTeamError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Game4&gt;&gt; CfbV3ScoresSchedules(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Game8&gt;&gt; CfbV3ScoresSchedules(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -8085,7 +8085,7 @@ Home and away teams, date and time, season type and week etc. are included. Also
 try
 {
     var response = await client.CfbV3Scores.CfbV3ScoresSchedules(format, season);
-    // TODO: Handle 'response' of type IReadOnlyList<Game4>
+    // TODO: Handle 'response' of type IReadOnlyList<Game8>
 }
 catch (SdkException<CfbV3ScoresSchedulesError> ex)
 {
@@ -8117,7 +8117,7 @@ catch (SdkException<CfbV3ScoresSchedulesError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Game4](Models/Game4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Game8](Models/Game8.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CfbV3ScoresSchedulesError](Errors/CfbV3ScoresSchedulesError.cs)&gt;</code>
 
@@ -8130,7 +8130,7 @@ catch (SdkException<CfbV3ScoresSchedulesError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;ScheduleBasic1&gt;&gt; CfbV3ScoresSchedulesBasic(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;ScheduleBasic4&gt;&gt; CfbV3ScoresSchedulesBasic(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -8154,7 +8154,7 @@ A lightweight schedule endpoint without gameday information. Home and away teams
 try
 {
     var response = await client.CfbV3Scores.CfbV3ScoresSchedulesBasic(format, season);
-    // TODO: Handle 'response' of type IReadOnlyList<ScheduleBasic1>
+    // TODO: Handle 'response' of type IReadOnlyList<ScheduleBasic4>
 }
 catch (SdkException<CfbV3ScoresSchedulesBasicError> ex)
 {
@@ -8186,7 +8186,7 @@ catch (SdkException<CfbV3ScoresSchedulesBasicError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[ScheduleBasic1](Models/ScheduleBasic1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[ScheduleBasic4](Models/ScheduleBasic4.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CfbV3ScoresSchedulesBasicError](Errors/CfbV3ScoresSchedulesBasicError.cs)&gt;</code>
 
@@ -8267,7 +8267,7 @@ catch (SdkException<CfbV3ScoresSeasonCurrentError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;Season1&gt; CfbV3ScoresSeasonCurrentDetails(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;Season2&gt; CfbV3ScoresSeasonCurrentDetails(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -8291,7 +8291,7 @@ The current season year, its start and end years, season type, week etc.
 try
 {
     var response = await client.CfbV3Scores.CfbV3ScoresSeasonCurrentDetails(format);
-    // TODO: Handle 'response' of type Season1
+    // TODO: Handle 'response' of type Season2
 }
 catch (SdkException<CfbV3ScoresSeasonCurrentDetailsError> ex)
 {
@@ -8322,7 +8322,7 @@ catch (SdkException<CfbV3ScoresSeasonCurrentDetailsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[Season1](Models/Season1.cs)</code>
+**OnSuccess**: <code>[Season2](Models/Season2.cs)</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CfbV3ScoresSeasonCurrentDetailsError](Errors/CfbV3ScoresSeasonCurrentDetailsError.cs)&gt;</code>
 
@@ -8403,7 +8403,7 @@ catch (SdkException<CfbV3ScoresSeasonTypeCurrentError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Stadium1&gt;&gt; CfbV3ScoresStadiums(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Stadium5&gt;&gt; CfbV3ScoresStadiums(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -8427,7 +8427,7 @@ Returns all stadiums in the league with capacity, surface, latitude/longitude, c
 try
 {
     var response = await client.CfbV3Scores.CfbV3ScoresStadiums(format);
-    // TODO: Handle 'response' of type IReadOnlyList<Stadium1>
+    // TODO: Handle 'response' of type IReadOnlyList<Stadium5>
 }
 catch (SdkException<CfbV3ScoresStadiumsError> ex)
 {
@@ -8458,7 +8458,7 @@ catch (SdkException<CfbV3ScoresStadiumsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Stadium1](Models/Stadium1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Stadium5](Models/Stadium5.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CfbV3ScoresStadiumsError](Errors/CfbV3ScoresStadiumsError.cs)&gt;</code>
 
@@ -8471,7 +8471,7 @@ catch (SdkException<CfbV3ScoresStadiumsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamGame1&gt;&gt; CfbV3ScoresTeamGameLogsBySeason(Format format, string season, string teamid, string numberofgames, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamGame4&gt;&gt; CfbV3ScoresTeamGameLogsBySeason(Format format, string season, string teamid, string numberofgames, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -8495,7 +8495,7 @@ Game by game log of total team statistics.
 try
 {
     var response = await client.CfbV3Scores.CfbV3ScoresTeamGameLogsBySeason(format, season, teamid, numberofgames);
-    // TODO: Handle 'response' of type IReadOnlyList<TeamGame1>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamGame4>
 }
 catch (SdkException<CfbV3ScoresTeamGameLogsBySeasonError> ex)
 {
@@ -8529,7 +8529,7 @@ catch (SdkException<CfbV3ScoresTeamGameLogsBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamGame1](Models/TeamGame1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamGame4](Models/TeamGame4.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CfbV3ScoresTeamGameLogsBySeasonError](Errors/CfbV3ScoresTeamGameLogsBySeasonError.cs)&gt;</code>
 
@@ -8542,7 +8542,7 @@ catch (SdkException<CfbV3ScoresTeamGameLogsBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamGame1&gt;&gt; CfbV3ScoresTeamGameStatsByWeekLiveFinal(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamGame4&gt;&gt; CfbV3ScoresTeamGameStatsByWeekLiveFinal(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -8566,7 +8566,7 @@ Returns the box score statistical record team-wide (aggregated from all players)
 try
 {
     var response = await client.CfbV3Scores.CfbV3ScoresTeamGameStatsByWeekLiveFinal(format, season, week);
-    // TODO: Handle 'response' of type IReadOnlyList<TeamGame1>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamGame4>
 }
 catch (SdkException<CfbV3ScoresTeamGameStatsByWeekLiveFinalError> ex)
 {
@@ -8599,7 +8599,7 @@ catch (SdkException<CfbV3ScoresTeamGameStatsByWeekLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamGame1](Models/TeamGame1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamGame4](Models/TeamGame4.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CfbV3ScoresTeamGameStatsByWeekLiveFinalError](Errors/CfbV3ScoresTeamGameStatsByWeekLiveFinalError.cs)&gt;</code>
 
@@ -8612,7 +8612,7 @@ catch (SdkException<CfbV3ScoresTeamGameStatsByWeekLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Team1&gt;&gt; CfbV3ScoresTeamProfilesAll(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Team4&gt;&gt; CfbV3ScoresTeamProfilesAll(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -8636,7 +8636,7 @@ Full team information: team name, school and city, conference and division, and 
 try
 {
     var response = await client.CfbV3Scores.CfbV3ScoresTeamProfilesAll(format);
-    // TODO: Handle 'response' of type IReadOnlyList<Team1>
+    // TODO: Handle 'response' of type IReadOnlyList<Team4>
 }
 catch (SdkException<CfbV3ScoresTeamProfilesAllError> ex)
 {
@@ -8667,7 +8667,7 @@ catch (SdkException<CfbV3ScoresTeamProfilesAllError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Team1](Models/Team1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Team4](Models/Team4.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CfbV3ScoresTeamProfilesAllError](Errors/CfbV3ScoresTeamProfilesAllError.cs)&gt;</code>
 
@@ -8680,7 +8680,7 @@ catch (SdkException<CfbV3ScoresTeamProfilesAllError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamSeason1&gt;&gt; CfbV3ScoresTeamSeasonStatsStandings(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamSeason4&gt;&gt; CfbV3ScoresTeamSeasonStatsStandings(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -8704,7 +8704,7 @@ Returns all season-long stats (i.e. the season total, not each individual game r
 try
 {
     var response = await client.CfbV3Scores.CfbV3ScoresTeamSeasonStatsStandings(format, season);
-    // TODO: Handle 'response' of type IReadOnlyList<TeamSeason1>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamSeason4>
 }
 catch (SdkException<CfbV3ScoresTeamSeasonStatsStandingsError> ex)
 {
@@ -8736,7 +8736,7 @@ catch (SdkException<CfbV3ScoresTeamSeasonStatsStandingsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamSeason1](Models/TeamSeason1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamSeason4](Models/TeamSeason4.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CfbV3ScoresTeamSeasonStatsStandingsError](Errors/CfbV3ScoresTeamSeasonStatsStandingsError.cs)&gt;</code>
 
@@ -8889,7 +8889,7 @@ catch (SdkException<CfbV3ScoresWeekCurrentError> ex)
 > Source: [CfbV3Stats](Api/CfbV3Stats.cs)
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BoxScore1&gt;&gt; CfbV3StatsBoxScoreFinal(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BoxScore3&gt;&gt; CfbV3StatsBoxScoreFinal(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -8913,7 +8913,7 @@ Full statistical information for a specified game, down to the team and player s
 try
 {
     var response = await client.CfbV3Stats.CfbV3StatsBoxScoreFinal(format, gameid);
-    // TODO: Handle 'response' of type IReadOnlyList<BoxScore1>
+    // TODO: Handle 'response' of type IReadOnlyList<BoxScore3>
 }
 catch (SdkException<CfbV3StatsBoxScoreFinalError> ex)
 {
@@ -8945,7 +8945,7 @@ catch (SdkException<CfbV3StatsBoxScoreFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore1](Models/BoxScore1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore3](Models/BoxScore3.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CfbV3StatsBoxScoreFinalError](Errors/CfbV3StatsBoxScoreFinalError.cs)&gt;</code>
 
@@ -8958,7 +8958,7 @@ catch (SdkException<CfbV3StatsBoxScoreFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BoxScore1&gt;&gt; CfbV3StatsBoxScoreLiveFinal(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BoxScore3&gt;&gt; CfbV3StatsBoxScoreLiveFinal(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -8982,7 +8982,7 @@ Full statistical information for a specified game, down to the team and player s
 try
 {
     var response = await client.CfbV3Stats.CfbV3StatsBoxScoreLiveFinal(format, gameid);
-    // TODO: Handle 'response' of type IReadOnlyList<BoxScore1>
+    // TODO: Handle 'response' of type IReadOnlyList<BoxScore3>
 }
 catch (SdkException<CfbV3StatsBoxScoreLiveFinalError> ex)
 {
@@ -9014,7 +9014,7 @@ catch (SdkException<CfbV3StatsBoxScoreLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore1](Models/BoxScore1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore3](Models/BoxScore3.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CfbV3StatsBoxScoreLiveFinalError](Errors/CfbV3StatsBoxScoreLiveFinalError.cs)&gt;</code>
 
@@ -9027,7 +9027,7 @@ catch (SdkException<CfbV3StatsBoxScoreLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BoxScore1&gt;&gt; CfbV3StatsBoxScoresByDateFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BoxScore3&gt;&gt; CfbV3StatsBoxScoresByDateFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -9051,7 +9051,7 @@ Full statistical information for a specified date, down to the team and player s
 try
 {
     var response = await client.CfbV3Stats.CfbV3StatsBoxScoresByDateFinal(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<BoxScore1>
+    // TODO: Handle 'response' of type IReadOnlyList<BoxScore3>
 }
 catch (SdkException<CfbV3StatsBoxScoresByDateFinalError> ex)
 {
@@ -9083,7 +9083,7 @@ catch (SdkException<CfbV3StatsBoxScoresByDateFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore1](Models/BoxScore1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore3](Models/BoxScore3.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CfbV3StatsBoxScoresByDateFinalError](Errors/CfbV3StatsBoxScoresByDateFinalError.cs)&gt;</code>
 
@@ -9096,7 +9096,7 @@ catch (SdkException<CfbV3StatsBoxScoresByDateFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BoxScore1&gt;&gt; CfbV3StatsBoxScoresByDateLiveFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BoxScore3&gt;&gt; CfbV3StatsBoxScoresByDateLiveFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -9120,7 +9120,7 @@ Full statistical information for a specified game, down to the team and player s
 try
 {
     var response = await client.CfbV3Stats.CfbV3StatsBoxScoresByDateLiveFinal(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<BoxScore1>
+    // TODO: Handle 'response' of type IReadOnlyList<BoxScore3>
 }
 catch (SdkException<CfbV3StatsBoxScoresByDateLiveFinalError> ex)
 {
@@ -9152,7 +9152,7 @@ catch (SdkException<CfbV3StatsBoxScoresByDateLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore1](Models/BoxScore1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore3](Models/BoxScore3.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CfbV3StatsBoxScoresByDateLiveFinalError](Errors/CfbV3StatsBoxScoresByDateLiveFinalError.cs)&gt;</code>
 
@@ -9165,7 +9165,7 @@ catch (SdkException<CfbV3StatsBoxScoresByDateLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BoxScore1&gt;&gt; CfbV3StatsBoxScoresByWeekFinal(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BoxScore3&gt;&gt; CfbV3StatsBoxScoresByWeekFinal(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -9189,7 +9189,7 @@ Full statistical information for a specified game week for each game that took p
 try
 {
     var response = await client.CfbV3Stats.CfbV3StatsBoxScoresByWeekFinal(format, season, week);
-    // TODO: Handle 'response' of type IReadOnlyList<BoxScore1>
+    // TODO: Handle 'response' of type IReadOnlyList<BoxScore3>
 }
 catch (SdkException<CfbV3StatsBoxScoresByWeekFinalError> ex)
 {
@@ -9222,7 +9222,7 @@ catch (SdkException<CfbV3StatsBoxScoresByWeekFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore1](Models/BoxScore1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore3](Models/BoxScore3.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CfbV3StatsBoxScoresByWeekFinalError](Errors/CfbV3StatsBoxScoresByWeekFinalError.cs)&gt;</code>
 
@@ -9235,7 +9235,7 @@ catch (SdkException<CfbV3StatsBoxScoresByWeekFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BoxScore1&gt;&gt; CfbV3StatsBoxScoresByWeekLiveFinal(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BoxScore3&gt;&gt; CfbV3StatsBoxScoresByWeekLiveFinal(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -9259,7 +9259,7 @@ Full statistical information, down to the team and player stat level, delivered 
 try
 {
     var response = await client.CfbV3Stats.CfbV3StatsBoxScoresByWeekLiveFinal(format, season, week);
-    // TODO: Handle 'response' of type IReadOnlyList<BoxScore1>
+    // TODO: Handle 'response' of type IReadOnlyList<BoxScore3>
 }
 catch (SdkException<CfbV3StatsBoxScoresByWeekLiveFinalError> ex)
 {
@@ -9292,7 +9292,7 @@ catch (SdkException<CfbV3StatsBoxScoresByWeekLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore1](Models/BoxScore1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore3](Models/BoxScore3.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CfbV3StatsBoxScoresByWeekLiveFinalError](Errors/CfbV3StatsBoxScoresByWeekLiveFinalError.cs)&gt;</code>
 
@@ -9305,7 +9305,7 @@ catch (SdkException<CfbV3StatsBoxScoresByWeekLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BoxScore1&gt;&gt; CfbV3StatsBoxScoresDeltaByWeek(Format format, string season, string week, string minutes, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BoxScore3&gt;&gt; CfbV3StatsBoxScoresDeltaByWeek(Format format, string season, string week, string minutes, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -9329,7 +9329,7 @@ This method returns all box scores for a given season and week, but only returns
 try
 {
     var response = await client.CfbV3Stats.CfbV3StatsBoxScoresDeltaByWeek(format, season, week, minutes);
-    // TODO: Handle 'response' of type IReadOnlyList<BoxScore1>
+    // TODO: Handle 'response' of type IReadOnlyList<BoxScore3>
 }
 catch (SdkException<CfbV3StatsBoxScoresDeltaByWeekError> ex)
 {
@@ -9363,7 +9363,7 @@ catch (SdkException<CfbV3StatsBoxScoresDeltaByWeekError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore1](Models/BoxScore1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore3](Models/BoxScore3.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CfbV3StatsBoxScoresDeltaByWeekError](Errors/CfbV3StatsBoxScoresDeltaByWeekError.cs)&gt;</code>
 
@@ -9376,7 +9376,7 @@ catch (SdkException<CfbV3StatsBoxScoresDeltaByWeekError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerGame1&gt;&gt; CfbV3StatsPlayerGameLogsBySeason(Format format, string season, string playerid, string numberofgames, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerGame4&gt;&gt; CfbV3StatsPlayerGameLogsBySeason(Format format, string season, string playerid, string numberofgames, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -9400,7 +9400,7 @@ Specify a season, a player, and number of games (either an integer or <code>all<
 try
 {
     var response = await client.CfbV3Stats.CfbV3StatsPlayerGameLogsBySeason(format, season, playerid, numberofgames);
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerGame1>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerGame4>
 }
 catch (SdkException<CfbV3StatsPlayerGameLogsBySeasonError> ex)
 {
@@ -9434,7 +9434,7 @@ catch (SdkException<CfbV3StatsPlayerGameLogsBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGame1](Models/PlayerGame1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGame4](Models/PlayerGame4.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CfbV3StatsPlayerGameLogsBySeasonError](Errors/CfbV3StatsPlayerGameLogsBySeasonError.cs)&gt;</code>
 
@@ -9447,7 +9447,7 @@ catch (SdkException<CfbV3StatsPlayerGameLogsBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerGame1&gt;&gt; CfbV3StatsPlayerGameStatsByWeekFinal(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerGame4&gt;&gt; CfbV3StatsPlayerGameStatsByWeekFinal(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -9471,7 +9471,7 @@ Returns the box score statistical record for all involved players across all tea
 try
 {
     var response = await client.CfbV3Stats.CfbV3StatsPlayerGameStatsByWeekFinal(format, season, week);
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerGame1>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerGame4>
 }
 catch (SdkException<CfbV3StatsPlayerGameStatsByWeekFinalError> ex)
 {
@@ -9504,7 +9504,7 @@ catch (SdkException<CfbV3StatsPlayerGameStatsByWeekFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGame1](Models/PlayerGame1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGame4](Models/PlayerGame4.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CfbV3StatsPlayerGameStatsByWeekFinalError](Errors/CfbV3StatsPlayerGameStatsByWeekFinalError.cs)&gt;</code>
 
@@ -9517,7 +9517,7 @@ catch (SdkException<CfbV3StatsPlayerGameStatsByWeekFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerGame1&gt;&gt; CfbV3StatsPlayerGameStatsByWeekLiveFinal(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerGame4&gt;&gt; CfbV3StatsPlayerGameStatsByWeekLiveFinal(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -9541,7 +9541,7 @@ Returns the box score statistical record for all involved players across a given
 try
 {
     var response = await client.CfbV3Stats.CfbV3StatsPlayerGameStatsByWeekLiveFinal(format, season, week);
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerGame1>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerGame4>
 }
 catch (SdkException<CfbV3StatsPlayerGameStatsByWeekLiveFinalError> ex)
 {
@@ -9574,7 +9574,7 @@ catch (SdkException<CfbV3StatsPlayerGameStatsByWeekLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGame1](Models/PlayerGame1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGame4](Models/PlayerGame4.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CfbV3StatsPlayerGameStatsByWeekLiveFinalError](Errors/CfbV3StatsPlayerGameStatsByWeekLiveFinalError.cs)&gt;</code>
 
@@ -9587,7 +9587,7 @@ catch (SdkException<CfbV3StatsPlayerGameStatsByWeekLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeason1&gt;&gt; CfbV3StatsPlayerSeasonStats(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeason5&gt;&gt; CfbV3StatsPlayerSeasonStats(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -9611,7 +9611,7 @@ Returns all season-long stats (i.e. the season total, not each individual game r
 try
 {
     var response = await client.CfbV3Stats.CfbV3StatsPlayerSeasonStats(format, season);
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeason1>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeason5>
 }
 catch (SdkException<CfbV3StatsPlayerSeasonStatsError> ex)
 {
@@ -9643,7 +9643,7 @@ catch (SdkException<CfbV3StatsPlayerSeasonStatsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeason1](Models/PlayerSeason1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeason5](Models/PlayerSeason5.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CfbV3StatsPlayerSeasonStatsError](Errors/CfbV3StatsPlayerSeasonStatsError.cs)&gt;</code>
 
@@ -9656,7 +9656,7 @@ catch (SdkException<CfbV3StatsPlayerSeasonStatsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeason1&gt;&gt; CfbV3StatsPlayerSeasonStatsByTeam(Format format, string season, string team, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeason5&gt;&gt; CfbV3StatsPlayerSeasonStatsByTeam(Format format, string season, string team, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -9680,7 +9680,7 @@ Returns all season-long stats (i.e. the season total, not each individual game r
 try
 {
     var response = await client.CfbV3Stats.CfbV3StatsPlayerSeasonStatsByTeam(format, season, team);
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeason1>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeason5>
 }
 catch (SdkException<CfbV3StatsPlayerSeasonStatsByTeamError> ex)
 {
@@ -9713,7 +9713,7 @@ catch (SdkException<CfbV3StatsPlayerSeasonStatsByTeamError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeason1](Models/PlayerSeason1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeason5](Models/PlayerSeason5.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CfbV3StatsPlayerSeasonStatsByTeamError](Errors/CfbV3StatsPlayerSeasonStatsByTeamError.cs)&gt;</code>
 
@@ -9726,7 +9726,7 @@ catch (SdkException<CfbV3StatsPlayerSeasonStatsByTeamError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamGame1&gt;&gt; CfbV3StatsTeamGameStatsByWeekFinal(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamGame4&gt;&gt; CfbV3StatsTeamGameStatsByWeekFinal(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -9750,7 +9750,7 @@ Returns the box score statistical record team-wide (aggregated from all players)
 try
 {
     var response = await client.CfbV3Stats.CfbV3StatsTeamGameStatsByWeekFinal(format, season, week);
-    // TODO: Handle 'response' of type IReadOnlyList<TeamGame1>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamGame4>
 }
 catch (SdkException<CfbV3StatsTeamGameStatsByWeekFinalError> ex)
 {
@@ -9783,7 +9783,7 @@ catch (SdkException<CfbV3StatsTeamGameStatsByWeekFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamGame1](Models/TeamGame1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamGame4](Models/TeamGame4.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CfbV3StatsTeamGameStatsByWeekFinalError](Errors/CfbV3StatsTeamGameStatsByWeekFinalError.cs)&gt;</code>
 
@@ -9868,7 +9868,7 @@ catch (SdkException<CwbbV3ScoresAreAnyGamesInProgressError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Game5&gt;&gt; CwbbV3ScoresGamesByDateFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Game16&gt;&gt; CwbbV3ScoresGamesByDateFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -9892,7 +9892,7 @@ Full scores and gameday info, including weather, referee, infotainment odds, as 
 try
 {
     var response = await client.CwbbV3Scores.CwbbV3ScoresGamesByDateFinal(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<Game5>
+    // TODO: Handle 'response' of type IReadOnlyList<Game16>
 }
 catch (SdkException<CwbbV3ScoresGamesByDateFinalError> ex)
 {
@@ -9924,7 +9924,7 @@ catch (SdkException<CwbbV3ScoresGamesByDateFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Game5](Models/Game5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Game16](Models/Game16.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CwbbV3ScoresGamesByDateFinalError](Errors/CwbbV3ScoresGamesByDateFinalError.cs)&gt;</code>
 
@@ -9937,7 +9937,7 @@ catch (SdkException<CwbbV3ScoresGamesByDateFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Game5&gt;&gt; CwbbV3ScoresGamesByDateLiveFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Game16&gt;&gt; CwbbV3ScoresGamesByDateLiveFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -9961,7 +9961,7 @@ Full scores and gameday info delivered live and post-game. Live data includes ha
 try
 {
     var response = await client.CwbbV3Scores.CwbbV3ScoresGamesByDateLiveFinal(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<Game5>
+    // TODO: Handle 'response' of type IReadOnlyList<Game16>
 }
 catch (SdkException<CwbbV3ScoresGamesByDateLiveFinalError> ex)
 {
@@ -9993,7 +9993,7 @@ catch (SdkException<CwbbV3ScoresGamesByDateLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Game5](Models/Game5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Game16](Models/Game16.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CwbbV3ScoresGamesByDateLiveFinalError](Errors/CwbbV3ScoresGamesByDateLiveFinalError.cs)&gt;</code>
 
@@ -10006,7 +10006,7 @@ catch (SdkException<CwbbV3ScoresGamesByDateLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Conference&gt;&gt; CwbbV3ScoresLeagueHierarchy(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Conference2&gt;&gt; CwbbV3ScoresLeagueHierarchy(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -10030,7 +10030,7 @@ The list of all conferences and their teams, with standings data.
 try
 {
     var response = await client.CwbbV3Scores.CwbbV3ScoresLeagueHierarchy(format);
-    // TODO: Handle 'response' of type IReadOnlyList<Conference>
+    // TODO: Handle 'response' of type IReadOnlyList<Conference2>
 }
 catch (SdkException<CwbbV3ScoresLeagueHierarchyError> ex)
 {
@@ -10061,7 +10061,7 @@ catch (SdkException<CwbbV3ScoresLeagueHierarchyError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Conference](Models/Conference.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Conference2](Models/Conference2.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CwbbV3ScoresLeagueHierarchyError](Errors/CwbbV3ScoresLeagueHierarchyError.cs)&gt;</code>
 
@@ -10074,7 +10074,7 @@ catch (SdkException<CwbbV3ScoresLeagueHierarchyError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Game5&gt;&gt; CwbbV3ScoresSchedules(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Game16&gt;&gt; CwbbV3ScoresSchedules(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -10098,7 +10098,7 @@ Home and away teams, date and time, season type etc. are included. Also includes
 try
 {
     var response = await client.CwbbV3Scores.CwbbV3ScoresSchedules(format, season);
-    // TODO: Handle 'response' of type IReadOnlyList<Game5>
+    // TODO: Handle 'response' of type IReadOnlyList<Game16>
 }
 catch (SdkException<CwbbV3ScoresSchedulesError> ex)
 {
@@ -10130,7 +10130,7 @@ catch (SdkException<CwbbV3ScoresSchedulesError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Game5](Models/Game5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Game16](Models/Game16.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CwbbV3ScoresSchedulesError](Errors/CwbbV3ScoresSchedulesError.cs)&gt;</code>
 
@@ -10143,7 +10143,7 @@ catch (SdkException<CwbbV3ScoresSchedulesError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;ScheduleBasic2&gt;&gt; CwbbV3ScoresSchedulesBasic(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;ScheduleBasic6&gt;&gt; CwbbV3ScoresSchedulesBasic(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -10167,7 +10167,7 @@ A lightweight schedule endpoint without gameday information. Home and away teams
 try
 {
     var response = await client.CwbbV3Scores.CwbbV3ScoresSchedulesBasic(format, season);
-    // TODO: Handle 'response' of type IReadOnlyList<ScheduleBasic2>
+    // TODO: Handle 'response' of type IReadOnlyList<ScheduleBasic6>
 }
 catch (SdkException<CwbbV3ScoresSchedulesBasicError> ex)
 {
@@ -10199,7 +10199,7 @@ catch (SdkException<CwbbV3ScoresSchedulesBasicError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[ScheduleBasic2](Models/ScheduleBasic2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[ScheduleBasic6](Models/ScheduleBasic6.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CwbbV3ScoresSchedulesBasicError](Errors/CwbbV3ScoresSchedulesBasicError.cs)&gt;</code>
 
@@ -10212,7 +10212,7 @@ catch (SdkException<CwbbV3ScoresSchedulesBasicError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;Season2&gt; CwbbV3ScoresSeasonCurrent(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;Season5&gt; CwbbV3ScoresSeasonCurrent(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -10236,7 +10236,7 @@ Season Current
 try
 {
     var response = await client.CwbbV3Scores.CwbbV3ScoresSeasonCurrent(format);
-    // TODO: Handle 'response' of type Season2
+    // TODO: Handle 'response' of type Season5
 }
 catch (SdkException<CwbbV3ScoresSeasonCurrentError> ex)
 {
@@ -10267,7 +10267,7 @@ catch (SdkException<CwbbV3ScoresSeasonCurrentError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[Season2](Models/Season2.cs)</code>
+**OnSuccess**: <code>[Season5](Models/Season5.cs)</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CwbbV3ScoresSeasonCurrentError](Errors/CwbbV3ScoresSeasonCurrentError.cs)&gt;</code>
 
@@ -10280,7 +10280,7 @@ catch (SdkException<CwbbV3ScoresSeasonCurrentError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Team2&gt;&gt; CwbbV3ScoresTeamProfilesAll(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Team7&gt;&gt; CwbbV3ScoresTeamProfilesAll(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -10304,7 +10304,7 @@ Full team information: school, team name and city, conference and division, and 
 try
 {
     var response = await client.CwbbV3Scores.CwbbV3ScoresTeamProfilesAll(format);
-    // TODO: Handle 'response' of type IReadOnlyList<Team2>
+    // TODO: Handle 'response' of type IReadOnlyList<Team7>
 }
 catch (SdkException<CwbbV3ScoresTeamProfilesAllError> ex)
 {
@@ -10335,7 +10335,7 @@ catch (SdkException<CwbbV3ScoresTeamProfilesAllError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Team2](Models/Team2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Team7](Models/Team7.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CwbbV3ScoresTeamProfilesAllError](Errors/CwbbV3ScoresTeamProfilesAllError.cs)&gt;</code>
 
@@ -10420,7 +10420,7 @@ catch (SdkException<GolfV2CoursesCoursesError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;Season3&gt; GolfV2CurrentseasonSeasonCurrent(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;Season7&gt; GolfV2CurrentseasonSeasonCurrent(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -10444,7 +10444,7 @@ Season Current
 try
 {
     var response = await client.GolfV2.GolfV2CurrentseasonSeasonCurrent(format);
-    // TODO: Handle 'response' of type Season3
+    // TODO: Handle 'response' of type Season7
 }
 catch (SdkException<GolfV2CurrentseasonSeasonCurrentError> ex)
 {
@@ -10475,7 +10475,7 @@ catch (SdkException<GolfV2CurrentseasonSeasonCurrentError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[Season3](Models/Season3.cs)</code>
+**OnSuccess**: <code>[Season7](Models/Season7.cs)</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[GolfV2CurrentseasonSeasonCurrentError](Errors/GolfV2CurrentseasonSeasonCurrentError.cs)&gt;</code>
 
@@ -10558,7 +10558,7 @@ catch (SdkException<GolfV2DfsslateownershipprojectionsbyslateidDfsSlateOwnership
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;DfsSlate&gt;&gt; GolfV2DfsslatesbytournamentDfsSlatesByTournament(Format format, string tournamentid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;DfsSlate2&gt;&gt; GolfV2DfsslatesbytournamentDfsSlatesByTournament(Format format, string tournamentid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -10582,7 +10582,7 @@ DFS Slates - by Tournament
 try
 {
     var response = await client.GolfV2.GolfV2DfsslatesbytournamentDfsSlatesByTournament(format, tournamentid);
-    // TODO: Handle 'response' of type IReadOnlyList<DfsSlate>
+    // TODO: Handle 'response' of type IReadOnlyList<DfsSlate2>
 }
 catch (SdkException<GolfV2DfsslatesbytournamentDfsSlatesByTournamentError> ex)
 {
@@ -10614,7 +10614,7 @@ catch (SdkException<GolfV2DfsslatesbytournamentDfsSlatesByTournamentError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[DfsSlate](Models/DfsSlate.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[DfsSlate2](Models/DfsSlate2.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[GolfV2DfsslatesbytournamentDfsSlatesByTournamentError](Errors/GolfV2DfsslatesbytournamentDfsSlatesByTournamentError.cs)&gt;</code>
 
@@ -10973,7 +10973,7 @@ catch (SdkException<GolfV2LeaderboardfinalLeaderboardFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;News&gt;&gt; GolfV2NewsNews(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;News2&gt;&gt; GolfV2NewsNews(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -10997,7 +10997,7 @@ Basic RotoBaller news feed, with limited stories available - usually 0-1 stories
 try
 {
     var response = await client.GolfV2.GolfV2NewsNews(format);
-    // TODO: Handle 'response' of type IReadOnlyList<News>
+    // TODO: Handle 'response' of type IReadOnlyList<News2>
 }
 catch (SdkException<GolfV2NewsNewsError> ex)
 {
@@ -11028,7 +11028,7 @@ catch (SdkException<GolfV2NewsNewsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[News](Models/News.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[News2](Models/News2.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[GolfV2NewsNewsError](Errors/GolfV2NewsNewsError.cs)&gt;</code>
 
@@ -11041,7 +11041,7 @@ catch (SdkException<GolfV2NewsNewsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;News&gt;&gt; GolfV2NewsbydateNewsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;News2&gt;&gt; GolfV2NewsbydateNewsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -11065,7 +11065,7 @@ Basic RotoBaller news feed, with limited stories available - usually 0-1 stories
 try
 {
     var response = await client.GolfV2.GolfV2NewsbydateNewsByDate(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<News>
+    // TODO: Handle 'response' of type IReadOnlyList<News2>
 }
 catch (SdkException<GolfV2NewsbydateNewsByDateError> ex)
 {
@@ -11097,7 +11097,7 @@ catch (SdkException<GolfV2NewsbydateNewsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[News](Models/News.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[News2](Models/News2.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[GolfV2NewsbydateNewsByDateError](Errors/GolfV2NewsbydateNewsByDateError.cs)&gt;</code>
 
@@ -11110,7 +11110,7 @@ catch (SdkException<GolfV2NewsbydateNewsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;Player2&gt; GolfV2PlayerPlayer(Format format, string playerid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;Player8&gt; GolfV2PlayerPlayer(Format format, string playerid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -11134,7 +11134,7 @@ Player
 try
 {
     var response = await client.GolfV2.GolfV2PlayerPlayer(format, playerid);
-    // TODO: Handle 'response' of type Player2
+    // TODO: Handle 'response' of type Player8
 }
 catch (SdkException<GolfV2PlayerPlayerError> ex)
 {
@@ -11166,7 +11166,7 @@ catch (SdkException<GolfV2PlayerPlayerError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[Player2](Models/Player2.cs)</code>
+**OnSuccess**: <code>[Player8](Models/Player8.cs)</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[GolfV2PlayerPlayerError](Errors/GolfV2PlayerPlayerError.cs)&gt;</code>
 
@@ -11179,7 +11179,7 @@ catch (SdkException<GolfV2PlayerPlayerError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Player2&gt;&gt; GolfV2PlayersPlayerProfilesAll(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Player8&gt;&gt; GolfV2PlayersPlayerProfilesAll(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -11203,7 +11203,7 @@ Player Profiles - All
 try
 {
     var response = await client.GolfV2.GolfV2PlayersPlayerProfilesAll(format);
-    // TODO: Handle 'response' of type IReadOnlyList<Player2>
+    // TODO: Handle 'response' of type IReadOnlyList<Player8>
 }
 catch (SdkException<GolfV2PlayersPlayerProfilesAllError> ex)
 {
@@ -11234,7 +11234,7 @@ catch (SdkException<GolfV2PlayersPlayerProfilesAllError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Player2](Models/Player2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Player8](Models/Player8.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[GolfV2PlayersPlayerProfilesAllError](Errors/GolfV2PlayersPlayerProfilesAllError.cs)&gt;</code>
 
@@ -11247,7 +11247,7 @@ catch (SdkException<GolfV2PlayersPlayerProfilesAllError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeason2&gt;&gt; GolfV2PlayerseasonstatsPlayerSeasonStats(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeason9&gt;&gt; GolfV2PlayerseasonstatsPlayerSeasonStats(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -11271,7 +11271,7 @@ Player Season Stats
 try
 {
     var response = await client.GolfV2.GolfV2PlayerseasonstatsPlayerSeasonStats(format, season);
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeason2>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeason9>
 }
 catch (SdkException<GolfV2PlayerseasonstatsPlayerSeasonStatsError> ex)
 {
@@ -11303,7 +11303,7 @@ catch (SdkException<GolfV2PlayerseasonstatsPlayerSeasonStatsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeason2](Models/PlayerSeason2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeason9](Models/PlayerSeason9.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[GolfV2PlayerseasonstatsPlayerSeasonStatsError](Errors/GolfV2PlayerseasonstatsPlayerSeasonStatsError.cs)&gt;</code>
 
@@ -11666,7 +11666,7 @@ catch (SdkException<GolfV2PlayertournamentroundscoresfinalScoresByTournamentFina
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeason2&gt;&gt; GolfV2RankingsRankings(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeason9&gt;&gt; GolfV2RankingsRankings(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -11690,7 +11690,7 @@ Rankings
 try
 {
     var response = await client.GolfV2.GolfV2RankingsRankings(format, season);
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeason2>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeason9>
 }
 catch (SdkException<GolfV2RankingsRankingsError> ex)
 {
@@ -11722,7 +11722,7 @@ catch (SdkException<GolfV2RankingsRankingsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeason2](Models/PlayerSeason2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeason9](Models/PlayerSeason9.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[GolfV2RankingsRankingsError](Errors/GolfV2RankingsRankingsError.cs)&gt;</code>
 
@@ -11944,7 +11944,7 @@ catch (SdkException<GolfV2UpcomingdfsslateownershipprojectionsDfsSlateOwnershipP
 > Source: [GolfV3Headshots](Api/GolfV3Headshots.cs)
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Headshot&gt;&gt; GolfV3HeadshotsHeadshots(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Headshot1&gt;&gt; GolfV3HeadshotsHeadshots(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -11968,7 +11968,7 @@ Headshots
 try
 {
     var response = await client.GolfV3Headshots.GolfV3HeadshotsHeadshots(format);
-    // TODO: Handle 'response' of type IReadOnlyList<Headshot>
+    // TODO: Handle 'response' of type IReadOnlyList<Headshot1>
 }
 catch (SdkException<GolfV3HeadshotsHeadshotsError> ex)
 {
@@ -11999,7 +11999,7 @@ catch (SdkException<GolfV3HeadshotsHeadshotsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Headshot](Models/Headshot.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Headshot1](Models/Headshot1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[GolfV3HeadshotsHeadshotsError](Errors/GolfV3HeadshotsHeadshotsError.cs)&gt;</code>
 
@@ -12016,7 +12016,7 @@ catch (SdkException<GolfV3HeadshotsHeadshotsError> ex)
 > Source: [GolfV3Odds](Api/GolfV3Odds.cs)
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent1&gt;&gt; GolfV3OddsBettingEventsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent4&gt;&gt; GolfV3OddsBettingEventsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -12040,7 +12040,7 @@ The list of current BettingEvents for the given date, from which Betting Market 
 try
 {
     var response = await client.GolfV3Odds.GolfV3OddsBettingEventsByDate(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent1>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent4>
 }
 catch (SdkException<GolfV3OddsBettingEventsByDateError> ex)
 {
@@ -12072,7 +12072,7 @@ catch (SdkException<GolfV3OddsBettingEventsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent1](Models/BettingEvent1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent4](Models/BettingEvent4.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[GolfV3OddsBettingEventsByDateError](Errors/GolfV3OddsBettingEventsByDateError.cs)&gt;</code>
 
@@ -12085,7 +12085,7 @@ catch (SdkException<GolfV3OddsBettingEventsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent1&gt;&gt; GolfV3OddsBettingEventsBySeason(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent4&gt;&gt; GolfV3OddsBettingEventsBySeason(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -12109,7 +12109,7 @@ The list of current BettingEvents for the given season, from which Betting Marke
 try
 {
     var response = await client.GolfV3Odds.GolfV3OddsBettingEventsBySeason(format, season);
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent1>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent4>
 }
 catch (SdkException<GolfV3OddsBettingEventsBySeasonError> ex)
 {
@@ -12141,7 +12141,7 @@ catch (SdkException<GolfV3OddsBettingEventsBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent1](Models/BettingEvent1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent4](Models/BettingEvent4.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[GolfV3OddsBettingEventsBySeasonError](Errors/GolfV3OddsBettingEventsBySeasonError.cs)&gt;</code>
 
@@ -12154,7 +12154,7 @@ catch (SdkException<GolfV3OddsBettingEventsBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BettingMarket1&gt; GolfV3OddsBettingMarket(Format format, string marketId, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;BettingMarket2&gt; GolfV3OddsBettingMarket(Format format, string marketId, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -12178,7 +12178,7 @@ Betting MarketReturns full line movement for a given BettingMarket. Due to the s
 try
 {
     var response = await client.GolfV3Odds.GolfV3OddsBettingMarket(format, marketId);
-    // TODO: Handle 'response' of type BettingMarket1
+    // TODO: Handle 'response' of type BettingMarket2
 }
 catch (SdkException<GolfV3OddsBettingMarketError> ex)
 {
@@ -12210,7 +12210,7 @@ catch (SdkException<GolfV3OddsBettingMarketError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BettingMarket1](Models/BettingMarket1.cs)</code>
+**OnSuccess**: <code>[BettingMarket2](Models/BettingMarket2.cs)</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[GolfV3OddsBettingMarketError](Errors/GolfV3OddsBettingMarketError.cs)&gt;</code>
 
@@ -12223,7 +12223,7 @@ catch (SdkException<GolfV3OddsBettingMarketError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BettingMarket1&gt; GolfV3OddsBettingMarketSportsbookGroup(Format format, string marketId, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;BettingMarket2&gt; GolfV3OddsBettingMarketSportsbookGroup(Format format, string marketId, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -12247,7 +12247,7 @@ Returns full line movement for a given BettingMarket. Due to the sheer size of t
 try
 {
     var response = await client.GolfV3Odds.GolfV3OddsBettingMarketSportsbookGroup(format, marketId, sportsbookgroup);
-    // TODO: Handle 'response' of type BettingMarket1
+    // TODO: Handle 'response' of type BettingMarket2
 }
 catch (SdkException<GolfV3OddsBettingMarketSportsbookGroupError> ex)
 {
@@ -12280,7 +12280,7 @@ catch (SdkException<GolfV3OddsBettingMarketSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BettingMarket1](Models/BettingMarket1.cs)</code>
+**OnSuccess**: <code>[BettingMarket2](Models/BettingMarket2.cs)</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[GolfV3OddsBettingMarketSportsbookGroupError](Errors/GolfV3OddsBettingMarketSportsbookGroupError.cs)&gt;</code>
 
@@ -12293,7 +12293,7 @@ catch (SdkException<GolfV3OddsBettingMarketSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket1&gt;&gt; GolfV3OddsBettingMarketsByEvent(Format format, string eventId, Include? include, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket2&gt;&gt; GolfV3OddsBettingMarketsByEvent(Format format, string eventId, Include? include, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -12317,7 +12317,7 @@ Returns the markets of all available types (e.g. Player Props, Team Props) and a
 try
 {
     var response = await client.GolfV3Odds.GolfV3OddsBettingMarketsByEvent(format, eventId, include);
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket1>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket2>
 }
 catch (SdkException<GolfV3OddsBettingMarketsByEventError> ex)
 {
@@ -12350,7 +12350,7 @@ catch (SdkException<GolfV3OddsBettingMarketsByEventError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket1](Models/BettingMarket1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket2](Models/BettingMarket2.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[GolfV3OddsBettingMarketsByEventError](Errors/GolfV3OddsBettingMarketsByEventError.cs)&gt;</code>
 
@@ -12363,7 +12363,7 @@ catch (SdkException<GolfV3OddsBettingMarketsByEventError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket1&gt;&gt; GolfV3OddsBettingMarketsByEventSportsbookGroup(Format format, string eventId, string sportsbookgroup, Include? include, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket2&gt;&gt; GolfV3OddsBettingMarketsByEventSportsbookGroup(Format format, string eventId, string sportsbookgroup, Include? include, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -12390,7 +12390,7 @@ try
         eventId,
         sportsbookgroup,
         include);
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket1>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket2>
 }
 catch (SdkException<GolfV3OddsBettingMarketsByEventSportsbookGroupError> ex)
 {
@@ -12424,7 +12424,7 @@ catch (SdkException<GolfV3OddsBettingMarketsByEventSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket1](Models/BettingMarket1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket2](Models/BettingMarket2.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[GolfV3OddsBettingMarketsByEventSportsbookGroupError](Errors/GolfV3OddsBettingMarketsByEventSportsbookGroupError.cs)&gt;</code>
 
@@ -12437,7 +12437,7 @@ catch (SdkException<GolfV3OddsBettingMarketsByEventSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket1&gt;&gt; GolfV3OddsBettingMarketsByMarketType(Format format, string eventId, string marketTypeId, Include? include, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket2&gt;&gt; GolfV3OddsBettingMarketsByMarketType(Format format, string eventId, string marketTypeId, Include? include, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -12461,7 +12461,7 @@ Returns Markets and available outcomes for a given event and market type request
 try
 {
     var response = await client.GolfV3Odds.GolfV3OddsBettingMarketsByMarketType(format, eventId, marketTypeId, include);
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket1>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket2>
 }
 catch (SdkException<GolfV3OddsBettingMarketsByMarketTypeError> ex)
 {
@@ -12495,7 +12495,7 @@ catch (SdkException<GolfV3OddsBettingMarketsByMarketTypeError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket1](Models/BettingMarket1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket2](Models/BettingMarket2.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[GolfV3OddsBettingMarketsByMarketTypeError](Errors/GolfV3OddsBettingMarketsByMarketTypeError.cs)&gt;</code>
 
@@ -12508,7 +12508,7 @@ catch (SdkException<GolfV3OddsBettingMarketsByMarketTypeError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket1&gt;&gt; GolfV3OddsBettingMarketsByMarketTypeSportsbookGroup(Format format, string eventId, string marketTypeId, string sportsbookgroup, Include? include, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket2&gt;&gt; GolfV3OddsBettingMarketsByMarketTypeSportsbookGroup(Format format, string eventId, string marketTypeId, string sportsbookgroup, Include? include, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -12536,7 +12536,7 @@ try
         marketTypeId,
         sportsbookgroup,
         include);
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket1>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket2>
 }
 catch (SdkException<GolfV3OddsBettingMarketsByMarketTypeSportsbookGroupError> ex)
 {
@@ -12571,7 +12571,7 @@ catch (SdkException<GolfV3OddsBettingMarketsByMarketTypeSportsbookGroupError> ex
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket1](Models/BettingMarket1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket2](Models/BettingMarket2.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[GolfV3OddsBettingMarketsByMarketTypeSportsbookGroupError](Errors/GolfV3OddsBettingMarketsByMarketTypeSportsbookGroupError.cs)&gt;</code>
 
@@ -12584,7 +12584,7 @@ catch (SdkException<GolfV3OddsBettingMarketsByMarketTypeSportsbookGroupError> ex
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket1&gt;&gt; GolfV3OddsBettingMarketsByTournament(Format format, string tournamentid, Include? include, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket2&gt;&gt; GolfV3OddsBettingMarketsByTournament(Format format, string tournamentid, Include? include, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -12608,7 +12608,7 @@ Returns the markets of all available types (e.g. Player Props) and available out
 try
 {
     var response = await client.GolfV3Odds.GolfV3OddsBettingMarketsByTournament(format, tournamentid, include);
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket1>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket2>
 }
 catch (SdkException<GolfV3OddsBettingMarketsByTournamentError> ex)
 {
@@ -12641,7 +12641,7 @@ catch (SdkException<GolfV3OddsBettingMarketsByTournamentError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket1](Models/BettingMarket1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket2](Models/BettingMarket2.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[GolfV3OddsBettingMarketsByTournamentError](Errors/GolfV3OddsBettingMarketsByTournamentError.cs)&gt;</code>
 
@@ -12654,7 +12654,7 @@ catch (SdkException<GolfV3OddsBettingMarketsByTournamentError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket1&gt;&gt; GolfV3OddsBettingMarketsByTournamentSportsbookGroup(Format format, string tournamentid, string sportsbookgroup, Include? include, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket2&gt;&gt; GolfV3OddsBettingMarketsByTournamentSportsbookGroup(Format format, string tournamentid, string sportsbookgroup, Include? include, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -12681,7 +12681,7 @@ try
         tournamentid,
         sportsbookgroup,
         include);
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket1>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket2>
 }
 catch (SdkException<GolfV3OddsBettingMarketsByTournamentSportsbookGroupError> ex)
 {
@@ -12715,7 +12715,7 @@ catch (SdkException<GolfV3OddsBettingMarketsByTournamentSportsbookGroupError> ex
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket1](Models/BettingMarket1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket2](Models/BettingMarket2.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[GolfV3OddsBettingMarketsByTournamentSportsbookGroupError](Errors/GolfV3OddsBettingMarketsByTournamentSportsbookGroupError.cs)&gt;</code>
 
@@ -12728,7 +12728,7 @@ catch (SdkException<GolfV3OddsBettingMarketsByTournamentSportsbookGroupError> ex
 </details>
 
 <details>
-<summary><code>Task&lt;BettingEntityMetadataCollection1&gt; GolfV3OddsBettingMetadata(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;BettingEntityMetadataCollection2&gt; GolfV3OddsBettingMetadata(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -12752,7 +12752,7 @@ Returns the list of MarketTypes, BetTypes, PeriodTypes, OutcomeTypes, and Result
 try
 {
     var response = await client.GolfV3Odds.GolfV3OddsBettingMetadata(format);
-    // TODO: Handle 'response' of type BettingEntityMetadataCollection1
+    // TODO: Handle 'response' of type BettingEntityMetadataCollection2
 }
 catch (SdkException<GolfV3OddsBettingMetadataError> ex)
 {
@@ -12783,7 +12783,7 @@ catch (SdkException<GolfV3OddsBettingMetadataError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BettingEntityMetadataCollection1](Models/BettingEntityMetadataCollection1.cs)</code>
+**OnSuccess**: <code>[BettingEntityMetadataCollection2](Models/BettingEntityMetadataCollection2.cs)</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[GolfV3OddsBettingMetadataError](Errors/GolfV3OddsBettingMetadataError.cs)&gt;</code>
 
@@ -12796,7 +12796,7 @@ catch (SdkException<GolfV3OddsBettingMetadataError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket1&gt;&gt; GolfV3OddsBettingPlayerPropsByTournamentSportsbookGroup(Format format, string tournamentid, string sportsbookgroup, Include? include, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket2&gt;&gt; GolfV3OddsBettingPlayerPropsByTournamentSportsbookGroup(Format format, string tournamentid, string sportsbookgroup, Include? include, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -12823,7 +12823,7 @@ try
         tournamentid,
         sportsbookgroup,
         include);
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket1>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket2>
 }
 catch (SdkException<GolfV3OddsBettingPlayerPropsByTournamentSportsbookGroupError> ex)
 {
@@ -12857,7 +12857,7 @@ catch (SdkException<GolfV3OddsBettingPlayerPropsByTournamentSportsbookGroupError
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket1](Models/BettingMarket1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket2](Models/BettingMarket2.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[GolfV3OddsBettingPlayerPropsByTournamentSportsbookGroupError](Errors/GolfV3OddsBettingPlayerPropsByTournamentSportsbookGroupError.cs)&gt;</code>
 
@@ -13506,7 +13506,7 @@ catch (SdkException<GolfV3OddsTournamentOddsLineMovementSportsbookGroupError> ex
 > Source: [GolfV3RotoBallerPremiumNews](Api/GolfV3RotoBallerPremiumNews.cs)
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;News&gt;&gt; GolfV3NewsRotoballerPremiumNews(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;News2&gt;&gt; GolfV3NewsRotoballerPremiumNews(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -13530,7 +13530,7 @@ RotoBaller's Premium News feed, with the latest updated stories in greater detai
 try
 {
     var response = await client.GolfV3RotoBallerPremiumNews.GolfV3NewsRotoballerPremiumNews(format);
-    // TODO: Handle 'response' of type IReadOnlyList<News>
+    // TODO: Handle 'response' of type IReadOnlyList<News2>
 }
 catch (SdkException<GolfV3NewsRotoballerPremiumNewsError> ex)
 {
@@ -13561,7 +13561,7 @@ catch (SdkException<GolfV3NewsRotoballerPremiumNewsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[News](Models/News.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[News2](Models/News2.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[GolfV3NewsRotoballerPremiumNewsError](Errors/GolfV3NewsRotoballerPremiumNewsError.cs)&gt;</code>
 
@@ -13574,7 +13574,7 @@ catch (SdkException<GolfV3NewsRotoballerPremiumNewsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;News&gt;&gt; GolfV3NewsRotoballerPremiumNewsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;News2&gt;&gt; GolfV3NewsRotoballerPremiumNewsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -13598,7 +13598,7 @@ RotoBaller's Premium News feed, with the latest updated stories in greater detai
 try
 {
     var response = await client.GolfV3RotoBallerPremiumNews.GolfV3NewsRotoballerPremiumNewsByDate(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<News>
+    // TODO: Handle 'response' of type IReadOnlyList<News2>
 }
 catch (SdkException<GolfV3NewsRotoballerPremiumNewsByDateError> ex)
 {
@@ -13630,7 +13630,7 @@ catch (SdkException<GolfV3NewsRotoballerPremiumNewsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[News](Models/News.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[News2](Models/News2.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[GolfV3NewsRotoballerPremiumNewsByDateError](Errors/GolfV3NewsRotoballerPremiumNewsByDateError.cs)&gt;</code>
 
@@ -13647,7 +13647,7 @@ catch (SdkException<GolfV3NewsRotoballerPremiumNewsByDateError> ex)
 > Source: [MlbV3Headshots](Api/MlbV3Headshots.cs)
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Headshot1&gt;&gt; MlbV3HeadshotsHeadshots(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Headshot&gt;&gt; MlbV3HeadshotsHeadshots(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -13671,7 +13671,7 @@ USA Today/IMAGN cropped action headshots for all active NFL players, delivered s
 try
 {
     var response = await client.MlbV3Headshots.MlbV3HeadshotsHeadshots(format);
-    // TODO: Handle 'response' of type IReadOnlyList<Headshot1>
+    // TODO: Handle 'response' of type IReadOnlyList<Headshot>
 }
 catch (SdkException<MlbV3HeadshotsHeadshotsError> ex)
 {
@@ -13702,7 +13702,7 @@ catch (SdkException<MlbV3HeadshotsHeadshotsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Headshot1](Models/Headshot1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Headshot](Models/Headshot.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[MlbV3HeadshotsHeadshotsError](Errors/MlbV3HeadshotsHeadshotsError.cs)&gt;</code>
 
@@ -13719,7 +13719,7 @@ catch (SdkException<MlbV3HeadshotsHeadshotsError> ex)
 > Source: [MlbV3Odds](Api/MlbV3Odds.cs)
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent2&gt;&gt; MlbV3OddsBettingEventsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent1&gt;&gt; MlbV3OddsBettingEventsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -13743,7 +13743,7 @@ The list of current BettingEvents for the given date, from which Betting Market 
 try
 {
     var response = await client.MlbV3Odds.MlbV3OddsBettingEventsByDate(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent2>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent1>
 }
 catch (SdkException<MlbV3OddsBettingEventsByDateError> ex)
 {
@@ -13775,7 +13775,7 @@ catch (SdkException<MlbV3OddsBettingEventsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent2](Models/BettingEvent2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent1](Models/BettingEvent1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[MlbV3OddsBettingEventsByDateError](Errors/MlbV3OddsBettingEventsByDateError.cs)&gt;</code>
 
@@ -13788,7 +13788,7 @@ catch (SdkException<MlbV3OddsBettingEventsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent2&gt;&gt; MlbV3OddsBettingEventsBySeason(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent1&gt;&gt; MlbV3OddsBettingEventsBySeason(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -13812,7 +13812,7 @@ The list of current BettingEvents for the given season, from which Betting Marke
 try
 {
     var response = await client.MlbV3Odds.MlbV3OddsBettingEventsBySeason(format, season);
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent2>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent1>
 }
 catch (SdkException<MlbV3OddsBettingEventsBySeasonError> ex)
 {
@@ -13844,7 +13844,7 @@ catch (SdkException<MlbV3OddsBettingEventsBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent2](Models/BettingEvent2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent1](Models/BettingEvent1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[MlbV3OddsBettingEventsBySeasonError](Errors/MlbV3OddsBettingEventsBySeasonError.cs)&gt;</code>
 
@@ -13857,7 +13857,7 @@ catch (SdkException<MlbV3OddsBettingEventsBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent2&gt;&gt; MlbV3OddsBettingFuturesBySeason(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent1&gt;&gt; MlbV3OddsBettingFuturesBySeason(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -13881,7 +13881,7 @@ Returns available Futures markets for the given season. Does not include line mo
 try
 {
     var response = await client.MlbV3Odds.MlbV3OddsBettingFuturesBySeason(format, season);
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent2>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent1>
 }
 catch (SdkException<MlbV3OddsBettingFuturesBySeasonError> ex)
 {
@@ -13913,7 +13913,7 @@ catch (SdkException<MlbV3OddsBettingFuturesBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent2](Models/BettingEvent2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent1](Models/BettingEvent1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[MlbV3OddsBettingFuturesBySeasonError](Errors/MlbV3OddsBettingFuturesBySeasonError.cs)&gt;</code>
 
@@ -13926,7 +13926,7 @@ catch (SdkException<MlbV3OddsBettingFuturesBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent2&gt;&gt; MlbV3OddsBettingFuturesBySeasonSportsbookGroup(Format format, string season, string sportsbookGroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent1&gt;&gt; MlbV3OddsBettingFuturesBySeasonSportsbookGroup(Format format, string season, string sportsbookGroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -13952,7 +13952,7 @@ try
     var response = await client.MlbV3Odds.MlbV3OddsBettingFuturesBySeasonSportsbookGroup(format,
         season,
         sportsbookGroup);
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent2>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent1>
 }
 catch (SdkException<MlbV3OddsBettingFuturesBySeasonSportsbookGroupError> ex)
 {
@@ -13985,7 +13985,7 @@ catch (SdkException<MlbV3OddsBettingFuturesBySeasonSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent2](Models/BettingEvent2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent1](Models/BettingEvent1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[MlbV3OddsBettingFuturesBySeasonSportsbookGroupError](Errors/MlbV3OddsBettingFuturesBySeasonSportsbookGroupError.cs)&gt;</code>
 
@@ -14929,7 +14929,7 @@ catch (SdkException<MlbV3OddsBettingResultsByMarketSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;GameBettingSplit&gt; MlbV3OddsBettingSplitsByGame(Format format, string gameId, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;GameBettingSplit1&gt; MlbV3OddsBettingSplitsByGame(Format format, string gameId, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -14953,7 +14953,7 @@ List of Money and Bet Percentage splits for each market and their respective out
 try
 {
     var response = await client.MlbV3Odds.MlbV3OddsBettingSplitsByGame(format, gameId);
-    // TODO: Handle 'response' of type GameBettingSplit
+    // TODO: Handle 'response' of type GameBettingSplit1
 }
 catch (SdkException<MlbV3OddsBettingSplitsByGameError> ex)
 {
@@ -14985,7 +14985,7 @@ catch (SdkException<MlbV3OddsBettingSplitsByGameError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[GameBettingSplit](Models/GameBettingSplit.cs)</code>
+**OnSuccess**: <code>[GameBettingSplit1](Models/GameBettingSplit1.cs)</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[MlbV3OddsBettingSplitsByGameError](Errors/MlbV3OddsBettingSplitsByGameError.cs)&gt;</code>
 
@@ -15067,7 +15067,7 @@ catch (SdkException<MlbV3OddsBettingSplitsByBettingMarketError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;MatchupTrends1&gt; MlbV3OddsBettingTrendsByMatchup(Format format, string team, string opponent, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;MatchupTrends2&gt; MlbV3OddsBettingTrendsByMatchup(Format format, string team, string opponent, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -15091,7 +15091,7 @@ Returns trends data for a given pairing of teams. Will return data even if the t
 try
 {
     var response = await client.MlbV3Odds.MlbV3OddsBettingTrendsByMatchup(format, team, opponent);
-    // TODO: Handle 'response' of type MatchupTrends1
+    // TODO: Handle 'response' of type MatchupTrends2
 }
 catch (SdkException<MlbV3OddsBettingTrendsByMatchupError> ex)
 {
@@ -15124,7 +15124,7 @@ catch (SdkException<MlbV3OddsBettingTrendsByMatchupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[MatchupTrends1](Models/MatchupTrends1.cs)</code>
+**OnSuccess**: <code>[MatchupTrends2](Models/MatchupTrends2.cs)</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[MlbV3OddsBettingTrendsByMatchupError](Errors/MlbV3OddsBettingTrendsByMatchupError.cs)&gt;</code>
 
@@ -15206,7 +15206,7 @@ catch (SdkException<MlbV3OddsBettingTrendsByTeamError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo&gt;&gt; MlbV3OddsInGameOddsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo2&gt;&gt; MlbV3OddsInGameOddsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -15230,7 +15230,7 @@ Returns in-play game odds (spread, moneyline, total) for games on a given date. 
 try
 {
     var response = await client.MlbV3Odds.MlbV3OddsInGameOddsByDate(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo2>
 }
 catch (SdkException<MlbV3OddsInGameOddsByDateError> ex)
 {
@@ -15262,7 +15262,7 @@ catch (SdkException<MlbV3OddsInGameOddsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo](Models/GameInfo.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo2](Models/GameInfo2.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[MlbV3OddsInGameOddsByDateError](Errors/MlbV3OddsInGameOddsByDateError.cs)&gt;</code>
 
@@ -15275,7 +15275,7 @@ catch (SdkException<MlbV3OddsInGameOddsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo&gt;&gt; MlbV3OddsInGameOddsByDateSportsbookGroup(Format format, string date, string sportsbookGroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo2&gt;&gt; MlbV3OddsInGameOddsByDateSportsbookGroup(Format format, string date, string sportsbookGroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -15299,7 +15299,7 @@ Returns in-play game odds (spread, moneyline, total) for games on a given date. 
 try
 {
     var response = await client.MlbV3Odds.MlbV3OddsInGameOddsByDateSportsbookGroup(format, date, sportsbookGroup);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo2>
 }
 catch (SdkException<MlbV3OddsInGameOddsByDateSportsbookGroupError> ex)
 {
@@ -15332,7 +15332,7 @@ catch (SdkException<MlbV3OddsInGameOddsByDateSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo](Models/GameInfo.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo2](Models/GameInfo2.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[MlbV3OddsInGameOddsByDateSportsbookGroupError](Errors/MlbV3OddsInGameOddsByDateSportsbookGroupError.cs)&gt;</code>
 
@@ -15345,7 +15345,7 @@ catch (SdkException<MlbV3OddsInGameOddsByDateSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo&gt;&gt; MlbV3OddsInGameOddsLineMovement(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo2&gt;&gt; MlbV3OddsInGameOddsLineMovement(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -15369,7 +15369,7 @@ Returns in-play game odds (spread, moneyline, total) for games on a given date. 
 try
 {
     var response = await client.MlbV3Odds.MlbV3OddsInGameOddsLineMovement(format, gameid);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo2>
 }
 catch (SdkException<MlbV3OddsInGameOddsLineMovementError> ex)
 {
@@ -15401,7 +15401,7 @@ catch (SdkException<MlbV3OddsInGameOddsLineMovementError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo](Models/GameInfo.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo2](Models/GameInfo2.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[MlbV3OddsInGameOddsLineMovementError](Errors/MlbV3OddsInGameOddsLineMovementError.cs)&gt;</code>
 
@@ -15414,7 +15414,7 @@ catch (SdkException<MlbV3OddsInGameOddsLineMovementError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo&gt;&gt; MlbV3OddsInGameOddsLineMovementSportsbookGroup(Format format, string gameid, string sportsbookGroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo2&gt;&gt; MlbV3OddsInGameOddsLineMovementSportsbookGroup(Format format, string gameid, string sportsbookGroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -15440,7 +15440,7 @@ try
     var response = await client.MlbV3Odds.MlbV3OddsInGameOddsLineMovementSportsbookGroup(format,
         gameid,
         sportsbookGroup);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo2>
 }
 catch (SdkException<MlbV3OddsInGameOddsLineMovementSportsbookGroupError> ex)
 {
@@ -15473,7 +15473,7 @@ catch (SdkException<MlbV3OddsInGameOddsLineMovementSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo](Models/GameInfo.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo2](Models/GameInfo2.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[MlbV3OddsInGameOddsLineMovementSportsbookGroupError](Errors/MlbV3OddsInGameOddsLineMovementSportsbookGroupError.cs)&gt;</code>
 
@@ -15558,7 +15558,7 @@ catch (SdkException<MlbV3OddsInGameOddsLineMovementWithResultingSportsbookGroupE
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo&gt;&gt; MlbV3OddsPeriodGameOddsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo2&gt;&gt; MlbV3OddsPeriodGameOddsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -15582,7 +15582,7 @@ Returns the non-full-game odds (spread, moneyline, total) for games on a given d
 try
 {
     var response = await client.MlbV3Odds.MlbV3OddsPeriodGameOddsByDate(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo2>
 }
 catch (SdkException<MlbV3OddsPeriodGameOddsByDateError> ex)
 {
@@ -15614,7 +15614,7 @@ catch (SdkException<MlbV3OddsPeriodGameOddsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo](Models/GameInfo.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo2](Models/GameInfo2.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[MlbV3OddsPeriodGameOddsByDateError](Errors/MlbV3OddsPeriodGameOddsByDateError.cs)&gt;</code>
 
@@ -15627,7 +15627,7 @@ catch (SdkException<MlbV3OddsPeriodGameOddsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo&gt;&gt; MlbV3OddsPeriodGameOddsLineMovement(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo2&gt;&gt; MlbV3OddsPeriodGameOddsLineMovement(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -15651,7 +15651,7 @@ Returns the non-full-game odds (spread, moneyline, total) for games on a given d
 try
 {
     var response = await client.MlbV3Odds.MlbV3OddsPeriodGameOddsLineMovement(format, gameid);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo2>
 }
 catch (SdkException<MlbV3OddsPeriodGameOddsLineMovementError> ex)
 {
@@ -15683,7 +15683,7 @@ catch (SdkException<MlbV3OddsPeriodGameOddsLineMovementError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo](Models/GameInfo.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo2](Models/GameInfo2.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[MlbV3OddsPeriodGameOddsLineMovementError](Errors/MlbV3OddsPeriodGameOddsLineMovementError.cs)&gt;</code>
 
@@ -15696,7 +15696,7 @@ catch (SdkException<MlbV3OddsPeriodGameOddsLineMovementError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo&gt;&gt; MlbV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroup(Format format, string date, string sportsbookGroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo2&gt;&gt; MlbV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroup(Format format, string date, string sportsbookGroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -15722,7 +15722,7 @@ try
     var response = await client.MlbV3Odds.MlbV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroup(format,
         date,
         sportsbookGroup);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo2>
 }
 catch (SdkException<MlbV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError> ex)
 {
@@ -15755,7 +15755,7 @@ catch (SdkException<MlbV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError>
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo](Models/GameInfo.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo2](Models/GameInfo2.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[MlbV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError](Errors/MlbV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError.cs)&gt;</code>
 
@@ -15768,7 +15768,7 @@ catch (SdkException<MlbV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError>
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo&gt;&gt; MlbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup(Format format, string gameid, string sportsbookGroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo2&gt;&gt; MlbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup(Format format, string gameid, string sportsbookGroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -15794,7 +15794,7 @@ try
     var response = await client.MlbV3Odds.MlbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup(format,
         gameid,
         sportsbookGroup);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo2>
 }
 catch (SdkException<MlbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError> ex)
 {
@@ -15827,7 +15827,7 @@ catch (SdkException<MlbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo](Models/GameInfo.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo2](Models/GameInfo2.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[MlbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError](Errors/MlbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError.cs)&gt;</code>
 
@@ -15912,7 +15912,7 @@ catch (SdkException<MlbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSp
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo&gt;&gt; MlbV3OddsPreGameOddsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo2&gt;&gt; MlbV3OddsPreGameOddsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -15936,7 +15936,7 @@ Returns full game odds (spread, moneyline, total) for games on a given date. Onl
 try
 {
     var response = await client.MlbV3Odds.MlbV3OddsPreGameOddsByDate(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo2>
 }
 catch (SdkException<MlbV3OddsPreGameOddsByDateError> ex)
 {
@@ -15968,7 +15968,7 @@ catch (SdkException<MlbV3OddsPreGameOddsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo](Models/GameInfo.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo2](Models/GameInfo2.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[MlbV3OddsPreGameOddsByDateError](Errors/MlbV3OddsPreGameOddsByDateError.cs)&gt;</code>
 
@@ -15981,7 +15981,7 @@ catch (SdkException<MlbV3OddsPreGameOddsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo&gt;&gt; MlbV3OddsPreGameOddsLineMovement(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo2&gt;&gt; MlbV3OddsPreGameOddsLineMovement(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -16005,7 +16005,7 @@ Returns the non-full-game odds (spread, moneyline, total) for games in a given w
 try
 {
     var response = await client.MlbV3Odds.MlbV3OddsPreGameOddsLineMovement(format, gameid);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo2>
 }
 catch (SdkException<MlbV3OddsPreGameOddsLineMovementError> ex)
 {
@@ -16037,7 +16037,7 @@ catch (SdkException<MlbV3OddsPreGameOddsLineMovementError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo](Models/GameInfo.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo2](Models/GameInfo2.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[MlbV3OddsPreGameOddsLineMovementError](Errors/MlbV3OddsPreGameOddsLineMovementError.cs)&gt;</code>
 
@@ -16122,7 +16122,7 @@ catch (SdkException<MlbV3OddsSportsbooksByActiveError> ex)
 > Source: [MlbV3PlayByPlay](Api/MlbV3PlayByPlay.cs)
 
 <details>
-<summary><code>Task&lt;PlayByPlay&gt; MlbV3PbpPlayByPlayFinal(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;PlayByPlay2&gt; MlbV3PbpPlayByPlayFinal(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -16146,7 +16146,7 @@ Each invididual play, its type and outcome, complete with player and team stats 
 try
 {
     var response = await client.MlbV3PlayByPlay.MlbV3PbpPlayByPlayFinal(format, gameid);
-    // TODO: Handle 'response' of type PlayByPlay
+    // TODO: Handle 'response' of type PlayByPlay2
 }
 catch (SdkException<MlbV3PbpPlayByPlayFinalError> ex)
 {
@@ -16178,7 +16178,7 @@ catch (SdkException<MlbV3PbpPlayByPlayFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[PlayByPlay](Models/PlayByPlay.cs)</code>
+**OnSuccess**: <code>[PlayByPlay2](Models/PlayByPlay2.cs)</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[MlbV3PbpPlayByPlayFinalError](Errors/MlbV3PbpPlayByPlayFinalError.cs)&gt;</code>
 
@@ -16191,7 +16191,7 @@ catch (SdkException<MlbV3PbpPlayByPlayFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;PlayByPlay&gt; MlbV3PbpPlayByPlayLiveFinal(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;PlayByPlay2&gt; MlbV3PbpPlayByPlayLiveFinal(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -16215,7 +16215,7 @@ Each invididual play, its type and outcome, complete with player and team stats 
 try
 {
     var response = await client.MlbV3PlayByPlay.MlbV3PbpPlayByPlayLiveFinal(format, gameid);
-    // TODO: Handle 'response' of type PlayByPlay
+    // TODO: Handle 'response' of type PlayByPlay2
 }
 catch (SdkException<MlbV3PbpPlayByPlayLiveFinalError> ex)
 {
@@ -16247,7 +16247,7 @@ catch (SdkException<MlbV3PbpPlayByPlayLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[PlayByPlay](Models/PlayByPlay.cs)</code>
+**OnSuccess**: <code>[PlayByPlay2](Models/PlayByPlay2.cs)</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[MlbV3PbpPlayByPlayLiveFinalError](Errors/MlbV3PbpPlayByPlayLiveFinalError.cs)&gt;</code>
 
@@ -16260,7 +16260,7 @@ catch (SdkException<MlbV3PbpPlayByPlayLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayByPlay&gt;&gt; MlbV3PbpPlayByPlayDelta(Format format, string date, string minutes, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayByPlay2&gt;&gt; MlbV3PbpPlayByPlayDelta(Format format, string date, string minutes, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -16284,7 +16284,7 @@ This method returns all play-by-plays for a given season and week, but only retu
 try
 {
     var response = await client.MlbV3PlayByPlay.MlbV3PbpPlayByPlayDelta(format, date, minutes);
-    // TODO: Handle 'response' of type IReadOnlyList<PlayByPlay>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayByPlay2>
 }
 catch (SdkException<MlbV3PbpPlayByPlayDeltaError> ex)
 {
@@ -16317,7 +16317,7 @@ catch (SdkException<MlbV3PbpPlayByPlayDeltaError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayByPlay](Models/PlayByPlay.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayByPlay2](Models/PlayByPlay2.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[MlbV3PbpPlayByPlayDeltaError](Errors/MlbV3PbpPlayByPlayDeltaError.cs)&gt;</code>
 
@@ -16334,7 +16334,7 @@ catch (SdkException<MlbV3PbpPlayByPlayDeltaError> ex)
 > Source: [MlbV3Projections](Api/MlbV3Projections.cs)
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamDepthChart&gt;&gt; MlbV3ProjectionsDepthCharts(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamDepthChart1&gt;&gt; MlbV3ProjectionsDepthCharts(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -16358,7 +16358,7 @@ Returns Depth Charts for all active MLB teams.
 try
 {
     var response = await client.MlbV3Projections.MlbV3ProjectionsDepthCharts(format);
-    // TODO: Handle 'response' of type IReadOnlyList<TeamDepthChart>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamDepthChart1>
 }
 catch (SdkException<MlbV3ProjectionsDepthChartsError> ex)
 {
@@ -16389,7 +16389,7 @@ catch (SdkException<MlbV3ProjectionsDepthChartsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamDepthChart](Models/TeamDepthChart.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamDepthChart1](Models/TeamDepthChart1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[MlbV3ProjectionsDepthChartsError](Errors/MlbV3ProjectionsDepthChartsError.cs)&gt;</code>
 
@@ -16539,7 +16539,7 @@ catch (SdkException<MlbV3ProjectionsDfsSlateOwnershipProjectionsUpcomingError> e
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;DfsSlate1&gt;&gt; MlbV3ProjectionsDfsSlatesByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;DfsSlate&gt;&gt; MlbV3ProjectionsDfsSlatesByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -16563,7 +16563,7 @@ Returns DFS Slates which have not yet started for which we have DFS projections.
 try
 {
     var response = await client.MlbV3Projections.MlbV3ProjectionsDfsSlatesByDate(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<DfsSlate1>
+    // TODO: Handle 'response' of type IReadOnlyList<DfsSlate>
 }
 catch (SdkException<MlbV3ProjectionsDfsSlatesByDateError> ex)
 {
@@ -16595,7 +16595,7 @@ catch (SdkException<MlbV3ProjectionsDfsSlatesByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[DfsSlate1](Models/DfsSlate1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[DfsSlate](Models/DfsSlate.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[MlbV3ProjectionsDfsSlatesByDateError](Errors/MlbV3ProjectionsDfsSlatesByDateError.cs)&gt;</code>
 
@@ -16608,7 +16608,7 @@ catch (SdkException<MlbV3ProjectionsDfsSlatesByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Player3&gt;&gt; MlbV3ProjectionsPlayerDetailsByInjured(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Player2&gt;&gt; MlbV3ProjectionsPlayerDetailsByInjured(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -16632,7 +16632,7 @@ This endpoint provides all currently injured MLB players, along with injury deta
 try
 {
     var response = await client.MlbV3Projections.MlbV3ProjectionsPlayerDetailsByInjured(format);
-    // TODO: Handle 'response' of type IReadOnlyList<Player3>
+    // TODO: Handle 'response' of type IReadOnlyList<Player2>
 }
 catch (SdkException<MlbV3ProjectionsPlayerDetailsByInjuredError> ex)
 {
@@ -16663,7 +16663,7 @@ catch (SdkException<MlbV3ProjectionsPlayerDetailsByInjuredError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Player3](Models/Player3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Player2](Models/Player2.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[MlbV3ProjectionsPlayerDetailsByInjuredError](Errors/MlbV3ProjectionsPlayerDetailsByInjuredError.cs)&gt;</code>
 
@@ -16676,7 +16676,7 @@ catch (SdkException<MlbV3ProjectionsPlayerDetailsByInjuredError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerGameProjection&gt;&gt; MlbV3ProjectionsProjectedPlayerGameStatsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerGameProjection2&gt;&gt; MlbV3ProjectionsProjectedPlayerGameStatsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -16700,7 +16700,7 @@ SportsDataIO's proprietary projections, including DFS salary information and inj
 try
 {
     var response = await client.MlbV3Projections.MlbV3ProjectionsProjectedPlayerGameStatsByDate(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerGameProjection>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerGameProjection2>
 }
 catch (SdkException<MlbV3ProjectionsProjectedPlayerGameStatsByDateError> ex)
 {
@@ -16732,7 +16732,7 @@ catch (SdkException<MlbV3ProjectionsProjectedPlayerGameStatsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGameProjection](Models/PlayerGameProjection.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGameProjection2](Models/PlayerGameProjection2.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[MlbV3ProjectionsProjectedPlayerGameStatsByDateError](Errors/MlbV3ProjectionsProjectedPlayerGameStatsByDateError.cs)&gt;</code>
 
@@ -16745,7 +16745,7 @@ catch (SdkException<MlbV3ProjectionsProjectedPlayerGameStatsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeasonProjection&gt;&gt; MlbV3ProjectionsProjectedPlayerSeasonStatsWithAdp(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeasonProjection2&gt;&gt; MlbV3ProjectionsProjectedPlayerSeasonStatsWithAdp(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -16769,7 +16769,7 @@ SportsDataIO's proprietary projections, including average draft position, for al
 try
 {
     var response = await client.MlbV3Projections.MlbV3ProjectionsProjectedPlayerSeasonStatsWithAdp(format, season);
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeasonProjection>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeasonProjection2>
 }
 catch (SdkException<MlbV3ProjectionsProjectedPlayerSeasonStatsWithAdpError> ex)
 {
@@ -16801,7 +16801,7 @@ catch (SdkException<MlbV3ProjectionsProjectedPlayerSeasonStatsWithAdpError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeasonProjection](Models/PlayerSeasonProjection.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeasonProjection2](Models/PlayerSeasonProjection2.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[MlbV3ProjectionsProjectedPlayerSeasonStatsWithAdpError](Errors/MlbV3ProjectionsProjectedPlayerSeasonStatsWithAdpError.cs)&gt;</code>
 
@@ -16814,7 +16814,7 @@ catch (SdkException<MlbV3ProjectionsProjectedPlayerSeasonStatsWithAdpError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;StartingLineups&gt;&gt; MlbV3ProjectionsStartingLineupsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;StartingLineups1&gt;&gt; MlbV3ProjectionsStartingLineupsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -16838,7 +16838,7 @@ Returns both projected and confirmed starting lineups for all games on a given d
 try
 {
     var response = await client.MlbV3Projections.MlbV3ProjectionsStartingLineupsByDate(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<StartingLineups>
+    // TODO: Handle 'response' of type IReadOnlyList<StartingLineups1>
 }
 catch (SdkException<MlbV3ProjectionsStartingLineupsByDateError> ex)
 {
@@ -16870,7 +16870,7 @@ catch (SdkException<MlbV3ProjectionsStartingLineupsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[StartingLineups](Models/StartingLineups.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[StartingLineups1](Models/StartingLineups1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[MlbV3ProjectionsStartingLineupsByDateError](Errors/MlbV3ProjectionsStartingLineupsByDateError.cs)&gt;</code>
 
@@ -16887,7 +16887,7 @@ catch (SdkException<MlbV3ProjectionsStartingLineupsByDateError> ex)
 > Source: [MlbV3RotoBallerPremiumNews](Api/MlbV3RotoBallerPremiumNews.cs)
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;News1&gt;&gt; MlbV3NewsRotoballerPremiumNews(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;News&gt;&gt; MlbV3NewsRotoballerPremiumNews(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -16911,7 +16911,7 @@ RotoBaller's Premium News feed, with the latest updated stories in greater detai
 try
 {
     var response = await client.MlbV3RotoBallerPremiumNews.MlbV3NewsRotoballerPremiumNews(format);
-    // TODO: Handle 'response' of type IReadOnlyList<News1>
+    // TODO: Handle 'response' of type IReadOnlyList<News>
 }
 catch (SdkException<MlbV3NewsRotoballerPremiumNewsError> ex)
 {
@@ -16942,7 +16942,7 @@ catch (SdkException<MlbV3NewsRotoballerPremiumNewsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[News1](Models/News1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[News](Models/News.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[MlbV3NewsRotoballerPremiumNewsError](Errors/MlbV3NewsRotoballerPremiumNewsError.cs)&gt;</code>
 
@@ -16955,7 +16955,7 @@ catch (SdkException<MlbV3NewsRotoballerPremiumNewsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;News1&gt;&gt; MlbV3NewsRotoballerPremiumNewsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;News&gt;&gt; MlbV3NewsRotoballerPremiumNewsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -16979,7 +16979,7 @@ RotoBaller's Premium News feed, with the latest updated stories in greater detai
 try
 {
     var response = await client.MlbV3RotoBallerPremiumNews.MlbV3NewsRotoballerPremiumNewsByDate(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<News1>
+    // TODO: Handle 'response' of type IReadOnlyList<News>
 }
 catch (SdkException<MlbV3NewsRotoballerPremiumNewsByDateError> ex)
 {
@@ -17011,7 +17011,7 @@ catch (SdkException<MlbV3NewsRotoballerPremiumNewsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[News1](Models/News1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[News](Models/News.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[MlbV3NewsRotoballerPremiumNewsByDateError](Errors/MlbV3NewsRotoballerPremiumNewsByDateError.cs)&gt;</code>
 
@@ -17372,7 +17372,7 @@ catch (SdkException<MlbV3ScoresGamesBasicByDateLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;News1&gt;&gt; MlbV3ScoresNews(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;News&gt;&gt; MlbV3ScoresNews(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -17396,7 +17396,7 @@ Basic RotoBaller news feed, with limited stories available - usually 0-1 stories
 try
 {
     var response = await client.MlbV3Scores.MlbV3ScoresNews(format);
-    // TODO: Handle 'response' of type IReadOnlyList<News1>
+    // TODO: Handle 'response' of type IReadOnlyList<News>
 }
 catch (SdkException<MlbV3ScoresNewsError> ex)
 {
@@ -17427,7 +17427,7 @@ catch (SdkException<MlbV3ScoresNewsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[News1](Models/News1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[News](Models/News.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[MlbV3ScoresNewsError](Errors/MlbV3ScoresNewsError.cs)&gt;</code>
 
@@ -17440,7 +17440,7 @@ catch (SdkException<MlbV3ScoresNewsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;News1&gt;&gt; MlbV3ScoresNewsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;News&gt;&gt; MlbV3ScoresNewsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -17464,7 +17464,7 @@ Basic RotoBaller news feed, with limited stories available - usually 0-1 stories
 try
 {
     var response = await client.MlbV3Scores.MlbV3ScoresNewsByDate(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<News1>
+    // TODO: Handle 'response' of type IReadOnlyList<News>
 }
 catch (SdkException<MlbV3ScoresNewsByDateError> ex)
 {
@@ -17496,7 +17496,7 @@ catch (SdkException<MlbV3ScoresNewsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[News1](Models/News1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[News](Models/News.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[MlbV3ScoresNewsByDateError](Errors/MlbV3ScoresNewsByDateError.cs)&gt;</code>
 
@@ -17509,7 +17509,7 @@ catch (SdkException<MlbV3ScoresNewsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Player3&gt;&gt; MlbV3ScoresPlayerDetailsByActive(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Player2&gt;&gt; MlbV3ScoresPlayerDetailsByActive(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -17533,7 +17533,7 @@ Full player bio and details, including injury notes, for all active players.
 try
 {
     var response = await client.MlbV3Scores.MlbV3ScoresPlayerDetailsByActive(format);
-    // TODO: Handle 'response' of type IReadOnlyList<Player3>
+    // TODO: Handle 'response' of type IReadOnlyList<Player2>
 }
 catch (SdkException<MlbV3ScoresPlayerDetailsByActiveError> ex)
 {
@@ -17564,7 +17564,7 @@ catch (SdkException<MlbV3ScoresPlayerDetailsByActiveError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Player3](Models/Player3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Player2](Models/Player2.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[MlbV3ScoresPlayerDetailsByActiveError](Errors/MlbV3ScoresPlayerDetailsByActiveError.cs)&gt;</code>
 
@@ -17577,7 +17577,7 @@ catch (SdkException<MlbV3ScoresPlayerDetailsByActiveError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Player3&gt;&gt; MlbV3ScoresPlayerDetailsByFreeAgents(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Player2&gt;&gt; MlbV3ScoresPlayerDetailsByFreeAgents(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -17601,7 +17601,7 @@ Full player bio and details, including injury notes, for all available free agen
 try
 {
     var response = await client.MlbV3Scores.MlbV3ScoresPlayerDetailsByFreeAgents(format);
-    // TODO: Handle 'response' of type IReadOnlyList<Player3>
+    // TODO: Handle 'response' of type IReadOnlyList<Player2>
 }
 catch (SdkException<MlbV3ScoresPlayerDetailsByFreeAgentsError> ex)
 {
@@ -17632,7 +17632,7 @@ catch (SdkException<MlbV3ScoresPlayerDetailsByFreeAgentsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Player3](Models/Player3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Player2](Models/Player2.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[MlbV3ScoresPlayerDetailsByFreeAgentsError](Errors/MlbV3ScoresPlayerDetailsByFreeAgentsError.cs)&gt;</code>
 
@@ -17850,7 +17850,7 @@ catch (SdkException<MlbV3ScoresPlayerProfilesByTeamError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Player3&gt;&gt; MlbV3ScoresPlayersDetailsByTeam(Format format, string team, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Player2&gt;&gt; MlbV3ScoresPlayersDetailsByTeam(Format format, string team, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -17874,7 +17874,7 @@ Full player bio and details, including injury notes, for all available players b
 try
 {
     var response = await client.MlbV3Scores.MlbV3ScoresPlayersDetailsByTeam(format, team);
-    // TODO: Handle 'response' of type IReadOnlyList<Player3>
+    // TODO: Handle 'response' of type IReadOnlyList<Player2>
 }
 catch (SdkException<MlbV3ScoresPlayersDetailsByTeamError> ex)
 {
@@ -17906,7 +17906,7 @@ catch (SdkException<MlbV3ScoresPlayersDetailsByTeamError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Player3](Models/Player3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Player2](Models/Player2.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[MlbV3ScoresPlayersDetailsByTeamError](Errors/MlbV3ScoresPlayersDetailsByTeamError.cs)&gt;</code>
 
@@ -17988,7 +17988,7 @@ catch (SdkException<MlbV3ScoresSchedulesError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;ScheduleBasic3&gt;&gt; MlbV3ScoresSchedulesBasic(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;ScheduleBasic2&gt;&gt; MlbV3ScoresSchedulesBasic(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -18012,7 +18012,7 @@ A lightweight schedule endpoint without gameday information. Home and away teams
 try
 {
     var response = await client.MlbV3Scores.MlbV3ScoresSchedulesBasic(format, season);
-    // TODO: Handle 'response' of type IReadOnlyList<ScheduleBasic3>
+    // TODO: Handle 'response' of type IReadOnlyList<ScheduleBasic2>
 }
 catch (SdkException<MlbV3ScoresSchedulesBasicError> ex)
 {
@@ -18044,7 +18044,7 @@ catch (SdkException<MlbV3ScoresSchedulesBasicError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[ScheduleBasic3](Models/ScheduleBasic3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[ScheduleBasic2](Models/ScheduleBasic2.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[MlbV3ScoresSchedulesBasicError](Errors/MlbV3ScoresSchedulesBasicError.cs)&gt;</code>
 
@@ -18057,7 +18057,7 @@ catch (SdkException<MlbV3ScoresSchedulesBasicError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;Season4&gt; MlbV3ScoresSeasonCurrent(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;Season1&gt; MlbV3ScoresSeasonCurrent(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -18081,7 +18081,7 @@ Year of the current season. This value changes at the start of the new league ye
 try
 {
     var response = await client.MlbV3Scores.MlbV3ScoresSeasonCurrent(format);
-    // TODO: Handle 'response' of type Season4
+    // TODO: Handle 'response' of type Season1
 }
 catch (SdkException<MlbV3ScoresSeasonCurrentError> ex)
 {
@@ -18112,7 +18112,7 @@ catch (SdkException<MlbV3ScoresSeasonCurrentError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[Season4](Models/Season4.cs)</code>
+**OnSuccess**: <code>[Season1](Models/Season1.cs)</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[MlbV3ScoresSeasonCurrentError](Errors/MlbV3ScoresSeasonCurrentError.cs)&gt;</code>
 
@@ -18125,7 +18125,7 @@ catch (SdkException<MlbV3ScoresSeasonCurrentError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Stadium4&gt;&gt; MlbV3ScoresStadiums(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Stadium3&gt;&gt; MlbV3ScoresStadiums(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -18149,7 +18149,7 @@ Returns all stadiums in the league with capacity, surface, latitude/longitude, c
 try
 {
     var response = await client.MlbV3Scores.MlbV3ScoresStadiums(format);
-    // TODO: Handle 'response' of type IReadOnlyList<Stadium4>
+    // TODO: Handle 'response' of type IReadOnlyList<Stadium3>
 }
 catch (SdkException<MlbV3ScoresStadiumsError> ex)
 {
@@ -18180,7 +18180,7 @@ catch (SdkException<MlbV3ScoresStadiumsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Stadium4](Models/Stadium4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Stadium3](Models/Stadium3.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[MlbV3ScoresStadiumsError](Errors/MlbV3ScoresStadiumsError.cs)&gt;</code>
 
@@ -18193,7 +18193,7 @@ catch (SdkException<MlbV3ScoresStadiumsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Standing&gt;&gt; MlbV3ScoresStandings(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Standing2&gt;&gt; MlbV3ScoresStandings(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -18217,7 +18217,7 @@ Includes regular season standings in division and league, from which postseason 
 try
 {
     var response = await client.MlbV3Scores.MlbV3ScoresStandings(format, season);
-    // TODO: Handle 'response' of type IReadOnlyList<Standing>
+    // TODO: Handle 'response' of type IReadOnlyList<Standing2>
 }
 catch (SdkException<MlbV3ScoresStandingsError> ex)
 {
@@ -18249,7 +18249,7 @@ catch (SdkException<MlbV3ScoresStandingsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Standing](Models/Standing.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Standing2](Models/Standing2.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[MlbV3ScoresStandingsError](Errors/MlbV3ScoresStandingsError.cs)&gt;</code>
 
@@ -18471,7 +18471,7 @@ catch (SdkException<MlbV3ScoresTeamGameStatsByDateLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Team3&gt;&gt; MlbV3ScoresTeamProfilesAll(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Team2&gt;&gt; MlbV3ScoresTeamProfilesAll(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -18495,7 +18495,7 @@ Full team information: team name and city, league and division, and colors. Also
 try
 {
     var response = await client.MlbV3Scores.MlbV3ScoresTeamProfilesAll(format);
-    // TODO: Handle 'response' of type IReadOnlyList<Team3>
+    // TODO: Handle 'response' of type IReadOnlyList<Team2>
 }
 catch (SdkException<MlbV3ScoresTeamProfilesAllError> ex)
 {
@@ -18526,7 +18526,7 @@ catch (SdkException<MlbV3ScoresTeamProfilesAllError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Team3](Models/Team3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Team2](Models/Team2.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[MlbV3ScoresTeamProfilesAllError](Errors/MlbV3ScoresTeamProfilesAllError.cs)&gt;</code>
 
@@ -18539,7 +18539,7 @@ catch (SdkException<MlbV3ScoresTeamProfilesAllError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Team3&gt;&gt; MlbV3ScoresTeamProfilesByActive(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Team2&gt;&gt; MlbV3ScoresTeamProfilesByActive(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -18563,7 +18563,7 @@ Full team information: team name and city, league and division, and colors. Also
 try
 {
     var response = await client.MlbV3Scores.MlbV3ScoresTeamProfilesByActive(format);
-    // TODO: Handle 'response' of type IReadOnlyList<Team3>
+    // TODO: Handle 'response' of type IReadOnlyList<Team2>
 }
 catch (SdkException<MlbV3ScoresTeamProfilesByActiveError> ex)
 {
@@ -18594,7 +18594,7 @@ catch (SdkException<MlbV3ScoresTeamProfilesByActiveError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Team3](Models/Team3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Team2](Models/Team2.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[MlbV3ScoresTeamProfilesByActiveError](Errors/MlbV3ScoresTeamProfilesByActiveError.cs)&gt;</code>
 
@@ -18607,7 +18607,7 @@ catch (SdkException<MlbV3ScoresTeamProfilesByActiveError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Team3&gt;&gt; MlbV3ScoresTeamProfilesBySeason(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Team2&gt;&gt; MlbV3ScoresTeamProfilesBySeason(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -18631,7 +18631,7 @@ List of teams playing in a specified season, with their profile info.
 try
 {
     var response = await client.MlbV3Scores.MlbV3ScoresTeamProfilesBySeason(format, season);
-    // TODO: Handle 'response' of type IReadOnlyList<Team3>
+    // TODO: Handle 'response' of type IReadOnlyList<Team2>
 }
 catch (SdkException<MlbV3ScoresTeamProfilesBySeasonError> ex)
 {
@@ -18663,7 +18663,7 @@ catch (SdkException<MlbV3ScoresTeamProfilesBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Team3](Models/Team3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Team2](Models/Team2.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[MlbV3ScoresTeamProfilesBySeasonError](Errors/MlbV3ScoresTeamProfilesBySeasonError.cs)&gt;</code>
 
@@ -18888,7 +18888,7 @@ catch (SdkException<MlbV3StatsBatterVsPitcherStatsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BoxScore2&gt; MlbV3StatsBoxScoreFinal(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;BoxScore1&gt; MlbV3StatsBoxScoreFinal(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -18912,7 +18912,7 @@ Full statistical information for a specified game, down to the team and player s
 try
 {
     var response = await client.MlbV3Stats.MlbV3StatsBoxScoreFinal(format, gameid);
-    // TODO: Handle 'response' of type BoxScore2
+    // TODO: Handle 'response' of type BoxScore1
 }
 catch (SdkException<MlbV3StatsBoxScoreFinalError> ex)
 {
@@ -18944,7 +18944,7 @@ catch (SdkException<MlbV3StatsBoxScoreFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BoxScore2](Models/BoxScore2.cs)</code>
+**OnSuccess**: <code>[BoxScore1](Models/BoxScore1.cs)</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[MlbV3StatsBoxScoreFinalError](Errors/MlbV3StatsBoxScoreFinalError.cs)&gt;</code>
 
@@ -18957,7 +18957,7 @@ catch (SdkException<MlbV3StatsBoxScoreFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BoxScore2&gt; MlbV3StatsBoxScoreLiveFinal(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;BoxScore1&gt; MlbV3StatsBoxScoreLiveFinal(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -18981,7 +18981,7 @@ Full statistical information for a specified game, down to the team and player s
 try
 {
     var response = await client.MlbV3Stats.MlbV3StatsBoxScoreLiveFinal(format, gameid);
-    // TODO: Handle 'response' of type BoxScore2
+    // TODO: Handle 'response' of type BoxScore1
 }
 catch (SdkException<MlbV3StatsBoxScoreLiveFinalError> ex)
 {
@@ -19013,7 +19013,7 @@ catch (SdkException<MlbV3StatsBoxScoreLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BoxScore2](Models/BoxScore2.cs)</code>
+**OnSuccess**: <code>[BoxScore1](Models/BoxScore1.cs)</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[MlbV3StatsBoxScoreLiveFinalError](Errors/MlbV3StatsBoxScoreLiveFinalError.cs)&gt;</code>
 
@@ -19026,7 +19026,7 @@ catch (SdkException<MlbV3StatsBoxScoreLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BoxScore2&gt;&gt; MlbV3StatsBoxScoresByDateFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BoxScore1&gt;&gt; MlbV3StatsBoxScoresByDateFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -19050,7 +19050,7 @@ Full statistical information for a specified date for each game that took place,
 try
 {
     var response = await client.MlbV3Stats.MlbV3StatsBoxScoresByDateFinal(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<BoxScore2>
+    // TODO: Handle 'response' of type IReadOnlyList<BoxScore1>
 }
 catch (SdkException<MlbV3StatsBoxScoresByDateFinalError> ex)
 {
@@ -19082,7 +19082,7 @@ catch (SdkException<MlbV3StatsBoxScoresByDateFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore2](Models/BoxScore2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore1](Models/BoxScore1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[MlbV3StatsBoxScoresByDateFinalError](Errors/MlbV3StatsBoxScoresByDateFinalError.cs)&gt;</code>
 
@@ -19095,7 +19095,7 @@ catch (SdkException<MlbV3StatsBoxScoresByDateFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BoxScore2&gt;&gt; MlbV3StatsBoxScoresByDateLiveFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BoxScore1&gt;&gt; MlbV3StatsBoxScoresByDateLiveFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -19119,7 +19119,7 @@ Full statistical information for a specified game, down to the team and player s
 try
 {
     var response = await client.MlbV3Stats.MlbV3StatsBoxScoresByDateLiveFinal(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<BoxScore2>
+    // TODO: Handle 'response' of type IReadOnlyList<BoxScore1>
 }
 catch (SdkException<MlbV3StatsBoxScoresByDateLiveFinalError> ex)
 {
@@ -19151,7 +19151,7 @@ catch (SdkException<MlbV3StatsBoxScoresByDateLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore2](Models/BoxScore2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore1](Models/BoxScore1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[MlbV3StatsBoxScoresByDateLiveFinalError](Errors/MlbV3StatsBoxScoresByDateLiveFinalError.cs)&gt;</code>
 
@@ -19164,7 +19164,7 @@ catch (SdkException<MlbV3StatsBoxScoresByDateLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BoxScore2&gt;&gt; MlbV3StatsBoxScoresDeltaByDate(Format format, string date, string minutes, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BoxScore1&gt;&gt; MlbV3StatsBoxScoresDeltaByDate(Format format, string date, string minutes, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -19188,7 +19188,7 @@ This method returns all box scores for a given date, but only returns player sta
 try
 {
     var response = await client.MlbV3Stats.MlbV3StatsBoxScoresDeltaByDate(format, date, minutes);
-    // TODO: Handle 'response' of type IReadOnlyList<BoxScore2>
+    // TODO: Handle 'response' of type IReadOnlyList<BoxScore1>
 }
 catch (SdkException<MlbV3StatsBoxScoresDeltaByDateError> ex)
 {
@@ -19221,7 +19221,7 @@ catch (SdkException<MlbV3StatsBoxScoresDeltaByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore2](Models/BoxScore2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore1](Models/BoxScore1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[MlbV3StatsBoxScoresDeltaByDateError](Errors/MlbV3StatsBoxScoresDeltaByDateError.cs)&gt;</code>
 
@@ -19234,7 +19234,7 @@ catch (SdkException<MlbV3StatsBoxScoresDeltaByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;FantasyGame&gt;&gt; MlbV3StatsFantasyPointsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;FantasyGame2&gt;&gt; MlbV3StatsFantasyPointsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -19258,7 +19258,7 @@ Returns a simple list of fantasy points and stats for each player for a given da
 try
 {
     var response = await client.MlbV3Stats.MlbV3StatsFantasyPointsByDate(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<FantasyGame>
+    // TODO: Handle 'response' of type IReadOnlyList<FantasyGame2>
 }
 catch (SdkException<MlbV3StatsFantasyPointsByDateError> ex)
 {
@@ -19290,7 +19290,7 @@ catch (SdkException<MlbV3StatsFantasyPointsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[FantasyGame](Models/FantasyGame.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[FantasyGame2](Models/FantasyGame2.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[MlbV3StatsFantasyPointsByDateError](Errors/MlbV3StatsFantasyPointsByDateError.cs)&gt;</code>
 
@@ -20002,7 +20002,7 @@ catch (SdkException<MlbV3StatsTeamHittingVsStartingPitcherError> ex)
 > Source: [MmaV3Odds](Api/MmaV3Odds.cs)
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent3&gt;&gt; MmaV3OddsBettingEventsByEvent(Format format, string eventId, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent6&gt;&gt; MmaV3OddsBettingEventsByEvent(Format format, string eventId, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -20026,7 +20026,7 @@ The list of current BettingEvents for the given fight event (i.e. card of fights
 try
 {
     var response = await client.MmaV3Odds.MmaV3OddsBettingEventsByEvent(format, eventId);
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent3>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent6>
 }
 catch (SdkException<MmaV3OddsBettingEventsByEventError> ex)
 {
@@ -20058,7 +20058,7 @@ catch (SdkException<MmaV3OddsBettingEventsByEventError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent3](Models/BettingEvent3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent6](Models/BettingEvent6.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[MmaV3OddsBettingEventsByEventError](Errors/MmaV3OddsBettingEventsByEventError.cs)&gt;</code>
 
@@ -20071,7 +20071,7 @@ catch (SdkException<MmaV3OddsBettingEventsByEventError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent3&gt;&gt; MmaV3OddsBettingEventsUpcoming(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent6&gt;&gt; MmaV3OddsBettingEventsUpcoming(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -20095,7 +20095,7 @@ A list of all BettingEvents that are currently scheduled and that have associate
 try
 {
     var response = await client.MmaV3Odds.MmaV3OddsBettingEventsUpcoming(format);
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent3>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent6>
 }
 catch (SdkException<MmaV3OddsBettingEventsUpcomingError> ex)
 {
@@ -20126,7 +20126,7 @@ catch (SdkException<MmaV3OddsBettingEventsUpcomingError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent3](Models/BettingEvent3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent6](Models/BettingEvent6.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[MmaV3OddsBettingEventsUpcomingError](Errors/MmaV3OddsBettingEventsUpcomingError.cs)&gt;</code>
 
@@ -20139,7 +20139,7 @@ catch (SdkException<MmaV3OddsBettingEventsUpcomingError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket2&gt;&gt; MmaV3OddsBettingFighterPropsByEvent(Format format, string eventId, Include? include, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket4&gt;&gt; MmaV3OddsBettingFighterPropsByEvent(Format format, string eventId, Include? include, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -20163,7 +20163,7 @@ This works in the same way as Betting Markets by Market Type but is prefiltered 
 try
 {
     var response = await client.MmaV3Odds.MmaV3OddsBettingFighterPropsByEvent(format, eventId, include);
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket2>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket4>
 }
 catch (SdkException<MmaV3OddsBettingFighterPropsByEventError> ex)
 {
@@ -20196,7 +20196,7 @@ catch (SdkException<MmaV3OddsBettingFighterPropsByEventError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket2](Models/BettingMarket2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket4](Models/BettingMarket4.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[MmaV3OddsBettingFighterPropsByEventError](Errors/MmaV3OddsBettingFighterPropsByEventError.cs)&gt;</code>
 
@@ -20209,7 +20209,7 @@ catch (SdkException<MmaV3OddsBettingFighterPropsByEventError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BettingMarket2&gt; MmaV3OddsBettingMarket(Format format, string marketId, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;BettingMarket4&gt; MmaV3OddsBettingMarket(Format format, string marketId, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -20233,7 +20233,7 @@ Returns full line movement for a given BettingMarket. Due to the sheer size of t
 try
 {
     var response = await client.MmaV3Odds.MmaV3OddsBettingMarket(format, marketId);
-    // TODO: Handle 'response' of type BettingMarket2
+    // TODO: Handle 'response' of type BettingMarket4
 }
 catch (SdkException<MmaV3OddsBettingMarketError> ex)
 {
@@ -20265,7 +20265,7 @@ catch (SdkException<MmaV3OddsBettingMarketError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BettingMarket2](Models/BettingMarket2.cs)</code>
+**OnSuccess**: <code>[BettingMarket4](Models/BettingMarket4.cs)</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[MmaV3OddsBettingMarketError](Errors/MmaV3OddsBettingMarketError.cs)&gt;</code>
 
@@ -20278,7 +20278,7 @@ catch (SdkException<MmaV3OddsBettingMarketError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket2&gt;&gt; MmaV3OddsBettingMarketsByEvent(Format format, string bettingEventId, Include? include, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket4&gt;&gt; MmaV3OddsBettingMarketsByEvent(Format format, string bettingEventId, Include? include, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -20302,7 +20302,7 @@ Returns the markets of all available types (e.g. Player Props, Fight Props) and 
 try
 {
     var response = await client.MmaV3Odds.MmaV3OddsBettingMarketsByEvent(format, bettingEventId, include);
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket2>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket4>
 }
 catch (SdkException<MmaV3OddsBettingMarketsByEventError> ex)
 {
@@ -20335,7 +20335,7 @@ catch (SdkException<MmaV3OddsBettingMarketsByEventError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket2](Models/BettingMarket2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket4](Models/BettingMarket4.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[MmaV3OddsBettingMarketsByEventError](Errors/MmaV3OddsBettingMarketsByEventError.cs)&gt;</code>
 
@@ -20348,7 +20348,7 @@ catch (SdkException<MmaV3OddsBettingMarketsByEventError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket2&gt;&gt; MmaV3OddsBettingMarketsByMarketType(Format format, string eventId, string marketTypeId, Include? include, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket4&gt;&gt; MmaV3OddsBettingMarketsByMarketType(Format format, string eventId, string marketTypeId, Include? include, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -20372,7 +20372,7 @@ Returns Markets and available outcomes for a given event and market type request
 try
 {
     var response = await client.MmaV3Odds.MmaV3OddsBettingMarketsByMarketType(format, eventId, marketTypeId, include);
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket2>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket4>
 }
 catch (SdkException<MmaV3OddsBettingMarketsByMarketTypeError> ex)
 {
@@ -20406,7 +20406,7 @@ catch (SdkException<MmaV3OddsBettingMarketsByMarketTypeError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket2](Models/BettingMarket2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket4](Models/BettingMarket4.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[MmaV3OddsBettingMarketsByMarketTypeError](Errors/MmaV3OddsBettingMarketsByMarketTypeError.cs)&gt;</code>
 
@@ -20419,7 +20419,7 @@ catch (SdkException<MmaV3OddsBettingMarketsByMarketTypeError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BettingEntityMetadataCollection1&gt; MmaV3OddsBettingMetadata(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;BettingEntityMetadataCollection4&gt; MmaV3OddsBettingMetadata(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -20443,7 +20443,7 @@ Returns the list of MarketTypes, BetTypes, PeriodTypes, OutcomeTypes, and Result
 try
 {
     var response = await client.MmaV3Odds.MmaV3OddsBettingMetadata(format);
-    // TODO: Handle 'response' of type BettingEntityMetadataCollection1
+    // TODO: Handle 'response' of type BettingEntityMetadataCollection4
 }
 catch (SdkException<MmaV3OddsBettingMetadataError> ex)
 {
@@ -20474,7 +20474,7 @@ catch (SdkException<MmaV3OddsBettingMetadataError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BettingEntityMetadataCollection1](Models/BettingEntityMetadataCollection1.cs)</code>
+**OnSuccess**: <code>[BettingEntityMetadataCollection4](Models/BettingEntityMetadataCollection4.cs)</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[MmaV3OddsBettingMetadataError](Errors/MmaV3OddsBettingMetadataError.cs)&gt;</code>
 
@@ -22291,7 +22291,7 @@ catch (SdkException<NascarV2TracksTracksError> ex)
 > Source: [NascarV3Odds](Api/NascarV3Odds.cs)
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent4&gt;&gt; NascarV3OddsBettingEventsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent5&gt;&gt; NascarV3OddsBettingEventsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -22315,7 +22315,7 @@ The list of current BettingEvents for the given date, from which Betting Market 
 try
 {
     var response = await client.NascarV3Odds.NascarV3OddsBettingEventsByDate(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent4>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent5>
 }
 catch (SdkException<NascarV3OddsBettingEventsByDateError> ex)
 {
@@ -22347,7 +22347,7 @@ catch (SdkException<NascarV3OddsBettingEventsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent4](Models/BettingEvent4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent5](Models/BettingEvent5.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NascarV3OddsBettingEventsByDateError](Errors/NascarV3OddsBettingEventsByDateError.cs)&gt;</code>
 
@@ -22360,7 +22360,7 @@ catch (SdkException<NascarV3OddsBettingEventsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent4&gt;&gt; NascarV3OddsBettingEventsBySeason(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent5&gt;&gt; NascarV3OddsBettingEventsBySeason(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -22384,7 +22384,7 @@ The list of current BettingEvents for the given season, from which Betting Marke
 try
 {
     var response = await client.NascarV3Odds.NascarV3OddsBettingEventsBySeason(format, season);
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent4>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent5>
 }
 catch (SdkException<NascarV3OddsBettingEventsBySeasonError> ex)
 {
@@ -22416,7 +22416,7 @@ catch (SdkException<NascarV3OddsBettingEventsBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent4](Models/BettingEvent4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent5](Models/BettingEvent5.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NascarV3OddsBettingEventsBySeasonError](Errors/NascarV3OddsBettingEventsBySeasonError.cs)&gt;</code>
 
@@ -22712,7 +22712,7 @@ catch (SdkException<NascarV3OddsBettingMarketsByRaceError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BettingEntityMetadataCollection1&gt; NascarV3OddsBettingMetadata(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;BettingEntityMetadataCollection3&gt; NascarV3OddsBettingMetadata(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -22736,7 +22736,7 @@ Returns the list of MarketTypes, BetTypes, PeriodTypes, OutcomeTypes, and Result
 try
 {
     var response = await client.NascarV3Odds.NascarV3OddsBettingMetadata(format);
-    // TODO: Handle 'response' of type BettingEntityMetadataCollection1
+    // TODO: Handle 'response' of type BettingEntityMetadataCollection3
 }
 catch (SdkException<NascarV3OddsBettingMetadataError> ex)
 {
@@ -22767,7 +22767,7 @@ catch (SdkException<NascarV3OddsBettingMetadataError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BettingEntityMetadataCollection1](Models/BettingEntityMetadataCollection1.cs)</code>
+**OnSuccess**: <code>[BettingEntityMetadataCollection3](Models/BettingEntityMetadataCollection3.cs)</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NascarV3OddsBettingMetadataError](Errors/NascarV3OddsBettingMetadataError.cs)&gt;</code>
 
@@ -22990,7 +22990,7 @@ catch (SdkException<NascarV3OddsSportsbooksByActiveError> ex)
 > Source: [NbaV3Headshots](Api/NbaV3Headshots.cs)
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Headshot1&gt;&gt; NbaV3HeadshotsHeadshots(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Headshot&gt;&gt; NbaV3HeadshotsHeadshots(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -23014,7 +23014,7 @@ Headshots
 try
 {
     var response = await client.NbaV3Headshots.NbaV3HeadshotsHeadshots(format);
-    // TODO: Handle 'response' of type IReadOnlyList<Headshot1>
+    // TODO: Handle 'response' of type IReadOnlyList<Headshot>
 }
 catch (SdkException<NbaV3HeadshotsHeadshotsError> ex)
 {
@@ -23045,7 +23045,7 @@ catch (SdkException<NbaV3HeadshotsHeadshotsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Headshot1](Models/Headshot1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Headshot](Models/Headshot.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NbaV3HeadshotsHeadshotsError](Errors/NbaV3HeadshotsHeadshotsError.cs)&gt;</code>
 
@@ -23062,7 +23062,7 @@ catch (SdkException<NbaV3HeadshotsHeadshotsError> ex)
 > Source: [NbaV3Odds](Api/NbaV3Odds.cs)
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent2&gt;&gt; NbaV3OddsBettingEventsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent1&gt;&gt; NbaV3OddsBettingEventsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -23086,7 +23086,7 @@ The list of current BettingEvents for the given date. Events in this include mar
 try
 {
     var response = await client.NbaV3Odds.NbaV3OddsBettingEventsByDate(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent2>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent1>
 }
 catch (SdkException<NbaV3OddsBettingEventsByDateError> ex)
 {
@@ -23118,7 +23118,7 @@ catch (SdkException<NbaV3OddsBettingEventsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent2](Models/BettingEvent2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent1](Models/BettingEvent1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NbaV3OddsBettingEventsByDateError](Errors/NbaV3OddsBettingEventsByDateError.cs)&gt;</code>
 
@@ -23131,7 +23131,7 @@ catch (SdkException<NbaV3OddsBettingEventsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent2&gt;&gt; NbaV3OddsBettingEventsBySeason(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent1&gt;&gt; NbaV3OddsBettingEventsBySeason(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -23155,7 +23155,7 @@ Returns the full list of BetttingEvents for the given season. Intended for those
 try
 {
     var response = await client.NbaV3Odds.NbaV3OddsBettingEventsBySeason(format, season);
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent2>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent1>
 }
 catch (SdkException<NbaV3OddsBettingEventsBySeasonError> ex)
 {
@@ -23187,7 +23187,7 @@ catch (SdkException<NbaV3OddsBettingEventsBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent2](Models/BettingEvent2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent1](Models/BettingEvent1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NbaV3OddsBettingEventsBySeasonError](Errors/NbaV3OddsBettingEventsBySeasonError.cs)&gt;</code>
 
@@ -23200,7 +23200,7 @@ catch (SdkException<NbaV3OddsBettingEventsBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent2&gt;&gt; NbaV3OddsBettingFuturesBySeason(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent1&gt;&gt; NbaV3OddsBettingFuturesBySeason(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -23224,7 +23224,7 @@ Returns available Futures outcomes for the given season. Does not include line m
 try
 {
     var response = await client.NbaV3Odds.NbaV3OddsBettingFuturesBySeason(format, season);
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent2>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent1>
 }
 catch (SdkException<NbaV3OddsBettingFuturesBySeasonError> ex)
 {
@@ -23256,7 +23256,7 @@ catch (SdkException<NbaV3OddsBettingFuturesBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent2](Models/BettingEvent2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent1](Models/BettingEvent1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NbaV3OddsBettingFuturesBySeasonError](Errors/NbaV3OddsBettingFuturesBySeasonError.cs)&gt;</code>
 
@@ -23269,7 +23269,7 @@ catch (SdkException<NbaV3OddsBettingFuturesBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent2&gt;&gt; NbaV3OddsBettingFuturesBySeasonSportsbookGroup(Format format, string season, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent1&gt;&gt; NbaV3OddsBettingFuturesBySeasonSportsbookGroup(Format format, string season, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -23295,7 +23295,7 @@ try
     var response = await client.NbaV3Odds.NbaV3OddsBettingFuturesBySeasonSportsbookGroup(format,
         season,
         sportsbookgroup);
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent2>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent1>
 }
 catch (SdkException<NbaV3OddsBettingFuturesBySeasonSportsbookGroupError> ex)
 {
@@ -23328,7 +23328,7 @@ catch (SdkException<NbaV3OddsBettingFuturesBySeasonSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent2](Models/BettingEvent2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent1](Models/BettingEvent1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NbaV3OddsBettingFuturesBySeasonSportsbookGroupError](Errors/NbaV3OddsBettingFuturesBySeasonSportsbookGroupError.cs)&gt;</code>
 
@@ -24337,7 +24337,7 @@ catch (SdkException<NbaV3OddsBettingSplitsByBettingMarketError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;GameBettingSplit&gt; NbaV3OddsBettingSplitsByGame(Format format, string gameId, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;GameBettingSplit1&gt; NbaV3OddsBettingSplitsByGame(Format format, string gameId, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -24361,7 +24361,7 @@ List of Money and Bet Percentage splits for each market and their respective out
 try
 {
     var response = await client.NbaV3Odds.NbaV3OddsBettingSplitsByGame(format, gameId);
-    // TODO: Handle 'response' of type GameBettingSplit
+    // TODO: Handle 'response' of type GameBettingSplit1
 }
 catch (SdkException<NbaV3OddsBettingSplitsByGameError> ex)
 {
@@ -24393,7 +24393,7 @@ catch (SdkException<NbaV3OddsBettingSplitsByGameError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[GameBettingSplit](Models/GameBettingSplit.cs)</code>
+**OnSuccess**: <code>[GameBettingSplit1](Models/GameBettingSplit1.cs)</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NbaV3OddsBettingSplitsByGameError](Errors/NbaV3OddsBettingSplitsByGameError.cs)&gt;</code>
 
@@ -24406,7 +24406,7 @@ catch (SdkException<NbaV3OddsBettingSplitsByGameError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;MatchupTrends2&gt; NbaV3OddsBettingTrendsByMatchup(Format format, string team, string opponent, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;MatchupTrends1&gt; NbaV3OddsBettingTrendsByMatchup(Format format, string team, string opponent, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -24430,7 +24430,7 @@ Returns trends data for a given pairing of teams. Will return data even if the t
 try
 {
     var response = await client.NbaV3Odds.NbaV3OddsBettingTrendsByMatchup(format, team, opponent);
-    // TODO: Handle 'response' of type MatchupTrends2
+    // TODO: Handle 'response' of type MatchupTrends1
 }
 catch (SdkException<NbaV3OddsBettingTrendsByMatchupError> ex)
 {
@@ -24463,7 +24463,7 @@ catch (SdkException<NbaV3OddsBettingTrendsByMatchupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[MatchupTrends2](Models/MatchupTrends2.cs)</code>
+**OnSuccess**: <code>[MatchupTrends1](Models/MatchupTrends1.cs)</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NbaV3OddsBettingTrendsByMatchupError](Errors/NbaV3OddsBettingTrendsByMatchupError.cs)&gt;</code>
 
@@ -24476,7 +24476,7 @@ catch (SdkException<NbaV3OddsBettingTrendsByMatchupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;TeamTrends2&gt; NbaV3OddsBettingTrendsByTeam(Format format, string team, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;TeamTrends1&gt; NbaV3OddsBettingTrendsByTeam(Format format, string team, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -24500,7 +24500,7 @@ Describes recent team trends and performance against betting data in recent sets
 try
 {
     var response = await client.NbaV3Odds.NbaV3OddsBettingTrendsByTeam(format, team);
-    // TODO: Handle 'response' of type TeamTrends2
+    // TODO: Handle 'response' of type TeamTrends1
 }
 catch (SdkException<NbaV3OddsBettingTrendsByTeamError> ex)
 {
@@ -24532,7 +24532,7 @@ catch (SdkException<NbaV3OddsBettingTrendsByTeamError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[TeamTrends2](Models/TeamTrends2.cs)</code>
+**OnSuccess**: <code>[TeamTrends1](Models/TeamTrends1.cs)</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NbaV3OddsBettingTrendsByTeamError](Errors/NbaV3OddsBettingTrendsByTeamError.cs)&gt;</code>
 
@@ -24545,7 +24545,7 @@ catch (SdkException<NbaV3OddsBettingTrendsByTeamError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo&gt;&gt; NbaV3OddsInGameOddsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo1&gt;&gt; NbaV3OddsInGameOddsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -24569,7 +24569,7 @@ Returns in-play game odds (spread, moneyline, total) for games on a given date. 
 try
 {
     var response = await client.NbaV3Odds.NbaV3OddsInGameOddsByDate(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo1>
 }
 catch (SdkException<NbaV3OddsInGameOddsByDateError> ex)
 {
@@ -24601,7 +24601,7 @@ catch (SdkException<NbaV3OddsInGameOddsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo](Models/GameInfo.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo1](Models/GameInfo1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NbaV3OddsInGameOddsByDateError](Errors/NbaV3OddsInGameOddsByDateError.cs)&gt;</code>
 
@@ -24614,7 +24614,7 @@ catch (SdkException<NbaV3OddsInGameOddsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo&gt;&gt; NbaV3OddsInGameOddsByDateSportsbookGroup(Format format, string date, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo1&gt;&gt; NbaV3OddsInGameOddsByDateSportsbookGroup(Format format, string date, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -24638,7 +24638,7 @@ Returns in-play game odds (spread, moneyline, total) for games on a given date. 
 try
 {
     var response = await client.NbaV3Odds.NbaV3OddsInGameOddsByDateSportsbookGroup(format, date, sportsbookgroup);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo1>
 }
 catch (SdkException<NbaV3OddsInGameOddsByDateSportsbookGroupError> ex)
 {
@@ -24671,7 +24671,7 @@ catch (SdkException<NbaV3OddsInGameOddsByDateSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo](Models/GameInfo.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo1](Models/GameInfo1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NbaV3OddsInGameOddsByDateSportsbookGroupError](Errors/NbaV3OddsInGameOddsByDateSportsbookGroupError.cs)&gt;</code>
 
@@ -24684,7 +24684,7 @@ catch (SdkException<NbaV3OddsInGameOddsByDateSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo&gt;&gt; NbaV3OddsInGameOddsLineMovement(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo1&gt;&gt; NbaV3OddsInGameOddsLineMovement(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -24708,7 +24708,7 @@ Returns in-play game odds (spread, moneyline, total) for games on a given date. 
 try
 {
     var response = await client.NbaV3Odds.NbaV3OddsInGameOddsLineMovement(format, gameid);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo1>
 }
 catch (SdkException<NbaV3OddsInGameOddsLineMovementError> ex)
 {
@@ -24740,7 +24740,7 @@ catch (SdkException<NbaV3OddsInGameOddsLineMovementError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo](Models/GameInfo.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo1](Models/GameInfo1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NbaV3OddsInGameOddsLineMovementError](Errors/NbaV3OddsInGameOddsLineMovementError.cs)&gt;</code>
 
@@ -24753,7 +24753,7 @@ catch (SdkException<NbaV3OddsInGameOddsLineMovementError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo&gt;&gt; NbaV3OddsInGameOddsLineMovementSportsbookGroup(Format format, string gameid, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo1&gt;&gt; NbaV3OddsInGameOddsLineMovementSportsbookGroup(Format format, string gameid, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -24779,7 +24779,7 @@ try
     var response = await client.NbaV3Odds.NbaV3OddsInGameOddsLineMovementSportsbookGroup(format,
         gameid,
         sportsbookgroup);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo1>
 }
 catch (SdkException<NbaV3OddsInGameOddsLineMovementSportsbookGroupError> ex)
 {
@@ -24812,7 +24812,7 @@ catch (SdkException<NbaV3OddsInGameOddsLineMovementSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo](Models/GameInfo.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo1](Models/GameInfo1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NbaV3OddsInGameOddsLineMovementSportsbookGroupError](Errors/NbaV3OddsInGameOddsLineMovementSportsbookGroupError.cs)&gt;</code>
 
@@ -24825,7 +24825,7 @@ catch (SdkException<NbaV3OddsInGameOddsLineMovementSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfoResult3&gt;&gt; NbaV3OddsInGameOddsLineMovementWithResultingSportsbookGroup(Format format, string gameid, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoResult1&gt;&gt; NbaV3OddsInGameOddsLineMovementWithResultingSportsbookGroup(Format format, string gameid, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -24851,7 +24851,7 @@ try
     var response = await client.NbaV3Odds.NbaV3OddsInGameOddsLineMovementWithResultingSportsbookGroup(format,
         gameid,
         sportsbookgroup);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfoResult3>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoResult1>
 }
 catch (SdkException<NbaV3OddsInGameOddsLineMovementWithResultingSportsbookGroupError> ex)
 {
@@ -24884,7 +24884,7 @@ catch (SdkException<NbaV3OddsInGameOddsLineMovementWithResultingSportsbookGroupE
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoResult3](Models/GameInfoResult3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoResult1](Models/GameInfoResult1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NbaV3OddsInGameOddsLineMovementWithResultingSportsbookGroupError](Errors/NbaV3OddsInGameOddsLineMovementWithResultingSportsbookGroupError.cs)&gt;</code>
 
@@ -24897,7 +24897,7 @@ catch (SdkException<NbaV3OddsInGameOddsLineMovementWithResultingSportsbookGroupE
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo&gt;&gt; NbaV3OddsPeriodGameOddsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo1&gt;&gt; NbaV3OddsPeriodGameOddsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -24921,7 +24921,7 @@ Returns the non-full-game odds (spread, moneyline, total) for games on a given d
 try
 {
     var response = await client.NbaV3Odds.NbaV3OddsPeriodGameOddsByDate(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo1>
 }
 catch (SdkException<NbaV3OddsPeriodGameOddsByDateError> ex)
 {
@@ -24953,7 +24953,7 @@ catch (SdkException<NbaV3OddsPeriodGameOddsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo](Models/GameInfo.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo1](Models/GameInfo1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NbaV3OddsPeriodGameOddsByDateError](Errors/NbaV3OddsPeriodGameOddsByDateError.cs)&gt;</code>
 
@@ -24966,7 +24966,7 @@ catch (SdkException<NbaV3OddsPeriodGameOddsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo&gt;&gt; NbaV3OddsPeriodGameOddsLineMovement(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo1&gt;&gt; NbaV3OddsPeriodGameOddsLineMovement(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -24990,7 +24990,7 @@ Returns the non-full-game odds (spread, moneyline, total) for games on a given d
 try
 {
     var response = await client.NbaV3Odds.NbaV3OddsPeriodGameOddsLineMovement(format, gameid);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo1>
 }
 catch (SdkException<NbaV3OddsPeriodGameOddsLineMovementError> ex)
 {
@@ -25022,7 +25022,7 @@ catch (SdkException<NbaV3OddsPeriodGameOddsLineMovementError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo](Models/GameInfo.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo1](Models/GameInfo1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NbaV3OddsPeriodGameOddsLineMovementError](Errors/NbaV3OddsPeriodGameOddsLineMovementError.cs)&gt;</code>
 
@@ -25035,7 +25035,7 @@ catch (SdkException<NbaV3OddsPeriodGameOddsLineMovementError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo&gt;&gt; NbaV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroup(Format format, string date, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo1&gt;&gt; NbaV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroup(Format format, string date, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -25061,7 +25061,7 @@ try
     var response = await client.NbaV3Odds.NbaV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroup(format,
         date,
         sportsbookgroup);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo1>
 }
 catch (SdkException<NbaV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError> ex)
 {
@@ -25094,7 +25094,7 @@ catch (SdkException<NbaV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError>
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo](Models/GameInfo.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo1](Models/GameInfo1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NbaV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError](Errors/NbaV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError.cs)&gt;</code>
 
@@ -25107,7 +25107,7 @@ catch (SdkException<NbaV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError>
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo&gt;&gt; NbaV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup(Format format, string gameid, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo1&gt;&gt; NbaV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup(Format format, string gameid, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -25133,7 +25133,7 @@ try
     var response = await client.NbaV3Odds.NbaV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup(format,
         gameid,
         sportsbookgroup);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo1>
 }
 catch (SdkException<NbaV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError> ex)
 {
@@ -25166,7 +25166,7 @@ catch (SdkException<NbaV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo](Models/GameInfo.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo1](Models/GameInfo1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NbaV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError](Errors/NbaV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError.cs)&gt;</code>
 
@@ -25179,7 +25179,7 @@ catch (SdkException<NbaV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfoResult3&gt;&gt; NbaV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroup(Format format, string gameid, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoResult1&gt;&gt; NbaV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroup(Format format, string gameid, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -25205,7 +25205,7 @@ try
     var response = await client.NbaV3Odds.NbaV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroup(format,
         gameid,
         sportsbookgroup);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfoResult3>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoResult1>
 }
 catch (SdkException<NbaV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError> ex)
 {
@@ -25238,7 +25238,7 @@ catch (SdkException<NbaV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSp
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoResult3](Models/GameInfoResult3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoResult1](Models/GameInfoResult1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NbaV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError](Errors/NbaV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError.cs)&gt;</code>
 
@@ -25251,7 +25251,7 @@ catch (SdkException<NbaV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSp
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo&gt;&gt; NbaV3OddsPreGameOddsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo1&gt;&gt; NbaV3OddsPreGameOddsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -25275,7 +25275,7 @@ Returns full game odds (spread, moneyline, total) for games on a given date. Onl
 try
 {
     var response = await client.NbaV3Odds.NbaV3OddsPreGameOddsByDate(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo1>
 }
 catch (SdkException<NbaV3OddsPreGameOddsByDateError> ex)
 {
@@ -25307,7 +25307,7 @@ catch (SdkException<NbaV3OddsPreGameOddsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo](Models/GameInfo.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo1](Models/GameInfo1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NbaV3OddsPreGameOddsByDateError](Errors/NbaV3OddsPreGameOddsByDateError.cs)&gt;</code>
 
@@ -25320,7 +25320,7 @@ catch (SdkException<NbaV3OddsPreGameOddsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo&gt;&gt; NbaV3OddsPreGameOddsLineMovement(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo1&gt;&gt; NbaV3OddsPreGameOddsLineMovement(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -25344,7 +25344,7 @@ Returns the non-full-game odds (spread, moneyline, total) for games on a given d
 try
 {
     var response = await client.NbaV3Odds.NbaV3OddsPreGameOddsLineMovement(format, gameid);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo1>
 }
 catch (SdkException<NbaV3OddsPreGameOddsLineMovementError> ex)
 {
@@ -25376,7 +25376,7 @@ catch (SdkException<NbaV3OddsPreGameOddsLineMovementError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo](Models/GameInfo.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo1](Models/GameInfo1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NbaV3OddsPreGameOddsLineMovementError](Errors/NbaV3OddsPreGameOddsLineMovementError.cs)&gt;</code>
 
@@ -25673,7 +25673,7 @@ catch (SdkException<NbaV3PbpPlayByPlayDeltaError> ex)
 > Source: [NbaV3Projections](Api/NbaV3Projections.cs)
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;DfsSlate2&gt;&gt; NbaV3ProjectionsDfsSlatesByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;DfsSlate&gt;&gt; NbaV3ProjectionsDfsSlatesByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -25697,7 +25697,7 @@ Returns DFS Slates which have not yet started, with their player and salary info
 try
 {
     var response = await client.NbaV3Projections.NbaV3ProjectionsDfsSlatesByDate(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<DfsSlate2>
+    // TODO: Handle 'response' of type IReadOnlyList<DfsSlate>
 }
 catch (SdkException<NbaV3ProjectionsDfsSlatesByDateError> ex)
 {
@@ -25729,7 +25729,7 @@ catch (SdkException<NbaV3ProjectionsDfsSlatesByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[DfsSlate2](Models/DfsSlate2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[DfsSlate](Models/DfsSlate.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NbaV3ProjectionsDfsSlatesByDateError](Errors/NbaV3ProjectionsDfsSlatesByDateError.cs)&gt;</code>
 
@@ -25742,7 +25742,7 @@ catch (SdkException<NbaV3ProjectionsDfsSlatesByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Player4&gt;&gt; NbaV3ProjectionsPlayerDetailsByInjured(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Player1&gt;&gt; NbaV3ProjectionsPlayerDetailsByInjured(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -25766,7 +25766,7 @@ This endpoint provides all currently injured NBA players, along with injury deta
 try
 {
     var response = await client.NbaV3Projections.NbaV3ProjectionsPlayerDetailsByInjured(format);
-    // TODO: Handle 'response' of type IReadOnlyList<Player4>
+    // TODO: Handle 'response' of type IReadOnlyList<Player1>
 }
 catch (SdkException<NbaV3ProjectionsPlayerDetailsByInjuredError> ex)
 {
@@ -25797,7 +25797,7 @@ catch (SdkException<NbaV3ProjectionsPlayerDetailsByInjuredError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Player4](Models/Player4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Player1](Models/Player1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NbaV3ProjectionsPlayerDetailsByInjuredError](Errors/NbaV3ProjectionsPlayerDetailsByInjuredError.cs)&gt;</code>
 
@@ -26018,7 +26018,7 @@ catch (SdkException<NbaV3ProjectionsProjectedPlayerSeasonStatsByTeamError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;StartingLineups1&gt;&gt; NbaV3ProjectionsStartingLineupsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;StartingLineups&gt;&gt; NbaV3ProjectionsStartingLineupsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -26042,7 +26042,7 @@ This endpoint provides the projected & confirmed starting lineups for NBA games 
 try
 {
     var response = await client.NbaV3Projections.NbaV3ProjectionsStartingLineupsByDate(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<StartingLineups1>
+    // TODO: Handle 'response' of type IReadOnlyList<StartingLineups>
 }
 catch (SdkException<NbaV3ProjectionsStartingLineupsByDateError> ex)
 {
@@ -26074,7 +26074,7 @@ catch (SdkException<NbaV3ProjectionsStartingLineupsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[StartingLineups1](Models/StartingLineups1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[StartingLineups](Models/StartingLineups.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NbaV3ProjectionsStartingLineupsByDateError](Errors/NbaV3ProjectionsStartingLineupsByDateError.cs)&gt;</code>
 
@@ -26091,7 +26091,7 @@ catch (SdkException<NbaV3ProjectionsStartingLineupsByDateError> ex)
 > Source: [NbaV3RotoBallerPremiumNews](Api/NbaV3RotoBallerPremiumNews.cs)
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;News1&gt;&gt; NbaV3NewsRotoballerPremiumNews(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;News&gt;&gt; NbaV3NewsRotoballerPremiumNews(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -26115,7 +26115,7 @@ RotoBaller's Premium News feed, with the latest updated stories in greater detai
 try
 {
     var response = await client.NbaV3RotoBallerPremiumNews.NbaV3NewsRotoballerPremiumNews(format);
-    // TODO: Handle 'response' of type IReadOnlyList<News1>
+    // TODO: Handle 'response' of type IReadOnlyList<News>
 }
 catch (SdkException<NbaV3NewsRotoballerPremiumNewsError> ex)
 {
@@ -26146,7 +26146,7 @@ catch (SdkException<NbaV3NewsRotoballerPremiumNewsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[News1](Models/News1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[News](Models/News.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NbaV3NewsRotoballerPremiumNewsError](Errors/NbaV3NewsRotoballerPremiumNewsError.cs)&gt;</code>
 
@@ -26159,7 +26159,7 @@ catch (SdkException<NbaV3NewsRotoballerPremiumNewsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;News1&gt;&gt; NbaV3NewsRotoballerPremiumNewsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;News&gt;&gt; NbaV3NewsRotoballerPremiumNewsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -26183,7 +26183,7 @@ RotoBaller's Premium News feed, with the latest updated stories in greater detai
 try
 {
     var response = await client.NbaV3RotoBallerPremiumNews.NbaV3NewsRotoballerPremiumNewsByDate(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<News1>
+    // TODO: Handle 'response' of type IReadOnlyList<News>
 }
 catch (SdkException<NbaV3NewsRotoballerPremiumNewsByDateError> ex)
 {
@@ -26215,7 +26215,7 @@ catch (SdkException<NbaV3NewsRotoballerPremiumNewsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[News1](Models/News1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[News](Models/News.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NbaV3NewsRotoballerPremiumNewsByDateError](Errors/NbaV3NewsRotoballerPremiumNewsByDateError.cs)&gt;</code>
 
@@ -26300,7 +26300,7 @@ catch (SdkException<NbaV3ScoresAreGamesInProgressError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamDepthChart&gt;&gt; NbaV3ScoresDepthCharts(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamDepthChart1&gt;&gt; NbaV3ScoresDepthCharts(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -26324,7 +26324,7 @@ Returns the full list of NBA Depth Charts as of the time of the call.
 try
 {
     var response = await client.NbaV3Scores.NbaV3ScoresDepthCharts(format);
-    // TODO: Handle 'response' of type IReadOnlyList<TeamDepthChart>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamDepthChart1>
 }
 catch (SdkException<NbaV3ScoresDepthChartsError> ex)
 {
@@ -26355,7 +26355,7 @@ catch (SdkException<NbaV3ScoresDepthChartsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamDepthChart](Models/TeamDepthChart.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamDepthChart1](Models/TeamDepthChart1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NbaV3ScoresDepthChartsError](Errors/NbaV3ScoresDepthChartsError.cs)&gt;</code>
 
@@ -26368,7 +26368,7 @@ catch (SdkException<NbaV3ScoresDepthChartsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Game7&gt;&gt; NbaV3ScoresGamesByDateFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Game&gt;&gt; NbaV3ScoresGamesByDateFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -26392,7 +26392,7 @@ Full scores and gameday info, including referee, infotainment odds, as well as a
 try
 {
     var response = await client.NbaV3Scores.NbaV3ScoresGamesByDateFinal(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<Game7>
+    // TODO: Handle 'response' of type IReadOnlyList<Game>
 }
 catch (SdkException<NbaV3ScoresGamesByDateFinalError> ex)
 {
@@ -26424,7 +26424,7 @@ catch (SdkException<NbaV3ScoresGamesByDateFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Game7](Models/Game7.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Game](Models/Game.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NbaV3ScoresGamesByDateFinalError](Errors/NbaV3ScoresGamesByDateFinalError.cs)&gt;</code>
 
@@ -26437,7 +26437,7 @@ catch (SdkException<NbaV3ScoresGamesByDateFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Game7&gt;&gt; NbaV3ScoresGamesByDateLiveFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Game&gt;&gt; NbaV3ScoresGamesByDateLiveFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -26461,7 +26461,7 @@ Full scores and gameday info delivered live and post-game. Live data includes ha
 try
 {
     var response = await client.NbaV3Scores.NbaV3ScoresGamesByDateLiveFinal(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<Game7>
+    // TODO: Handle 'response' of type IReadOnlyList<Game>
 }
 catch (SdkException<NbaV3ScoresGamesByDateLiveFinalError> ex)
 {
@@ -26493,7 +26493,7 @@ catch (SdkException<NbaV3ScoresGamesByDateLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Game7](Models/Game7.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Game](Models/Game.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NbaV3ScoresGamesByDateLiveFinalError](Errors/NbaV3ScoresGamesByDateLiveFinalError.cs)&gt;</code>
 
@@ -26506,7 +26506,7 @@ catch (SdkException<NbaV3ScoresGamesByDateLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;ScoreBasic3&gt;&gt; NbaV3ScoresGamesBasicByDateFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;ScoreBasic1&gt;&gt; NbaV3ScoresGamesBasicByDateFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -26530,7 +26530,7 @@ A slimmed-down score endpoint, giving just the quarter scores and final score, f
 try
 {
     var response = await client.NbaV3Scores.NbaV3ScoresGamesBasicByDateFinal(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<ScoreBasic3>
+    // TODO: Handle 'response' of type IReadOnlyList<ScoreBasic1>
 }
 catch (SdkException<NbaV3ScoresGamesBasicByDateFinalError> ex)
 {
@@ -26562,7 +26562,7 @@ catch (SdkException<NbaV3ScoresGamesBasicByDateFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[ScoreBasic3](Models/ScoreBasic3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[ScoreBasic1](Models/ScoreBasic1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NbaV3ScoresGamesBasicByDateFinalError](Errors/NbaV3ScoresGamesBasicByDateFinalError.cs)&gt;</code>
 
@@ -26575,7 +26575,7 @@ catch (SdkException<NbaV3ScoresGamesBasicByDateFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;ScoreBasic3&gt;&gt; NbaV3ScoresGamesBasicByDateLiveFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;ScoreBasic1&gt;&gt; NbaV3ScoresGamesBasicByDateLiveFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -26599,7 +26599,7 @@ This endpoint simply delivers the quarter, time, quarter scores, and total score
 try
 {
     var response = await client.NbaV3Scores.NbaV3ScoresGamesBasicByDateLiveFinal(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<ScoreBasic3>
+    // TODO: Handle 'response' of type IReadOnlyList<ScoreBasic1>
 }
 catch (SdkException<NbaV3ScoresGamesBasicByDateLiveFinalError> ex)
 {
@@ -26631,7 +26631,7 @@ catch (SdkException<NbaV3ScoresGamesBasicByDateLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[ScoreBasic3](Models/ScoreBasic3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[ScoreBasic1](Models/ScoreBasic1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NbaV3ScoresGamesBasicByDateLiveFinalError](Errors/NbaV3ScoresGamesBasicByDateLiveFinalError.cs)&gt;</code>
 
@@ -26644,7 +26644,7 @@ catch (SdkException<NbaV3ScoresGamesBasicByDateLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;News1&gt;&gt; NbaV3ScoresNews(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;News&gt;&gt; NbaV3ScoresNews(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -26668,7 +26668,7 @@ Basic RotoBaller news feed, with limited stories available - usually 0-1 stories
 try
 {
     var response = await client.NbaV3Scores.NbaV3ScoresNews(format);
-    // TODO: Handle 'response' of type IReadOnlyList<News1>
+    // TODO: Handle 'response' of type IReadOnlyList<News>
 }
 catch (SdkException<NbaV3ScoresNewsError> ex)
 {
@@ -26699,7 +26699,7 @@ catch (SdkException<NbaV3ScoresNewsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[News1](Models/News1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[News](Models/News.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NbaV3ScoresNewsError](Errors/NbaV3ScoresNewsError.cs)&gt;</code>
 
@@ -26712,7 +26712,7 @@ catch (SdkException<NbaV3ScoresNewsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;News1&gt;&gt; NbaV3ScoresNewsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;News&gt;&gt; NbaV3ScoresNewsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -26736,7 +26736,7 @@ Basic RotoBaller news feed, with limited stories available - usually 0-1 stories
 try
 {
     var response = await client.NbaV3Scores.NbaV3ScoresNewsByDate(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<News1>
+    // TODO: Handle 'response' of type IReadOnlyList<News>
 }
 catch (SdkException<NbaV3ScoresNewsByDateError> ex)
 {
@@ -26768,7 +26768,7 @@ catch (SdkException<NbaV3ScoresNewsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[News1](Models/News1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[News](Models/News.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NbaV3ScoresNewsByDateError](Errors/NbaV3ScoresNewsByDateError.cs)&gt;</code>
 
@@ -26781,7 +26781,7 @@ catch (SdkException<NbaV3ScoresNewsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Player4&gt;&gt; NbaV3ScoresPlayerDetailsByActive(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Player1&gt;&gt; NbaV3ScoresPlayerDetailsByActive(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -26805,7 +26805,7 @@ Full player bio and details, including injury notes, for all active players.
 try
 {
     var response = await client.NbaV3Scores.NbaV3ScoresPlayerDetailsByActive(format);
-    // TODO: Handle 'response' of type IReadOnlyList<Player4>
+    // TODO: Handle 'response' of type IReadOnlyList<Player1>
 }
 catch (SdkException<NbaV3ScoresPlayerDetailsByActiveError> ex)
 {
@@ -26836,7 +26836,7 @@ catch (SdkException<NbaV3ScoresPlayerDetailsByActiveError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Player4](Models/Player4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Player1](Models/Player1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NbaV3ScoresPlayerDetailsByActiveError](Errors/NbaV3ScoresPlayerDetailsByActiveError.cs)&gt;</code>
 
@@ -26849,7 +26849,7 @@ catch (SdkException<NbaV3ScoresPlayerDetailsByActiveError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Player4&gt;&gt; NbaV3ScoresPlayerDetailsByFreeAgent(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Player1&gt;&gt; NbaV3ScoresPlayerDetailsByFreeAgent(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -26873,7 +26873,7 @@ Full player bio and details, including injury notes, for all available free agen
 try
 {
     var response = await client.NbaV3Scores.NbaV3ScoresPlayerDetailsByFreeAgent(format);
-    // TODO: Handle 'response' of type IReadOnlyList<Player4>
+    // TODO: Handle 'response' of type IReadOnlyList<Player1>
 }
 catch (SdkException<NbaV3ScoresPlayerDetailsByFreeAgentError> ex)
 {
@@ -26904,7 +26904,7 @@ catch (SdkException<NbaV3ScoresPlayerDetailsByFreeAgentError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Player4](Models/Player4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Player1](Models/Player1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NbaV3ScoresPlayerDetailsByFreeAgentError](Errors/NbaV3ScoresPlayerDetailsByFreeAgentError.cs)&gt;</code>
 
@@ -26917,7 +26917,7 @@ catch (SdkException<NbaV3ScoresPlayerDetailsByFreeAgentError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Player4&gt;&gt; NbaV3ScoresPlayerDetailsByTeam(Format format, string team, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Player1&gt;&gt; NbaV3ScoresPlayerDetailsByTeam(Format format, string team, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -26941,7 +26941,7 @@ Full player bio and details, including injury notes, for all available players b
 try
 {
     var response = await client.NbaV3Scores.NbaV3ScoresPlayerDetailsByTeam(format, team);
-    // TODO: Handle 'response' of type IReadOnlyList<Player4>
+    // TODO: Handle 'response' of type IReadOnlyList<Player1>
 }
 catch (SdkException<NbaV3ScoresPlayerDetailsByTeamError> ex)
 {
@@ -26973,7 +26973,7 @@ catch (SdkException<NbaV3ScoresPlayerDetailsByTeamError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Player4](Models/Player4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Player1](Models/Player1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NbaV3ScoresPlayerDetailsByTeamError](Errors/NbaV3ScoresPlayerDetailsByTeamError.cs)&gt;</code>
 
@@ -26986,7 +26986,7 @@ catch (SdkException<NbaV3ScoresPlayerDetailsByTeamError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerBasic3&gt;&gt; NbaV3ScoresPlayerProfilesByActive(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerBasic1&gt;&gt; NbaV3ScoresPlayerProfilesByActive(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -27010,7 +27010,7 @@ Player profiles include basic biographical information, position, college, and c
 try
 {
     var response = await client.NbaV3Scores.NbaV3ScoresPlayerProfilesByActive(format);
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerBasic3>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerBasic1>
 }
 catch (SdkException<NbaV3ScoresPlayerProfilesByActiveError> ex)
 {
@@ -27041,7 +27041,7 @@ catch (SdkException<NbaV3ScoresPlayerProfilesByActiveError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerBasic3](Models/PlayerBasic3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerBasic1](Models/PlayerBasic1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NbaV3ScoresPlayerProfilesByActiveError](Errors/NbaV3ScoresPlayerProfilesByActiveError.cs)&gt;</code>
 
@@ -27054,7 +27054,7 @@ catch (SdkException<NbaV3ScoresPlayerProfilesByActiveError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerBasic3&gt;&gt; NbaV3ScoresPlayerProfilesByFreeAgent(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerBasic1&gt;&gt; NbaV3ScoresPlayerProfilesByFreeAgent(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -27078,7 +27078,7 @@ Player profiles include basic biographical information, position, college, and c
 try
 {
     var response = await client.NbaV3Scores.NbaV3ScoresPlayerProfilesByFreeAgent(format);
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerBasic3>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerBasic1>
 }
 catch (SdkException<NbaV3ScoresPlayerProfilesByFreeAgentError> ex)
 {
@@ -27109,7 +27109,7 @@ catch (SdkException<NbaV3ScoresPlayerProfilesByFreeAgentError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerBasic3](Models/PlayerBasic3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerBasic1](Models/PlayerBasic1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NbaV3ScoresPlayerProfilesByFreeAgentError](Errors/NbaV3ScoresPlayerProfilesByFreeAgentError.cs)&gt;</code>
 
@@ -27122,7 +27122,7 @@ catch (SdkException<NbaV3ScoresPlayerProfilesByFreeAgentError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerBasic3&gt;&gt; NbaV3ScoresPlayersProfilesByTeam(Format format, string team, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerBasic1&gt;&gt; NbaV3ScoresPlayersProfilesByTeam(Format format, string team, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -27146,7 +27146,7 @@ Roster information for a given team. Player profiles include basic biographical 
 try
 {
     var response = await client.NbaV3Scores.NbaV3ScoresPlayersProfilesByTeam(format, team);
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerBasic3>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerBasic1>
 }
 catch (SdkException<NbaV3ScoresPlayersProfilesByTeamError> ex)
 {
@@ -27178,7 +27178,7 @@ catch (SdkException<NbaV3ScoresPlayersProfilesByTeamError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerBasic3](Models/PlayerBasic3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerBasic1](Models/PlayerBasic1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NbaV3ScoresPlayersProfilesByTeamError](Errors/NbaV3ScoresPlayersProfilesByTeamError.cs)&gt;</code>
 
@@ -27191,7 +27191,7 @@ catch (SdkException<NbaV3ScoresPlayersProfilesByTeamError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Referee&gt;&gt; NbaV3ScoresReferees(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Referee1&gt;&gt; NbaV3ScoresReferees(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -27215,7 +27215,7 @@ Returns the full list of NBA Referees.
 try
 {
     var response = await client.NbaV3Scores.NbaV3ScoresReferees(format);
-    // TODO: Handle 'response' of type IReadOnlyList<Referee>
+    // TODO: Handle 'response' of type IReadOnlyList<Referee1>
 }
 catch (SdkException<NbaV3ScoresRefereesError> ex)
 {
@@ -27246,7 +27246,7 @@ catch (SdkException<NbaV3ScoresRefereesError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Referee](Models/Referee.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Referee1](Models/Referee1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NbaV3ScoresRefereesError](Errors/NbaV3ScoresRefereesError.cs)&gt;</code>
 
@@ -27259,7 +27259,7 @@ catch (SdkException<NbaV3ScoresRefereesError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Game7&gt;&gt; NbaV3ScoresSchedules(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Game&gt;&gt; NbaV3ScoresSchedules(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -27283,7 +27283,7 @@ Home and away teams, date and time, season type and week etc. are included. Also
 try
 {
     var response = await client.NbaV3Scores.NbaV3ScoresSchedules(format, season);
-    // TODO: Handle 'response' of type IReadOnlyList<Game7>
+    // TODO: Handle 'response' of type IReadOnlyList<Game>
 }
 catch (SdkException<NbaV3ScoresSchedulesError> ex)
 {
@@ -27315,7 +27315,7 @@ catch (SdkException<NbaV3ScoresSchedulesError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Game7](Models/Game7.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Game](Models/Game.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NbaV3ScoresSchedulesError](Errors/NbaV3ScoresSchedulesError.cs)&gt;</code>
 
@@ -27328,7 +27328,7 @@ catch (SdkException<NbaV3ScoresSchedulesError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;ScheduleBasic4&gt;&gt; NbaV3ScoresSchedulesBasic(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;ScheduleBasic1&gt;&gt; NbaV3ScoresSchedulesBasic(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -27352,7 +27352,7 @@ A lightweight schedule endpoint without gameday information. Home and away teams
 try
 {
     var response = await client.NbaV3Scores.NbaV3ScoresSchedulesBasic(format, season);
-    // TODO: Handle 'response' of type IReadOnlyList<ScheduleBasic4>
+    // TODO: Handle 'response' of type IReadOnlyList<ScheduleBasic1>
 }
 catch (SdkException<NbaV3ScoresSchedulesBasicError> ex)
 {
@@ -27384,7 +27384,7 @@ catch (SdkException<NbaV3ScoresSchedulesBasicError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[ScheduleBasic4](Models/ScheduleBasic4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[ScheduleBasic1](Models/ScheduleBasic1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NbaV3ScoresSchedulesBasicError](Errors/NbaV3ScoresSchedulesBasicError.cs)&gt;</code>
 
@@ -27397,7 +27397,7 @@ catch (SdkException<NbaV3ScoresSchedulesBasicError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;Season5&gt; NbaV3ScoresSeasonCurrent(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;Season&gt; NbaV3ScoresSeasonCurrent(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -27421,7 +27421,7 @@ Year of the current season. This value changes at the start of the new league ye
 try
 {
     var response = await client.NbaV3Scores.NbaV3ScoresSeasonCurrent(format);
-    // TODO: Handle 'response' of type Season5
+    // TODO: Handle 'response' of type Season
 }
 catch (SdkException<NbaV3ScoresSeasonCurrentError> ex)
 {
@@ -27452,7 +27452,7 @@ catch (SdkException<NbaV3ScoresSeasonCurrentError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[Season5](Models/Season5.cs)</code>
+**OnSuccess**: <code>[Season](Models/Season.cs)</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NbaV3ScoresSeasonCurrentError](Errors/NbaV3ScoresSeasonCurrentError.cs)&gt;</code>
 
@@ -27465,7 +27465,7 @@ catch (SdkException<NbaV3ScoresSeasonCurrentError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Stadium&gt;&gt; NbaV3ScoresStadiums(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Stadium1&gt;&gt; NbaV3ScoresStadiums(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -27489,7 +27489,7 @@ Returns all stadiums in the league with capacity, surface, latitude/longitude, c
 try
 {
     var response = await client.NbaV3Scores.NbaV3ScoresStadiums(format);
-    // TODO: Handle 'response' of type IReadOnlyList<Stadium>
+    // TODO: Handle 'response' of type IReadOnlyList<Stadium1>
 }
 catch (SdkException<NbaV3ScoresStadiumsError> ex)
 {
@@ -27520,7 +27520,7 @@ catch (SdkException<NbaV3ScoresStadiumsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Stadium](Models/Stadium.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Stadium1](Models/Stadium1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NbaV3ScoresStadiumsError](Errors/NbaV3ScoresStadiumsError.cs)&gt;</code>
 
@@ -27602,7 +27602,7 @@ catch (SdkException<NbaV3ScoresStandingsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamGame3&gt;&gt; NbaV3ScoresTeamGameLogsBySeason(Format format, string season, string teamid, string numberofgames, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamGame1&gt;&gt; NbaV3ScoresTeamGameLogsBySeason(Format format, string season, string teamid, string numberofgames, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -27626,7 +27626,7 @@ Game by game log of total team statistics.
 try
 {
     var response = await client.NbaV3Scores.NbaV3ScoresTeamGameLogsBySeason(format, season, teamid, numberofgames);
-    // TODO: Handle 'response' of type IReadOnlyList<TeamGame3>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamGame1>
 }
 catch (SdkException<NbaV3ScoresTeamGameLogsBySeasonError> ex)
 {
@@ -27660,7 +27660,7 @@ catch (SdkException<NbaV3ScoresTeamGameLogsBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamGame3](Models/TeamGame3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamGame1](Models/TeamGame1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NbaV3ScoresTeamGameLogsBySeasonError](Errors/NbaV3ScoresTeamGameLogsBySeasonError.cs)&gt;</code>
 
@@ -27673,7 +27673,7 @@ catch (SdkException<NbaV3ScoresTeamGameLogsBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamGame3&gt;&gt; NbaV3ScoresTeamGameStatsByDateLiveFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamGame1&gt;&gt; NbaV3ScoresTeamGameStatsByDateLiveFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -27697,7 +27697,7 @@ Returns the box score statistical record team-wide (aggregated from all players)
 try
 {
     var response = await client.NbaV3Scores.NbaV3ScoresTeamGameStatsByDateLiveFinal(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<TeamGame3>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamGame1>
 }
 catch (SdkException<NbaV3ScoresTeamGameStatsByDateLiveFinalError> ex)
 {
@@ -27729,7 +27729,7 @@ catch (SdkException<NbaV3ScoresTeamGameStatsByDateLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamGame3](Models/TeamGame3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamGame1](Models/TeamGame1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NbaV3ScoresTeamGameStatsByDateLiveFinalError](Errors/NbaV3ScoresTeamGameStatsByDateLiveFinalError.cs)&gt;</code>
 
@@ -27742,7 +27742,7 @@ catch (SdkException<NbaV3ScoresTeamGameStatsByDateLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Team4&gt;&gt; NbaV3ScoresTeamProfilesAll(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Team1&gt;&gt; NbaV3ScoresTeamProfilesAll(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -27766,7 +27766,7 @@ Full team information: team name and city, conference and division, and colors. 
 try
 {
     var response = await client.NbaV3Scores.NbaV3ScoresTeamProfilesAll(format);
-    // TODO: Handle 'response' of type IReadOnlyList<Team4>
+    // TODO: Handle 'response' of type IReadOnlyList<Team1>
 }
 catch (SdkException<NbaV3ScoresTeamProfilesAllError> ex)
 {
@@ -27797,7 +27797,7 @@ catch (SdkException<NbaV3ScoresTeamProfilesAllError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Team4](Models/Team4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Team1](Models/Team1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NbaV3ScoresTeamProfilesAllError](Errors/NbaV3ScoresTeamProfilesAllError.cs)&gt;</code>
 
@@ -27810,7 +27810,7 @@ catch (SdkException<NbaV3ScoresTeamProfilesAllError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Team4&gt;&gt; NbaV3ScoresTeamProfilesByActive(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Team1&gt;&gt; NbaV3ScoresTeamProfilesByActive(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -27834,7 +27834,7 @@ Full team information: team name and city, conference and division, and colors. 
 try
 {
     var response = await client.NbaV3Scores.NbaV3ScoresTeamProfilesByActive(format);
-    // TODO: Handle 'response' of type IReadOnlyList<Team4>
+    // TODO: Handle 'response' of type IReadOnlyList<Team1>
 }
 catch (SdkException<NbaV3ScoresTeamProfilesByActiveError> ex)
 {
@@ -27865,7 +27865,7 @@ catch (SdkException<NbaV3ScoresTeamProfilesByActiveError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Team4](Models/Team4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Team1](Models/Team1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NbaV3ScoresTeamProfilesByActiveError](Errors/NbaV3ScoresTeamProfilesByActiveError.cs)&gt;</code>
 
@@ -27878,7 +27878,7 @@ catch (SdkException<NbaV3ScoresTeamProfilesByActiveError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Team4&gt;&gt; NbaV3ScoresTeamProfilesBySeason(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Team1&gt;&gt; NbaV3ScoresTeamProfilesBySeason(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -27902,7 +27902,7 @@ Full team information: team name and city, conference and division, and colors. 
 try
 {
     var response = await client.NbaV3Scores.NbaV3ScoresTeamProfilesBySeason(format, season);
-    // TODO: Handle 'response' of type IReadOnlyList<Team4>
+    // TODO: Handle 'response' of type IReadOnlyList<Team1>
 }
 catch (SdkException<NbaV3ScoresTeamProfilesBySeasonError> ex)
 {
@@ -27934,7 +27934,7 @@ catch (SdkException<NbaV3ScoresTeamProfilesBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Team4](Models/Team4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Team1](Models/Team1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NbaV3ScoresTeamProfilesBySeasonError](Errors/NbaV3ScoresTeamProfilesBySeasonError.cs)&gt;</code>
 
@@ -27947,7 +27947,7 @@ catch (SdkException<NbaV3ScoresTeamProfilesBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamSeason3&gt;&gt; NbaV3ScoresTeamSeasonStats(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamSeason1&gt;&gt; NbaV3ScoresTeamSeasonStats(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -27971,7 +27971,7 @@ Returns all season-long stats (i.e. the season total, not each individual game r
 try
 {
     var response = await client.NbaV3Scores.NbaV3ScoresTeamSeasonStats(format, season);
-    // TODO: Handle 'response' of type IReadOnlyList<TeamSeason3>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamSeason1>
 }
 catch (SdkException<NbaV3ScoresTeamSeasonStatsError> ex)
 {
@@ -28003,7 +28003,7 @@ catch (SdkException<NbaV3ScoresTeamSeasonStatsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamSeason3](Models/TeamSeason3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamSeason1](Models/TeamSeason1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NbaV3ScoresTeamSeasonStatsError](Errors/NbaV3ScoresTeamSeasonStatsError.cs)&gt;</code>
 
@@ -28158,7 +28158,7 @@ catch (SdkException<NbaV3StatsAllStarsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BoxScore3&gt; NbaV3StatsBoxScoreFinal(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;BoxScore&gt; NbaV3StatsBoxScoreFinal(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -28182,7 +28182,7 @@ Full statistical information for a specified game, down to the team and player s
 try
 {
     var response = await client.NbaV3Stats.NbaV3StatsBoxScoreFinal(format, gameid);
-    // TODO: Handle 'response' of type BoxScore3
+    // TODO: Handle 'response' of type BoxScore
 }
 catch (SdkException<NbaV3StatsBoxScoreFinalError> ex)
 {
@@ -28214,7 +28214,7 @@ catch (SdkException<NbaV3StatsBoxScoreFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BoxScore3](Models/BoxScore3.cs)</code>
+**OnSuccess**: <code>[BoxScore](Models/BoxScore.cs)</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NbaV3StatsBoxScoreFinalError](Errors/NbaV3StatsBoxScoreFinalError.cs)&gt;</code>
 
@@ -28227,7 +28227,7 @@ catch (SdkException<NbaV3StatsBoxScoreFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BoxScore3&gt; NbaV3StatsBoxScoreLiveFinal(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;BoxScore&gt; NbaV3StatsBoxScoreLiveFinal(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -28251,7 +28251,7 @@ Full statistical information for a specified game, down to the team and player s
 try
 {
     var response = await client.NbaV3Stats.NbaV3StatsBoxScoreLiveFinal(format, gameid);
-    // TODO: Handle 'response' of type BoxScore3
+    // TODO: Handle 'response' of type BoxScore
 }
 catch (SdkException<NbaV3StatsBoxScoreLiveFinalError> ex)
 {
@@ -28283,7 +28283,7 @@ catch (SdkException<NbaV3StatsBoxScoreLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BoxScore3](Models/BoxScore3.cs)</code>
+**OnSuccess**: <code>[BoxScore](Models/BoxScore.cs)</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NbaV3StatsBoxScoreLiveFinalError](Errors/NbaV3StatsBoxScoreLiveFinalError.cs)&gt;</code>
 
@@ -28296,7 +28296,7 @@ catch (SdkException<NbaV3StatsBoxScoreLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BoxScore3&gt;&gt; NbaV3StatsBoxScoresByDateFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BoxScore&gt;&gt; NbaV3StatsBoxScoresByDateFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -28320,7 +28320,7 @@ Full statistical information for a specified date for each game that took place,
 try
 {
     var response = await client.NbaV3Stats.NbaV3StatsBoxScoresByDateFinal(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<BoxScore3>
+    // TODO: Handle 'response' of type IReadOnlyList<BoxScore>
 }
 catch (SdkException<NbaV3StatsBoxScoresByDateFinalError> ex)
 {
@@ -28352,7 +28352,7 @@ catch (SdkException<NbaV3StatsBoxScoresByDateFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore3](Models/BoxScore3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore](Models/BoxScore.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NbaV3StatsBoxScoresByDateFinalError](Errors/NbaV3StatsBoxScoresByDateFinalError.cs)&gt;</code>
 
@@ -28365,7 +28365,7 @@ catch (SdkException<NbaV3StatsBoxScoresByDateFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BoxScore3&gt;&gt; NbaV3StatsBoxScoresByDateLiveFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BoxScore&gt;&gt; NbaV3StatsBoxScoresByDateLiveFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -28389,7 +28389,7 @@ Full statistical information for a specified game, down to the team and player s
 try
 {
     var response = await client.NbaV3Stats.NbaV3StatsBoxScoresByDateLiveFinal(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<BoxScore3>
+    // TODO: Handle 'response' of type IReadOnlyList<BoxScore>
 }
 catch (SdkException<NbaV3StatsBoxScoresByDateLiveFinalError> ex)
 {
@@ -28421,7 +28421,7 @@ catch (SdkException<NbaV3StatsBoxScoresByDateLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore3](Models/BoxScore3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore](Models/BoxScore.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NbaV3StatsBoxScoresByDateLiveFinalError](Errors/NbaV3StatsBoxScoresByDateLiveFinalError.cs)&gt;</code>
 
@@ -28434,7 +28434,7 @@ catch (SdkException<NbaV3StatsBoxScoresByDateLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BoxScore3&gt;&gt; NbaV3StatsBoxScoresDeltaByDate(Format format, string date, string minutes, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BoxScore&gt;&gt; NbaV3StatsBoxScoresDeltaByDate(Format format, string date, string minutes, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -28458,7 +28458,7 @@ This method returns all box scores for a given date, but only returns player sta
 try
 {
     var response = await client.NbaV3Stats.NbaV3StatsBoxScoresDeltaByDate(format, date, minutes);
-    // TODO: Handle 'response' of type IReadOnlyList<BoxScore3>
+    // TODO: Handle 'response' of type IReadOnlyList<BoxScore>
 }
 catch (SdkException<NbaV3StatsBoxScoresDeltaByDateError> ex)
 {
@@ -28491,7 +28491,7 @@ catch (SdkException<NbaV3StatsBoxScoresDeltaByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore3](Models/BoxScore3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore](Models/BoxScore.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NbaV3StatsBoxScoresDeltaByDateError](Errors/NbaV3StatsBoxScoresDeltaByDateError.cs)&gt;</code>
 
@@ -28573,7 +28573,7 @@ catch (SdkException<NbaV3StatsFantasyPointsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerGame3&gt;&gt; NbaV3StatsPlayerGameLogsBySeason(Format format, string season, string playerid, string numberofgames, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerGame1&gt;&gt; NbaV3StatsPlayerGameLogsBySeason(Format format, string season, string playerid, string numberofgames, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -28597,7 +28597,7 @@ Specify a season, a player, and number of games (either an integer or <code>all<
 try
 {
     var response = await client.NbaV3Stats.NbaV3StatsPlayerGameLogsBySeason(format, season, playerid, numberofgames);
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerGame3>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerGame1>
 }
 catch (SdkException<NbaV3StatsPlayerGameLogsBySeasonError> ex)
 {
@@ -28631,7 +28631,7 @@ catch (SdkException<NbaV3StatsPlayerGameLogsBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGame3](Models/PlayerGame3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGame1](Models/PlayerGame1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NbaV3StatsPlayerGameLogsBySeasonError](Errors/NbaV3StatsPlayerGameLogsBySeasonError.cs)&gt;</code>
 
@@ -28644,7 +28644,7 @@ catch (SdkException<NbaV3StatsPlayerGameLogsBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerGame3&gt;&gt; NbaV3StatsPlayerGameStatsByDateFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerGame1&gt;&gt; NbaV3StatsPlayerGameStatsByDateFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -28668,7 +28668,7 @@ Returns the box score statistical record for all involved players across all tea
 try
 {
     var response = await client.NbaV3Stats.NbaV3StatsPlayerGameStatsByDateFinal(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerGame3>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerGame1>
 }
 catch (SdkException<NbaV3StatsPlayerGameStatsByDateFinalError> ex)
 {
@@ -28700,7 +28700,7 @@ catch (SdkException<NbaV3StatsPlayerGameStatsByDateFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGame3](Models/PlayerGame3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGame1](Models/PlayerGame1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NbaV3StatsPlayerGameStatsByDateFinalError](Errors/NbaV3StatsPlayerGameStatsByDateFinalError.cs)&gt;</code>
 
@@ -28713,7 +28713,7 @@ catch (SdkException<NbaV3StatsPlayerGameStatsByDateFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerGame3&gt;&gt; NbaV3StatsPlayerGameStatsByDateLiveFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerGame1&gt;&gt; NbaV3StatsPlayerGameStatsByDateLiveFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -28737,7 +28737,7 @@ Returns the box score statistical record for all involved players across a given
 try
 {
     var response = await client.NbaV3Stats.NbaV3StatsPlayerGameStatsByDateLiveFinal(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerGame3>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerGame1>
 }
 catch (SdkException<NbaV3StatsPlayerGameStatsByDateLiveFinalError> ex)
 {
@@ -28769,7 +28769,7 @@ catch (SdkException<NbaV3StatsPlayerGameStatsByDateLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGame3](Models/PlayerGame3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGame1](Models/PlayerGame1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NbaV3StatsPlayerGameStatsByDateLiveFinalError](Errors/NbaV3StatsPlayerGameStatsByDateLiveFinalError.cs)&gt;</code>
 
@@ -28782,7 +28782,7 @@ catch (SdkException<NbaV3StatsPlayerGameStatsByDateLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeason4&gt;&gt; NbaV3StatsPlayerSeasonStats(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeason1&gt;&gt; NbaV3StatsPlayerSeasonStats(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -28806,7 +28806,7 @@ Returns all season-long stats (i.e. the season total, not each individual game r
 try
 {
     var response = await client.NbaV3Stats.NbaV3StatsPlayerSeasonStats(format, season);
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeason4>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeason1>
 }
 catch (SdkException<NbaV3StatsPlayerSeasonStatsError> ex)
 {
@@ -28838,7 +28838,7 @@ catch (SdkException<NbaV3StatsPlayerSeasonStatsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeason4](Models/PlayerSeason4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeason1](Models/PlayerSeason1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NbaV3StatsPlayerSeasonStatsError](Errors/NbaV3StatsPlayerSeasonStatsError.cs)&gt;</code>
 
@@ -28851,7 +28851,7 @@ catch (SdkException<NbaV3StatsPlayerSeasonStatsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeason4&gt;&gt; NbaV3StatsPlayerSeasonStatsByTeam(Format format, string season, string team, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeason1&gt;&gt; NbaV3StatsPlayerSeasonStatsByTeam(Format format, string season, string team, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -28875,7 +28875,7 @@ Returns all season-long stats (i.e. the season total, not each individual game r
 try
 {
     var response = await client.NbaV3Stats.NbaV3StatsPlayerSeasonStatsByTeam(format, season, team);
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeason4>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeason1>
 }
 catch (SdkException<NbaV3StatsPlayerSeasonStatsByTeamError> ex)
 {
@@ -28908,7 +28908,7 @@ catch (SdkException<NbaV3StatsPlayerSeasonStatsByTeamError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeason4](Models/PlayerSeason4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeason1](Models/PlayerSeason1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NbaV3StatsPlayerSeasonStatsByTeamError](Errors/NbaV3StatsPlayerSeasonStatsByTeamError.cs)&gt;</code>
 
@@ -28921,7 +28921,7 @@ catch (SdkException<NbaV3StatsPlayerSeasonStatsByTeamError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamGame3&gt;&gt; NbaV3StatsTeamGameStatsByDateFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamGame1&gt;&gt; NbaV3StatsTeamGameStatsByDateFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -28945,7 +28945,7 @@ Returns the box score statistical record team-wide (aggregated from all players)
 try
 {
     var response = await client.NbaV3Stats.NbaV3StatsTeamGameStatsByDateFinal(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<TeamGame3>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamGame1>
 }
 catch (SdkException<NbaV3StatsTeamGameStatsByDateFinalError> ex)
 {
@@ -28977,7 +28977,7 @@ catch (SdkException<NbaV3StatsTeamGameStatsByDateFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamGame3](Models/TeamGame3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamGame1](Models/TeamGame1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NbaV3StatsTeamGameStatsByDateFinalError](Errors/NbaV3StatsTeamGameStatsByDateFinalError.cs)&gt;</code>
 
@@ -28990,7 +28990,7 @@ catch (SdkException<NbaV3StatsTeamGameStatsByDateFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamSeason3&gt;&gt; NbaV3StatsTeamStatsAllowedByPosition(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamSeason1&gt;&gt; NbaV3StatsTeamStatsAllowedByPosition(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -29014,7 +29014,7 @@ For each team, deliveres a season total of statistical records for their opponen
 try
 {
     var response = await client.NbaV3Stats.NbaV3StatsTeamStatsAllowedByPosition(format, season);
-    // TODO: Handle 'response' of type IReadOnlyList<TeamSeason3>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamSeason1>
 }
 catch (SdkException<NbaV3StatsTeamStatsAllowedByPositionError> ex)
 {
@@ -29046,7 +29046,7 @@ catch (SdkException<NbaV3StatsTeamStatsAllowedByPositionError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamSeason3](Models/TeamSeason3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamSeason1](Models/TeamSeason1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NbaV3StatsTeamStatsAllowedByPositionError](Errors/NbaV3StatsTeamStatsAllowedByPositionError.cs)&gt;</code>
 
@@ -29063,7 +29063,7 @@ catch (SdkException<NbaV3StatsTeamStatsAllowedByPositionError> ex)
 > Source: [NflV3Headshots](Api/NflV3Headshots.cs)
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Headshot1&gt;&gt; NflV3HeadshotsHeadshots(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Headshot&gt;&gt; NflV3HeadshotsHeadshots(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -29087,7 +29087,7 @@ USA Today/IMAGN cropped action headshots for all active NFL players, delivered s
 try
 {
     var response = await client.NflV3Headshots.NflV3HeadshotsHeadshots(format);
-    // TODO: Handle 'response' of type IReadOnlyList<Headshot1>
+    // TODO: Handle 'response' of type IReadOnlyList<Headshot>
 }
 catch (SdkException<NflV3HeadshotsHeadshotsError> ex)
 {
@@ -29118,7 +29118,7 @@ catch (SdkException<NflV3HeadshotsHeadshotsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Headshot1](Models/Headshot1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Headshot](Models/Headshot.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3HeadshotsHeadshotsError](Errors/NflV3HeadshotsHeadshotsError.cs)&gt;</code>
 
@@ -29135,7 +29135,7 @@ catch (SdkException<NflV3HeadshotsHeadshotsError> ex)
 > Source: [NflV3Odds](Api/NflV3Odds.cs)
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent5&gt;&gt; NflV3OddsBettingEventsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent&gt;&gt; NflV3OddsBettingEventsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -29159,7 +29159,7 @@ The list of current BettingEvents for the given date, from which Betting Market 
 try
 {
     var response = await client.NflV3Odds.NflV3OddsBettingEventsByDate(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent5>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent>
 }
 catch (SdkException<NflV3OddsBettingEventsByDateError> ex)
 {
@@ -29191,7 +29191,7 @@ catch (SdkException<NflV3OddsBettingEventsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent5](Models/BettingEvent5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent](Models/BettingEvent.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3OddsBettingEventsByDateError](Errors/NflV3OddsBettingEventsByDateError.cs)&gt;</code>
 
@@ -29204,7 +29204,7 @@ catch (SdkException<NflV3OddsBettingEventsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent5&gt;&gt; NflV3OddsBettingEventsBySeason(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent&gt;&gt; NflV3OddsBettingEventsBySeason(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -29228,7 +29228,7 @@ The list of current BettingEvents for the given season, from which Betting Marke
 try
 {
     var response = await client.NflV3Odds.NflV3OddsBettingEventsBySeason(format, season);
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent5>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent>
 }
 catch (SdkException<NflV3OddsBettingEventsBySeasonError> ex)
 {
@@ -29260,7 +29260,7 @@ catch (SdkException<NflV3OddsBettingEventsBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent5](Models/BettingEvent5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent](Models/BettingEvent.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3OddsBettingEventsBySeasonError](Errors/NflV3OddsBettingEventsBySeasonError.cs)&gt;</code>
 
@@ -29273,7 +29273,7 @@ catch (SdkException<NflV3OddsBettingEventsBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent5&gt;&gt; NflV3OddsBettingFuturesBySeason(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent&gt;&gt; NflV3OddsBettingFuturesBySeason(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -29297,7 +29297,7 @@ Returns available Futures markets for the given season. Does not include line mo
 try
 {
     var response = await client.NflV3Odds.NflV3OddsBettingFuturesBySeason(format, season);
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent5>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent>
 }
 catch (SdkException<NflV3OddsBettingFuturesBySeasonError> ex)
 {
@@ -29329,7 +29329,7 @@ catch (SdkException<NflV3OddsBettingFuturesBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent5](Models/BettingEvent5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent](Models/BettingEvent.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3OddsBettingFuturesBySeasonError](Errors/NflV3OddsBettingFuturesBySeasonError.cs)&gt;</code>
 
@@ -29342,7 +29342,7 @@ catch (SdkException<NflV3OddsBettingFuturesBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent5&gt;&gt; NflV3OddsBettingFuturesBySeasonSportsbookGroup(Format format, string season, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent&gt;&gt; NflV3OddsBettingFuturesBySeasonSportsbookGroup(Format format, string season, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -29368,7 +29368,7 @@ try
     var response = await client.NflV3Odds.NflV3OddsBettingFuturesBySeasonSportsbookGroup(format,
         season,
         sportsbookgroup);
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent5>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent>
 }
 catch (SdkException<NflV3OddsBettingFuturesBySeasonSportsbookGroupError> ex)
 {
@@ -29401,7 +29401,7 @@ catch (SdkException<NflV3OddsBettingFuturesBySeasonSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent5](Models/BettingEvent5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent](Models/BettingEvent.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3OddsBettingFuturesBySeasonSportsbookGroupError](Errors/NflV3OddsBettingFuturesBySeasonSportsbookGroupError.cs)&gt;</code>
 
@@ -30410,7 +30410,7 @@ catch (SdkException<NflV3OddsBettingSplitsByBettingMarketError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;GameBettingSplit2&gt; NflV3OddsBettingSplitsByGame(Format format, string scoreId, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;GameBettingSplit&gt; NflV3OddsBettingSplitsByGame(Format format, string scoreId, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -30434,7 +30434,7 @@ List of Money and Bet Percentage splits for each market and their respective out
 try
 {
     var response = await client.NflV3Odds.NflV3OddsBettingSplitsByGame(format, scoreId);
-    // TODO: Handle 'response' of type GameBettingSplit2
+    // TODO: Handle 'response' of type GameBettingSplit
 }
 catch (SdkException<NflV3OddsBettingSplitsByGameError> ex)
 {
@@ -30466,7 +30466,7 @@ catch (SdkException<NflV3OddsBettingSplitsByGameError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[GameBettingSplit2](Models/GameBettingSplit2.cs)</code>
+**OnSuccess**: <code>[GameBettingSplit](Models/GameBettingSplit.cs)</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3OddsBettingSplitsByGameError](Errors/NflV3OddsBettingSplitsByGameError.cs)&gt;</code>
 
@@ -30479,7 +30479,7 @@ catch (SdkException<NflV3OddsBettingSplitsByGameError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;MatchupTrends3&gt; NflV3OddsBettingTrendsByMatchup(Format format, string team, string opponent, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;MatchupTrends&gt; NflV3OddsBettingTrendsByMatchup(Format format, string team, string opponent, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -30503,7 +30503,7 @@ Returns trends data for a given pairing of teams. Will return data even if the t
 try
 {
     var response = await client.NflV3Odds.NflV3OddsBettingTrendsByMatchup(format, team, opponent);
-    // TODO: Handle 'response' of type MatchupTrends3
+    // TODO: Handle 'response' of type MatchupTrends
 }
 catch (SdkException<NflV3OddsBettingTrendsByMatchupError> ex)
 {
@@ -30536,7 +30536,7 @@ catch (SdkException<NflV3OddsBettingTrendsByMatchupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[MatchupTrends3](Models/MatchupTrends3.cs)</code>
+**OnSuccess**: <code>[MatchupTrends](Models/MatchupTrends.cs)</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3OddsBettingTrendsByMatchupError](Errors/NflV3OddsBettingTrendsByMatchupError.cs)&gt;</code>
 
@@ -30549,7 +30549,7 @@ catch (SdkException<NflV3OddsBettingTrendsByMatchupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;TeamTrends3&gt; NflV3OddsBettingTrendsByTeam(Format format, string team, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;TeamTrends&gt; NflV3OddsBettingTrendsByTeam(Format format, string team, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -30573,7 +30573,7 @@ Describes recent team trends and performance against betting data in recent sets
 try
 {
     var response = await client.NflV3Odds.NflV3OddsBettingTrendsByTeam(format, team);
-    // TODO: Handle 'response' of type TeamTrends3
+    // TODO: Handle 'response' of type TeamTrends
 }
 catch (SdkException<NflV3OddsBettingTrendsByTeamError> ex)
 {
@@ -30605,7 +30605,7 @@ catch (SdkException<NflV3OddsBettingTrendsByTeamError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[TeamTrends3](Models/TeamTrends3.cs)</code>
+**OnSuccess**: <code>[TeamTrends](Models/TeamTrends.cs)</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3OddsBettingTrendsByTeamError](Errors/NflV3OddsBettingTrendsByTeamError.cs)&gt;</code>
 
@@ -30618,7 +30618,7 @@ catch (SdkException<NflV3OddsBettingTrendsByTeamError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo2&gt;&gt; NflV3OddsInGameOddsByWeek(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo&gt;&gt; NflV3OddsInGameOddsByWeek(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -30642,7 +30642,7 @@ Returns in-play game odds (spread, moneyline, total) for games in a given week a
 try
 {
     var response = await client.NflV3Odds.NflV3OddsInGameOddsByWeek(format, season, week);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo2>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo>
 }
 catch (SdkException<NflV3OddsInGameOddsByWeekError> ex)
 {
@@ -30675,7 +30675,7 @@ catch (SdkException<NflV3OddsInGameOddsByWeekError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo2](Models/GameInfo2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo](Models/GameInfo.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3OddsInGameOddsByWeekError](Errors/NflV3OddsInGameOddsByWeekError.cs)&gt;</code>
 
@@ -30688,7 +30688,7 @@ catch (SdkException<NflV3OddsInGameOddsByWeekError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo2&gt;&gt; NflV3OddsInGameOddsByWeekSportsbookGroup(Format format, string season, string week, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo&gt;&gt; NflV3OddsInGameOddsByWeekSportsbookGroup(Format format, string season, string week, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -30715,7 +30715,7 @@ try
         season,
         week,
         sportsbookgroup);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo2>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo>
 }
 catch (SdkException<NflV3OddsInGameOddsByWeekSportsbookGroupError> ex)
 {
@@ -30749,7 +30749,7 @@ catch (SdkException<NflV3OddsInGameOddsByWeekSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo2](Models/GameInfo2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo](Models/GameInfo.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3OddsInGameOddsByWeekSportsbookGroupError](Errors/NflV3OddsInGameOddsByWeekSportsbookGroupError.cs)&gt;</code>
 
@@ -30762,7 +30762,7 @@ catch (SdkException<NflV3OddsInGameOddsByWeekSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo2&gt;&gt; NflV3OddsInGameOddsLineMovement(Format format, string scoreid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo&gt;&gt; NflV3OddsInGameOddsLineMovement(Format format, string scoreid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -30786,7 +30786,7 @@ Returns in-play game odds (spread, moneyline, total) for games in a given week a
 try
 {
     var response = await client.NflV3Odds.NflV3OddsInGameOddsLineMovement(format, scoreid);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo2>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo>
 }
 catch (SdkException<NflV3OddsInGameOddsLineMovementError> ex)
 {
@@ -30818,7 +30818,7 @@ catch (SdkException<NflV3OddsInGameOddsLineMovementError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo2](Models/GameInfo2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo](Models/GameInfo.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3OddsInGameOddsLineMovementError](Errors/NflV3OddsInGameOddsLineMovementError.cs)&gt;</code>
 
@@ -30831,7 +30831,7 @@ catch (SdkException<NflV3OddsInGameOddsLineMovementError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo2&gt;&gt; NflV3OddsInGameOddsLineMovementSportsbookGroup(Format format, string scoreid, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo&gt;&gt; NflV3OddsInGameOddsLineMovementSportsbookGroup(Format format, string scoreid, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -30857,7 +30857,7 @@ try
     var response = await client.NflV3Odds.NflV3OddsInGameOddsLineMovementSportsbookGroup(format,
         scoreid,
         sportsbookgroup);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo2>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo>
 }
 catch (SdkException<NflV3OddsInGameOddsLineMovementSportsbookGroupError> ex)
 {
@@ -30890,7 +30890,7 @@ catch (SdkException<NflV3OddsInGameOddsLineMovementSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo2](Models/GameInfo2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo](Models/GameInfo.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3OddsInGameOddsLineMovementSportsbookGroupError](Errors/NflV3OddsInGameOddsLineMovementSportsbookGroupError.cs)&gt;</code>
 
@@ -30903,7 +30903,7 @@ catch (SdkException<NflV3OddsInGameOddsLineMovementSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfoResult4&gt;&gt; NflV3OddsInGameOddsLineMovementWithResultingSportsbookGroup(Format format, string scoreid, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoResult&gt;&gt; NflV3OddsInGameOddsLineMovementWithResultingSportsbookGroup(Format format, string scoreid, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -30929,7 +30929,7 @@ try
     var response = await client.NflV3Odds.NflV3OddsInGameOddsLineMovementWithResultingSportsbookGroup(format,
         scoreid,
         sportsbookgroup);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfoResult4>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoResult>
 }
 catch (SdkException<NflV3OddsInGameOddsLineMovementWithResultingSportsbookGroupError> ex)
 {
@@ -30962,7 +30962,7 @@ catch (SdkException<NflV3OddsInGameOddsLineMovementWithResultingSportsbookGroupE
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoResult4](Models/GameInfoResult4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoResult](Models/GameInfoResult.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3OddsInGameOddsLineMovementWithResultingSportsbookGroupError](Errors/NflV3OddsInGameOddsLineMovementWithResultingSportsbookGroupError.cs)&gt;</code>
 
@@ -30975,7 +30975,7 @@ catch (SdkException<NflV3OddsInGameOddsLineMovementWithResultingSportsbookGroupE
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo2&gt;&gt; NflV3OddsPeriodGameOddsByWeek(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo&gt;&gt; NflV3OddsPeriodGameOddsByWeek(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -30999,7 +30999,7 @@ Returns the non-full-game odds (spread, moneyline, total) for games in a given w
 try
 {
     var response = await client.NflV3Odds.NflV3OddsPeriodGameOddsByWeek(format, season, week);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo2>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo>
 }
 catch (SdkException<NflV3OddsPeriodGameOddsByWeekError> ex)
 {
@@ -31032,7 +31032,7 @@ catch (SdkException<NflV3OddsPeriodGameOddsByWeekError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo2](Models/GameInfo2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo](Models/GameInfo.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3OddsPeriodGameOddsByWeekError](Errors/NflV3OddsPeriodGameOddsByWeekError.cs)&gt;</code>
 
@@ -31045,7 +31045,7 @@ catch (SdkException<NflV3OddsPeriodGameOddsByWeekError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo2&gt;&gt; NflV3OddsPeriodGameOddsLineMovement(Format format, string scoreid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo&gt;&gt; NflV3OddsPeriodGameOddsLineMovement(Format format, string scoreid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -31069,7 +31069,7 @@ Returns the non-full-game odds (spread, moneyline, total) for games in a given w
 try
 {
     var response = await client.NflV3Odds.NflV3OddsPeriodGameOddsLineMovement(format, scoreid);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo2>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo>
 }
 catch (SdkException<NflV3OddsPeriodGameOddsLineMovementError> ex)
 {
@@ -31101,7 +31101,7 @@ catch (SdkException<NflV3OddsPeriodGameOddsLineMovementError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo2](Models/GameInfo2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo](Models/GameInfo.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3OddsPeriodGameOddsLineMovementError](Errors/NflV3OddsPeriodGameOddsLineMovementError.cs)&gt;</code>
 
@@ -31114,7 +31114,7 @@ catch (SdkException<NflV3OddsPeriodGameOddsLineMovementError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo2&gt;&gt; NflV3OddsPreGameAndPeriodGameOddsByWeekSportsbookGroup(Format format, string season, string week, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo&gt;&gt; NflV3OddsPreGameAndPeriodGameOddsByWeekSportsbookGroup(Format format, string season, string week, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -31141,7 +31141,7 @@ try
         season,
         week,
         sportsbookgroup);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo2>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo>
 }
 catch (SdkException<NflV3OddsPreGameAndPeriodGameOddsByWeekSportsbookGroupError> ex)
 {
@@ -31175,7 +31175,7 @@ catch (SdkException<NflV3OddsPreGameAndPeriodGameOddsByWeekSportsbookGroupError>
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo2](Models/GameInfo2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo](Models/GameInfo.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3OddsPreGameAndPeriodGameOddsByWeekSportsbookGroupError](Errors/NflV3OddsPreGameAndPeriodGameOddsByWeekSportsbookGroupError.cs)&gt;</code>
 
@@ -31188,7 +31188,7 @@ catch (SdkException<NflV3OddsPreGameAndPeriodGameOddsByWeekSportsbookGroupError>
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo2&gt;&gt; NflV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup(Format format, string scoreid, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo&gt;&gt; NflV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup(Format format, string scoreid, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -31214,7 +31214,7 @@ try
     var response = await client.NflV3Odds.NflV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup(format,
         scoreid,
         sportsbookgroup);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo2>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo>
 }
 catch (SdkException<NflV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError> ex)
 {
@@ -31247,7 +31247,7 @@ catch (SdkException<NflV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo2](Models/GameInfo2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo](Models/GameInfo.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError](Errors/NflV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError.cs)&gt;</code>
 
@@ -31260,7 +31260,7 @@ catch (SdkException<NflV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfoResult4&gt;&gt; NflV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroup(Format format, string scoreid, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoResult&gt;&gt; NflV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroup(Format format, string scoreid, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -31286,7 +31286,7 @@ try
     var response = await client.NflV3Odds.NflV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroup(format,
         scoreid,
         sportsbookgroup);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfoResult4>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoResult>
 }
 catch (SdkException<NflV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError> ex)
 {
@@ -31319,7 +31319,7 @@ catch (SdkException<NflV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSp
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoResult4](Models/GameInfoResult4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoResult](Models/GameInfoResult.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError](Errors/NflV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError.cs)&gt;</code>
 
@@ -31332,7 +31332,7 @@ catch (SdkException<NflV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSp
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo2&gt;&gt; NflV3OddsPreGameOddsByWeek(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo&gt;&gt; NflV3OddsPreGameOddsByWeek(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -31356,7 +31356,7 @@ Returns the full-game core odds for games in a given week & season. This means m
 try
 {
     var response = await client.NflV3Odds.NflV3OddsPreGameOddsByWeek(format, season, week);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo2>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo>
 }
 catch (SdkException<NflV3OddsPreGameOddsByWeekError> ex)
 {
@@ -31389,7 +31389,7 @@ catch (SdkException<NflV3OddsPreGameOddsByWeekError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo2](Models/GameInfo2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo](Models/GameInfo.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3OddsPreGameOddsByWeekError](Errors/NflV3OddsPreGameOddsByWeekError.cs)&gt;</code>
 
@@ -31402,7 +31402,7 @@ catch (SdkException<NflV3OddsPreGameOddsByWeekError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo2&gt;&gt; NflV3OddsPreGameOddsLineMovement(Format format, string scoreid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo&gt;&gt; NflV3OddsPreGameOddsLineMovement(Format format, string scoreid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -31426,7 +31426,7 @@ Returns the full-game core odds for a given ScoreID. This means moneyline, sprea
 try
 {
     var response = await client.NflV3Odds.NflV3OddsPreGameOddsLineMovement(format, scoreid);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo2>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo>
 }
 catch (SdkException<NflV3OddsPreGameOddsLineMovementError> ex)
 {
@@ -31458,7 +31458,7 @@ catch (SdkException<NflV3OddsPreGameOddsLineMovementError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo2](Models/GameInfo2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo](Models/GameInfo.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3OddsPreGameOddsLineMovementError](Errors/NflV3OddsPreGameOddsLineMovementError.cs)&gt;</code>
 
@@ -31543,7 +31543,7 @@ catch (SdkException<NflV3OddsSportsbooksActiveError> ex)
 > Source: [NflV3PlayByPlay](Api/NflV3PlayByPlay.cs)
 
 <details>
-<summary><code>Task&lt;PlayByPlay2&gt; NflV3PbpPlayByPlayByTeamFinal(Format format, string season, string week, string hometeam, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;PlayByPlay&gt; NflV3PbpPlayByPlayByTeamFinal(Format format, string season, string week, string hometeam, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -31567,7 +31567,7 @@ Each invididual play, its type and outcome, complete with player and team stats 
 try
 {
     var response = await client.NflV3PlayByPlay.NflV3PbpPlayByPlayByTeamFinal(format, season, week, hometeam);
-    // TODO: Handle 'response' of type PlayByPlay2
+    // TODO: Handle 'response' of type PlayByPlay
 }
 catch (SdkException<NflV3PbpPlayByPlayByTeamFinalError> ex)
 {
@@ -31601,7 +31601,7 @@ catch (SdkException<NflV3PbpPlayByPlayByTeamFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[PlayByPlay2](Models/PlayByPlay2.cs)</code>
+**OnSuccess**: <code>[PlayByPlay](Models/PlayByPlay.cs)</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3PbpPlayByPlayByTeamFinalError](Errors/NflV3PbpPlayByPlayByTeamFinalError.cs)&gt;</code>
 
@@ -31614,7 +31614,7 @@ catch (SdkException<NflV3PbpPlayByPlayByTeamFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;PlayByPlay2&gt; NflV3PbpPlayByPlayByTeamLiveFinal(Format format, string season, string week, string hometeam, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;PlayByPlay&gt; NflV3PbpPlayByPlayByTeamLiveFinal(Format format, string season, string week, string hometeam, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -31638,7 +31638,7 @@ Each invididual play, its type and outcome, complete with player and team stats 
 try
 {
     var response = await client.NflV3PlayByPlay.NflV3PbpPlayByPlayByTeamLiveFinal(format, season, week, hometeam);
-    // TODO: Handle 'response' of type PlayByPlay2
+    // TODO: Handle 'response' of type PlayByPlay
 }
 catch (SdkException<NflV3PbpPlayByPlayByTeamLiveFinalError> ex)
 {
@@ -31672,7 +31672,7 @@ catch (SdkException<NflV3PbpPlayByPlayByTeamLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[PlayByPlay2](Models/PlayByPlay2.cs)</code>
+**OnSuccess**: <code>[PlayByPlay](Models/PlayByPlay.cs)</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3PbpPlayByPlayByTeamLiveFinalError](Errors/NflV3PbpPlayByPlayByTeamLiveFinalError.cs)&gt;</code>
 
@@ -31685,7 +31685,7 @@ catch (SdkException<NflV3PbpPlayByPlayByTeamLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;PlayByPlay2&gt; NflV3PbpPlayByPlayFinal(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;PlayByPlay&gt; NflV3PbpPlayByPlayFinal(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -31709,7 +31709,7 @@ Each invididual play, its type and outcome, complete with player and team stats 
 try
 {
     var response = await client.NflV3PlayByPlay.NflV3PbpPlayByPlayFinal(format, gameid);
-    // TODO: Handle 'response' of type PlayByPlay2
+    // TODO: Handle 'response' of type PlayByPlay
 }
 catch (SdkException<NflV3PbpPlayByPlayFinalError> ex)
 {
@@ -31741,7 +31741,7 @@ catch (SdkException<NflV3PbpPlayByPlayFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[PlayByPlay2](Models/PlayByPlay2.cs)</code>
+**OnSuccess**: <code>[PlayByPlay](Models/PlayByPlay.cs)</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3PbpPlayByPlayFinalError](Errors/NflV3PbpPlayByPlayFinalError.cs)&gt;</code>
 
@@ -31754,7 +31754,7 @@ catch (SdkException<NflV3PbpPlayByPlayFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;PlayByPlay2&gt; NflV3PbpPlayByPlayLiveFinal(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;PlayByPlay&gt; NflV3PbpPlayByPlayLiveFinal(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -31778,7 +31778,7 @@ Each invididual play, its type and outcome, complete with player and team stats 
 try
 {
     var response = await client.NflV3PlayByPlay.NflV3PbpPlayByPlayLiveFinal(format, gameid);
-    // TODO: Handle 'response' of type PlayByPlay2
+    // TODO: Handle 'response' of type PlayByPlay
 }
 catch (SdkException<NflV3PbpPlayByPlayLiveFinalError> ex)
 {
@@ -31810,7 +31810,7 @@ catch (SdkException<NflV3PbpPlayByPlayLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[PlayByPlay2](Models/PlayByPlay2.cs)</code>
+**OnSuccess**: <code>[PlayByPlay](Models/PlayByPlay.cs)</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3PbpPlayByPlayLiveFinalError](Errors/NflV3PbpPlayByPlayLiveFinalError.cs)&gt;</code>
 
@@ -31823,7 +31823,7 @@ catch (SdkException<NflV3PbpPlayByPlayLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayByPlay2&gt;&gt; NflV3PbpPlayByPlayDelta(Format format, string season, string week, string minutes, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayByPlay&gt;&gt; NflV3PbpPlayByPlayDelta(Format format, string season, string week, string minutes, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -31847,7 +31847,7 @@ This method returns all play-by-plays for a given season and week, but only retu
 try
 {
     var response = await client.NflV3PlayByPlay.NflV3PbpPlayByPlayDelta(format, season, week, minutes);
-    // TODO: Handle 'response' of type IReadOnlyList<PlayByPlay2>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayByPlay>
 }
 catch (SdkException<NflV3PbpPlayByPlayDeltaError> ex)
 {
@@ -31881,7 +31881,7 @@ catch (SdkException<NflV3PbpPlayByPlayDeltaError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayByPlay2](Models/PlayByPlay2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayByPlay](Models/PlayByPlay.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3PbpPlayByPlayDeltaError](Errors/NflV3PbpPlayByPlayDeltaError.cs)&gt;</code>
 
@@ -31894,7 +31894,7 @@ catch (SdkException<NflV3PbpPlayByPlayDeltaError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayByPlay2&gt;&gt; NflV3PbpPlayByPlaySimulation(Format format, string numberofplays, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayByPlay&gt;&gt; NflV3PbpPlayByPlaySimulation(Format format, string numberofplays, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -31918,7 +31918,7 @@ Gets simulated live play-by-play of NFL games, covering the Conference Champions
 try
 {
     var response = await client.NflV3PlayByPlay.NflV3PbpPlayByPlaySimulation(format, numberofplays);
-    // TODO: Handle 'response' of type IReadOnlyList<PlayByPlay2>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayByPlay>
 }
 catch (SdkException<NflV3PbpPlayByPlaySimulationError> ex)
 {
@@ -31950,7 +31950,7 @@ catch (SdkException<NflV3PbpPlayByPlaySimulationError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayByPlay2](Models/PlayByPlay2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayByPlay](Models/PlayByPlay.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3PbpPlayByPlaySimulationError](Errors/NflV3PbpPlayByPlaySimulationError.cs)&gt;</code>
 
@@ -32104,7 +32104,7 @@ catch (SdkException<NflV3ProjectionsDfsSlateOwnershipProjectionsUpcomingError> e
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;DfsSlate3&gt;&gt; NflV3ProjectionsDfsSlatesByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;DfsSlate&gt;&gt; NflV3ProjectionsDfsSlatesByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -32128,7 +32128,7 @@ Returns DFS slates, including eligible games, positions, captain mode, players a
 try
 {
     var response = await client.NflV3Projections.NflV3ProjectionsDfsSlatesByDate(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<DfsSlate3>
+    // TODO: Handle 'response' of type IReadOnlyList<DfsSlate>
 }
 catch (SdkException<NflV3ProjectionsDfsSlatesByDateError> ex)
 {
@@ -32160,7 +32160,7 @@ catch (SdkException<NflV3ProjectionsDfsSlatesByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[DfsSlate3](Models/DfsSlate3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[DfsSlate](Models/DfsSlate.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3ProjectionsDfsSlatesByDateError](Errors/NflV3ProjectionsDfsSlatesByDateError.cs)&gt;</code>
 
@@ -32173,7 +32173,7 @@ catch (SdkException<NflV3ProjectionsDfsSlatesByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;DfsSlate3&gt;&gt; NflV3ProjectionsDfsSlatesByWeek(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;DfsSlate&gt;&gt; NflV3ProjectionsDfsSlatesByWeek(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -32197,7 +32197,7 @@ Returns DFS slates, including eligible games, positions, captain mode, players a
 try
 {
     var response = await client.NflV3Projections.NflV3ProjectionsDfsSlatesByWeek(format, season, week);
-    // TODO: Handle 'response' of type IReadOnlyList<DfsSlate3>
+    // TODO: Handle 'response' of type IReadOnlyList<DfsSlate>
 }
 catch (SdkException<NflV3ProjectionsDfsSlatesByWeekError> ex)
 {
@@ -32230,7 +32230,7 @@ catch (SdkException<NflV3ProjectionsDfsSlatesByWeekError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[DfsSlate3](Models/DfsSlate3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[DfsSlate](Models/DfsSlate.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3ProjectionsDfsSlatesByWeekError](Errors/NflV3ProjectionsDfsSlatesByWeekError.cs)&gt;</code>
 
@@ -32243,7 +32243,7 @@ catch (SdkException<NflV3ProjectionsDfsSlatesByWeekError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerGameProjection2&gt;&gt; NflV3ProjectionsIdpProjectedPlayerGameStatsByTeam(Format format, string season, string week, string team, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerGameProjection&gt;&gt; NflV3ProjectionsIdpProjectedPlayerGameStatsByTeam(Format format, string season, string week, string team, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -32270,7 +32270,7 @@ try
         season,
         week,
         team);
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerGameProjection2>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerGameProjection>
 }
 catch (SdkException<NflV3ProjectionsIdpProjectedPlayerGameStatsByTeamError> ex)
 {
@@ -32304,7 +32304,7 @@ catch (SdkException<NflV3ProjectionsIdpProjectedPlayerGameStatsByTeamError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGameProjection2](Models/PlayerGameProjection2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGameProjection](Models/PlayerGameProjection.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3ProjectionsIdpProjectedPlayerGameStatsByTeamError](Errors/NflV3ProjectionsIdpProjectedPlayerGameStatsByTeamError.cs)&gt;</code>
 
@@ -32317,7 +32317,7 @@ catch (SdkException<NflV3ProjectionsIdpProjectedPlayerGameStatsByTeamError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerGameProjection2&gt;&gt; NflV3ProjectionsIdpProjectedPlayerGameStatsByWeek(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerGameProjection&gt;&gt; NflV3ProjectionsIdpProjectedPlayerGameStatsByWeek(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -32343,7 +32343,7 @@ try
     var response = await client.NflV3Projections.NflV3ProjectionsIdpProjectedPlayerGameStatsByWeek(format,
         season,
         week);
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerGameProjection2>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerGameProjection>
 }
 catch (SdkException<NflV3ProjectionsIdpProjectedPlayerGameStatsByWeekError> ex)
 {
@@ -32376,7 +32376,7 @@ catch (SdkException<NflV3ProjectionsIdpProjectedPlayerGameStatsByWeekError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGameProjection2](Models/PlayerGameProjection2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGameProjection](Models/PlayerGameProjection.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3ProjectionsIdpProjectedPlayerGameStatsByWeekError](Errors/NflV3ProjectionsIdpProjectedPlayerGameStatsByWeekError.cs)&gt;</code>
 
@@ -32389,7 +32389,7 @@ catch (SdkException<NflV3ProjectionsIdpProjectedPlayerGameStatsByWeekError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Player5&gt;&gt; NflV3ProjectionsPlayerDetailsByInjured(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Player&gt;&gt; NflV3ProjectionsPlayerDetailsByInjured(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -32413,7 +32413,7 @@ This endpoint provides all currently injured NFL players, along with injury deta
 try
 {
     var response = await client.NflV3Projections.NflV3ProjectionsPlayerDetailsByInjured(format);
-    // TODO: Handle 'response' of type IReadOnlyList<Player5>
+    // TODO: Handle 'response' of type IReadOnlyList<Player>
 }
 catch (SdkException<NflV3ProjectionsPlayerDetailsByInjuredError> ex)
 {
@@ -32444,7 +32444,7 @@ catch (SdkException<NflV3ProjectionsPlayerDetailsByInjuredError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Player5](Models/Player5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Player](Models/Player.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3ProjectionsPlayerDetailsByInjuredError](Errors/NflV3ProjectionsPlayerDetailsByInjuredError.cs)&gt;</code>
 
@@ -32599,7 +32599,7 @@ catch (SdkException<NflV3ProjectionsProjectedFantasyDefenseSeasonStatsWithAdpErr
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerGameProjection2&gt;&gt; NflV3ProjectionsProjectedPlayerGameStatsByTeam(Format format, string season, string week, string team, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerGameProjection&gt;&gt; NflV3ProjectionsProjectedPlayerGameStatsByTeam(Format format, string season, string week, string team, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -32626,7 +32626,7 @@ try
         season,
         week,
         team);
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerGameProjection2>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerGameProjection>
 }
 catch (SdkException<NflV3ProjectionsProjectedPlayerGameStatsByTeamError> ex)
 {
@@ -32660,7 +32660,7 @@ catch (SdkException<NflV3ProjectionsProjectedPlayerGameStatsByTeamError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGameProjection2](Models/PlayerGameProjection2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGameProjection](Models/PlayerGameProjection.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3ProjectionsProjectedPlayerGameStatsByTeamError](Errors/NflV3ProjectionsProjectedPlayerGameStatsByTeamError.cs)&gt;</code>
 
@@ -32673,7 +32673,7 @@ catch (SdkException<NflV3ProjectionsProjectedPlayerGameStatsByTeamError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerGameProjection2&gt;&gt; NflV3ProjectionsProjectedPlayerGameStatsByWeek(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerGameProjection&gt;&gt; NflV3ProjectionsProjectedPlayerGameStatsByWeek(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -32697,7 +32697,7 @@ SportsDataIO's proprietary projections, including DFS salary information and inj
 try
 {
     var response = await client.NflV3Projections.NflV3ProjectionsProjectedPlayerGameStatsByWeek(format, season, week);
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerGameProjection2>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerGameProjection>
 }
 catch (SdkException<NflV3ProjectionsProjectedPlayerGameStatsByWeekError> ex)
 {
@@ -32730,7 +32730,7 @@ catch (SdkException<NflV3ProjectionsProjectedPlayerGameStatsByWeekError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGameProjection2](Models/PlayerGameProjection2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGameProjection](Models/PlayerGameProjection.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3ProjectionsProjectedPlayerGameStatsByWeekError](Errors/NflV3ProjectionsProjectedPlayerGameStatsByWeekError.cs)&gt;</code>
 
@@ -32743,7 +32743,7 @@ catch (SdkException<NflV3ProjectionsProjectedPlayerGameStatsByWeekError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeasonProjection2&gt;&gt; NflV3ProjectionsProjectedPlayerSeasonStatsWithAdp(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeasonProjection&gt;&gt; NflV3ProjectionsProjectedPlayerSeasonStatsWithAdp(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -32767,7 +32767,7 @@ SportsDataIO's proprietary projections on a season-long basis, including Average
 try
 {
     var response = await client.NflV3Projections.NflV3ProjectionsProjectedPlayerSeasonStatsWithAdp(format, season);
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeasonProjection2>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeasonProjection>
 }
 catch (SdkException<NflV3ProjectionsProjectedPlayerSeasonStatsWithAdpError> ex)
 {
@@ -32799,7 +32799,7 @@ catch (SdkException<NflV3ProjectionsProjectedPlayerSeasonStatsWithAdpError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeasonProjection2](Models/PlayerSeasonProjection2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeasonProjection](Models/PlayerSeasonProjection.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3ProjectionsProjectedPlayerSeasonStatsWithAdpError](Errors/NflV3ProjectionsProjectedPlayerSeasonStatsWithAdpError.cs)&gt;</code>
 
@@ -32812,7 +32812,7 @@ catch (SdkException<NflV3ProjectionsProjectedPlayerSeasonStatsWithAdpError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeasonProjection2&gt;&gt; NflV3ProjectionsProjectedPlayerSeasonStatsWithAdpByTeam(Format format, string season, string team, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeasonProjection&gt;&gt; NflV3ProjectionsProjectedPlayerSeasonStatsWithAdpByTeam(Format format, string season, string team, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -32838,7 +32838,7 @@ try
     var response = await client.NflV3Projections.NflV3ProjectionsProjectedPlayerSeasonStatsWithAdpByTeam(format,
         season,
         team);
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeasonProjection2>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeasonProjection>
 }
 catch (SdkException<NflV3ProjectionsProjectedPlayerSeasonStatsWithAdpByTeamError> ex)
 {
@@ -32871,7 +32871,7 @@ catch (SdkException<NflV3ProjectionsProjectedPlayerSeasonStatsWithAdpByTeamError
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeasonProjection2](Models/PlayerSeasonProjection2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeasonProjection](Models/PlayerSeasonProjection.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3ProjectionsProjectedPlayerSeasonStatsWithAdpByTeamError](Errors/NflV3ProjectionsProjectedPlayerSeasonStatsWithAdpByTeamError.cs)&gt;</code>
 
@@ -32888,7 +32888,7 @@ catch (SdkException<NflV3ProjectionsProjectedPlayerSeasonStatsWithAdpByTeamError
 > Source: [NflV3RotoBallerPremiumNews](Api/NflV3RotoBallerPremiumNews.cs)
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;News1&gt;&gt; NflV3NewsRotoballerPremiumNews(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;News&gt;&gt; NflV3NewsRotoballerPremiumNews(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -32912,7 +32912,7 @@ RotoBaller's Premium News feed, with the latest updated stories in greater detai
 try
 {
     var response = await client.NflV3RotoBallerPremiumNews.NflV3NewsRotoballerPremiumNews(format);
-    // TODO: Handle 'response' of type IReadOnlyList<News1>
+    // TODO: Handle 'response' of type IReadOnlyList<News>
 }
 catch (SdkException<NflV3NewsRotoballerPremiumNewsError> ex)
 {
@@ -32943,7 +32943,7 @@ catch (SdkException<NflV3NewsRotoballerPremiumNewsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[News1](Models/News1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[News](Models/News.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3NewsRotoballerPremiumNewsError](Errors/NflV3NewsRotoballerPremiumNewsError.cs)&gt;</code>
 
@@ -32956,7 +32956,7 @@ catch (SdkException<NflV3NewsRotoballerPremiumNewsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;News1&gt;&gt; NflV3NewsRotoballerPremiumNewsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;News&gt;&gt; NflV3NewsRotoballerPremiumNewsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -32980,7 +32980,7 @@ RotoBaller's Premium News feed, with the latest updated stories in greater detai
 try
 {
     var response = await client.NflV3RotoBallerPremiumNews.NflV3NewsRotoballerPremiumNewsByDate(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<News1>
+    // TODO: Handle 'response' of type IReadOnlyList<News>
 }
 catch (SdkException<NflV3NewsRotoballerPremiumNewsByDateError> ex)
 {
@@ -33012,7 +33012,7 @@ catch (SdkException<NflV3NewsRotoballerPremiumNewsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[News1](Models/News1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[News](Models/News.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3NewsRotoballerPremiumNewsByDateError](Errors/NflV3NewsRotoballerPremiumNewsByDateError.cs)&gt;</code>
 
@@ -33025,7 +33025,7 @@ catch (SdkException<NflV3NewsRotoballerPremiumNewsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;News1&gt;&gt; NflV3NewsRotoballerPremiumNewsByTeam(Format format, string team, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;News&gt;&gt; NflV3NewsRotoballerPremiumNewsByTeam(Format format, string team, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -33049,7 +33049,7 @@ RotoBaller's Premium News feed, with the latest updated stories in greater detai
 try
 {
     var response = await client.NflV3RotoBallerPremiumNews.NflV3NewsRotoballerPremiumNewsByTeam(format, team);
-    // TODO: Handle 'response' of type IReadOnlyList<News1>
+    // TODO: Handle 'response' of type IReadOnlyList<News>
 }
 catch (SdkException<NflV3NewsRotoballerPremiumNewsByTeamError> ex)
 {
@@ -33081,7 +33081,7 @@ catch (SdkException<NflV3NewsRotoballerPremiumNewsByTeamError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[News1](Models/News1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[News](Models/News.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3NewsRotoballerPremiumNewsByTeamError](Errors/NflV3NewsRotoballerPremiumNewsByTeamError.cs)&gt;</code>
 
@@ -33235,7 +33235,7 @@ catch (SdkException<NflV3ScoresByeWeeksError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamDepthChart1&gt;&gt; NflV3ScoresDepthChartsAll(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamDepthChart&gt;&gt; NflV3ScoresDepthChartsAll(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -33259,7 +33259,7 @@ Depth charts for all players in all NFL teams split by offensive, defensive, and
 try
 {
     var response = await client.NflV3Scores.NflV3ScoresDepthChartsAll(format);
-    // TODO: Handle 'response' of type IReadOnlyList<TeamDepthChart1>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamDepthChart>
 }
 catch (SdkException<NflV3ScoresDepthChartsAllError> ex)
 {
@@ -33290,7 +33290,7 @@ catch (SdkException<NflV3ScoresDepthChartsAllError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamDepthChart1](Models/TeamDepthChart1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamDepthChart](Models/TeamDepthChart.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3ScoresDepthChartsAllError](Errors/NflV3ScoresDepthChartsAllError.cs)&gt;</code>
 
@@ -33303,7 +33303,7 @@ catch (SdkException<NflV3ScoresDepthChartsAllError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamDepthChart1&gt;&gt; NflV3ScoresDepthChartsByActive(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamDepthChart&gt;&gt; NflV3ScoresDepthChartsByActive(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -33327,7 +33327,7 @@ Depth charts for all active players NFL teams split by offensive, defensive, and
 try
 {
     var response = await client.NflV3Scores.NflV3ScoresDepthChartsByActive(format);
-    // TODO: Handle 'response' of type IReadOnlyList<TeamDepthChart1>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamDepthChart>
 }
 catch (SdkException<NflV3ScoresDepthChartsByActiveError> ex)
 {
@@ -33358,7 +33358,7 @@ catch (SdkException<NflV3ScoresDepthChartsByActiveError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamDepthChart1](Models/TeamDepthChart1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamDepthChart](Models/TeamDepthChart.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3ScoresDepthChartsByActiveError](Errors/NflV3ScoresDepthChartsByActiveError.cs)&gt;</code>
 
@@ -33788,7 +33788,7 @@ catch (SdkException<NflV3ScoresGamesByWeekLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;ScoreBasic4&gt;&gt; NflV3ScoresGamesBasicByWeekFinal(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;ScoreBasic&gt;&gt; NflV3ScoresGamesBasicByWeekFinal(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -33812,7 +33812,7 @@ A slimmed-down score endpoint, giving just the quarter scores and final score, f
 try
 {
     var response = await client.NflV3Scores.NflV3ScoresGamesBasicByWeekFinal(format, season, week);
-    // TODO: Handle 'response' of type IReadOnlyList<ScoreBasic4>
+    // TODO: Handle 'response' of type IReadOnlyList<ScoreBasic>
 }
 catch (SdkException<NflV3ScoresGamesBasicByWeekFinalError> ex)
 {
@@ -33845,7 +33845,7 @@ catch (SdkException<NflV3ScoresGamesBasicByWeekFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[ScoreBasic4](Models/ScoreBasic4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[ScoreBasic](Models/ScoreBasic.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3ScoresGamesBasicByWeekFinalError](Errors/NflV3ScoresGamesBasicByWeekFinalError.cs)&gt;</code>
 
@@ -33858,7 +33858,7 @@ catch (SdkException<NflV3ScoresGamesBasicByWeekFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;ScoreBasic4&gt;&gt; NflV3ScoresGamesBasicByWeekLiveFinal(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;ScoreBasic&gt;&gt; NflV3ScoresGamesBasicByWeekLiveFinal(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -33882,7 +33882,7 @@ This endpoint simply delivers the game clock and quarter and total scores live; 
 try
 {
     var response = await client.NflV3Scores.NflV3ScoresGamesBasicByWeekLiveFinal(format, season, week);
-    // TODO: Handle 'response' of type IReadOnlyList<ScoreBasic4>
+    // TODO: Handle 'response' of type IReadOnlyList<ScoreBasic>
 }
 catch (SdkException<NflV3ScoresGamesBasicByWeekLiveFinalError> ex)
 {
@@ -33915,7 +33915,7 @@ catch (SdkException<NflV3ScoresGamesBasicByWeekLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[ScoreBasic4](Models/ScoreBasic4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[ScoreBasic](Models/ScoreBasic.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3ScoresGamesBasicByWeekLiveFinalError](Errors/NflV3ScoresGamesBasicByWeekLiveFinalError.cs)&gt;</code>
 
@@ -33928,7 +33928,7 @@ catch (SdkException<NflV3ScoresGamesBasicByWeekLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;News1&gt;&gt; NflV3ScoresNews(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;News&gt;&gt; NflV3ScoresNews(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -33952,7 +33952,7 @@ Basic RotoBaller news feed, with limited stories available - usually 0-1 stories
 try
 {
     var response = await client.NflV3Scores.NflV3ScoresNews(format);
-    // TODO: Handle 'response' of type IReadOnlyList<News1>
+    // TODO: Handle 'response' of type IReadOnlyList<News>
 }
 catch (SdkException<NflV3ScoresNewsError> ex)
 {
@@ -33983,7 +33983,7 @@ catch (SdkException<NflV3ScoresNewsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[News1](Models/News1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[News](Models/News.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3ScoresNewsError](Errors/NflV3ScoresNewsError.cs)&gt;</code>
 
@@ -33996,7 +33996,7 @@ catch (SdkException<NflV3ScoresNewsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;News1&gt;&gt; NflV3ScoresNewsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;News&gt;&gt; NflV3ScoresNewsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -34020,7 +34020,7 @@ Basic RotoBaller news feed, with limited stories available - usually 0-1 stories
 try
 {
     var response = await client.NflV3Scores.NflV3ScoresNewsByDate(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<News1>
+    // TODO: Handle 'response' of type IReadOnlyList<News>
 }
 catch (SdkException<NflV3ScoresNewsByDateError> ex)
 {
@@ -34052,7 +34052,7 @@ catch (SdkException<NflV3ScoresNewsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[News1](Models/News1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[News](Models/News.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3ScoresNewsByDateError](Errors/NflV3ScoresNewsByDateError.cs)&gt;</code>
 
@@ -34065,7 +34065,7 @@ catch (SdkException<NflV3ScoresNewsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;News1&gt;&gt; NflV3ScoresNewsByTeam(Format format, string team, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;News&gt;&gt; NflV3ScoresNewsByTeam(Format format, string team, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -34089,7 +34089,7 @@ Basic RotoBaller news feed, with limited stories available - usually 0-1 stories
 try
 {
     var response = await client.NflV3Scores.NflV3ScoresNewsByTeam(format, team);
-    // TODO: Handle 'response' of type IReadOnlyList<News1>
+    // TODO: Handle 'response' of type IReadOnlyList<News>
 }
 catch (SdkException<NflV3ScoresNewsByTeamError> ex)
 {
@@ -34121,7 +34121,7 @@ catch (SdkException<NflV3ScoresNewsByTeamError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[News1](Models/News1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[News](Models/News.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3ScoresNewsByTeamError](Errors/NflV3ScoresNewsByTeamError.cs)&gt;</code>
 
@@ -34134,7 +34134,7 @@ catch (SdkException<NflV3ScoresNewsByTeamError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Player5&gt;&gt; NflV3ScoresPlayerDetailsAll(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Player&gt;&gt; NflV3ScoresPlayerDetailsAll(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -34158,7 +34158,7 @@ Full player bio and details, including injury notes, for all NFL players in our 
 try
 {
     var response = await client.NflV3Scores.NflV3ScoresPlayerDetailsAll(format);
-    // TODO: Handle 'response' of type IReadOnlyList<Player5>
+    // TODO: Handle 'response' of type IReadOnlyList<Player>
 }
 catch (SdkException<NflV3ScoresPlayerDetailsAllError> ex)
 {
@@ -34189,7 +34189,7 @@ catch (SdkException<NflV3ScoresPlayerDetailsAllError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Player5](Models/Player5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Player](Models/Player.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3ScoresPlayerDetailsAllError](Errors/NflV3ScoresPlayerDetailsAllError.cs)&gt;</code>
 
@@ -34202,7 +34202,7 @@ catch (SdkException<NflV3ScoresPlayerDetailsAllError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Player5&gt;&gt; NflV3ScoresPlayerDetailsByFreeAgents(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Player&gt;&gt; NflV3ScoresPlayerDetailsByFreeAgents(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -34226,7 +34226,7 @@ Full player bio and details, including injury notes, for all available NFL free 
 try
 {
     var response = await client.NflV3Scores.NflV3ScoresPlayerDetailsByFreeAgents(format);
-    // TODO: Handle 'response' of type IReadOnlyList<Player5>
+    // TODO: Handle 'response' of type IReadOnlyList<Player>
 }
 catch (SdkException<NflV3ScoresPlayerDetailsByFreeAgentsError> ex)
 {
@@ -34257,7 +34257,7 @@ catch (SdkException<NflV3ScoresPlayerDetailsByFreeAgentsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Player5](Models/Player5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Player](Models/Player.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3ScoresPlayerDetailsByFreeAgentsError](Errors/NflV3ScoresPlayerDetailsByFreeAgentsError.cs)&gt;</code>
 
@@ -34270,7 +34270,7 @@ catch (SdkException<NflV3ScoresPlayerDetailsByFreeAgentsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Player5&gt;&gt; NflV3ScoresPlayerDetailsByRookieDraftYear(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Player&gt;&gt; NflV3ScoresPlayerDetailsByRookieDraftYear(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -34294,7 +34294,7 @@ Full player bio and details, including injury notes, for all available NFL playe
 try
 {
     var response = await client.NflV3Scores.NflV3ScoresPlayerDetailsByRookieDraftYear(format, season);
-    // TODO: Handle 'response' of type IReadOnlyList<Player5>
+    // TODO: Handle 'response' of type IReadOnlyList<Player>
 }
 catch (SdkException<NflV3ScoresPlayerDetailsByRookieDraftYearError> ex)
 {
@@ -34326,7 +34326,7 @@ catch (SdkException<NflV3ScoresPlayerDetailsByRookieDraftYearError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Player5](Models/Player5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Player](Models/Player.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3ScoresPlayerDetailsByRookieDraftYearError](Errors/NflV3ScoresPlayerDetailsByRookieDraftYearError.cs)&gt;</code>
 
@@ -34408,7 +34408,7 @@ catch (SdkException<NflV3ScoresPlayerDetailsByTeamError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamGame4&gt;&gt; NflV3ScoresPlayerGameLogsBySeason(Format format, string season, string teamid, string numberofgames, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamGame&gt;&gt; NflV3ScoresPlayerGameLogsBySeason(Format format, string season, string teamid, string numberofgames, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -34432,7 +34432,7 @@ Specify a season, a player, and number of games (either an integer or <code>all<
 try
 {
     var response = await client.NflV3Scores.NflV3ScoresPlayerGameLogsBySeason(format, season, teamid, numberofgames);
-    // TODO: Handle 'response' of type IReadOnlyList<TeamGame4>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamGame>
 }
 catch (SdkException<NflV3ScoresPlayerGameLogsBySeasonError> ex)
 {
@@ -34466,7 +34466,7 @@ catch (SdkException<NflV3ScoresPlayerGameLogsBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamGame4](Models/TeamGame4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamGame](Models/TeamGame.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3ScoresPlayerGameLogsBySeasonError](Errors/NflV3ScoresPlayerGameLogsBySeasonError.cs)&gt;</code>
 
@@ -34479,7 +34479,7 @@ catch (SdkException<NflV3ScoresPlayerGameLogsBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerBasic4&gt;&gt; NflV3ScoresPlayerProfilesAll(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerBasic&gt;&gt; NflV3ScoresPlayerProfilesAll(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -34503,7 +34503,7 @@ Player profiles include basic biographical information, position, college, and c
 try
 {
     var response = await client.NflV3Scores.NflV3ScoresPlayerProfilesAll(format);
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerBasic4>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerBasic>
 }
 catch (SdkException<NflV3ScoresPlayerProfilesAllError> ex)
 {
@@ -34534,7 +34534,7 @@ catch (SdkException<NflV3ScoresPlayerProfilesAllError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerBasic4](Models/PlayerBasic4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerBasic](Models/PlayerBasic.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3ScoresPlayerProfilesAllError](Errors/NflV3ScoresPlayerProfilesAllError.cs)&gt;</code>
 
@@ -34547,7 +34547,7 @@ catch (SdkException<NflV3ScoresPlayerProfilesAllError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerBasic4&gt;&gt; NflV3ScoresPlayerProfilesByFreeAgent(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerBasic&gt;&gt; NflV3ScoresPlayerProfilesByFreeAgent(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -34571,7 +34571,7 @@ Player profiles include basic biographical information, position, college, and c
 try
 {
     var response = await client.NflV3Scores.NflV3ScoresPlayerProfilesByFreeAgent(format);
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerBasic4>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerBasic>
 }
 catch (SdkException<NflV3ScoresPlayerProfilesByFreeAgentError> ex)
 {
@@ -34602,7 +34602,7 @@ catch (SdkException<NflV3ScoresPlayerProfilesByFreeAgentError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerBasic4](Models/PlayerBasic4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerBasic](Models/PlayerBasic.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3ScoresPlayerProfilesByFreeAgentError](Errors/NflV3ScoresPlayerProfilesByFreeAgentError.cs)&gt;</code>
 
@@ -34615,7 +34615,7 @@ catch (SdkException<NflV3ScoresPlayerProfilesByFreeAgentError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerBasic4&gt;&gt; NflV3ScoresPlayerProfilesByRookieDraftYear(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerBasic&gt;&gt; NflV3ScoresPlayerProfilesByRookieDraftYear(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -34639,7 +34639,7 @@ Player profiles include basic biographical information, position, college, and c
 try
 {
     var response = await client.NflV3Scores.NflV3ScoresPlayerProfilesByRookieDraftYear(format, season);
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerBasic4>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerBasic>
 }
 catch (SdkException<NflV3ScoresPlayerProfilesByRookieDraftYearError> ex)
 {
@@ -34671,7 +34671,7 @@ catch (SdkException<NflV3ScoresPlayerProfilesByRookieDraftYearError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerBasic4](Models/PlayerBasic4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerBasic](Models/PlayerBasic.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3ScoresPlayerProfilesByRookieDraftYearError](Errors/NflV3ScoresPlayerProfilesByRookieDraftYearError.cs)&gt;</code>
 
@@ -34684,7 +34684,7 @@ catch (SdkException<NflV3ScoresPlayerProfilesByRookieDraftYearError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerBasic4&gt;&gt; NflV3ScoresPlayerProfilesByTeam(Format format, string team, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerBasic&gt;&gt; NflV3ScoresPlayerProfilesByTeam(Format format, string team, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -34708,7 +34708,7 @@ Roster information for a given team. Player profiles include basic biographical 
 try
 {
     var response = await client.NflV3Scores.NflV3ScoresPlayerProfilesByTeam(format, team);
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerBasic4>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerBasic>
 }
 catch (SdkException<NflV3ScoresPlayerProfilesByTeamError> ex)
 {
@@ -34740,7 +34740,7 @@ catch (SdkException<NflV3ScoresPlayerProfilesByTeamError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerBasic4](Models/PlayerBasic4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerBasic](Models/PlayerBasic.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3ScoresPlayerProfilesByTeamError](Errors/NflV3ScoresPlayerProfilesByTeamError.cs)&gt;</code>
 
@@ -34753,7 +34753,7 @@ catch (SdkException<NflV3ScoresPlayerProfilesByTeamError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Referee1&gt;&gt; NflV3ScoresReferees(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Referee&gt;&gt; NflV3ScoresReferees(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -34777,7 +34777,7 @@ Returns referees with name, numbers, position (e.g. FJ for Field Judge), college
 try
 {
     var response = await client.NflV3Scores.NflV3ScoresReferees(format);
-    // TODO: Handle 'response' of type IReadOnlyList<Referee1>
+    // TODO: Handle 'response' of type IReadOnlyList<Referee>
 }
 catch (SdkException<NflV3ScoresRefereesError> ex)
 {
@@ -34808,7 +34808,7 @@ catch (SdkException<NflV3ScoresRefereesError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Referee1](Models/Referee1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Referee](Models/Referee.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3ScoresRefereesError](Errors/NflV3ScoresRefereesError.cs)&gt;</code>
 
@@ -34890,7 +34890,7 @@ catch (SdkException<NflV3ScoresSchedulesError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;ScheduleBasic5&gt;&gt; NflV3ScoresSchedulesBasic(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;ScheduleBasic&gt;&gt; NflV3ScoresSchedulesBasic(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -34914,7 +34914,7 @@ A lightweight schedule endpoint without gameday information. Home and away teams
 try
 {
     var response = await client.NflV3Scores.NflV3ScoresSchedulesBasic(format, season);
-    // TODO: Handle 'response' of type IReadOnlyList<ScheduleBasic5>
+    // TODO: Handle 'response' of type IReadOnlyList<ScheduleBasic>
 }
 catch (SdkException<NflV3ScoresSchedulesBasicError> ex)
 {
@@ -34946,7 +34946,7 @@ catch (SdkException<NflV3ScoresSchedulesBasicError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[ScheduleBasic5](Models/ScheduleBasic5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[ScheduleBasic](Models/ScheduleBasic.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3ScoresSchedulesBasicError](Errors/NflV3ScoresSchedulesBasicError.cs)&gt;</code>
 
@@ -35232,7 +35232,7 @@ catch (SdkException<NflV3ScoresSeasonUpcomingError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Stadium5&gt;&gt; NflV3ScoresStadiums(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Stadium&gt;&gt; NflV3ScoresStadiums(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -35256,7 +35256,7 @@ Returns all stadiums in the NFL with capacity, surface, latitude/longitude, city
 try
 {
     var response = await client.NflV3Scores.NflV3ScoresStadiums(format);
-    // TODO: Handle 'response' of type IReadOnlyList<Stadium5>
+    // TODO: Handle 'response' of type IReadOnlyList<Stadium>
 }
 catch (SdkException<NflV3ScoresStadiumsError> ex)
 {
@@ -35287,7 +35287,7 @@ catch (SdkException<NflV3ScoresStadiumsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Stadium5](Models/Stadium5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Stadium](Models/Stadium.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3ScoresStadiumsError](Errors/NflV3ScoresStadiumsError.cs)&gt;</code>
 
@@ -35300,7 +35300,7 @@ catch (SdkException<NflV3ScoresStadiumsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Standing2&gt;&gt; NflV3ScoresStandings(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Standing&gt;&gt; NflV3ScoresStandings(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -35324,7 +35324,7 @@ Includes regular season standings in division and conference, from which postsea
 try
 {
     var response = await client.NflV3Scores.NflV3ScoresStandings(format, season);
-    // TODO: Handle 'response' of type IReadOnlyList<Standing2>
+    // TODO: Handle 'response' of type IReadOnlyList<Standing>
 }
 catch (SdkException<NflV3ScoresStandingsError> ex)
 {
@@ -35356,7 +35356,7 @@ catch (SdkException<NflV3ScoresStandingsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Standing2](Models/Standing2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Standing](Models/Standing.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3ScoresStandingsError](Errors/NflV3ScoresStandingsError.cs)&gt;</code>
 
@@ -35369,7 +35369,7 @@ catch (SdkException<NflV3ScoresStandingsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamGame4&gt;&gt; NflV3ScoresTeamGameStatsLiveFinal(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamGame&gt;&gt; NflV3ScoresTeamGameStatsLiveFinal(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -35393,7 +35393,7 @@ Returns the box score statistical record team-wide (aggregated from all players)
 try
 {
     var response = await client.NflV3Scores.NflV3ScoresTeamGameStatsLiveFinal(format, season, week);
-    // TODO: Handle 'response' of type IReadOnlyList<TeamGame4>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamGame>
 }
 catch (SdkException<NflV3ScoresTeamGameStatsLiveFinalError> ex)
 {
@@ -35426,7 +35426,7 @@ catch (SdkException<NflV3ScoresTeamGameStatsLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamGame4](Models/TeamGame4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamGame](Models/TeamGame.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3ScoresTeamGameStatsLiveFinalError](Errors/NflV3ScoresTeamGameStatsLiveFinalError.cs)&gt;</code>
 
@@ -35439,7 +35439,7 @@ catch (SdkException<NflV3ScoresTeamGameStatsLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Team5&gt;&gt; NflV3ScoresTeamProfilesAll(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Team&gt;&gt; NflV3ScoresTeamProfilesAll(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -35463,7 +35463,7 @@ Full team information: team name and city, conference and division, colors, coac
 try
 {
     var response = await client.NflV3Scores.NflV3ScoresTeamProfilesAll(format);
-    // TODO: Handle 'response' of type IReadOnlyList<Team5>
+    // TODO: Handle 'response' of type IReadOnlyList<Team>
 }
 catch (SdkException<NflV3ScoresTeamProfilesAllError> ex)
 {
@@ -35494,7 +35494,7 @@ catch (SdkException<NflV3ScoresTeamProfilesAllError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Team5](Models/Team5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Team](Models/Team.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3ScoresTeamProfilesAllError](Errors/NflV3ScoresTeamProfilesAllError.cs)&gt;</code>
 
@@ -35507,7 +35507,7 @@ catch (SdkException<NflV3ScoresTeamProfilesAllError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Team5&gt;&gt; NflV3ScoresTeamProfilesByActive(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Team&gt;&gt; NflV3ScoresTeamProfilesByActive(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -35531,7 +35531,7 @@ Full team information: team name and city, conference and division, colors, coac
 try
 {
     var response = await client.NflV3Scores.NflV3ScoresTeamProfilesByActive(format);
-    // TODO: Handle 'response' of type IReadOnlyList<Team5>
+    // TODO: Handle 'response' of type IReadOnlyList<Team>
 }
 catch (SdkException<NflV3ScoresTeamProfilesByActiveError> ex)
 {
@@ -35562,7 +35562,7 @@ catch (SdkException<NflV3ScoresTeamProfilesByActiveError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Team5](Models/Team5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Team](Models/Team.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3ScoresTeamProfilesByActiveError](Errors/NflV3ScoresTeamProfilesByActiveError.cs)&gt;</code>
 
@@ -35575,7 +35575,7 @@ catch (SdkException<NflV3ScoresTeamProfilesByActiveError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Team5&gt;&gt; NflV3ScoresTeamProfilesBySeason(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Team&gt;&gt; NflV3ScoresTeamProfilesBySeason(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -35599,7 +35599,7 @@ Full team information: team name and city, conference and division, colors, coac
 try
 {
     var response = await client.NflV3Scores.NflV3ScoresTeamProfilesBySeason(format, season);
-    // TODO: Handle 'response' of type IReadOnlyList<Team5>
+    // TODO: Handle 'response' of type IReadOnlyList<Team>
 }
 catch (SdkException<NflV3ScoresTeamProfilesBySeasonError> ex)
 {
@@ -35631,7 +35631,7 @@ catch (SdkException<NflV3ScoresTeamProfilesBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Team5](Models/Team5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Team](Models/Team.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3ScoresTeamProfilesBySeasonError](Errors/NflV3ScoresTeamProfilesBySeasonError.cs)&gt;</code>
 
@@ -35644,7 +35644,7 @@ catch (SdkException<NflV3ScoresTeamProfilesBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamBasic2&gt;&gt; NflV3ScoresTeamProfilesBasicAll(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamBasic&gt;&gt; NflV3ScoresTeamProfilesBasicAll(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -35668,7 +35668,7 @@ The most basic top-line team information, such as team name and city, conference
 try
 {
     var response = await client.NflV3Scores.NflV3ScoresTeamProfilesBasicAll(format);
-    // TODO: Handle 'response' of type IReadOnlyList<TeamBasic2>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamBasic>
 }
 catch (SdkException<NflV3ScoresTeamProfilesBasicAllError> ex)
 {
@@ -35699,7 +35699,7 @@ catch (SdkException<NflV3ScoresTeamProfilesBasicAllError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamBasic2](Models/TeamBasic2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamBasic](Models/TeamBasic.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3ScoresTeamProfilesBasicAllError](Errors/NflV3ScoresTeamProfilesBasicAllError.cs)&gt;</code>
 
@@ -35712,7 +35712,7 @@ catch (SdkException<NflV3ScoresTeamProfilesBasicAllError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamSeason4&gt;&gt; NflV3ScoresTeamSeasonStats(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamSeason&gt;&gt; NflV3ScoresTeamSeasonStats(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -35736,7 +35736,7 @@ Returns all season-long stats (i.e. the season total, not each individual game r
 try
 {
     var response = await client.NflV3Scores.NflV3ScoresTeamSeasonStats(format, season);
-    // TODO: Handle 'response' of type IReadOnlyList<TeamSeason4>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamSeason>
 }
 catch (SdkException<NflV3ScoresTeamSeasonStatsError> ex)
 {
@@ -35768,7 +35768,7 @@ catch (SdkException<NflV3ScoresTeamSeasonStatsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamSeason4](Models/TeamSeason4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamSeason](Models/TeamSeason.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3ScoresTeamSeasonStatsError](Errors/NflV3ScoresTeamSeasonStatsError.cs)&gt;</code>
 
@@ -36974,7 +36974,7 @@ catch (SdkException<NflV3StatsFantasyPlayerOwnershipPercentagesSeasonLongByWeekE
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;FantasyGame2&gt;&gt; NflV3StatsFantasyPointsByWeek(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;FantasyGame&gt;&gt; NflV3StatsFantasyPointsByWeek(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -36998,7 +36998,7 @@ Returns a simple list of fantasy points and stats for each player for a given we
 try
 {
     var response = await client.NflV3Stats.NflV3StatsFantasyPointsByWeek(format, season, week);
-    // TODO: Handle 'response' of type IReadOnlyList<FantasyGame2>
+    // TODO: Handle 'response' of type IReadOnlyList<FantasyGame>
 }
 catch (SdkException<NflV3StatsFantasyPointsByWeekError> ex)
 {
@@ -37031,7 +37031,7 @@ catch (SdkException<NflV3StatsFantasyPointsByWeekError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[FantasyGame2](Models/FantasyGame2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[FantasyGame](Models/FantasyGame.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3StatsFantasyPointsByWeekError](Errors/NflV3StatsFantasyPointsByWeekError.cs)&gt;</code>
 
@@ -37254,7 +37254,7 @@ catch (SdkException<NflV3StatsInjuriesByTeamError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerGame4&gt;&gt; NflV3StatsPlayerGameLogsBySeason(Format format, string season, string playerid, string numberofgames, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerGame&gt;&gt; NflV3StatsPlayerGameLogsBySeason(Format format, string season, string playerid, string numberofgames, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -37278,7 +37278,7 @@ Specify a season, a player, and number of games (either an integer or <code>all<
 try
 {
     var response = await client.NflV3Stats.NflV3StatsPlayerGameLogsBySeason(format, season, playerid, numberofgames);
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerGame4>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerGame>
 }
 catch (SdkException<NflV3StatsPlayerGameLogsBySeasonError> ex)
 {
@@ -37312,7 +37312,7 @@ catch (SdkException<NflV3StatsPlayerGameLogsBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGame4](Models/PlayerGame4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGame](Models/PlayerGame.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3StatsPlayerGameLogsBySeasonError](Errors/NflV3StatsPlayerGameLogsBySeasonError.cs)&gt;</code>
 
@@ -37535,7 +37535,7 @@ catch (SdkException<NflV3StatsPlayerGameRedZoneStatsInsideTenError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerGame4&gt;&gt; NflV3StatsPlayerGameStatsByTeamFinal(Format format, string season, string week, string team, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerGame&gt;&gt; NflV3StatsPlayerGameStatsByTeamFinal(Format format, string season, string week, string team, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -37559,7 +37559,7 @@ Returns the box score statistical record for all involved players in a given tea
 try
 {
     var response = await client.NflV3Stats.NflV3StatsPlayerGameStatsByTeamFinal(format, season, week, team);
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerGame4>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerGame>
 }
 catch (SdkException<NflV3StatsPlayerGameStatsByTeamFinalError> ex)
 {
@@ -37593,7 +37593,7 @@ catch (SdkException<NflV3StatsPlayerGameStatsByTeamFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGame4](Models/PlayerGame4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGame](Models/PlayerGame.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3StatsPlayerGameStatsByTeamFinalError](Errors/NflV3StatsPlayerGameStatsByTeamFinalError.cs)&gt;</code>
 
@@ -37606,7 +37606,7 @@ catch (SdkException<NflV3StatsPlayerGameStatsByTeamFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerGame4&gt;&gt; NflV3StatsPlayerGameStatsByTeamLiveFinal(Format format, string season, string week, string team, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerGame&gt;&gt; NflV3StatsPlayerGameStatsByTeamLiveFinal(Format format, string season, string week, string team, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -37630,7 +37630,7 @@ Returns the box score statistical record for all involved players across a given
 try
 {
     var response = await client.NflV3Stats.NflV3StatsPlayerGameStatsByTeamLiveFinal(format, season, week, team);
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerGame4>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerGame>
 }
 catch (SdkException<NflV3StatsPlayerGameStatsByTeamLiveFinalError> ex)
 {
@@ -37664,7 +37664,7 @@ catch (SdkException<NflV3StatsPlayerGameStatsByTeamLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGame4](Models/PlayerGame4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGame](Models/PlayerGame.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3StatsPlayerGameStatsByTeamLiveFinalError](Errors/NflV3StatsPlayerGameStatsByTeamLiveFinalError.cs)&gt;</code>
 
@@ -37677,7 +37677,7 @@ catch (SdkException<NflV3StatsPlayerGameStatsByTeamLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerGame4&gt;&gt; NflV3StatsPlayerGameStatsByWeekFinal(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerGame&gt;&gt; NflV3StatsPlayerGameStatsByWeekFinal(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -37701,7 +37701,7 @@ Returns the box score statistical record for all involved players across all tea
 try
 {
     var response = await client.NflV3Stats.NflV3StatsPlayerGameStatsByWeekFinal(format, season, week);
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerGame4>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerGame>
 }
 catch (SdkException<NflV3StatsPlayerGameStatsByWeekFinalError> ex)
 {
@@ -37734,7 +37734,7 @@ catch (SdkException<NflV3StatsPlayerGameStatsByWeekFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGame4](Models/PlayerGame4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGame](Models/PlayerGame.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3StatsPlayerGameStatsByWeekFinalError](Errors/NflV3StatsPlayerGameStatsByWeekFinalError.cs)&gt;</code>
 
@@ -37747,7 +37747,7 @@ catch (SdkException<NflV3StatsPlayerGameStatsByWeekFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerGame4&gt;&gt; NflV3StatsPlayerGameStatsByWeekLiveFinal(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerGame&gt;&gt; NflV3StatsPlayerGameStatsByWeekLiveFinal(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -37771,7 +37771,7 @@ Returns the box score statistical record for all involved players across a given
 try
 {
     var response = await client.NflV3Stats.NflV3StatsPlayerGameStatsByWeekLiveFinal(format, season, week);
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerGame4>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerGame>
 }
 catch (SdkException<NflV3StatsPlayerGameStatsByWeekLiveFinalError> ex)
 {
@@ -37804,7 +37804,7 @@ catch (SdkException<NflV3StatsPlayerGameStatsByWeekLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGame4](Models/PlayerGame4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGame](Models/PlayerGame.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3StatsPlayerGameStatsByWeekLiveFinalError](Errors/NflV3StatsPlayerGameStatsByWeekLiveFinalError.cs)&gt;</code>
 
@@ -37817,7 +37817,7 @@ catch (SdkException<NflV3StatsPlayerGameStatsByWeekLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerGame4&gt;&gt; NflV3StatsPlayerGameStatsDelta(Format format, string minutes, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerGame&gt;&gt; NflV3StatsPlayerGameStatsDelta(Format format, string minutes, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -37841,7 +37841,7 @@ This method returns all player game stats, but only returns player stats that ha
 try
 {
     var response = await client.NflV3Stats.NflV3StatsPlayerGameStatsDelta(format, minutes);
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerGame4>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerGame>
 }
 catch (SdkException<NflV3StatsPlayerGameStatsDeltaError> ex)
 {
@@ -37873,7 +37873,7 @@ catch (SdkException<NflV3StatsPlayerGameStatsDeltaError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGame4](Models/PlayerGame4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGame](Models/PlayerGame.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3StatsPlayerGameStatsDeltaError](Errors/NflV3StatsPlayerGameStatsDeltaError.cs)&gt;</code>
 
@@ -37886,7 +37886,7 @@ catch (SdkException<NflV3StatsPlayerGameStatsDeltaError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerGame4&gt;&gt; NflV3StatsPlayerGameStatsDeltaByWeek(Format format, string season, string week, string minutes, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerGame&gt;&gt; NflV3StatsPlayerGameStatsDeltaByWeek(Format format, string season, string week, string minutes, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -37910,7 +37910,7 @@ This method returns all player scores for a given season and week, but only retu
 try
 {
     var response = await client.NflV3Stats.NflV3StatsPlayerGameStatsDeltaByWeek(format, season, week, minutes);
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerGame4>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerGame>
 }
 catch (SdkException<NflV3StatsPlayerGameStatsDeltaByWeekError> ex)
 {
@@ -37944,7 +37944,7 @@ catch (SdkException<NflV3StatsPlayerGameStatsDeltaByWeekError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGame4](Models/PlayerGame4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGame](Models/PlayerGame.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3StatsPlayerGameStatsDeltaByWeekError](Errors/NflV3StatsPlayerGameStatsDeltaByWeekError.cs)&gt;</code>
 
@@ -38164,7 +38164,7 @@ catch (SdkException<NflV3StatsPlayerSeasonRedZoneStatsInsideTenError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeason5&gt;&gt; NflV3StatsPlayerSeasonStats(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeason&gt;&gt; NflV3StatsPlayerSeasonStats(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -38188,7 +38188,7 @@ Returns all season-long stats (i.e. the season total, not each individual game r
 try
 {
     var response = await client.NflV3Stats.NflV3StatsPlayerSeasonStats(format, season);
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeason5>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeason>
 }
 catch (SdkException<NflV3StatsPlayerSeasonStatsError> ex)
 {
@@ -38220,7 +38220,7 @@ catch (SdkException<NflV3StatsPlayerSeasonStatsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeason5](Models/PlayerSeason5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeason](Models/PlayerSeason.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3StatsPlayerSeasonStatsError](Errors/NflV3StatsPlayerSeasonStatsError.cs)&gt;</code>
 
@@ -38233,7 +38233,7 @@ catch (SdkException<NflV3StatsPlayerSeasonStatsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeason5&gt;&gt; NflV3StatsPlayerSeasonStatsByTeam(Format format, string season, string team, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeason&gt;&gt; NflV3StatsPlayerSeasonStatsByTeam(Format format, string season, string team, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -38257,7 +38257,7 @@ Returns all season-long stats (i.e. the season total, not each individual game r
 try
 {
     var response = await client.NflV3Stats.NflV3StatsPlayerSeasonStatsByTeam(format, season, team);
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeason5>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeason>
 }
 catch (SdkException<NflV3StatsPlayerSeasonStatsByTeamError> ex)
 {
@@ -38290,7 +38290,7 @@ catch (SdkException<NflV3StatsPlayerSeasonStatsByTeamError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeason5](Models/PlayerSeason5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeason](Models/PlayerSeason.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3StatsPlayerSeasonStatsByTeamError](Errors/NflV3StatsPlayerSeasonStatsByTeamError.cs)&gt;</code>
 
@@ -38441,7 +38441,7 @@ catch (SdkException<NflV3StatsProBowlersError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamGame4&gt;&gt; NflV3StatsTeamGameStatsByGameFinal(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamGame&gt;&gt; NflV3StatsTeamGameStatsByGameFinal(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -38465,7 +38465,7 @@ Returns the box score statistical record team-wide (aggregated from all players)
 try
 {
     var response = await client.NflV3Stats.NflV3StatsTeamGameStatsByGameFinal(format, season, week);
-    // TODO: Handle 'response' of type IReadOnlyList<TeamGame4>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamGame>
 }
 catch (SdkException<NflV3StatsTeamGameStatsByGameFinalError> ex)
 {
@@ -38498,7 +38498,7 @@ catch (SdkException<NflV3StatsTeamGameStatsByGameFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamGame4](Models/TeamGame4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamGame](Models/TeamGame.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NflV3StatsTeamGameStatsByGameFinalError](Errors/NflV3StatsTeamGameStatsByGameFinalError.cs)&gt;</code>
 
@@ -38515,7 +38515,7 @@ catch (SdkException<NflV3StatsTeamGameStatsByGameFinalError> ex)
 > Source: [NhlV3Headshots](Api/NhlV3Headshots.cs)
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Headshot1&gt;&gt; NhlV3HeadshotsHeadshots(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Headshot&gt;&gt; NhlV3HeadshotsHeadshots(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -38539,7 +38539,7 @@ Headshots
 try
 {
     var response = await client.NhlV3Headshots.NhlV3HeadshotsHeadshots(format);
-    // TODO: Handle 'response' of type IReadOnlyList<Headshot1>
+    // TODO: Handle 'response' of type IReadOnlyList<Headshot>
 }
 catch (SdkException<NhlV3HeadshotsHeadshotsError> ex)
 {
@@ -38570,7 +38570,7 @@ catch (SdkException<NhlV3HeadshotsHeadshotsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Headshot1](Models/Headshot1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Headshot](Models/Headshot.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NhlV3HeadshotsHeadshotsError](Errors/NhlV3HeadshotsHeadshotsError.cs)&gt;</code>
 
@@ -38587,7 +38587,7 @@ catch (SdkException<NhlV3HeadshotsHeadshotsError> ex)
 > Source: [NhlV3Odds](Api/NhlV3Odds.cs)
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent2&gt;&gt; NhlV3OddsBettingEventsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent1&gt;&gt; NhlV3OddsBettingEventsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -38611,7 +38611,7 @@ The list of current BettingEvents for the given date, from which Betting Market 
 try
 {
     var response = await client.NhlV3Odds.NhlV3OddsBettingEventsByDate(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent2>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent1>
 }
 catch (SdkException<NhlV3OddsBettingEventsByDateError> ex)
 {
@@ -38643,7 +38643,7 @@ catch (SdkException<NhlV3OddsBettingEventsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent2](Models/BettingEvent2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent1](Models/BettingEvent1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NhlV3OddsBettingEventsByDateError](Errors/NhlV3OddsBettingEventsByDateError.cs)&gt;</code>
 
@@ -38656,7 +38656,7 @@ catch (SdkException<NhlV3OddsBettingEventsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent2&gt;&gt; NhlV3OddsBettingEventsBySeason(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent1&gt;&gt; NhlV3OddsBettingEventsBySeason(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -38680,7 +38680,7 @@ The list of current BettingEvents for the given season, from which Betting Marke
 try
 {
     var response = await client.NhlV3Odds.NhlV3OddsBettingEventsBySeason(format, season);
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent2>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent1>
 }
 catch (SdkException<NhlV3OddsBettingEventsBySeasonError> ex)
 {
@@ -38712,7 +38712,7 @@ catch (SdkException<NhlV3OddsBettingEventsBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent2](Models/BettingEvent2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent1](Models/BettingEvent1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NhlV3OddsBettingEventsBySeasonError](Errors/NhlV3OddsBettingEventsBySeasonError.cs)&gt;</code>
 
@@ -38725,7 +38725,7 @@ catch (SdkException<NhlV3OddsBettingEventsBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent2&gt;&gt; NhlV3OddsBettingFuturesBySeason(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent1&gt;&gt; NhlV3OddsBettingFuturesBySeason(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -38749,7 +38749,7 @@ Returns available Futures markets for the given season. Does not include line mo
 try
 {
     var response = await client.NhlV3Odds.NhlV3OddsBettingFuturesBySeason(format, season);
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent2>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent1>
 }
 catch (SdkException<NhlV3OddsBettingFuturesBySeasonError> ex)
 {
@@ -38781,7 +38781,7 @@ catch (SdkException<NhlV3OddsBettingFuturesBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent2](Models/BettingEvent2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent1](Models/BettingEvent1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NhlV3OddsBettingFuturesBySeasonError](Errors/NhlV3OddsBettingFuturesBySeasonError.cs)&gt;</code>
 
@@ -38794,7 +38794,7 @@ catch (SdkException<NhlV3OddsBettingFuturesBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent2&gt;&gt; NhlV3OddsBettingFuturesBySeasonSportsbookGroup(Format format, string season, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent1&gt;&gt; NhlV3OddsBettingFuturesBySeasonSportsbookGroup(Format format, string season, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -38820,7 +38820,7 @@ try
     var response = await client.NhlV3Odds.NhlV3OddsBettingFuturesBySeasonSportsbookGroup(format,
         season,
         sportsbookgroup);
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent2>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent1>
 }
 catch (SdkException<NhlV3OddsBettingFuturesBySeasonSportsbookGroupError> ex)
 {
@@ -38853,7 +38853,7 @@ catch (SdkException<NhlV3OddsBettingFuturesBySeasonSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent2](Models/BettingEvent2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent1](Models/BettingEvent1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NhlV3OddsBettingFuturesBySeasonSportsbookGroupError](Errors/NhlV3OddsBettingFuturesBySeasonSportsbookGroupError.cs)&gt;</code>
 
@@ -39862,7 +39862,7 @@ catch (SdkException<NhlV3OddsBettingSplitsByBettingMarketError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;GameBettingSplit&gt; NhlV3OddsBettingSplitsByGame(Format format, string gameId, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;GameBettingSplit1&gt; NhlV3OddsBettingSplitsByGame(Format format, string gameId, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -39886,7 +39886,7 @@ List of Money and Bet Percentage splits for each market and their respective out
 try
 {
     var response = await client.NhlV3Odds.NhlV3OddsBettingSplitsByGame(format, gameId);
-    // TODO: Handle 'response' of type GameBettingSplit
+    // TODO: Handle 'response' of type GameBettingSplit1
 }
 catch (SdkException<NhlV3OddsBettingSplitsByGameError> ex)
 {
@@ -39918,7 +39918,7 @@ catch (SdkException<NhlV3OddsBettingSplitsByGameError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[GameBettingSplit](Models/GameBettingSplit.cs)</code>
+**OnSuccess**: <code>[GameBettingSplit1](Models/GameBettingSplit1.cs)</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NhlV3OddsBettingSplitsByGameError](Errors/NhlV3OddsBettingSplitsByGameError.cs)&gt;</code>
 
@@ -39931,7 +39931,7 @@ catch (SdkException<NhlV3OddsBettingSplitsByGameError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;MatchupTrends4&gt; NhlV3OddsBettingTrendsByMatchup(Format format, string team, string opponent, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;MatchupTrends3&gt; NhlV3OddsBettingTrendsByMatchup(Format format, string team, string opponent, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -39955,7 +39955,7 @@ Returns trends data for a given pairing of teams. Will return data even if the t
 try
 {
     var response = await client.NhlV3Odds.NhlV3OddsBettingTrendsByMatchup(format, team, opponent);
-    // TODO: Handle 'response' of type MatchupTrends4
+    // TODO: Handle 'response' of type MatchupTrends3
 }
 catch (SdkException<NhlV3OddsBettingTrendsByMatchupError> ex)
 {
@@ -39988,7 +39988,7 @@ catch (SdkException<NhlV3OddsBettingTrendsByMatchupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[MatchupTrends4](Models/MatchupTrends4.cs)</code>
+**OnSuccess**: <code>[MatchupTrends3](Models/MatchupTrends3.cs)</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NhlV3OddsBettingTrendsByMatchupError](Errors/NhlV3OddsBettingTrendsByMatchupError.cs)&gt;</code>
 
@@ -40001,7 +40001,7 @@ catch (SdkException<NhlV3OddsBettingTrendsByMatchupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;TeamTrends4&gt; NhlV3OddsBettingTrendsByTeam(Format format, string team, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;TeamTrends1&gt; NhlV3OddsBettingTrendsByTeam(Format format, string team, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -40025,7 +40025,7 @@ Describes recent team trends and performance against betting data in recent sets
 try
 {
     var response = await client.NhlV3Odds.NhlV3OddsBettingTrendsByTeam(format, team);
-    // TODO: Handle 'response' of type TeamTrends4
+    // TODO: Handle 'response' of type TeamTrends1
 }
 catch (SdkException<NhlV3OddsBettingTrendsByTeamError> ex)
 {
@@ -40057,7 +40057,7 @@ catch (SdkException<NhlV3OddsBettingTrendsByTeamError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[TeamTrends4](Models/TeamTrends4.cs)</code>
+**OnSuccess**: <code>[TeamTrends1](Models/TeamTrends1.cs)</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NhlV3OddsBettingTrendsByTeamError](Errors/NhlV3OddsBettingTrendsByTeamError.cs)&gt;</code>
 
@@ -40070,7 +40070,7 @@ catch (SdkException<NhlV3OddsBettingTrendsByTeamError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo&gt;&gt; NhlV3OddsInGameOddsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo3&gt;&gt; NhlV3OddsInGameOddsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -40094,7 +40094,7 @@ Returns in-play game odds (spread, moneyline, total) for games on a given date. 
 try
 {
     var response = await client.NhlV3Odds.NhlV3OddsInGameOddsByDate(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo3>
 }
 catch (SdkException<NhlV3OddsInGameOddsByDateError> ex)
 {
@@ -40126,7 +40126,7 @@ catch (SdkException<NhlV3OddsInGameOddsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo](Models/GameInfo.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo3](Models/GameInfo3.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NhlV3OddsInGameOddsByDateError](Errors/NhlV3OddsInGameOddsByDateError.cs)&gt;</code>
 
@@ -40139,7 +40139,7 @@ catch (SdkException<NhlV3OddsInGameOddsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo&gt;&gt; NhlV3OddsInGameOddsByDateSportsbookGroup(Format format, string date, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo3&gt;&gt; NhlV3OddsInGameOddsByDateSportsbookGroup(Format format, string date, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -40163,7 +40163,7 @@ Returns in-play game odds (spread, moneyline, total) for games on a given date. 
 try
 {
     var response = await client.NhlV3Odds.NhlV3OddsInGameOddsByDateSportsbookGroup(format, date, sportsbookgroup);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo3>
 }
 catch (SdkException<NhlV3OddsInGameOddsByDateSportsbookGroupError> ex)
 {
@@ -40196,7 +40196,7 @@ catch (SdkException<NhlV3OddsInGameOddsByDateSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo](Models/GameInfo.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo3](Models/GameInfo3.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NhlV3OddsInGameOddsByDateSportsbookGroupError](Errors/NhlV3OddsInGameOddsByDateSportsbookGroupError.cs)&gt;</code>
 
@@ -40209,7 +40209,7 @@ catch (SdkException<NhlV3OddsInGameOddsByDateSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo&gt;&gt; NhlV3OddsInGameOddsLineMovement(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo3&gt;&gt; NhlV3OddsInGameOddsLineMovement(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -40233,7 +40233,7 @@ Returns in-play game odds (spread, moneyline, total) for games on a given date. 
 try
 {
     var response = await client.NhlV3Odds.NhlV3OddsInGameOddsLineMovement(format, gameid);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo3>
 }
 catch (SdkException<NhlV3OddsInGameOddsLineMovementError> ex)
 {
@@ -40265,7 +40265,7 @@ catch (SdkException<NhlV3OddsInGameOddsLineMovementError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo](Models/GameInfo.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo3](Models/GameInfo3.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NhlV3OddsInGameOddsLineMovementError](Errors/NhlV3OddsInGameOddsLineMovementError.cs)&gt;</code>
 
@@ -40278,7 +40278,7 @@ catch (SdkException<NhlV3OddsInGameOddsLineMovementError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo&gt;&gt; NhlV3OddsInGameOddsLineMovementSportsbookGroup(Format format, string gameid, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo3&gt;&gt; NhlV3OddsInGameOddsLineMovementSportsbookGroup(Format format, string gameid, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -40304,7 +40304,7 @@ try
     var response = await client.NhlV3Odds.NhlV3OddsInGameOddsLineMovementSportsbookGroup(format,
         gameid,
         sportsbookgroup);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo3>
 }
 catch (SdkException<NhlV3OddsInGameOddsLineMovementSportsbookGroupError> ex)
 {
@@ -40337,7 +40337,7 @@ catch (SdkException<NhlV3OddsInGameOddsLineMovementSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo](Models/GameInfo.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo3](Models/GameInfo3.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NhlV3OddsInGameOddsLineMovementSportsbookGroupError](Errors/NhlV3OddsInGameOddsLineMovementSportsbookGroupError.cs)&gt;</code>
 
@@ -40350,7 +40350,7 @@ catch (SdkException<NhlV3OddsInGameOddsLineMovementSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfoResult5&gt;&gt; NhlV3OddsInGameOddsLineMovementWithResultingSportsbookGroup(Format format, string gameid, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoResult3&gt;&gt; NhlV3OddsInGameOddsLineMovementWithResultingSportsbookGroup(Format format, string gameid, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -40376,7 +40376,7 @@ try
     var response = await client.NhlV3Odds.NhlV3OddsInGameOddsLineMovementWithResultingSportsbookGroup(format,
         gameid,
         sportsbookgroup);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfoResult5>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoResult3>
 }
 catch (SdkException<NhlV3OddsInGameOddsLineMovementWithResultingSportsbookGroupError> ex)
 {
@@ -40409,7 +40409,7 @@ catch (SdkException<NhlV3OddsInGameOddsLineMovementWithResultingSportsbookGroupE
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoResult5](Models/GameInfoResult5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoResult3](Models/GameInfoResult3.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NhlV3OddsInGameOddsLineMovementWithResultingSportsbookGroupError](Errors/NhlV3OddsInGameOddsLineMovementWithResultingSportsbookGroupError.cs)&gt;</code>
 
@@ -40422,7 +40422,7 @@ catch (SdkException<NhlV3OddsInGameOddsLineMovementWithResultingSportsbookGroupE
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo&gt;&gt; NhlV3OddsPeriodGameOddsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo3&gt;&gt; NhlV3OddsPeriodGameOddsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -40446,7 +40446,7 @@ Returns the non-full-game odds (spread, moneyline, total) for games on a given d
 try
 {
     var response = await client.NhlV3Odds.NhlV3OddsPeriodGameOddsByDate(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo3>
 }
 catch (SdkException<NhlV3OddsPeriodGameOddsByDateError> ex)
 {
@@ -40478,7 +40478,7 @@ catch (SdkException<NhlV3OddsPeriodGameOddsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo](Models/GameInfo.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo3](Models/GameInfo3.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NhlV3OddsPeriodGameOddsByDateError](Errors/NhlV3OddsPeriodGameOddsByDateError.cs)&gt;</code>
 
@@ -40491,7 +40491,7 @@ catch (SdkException<NhlV3OddsPeriodGameOddsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo&gt;&gt; NhlV3OddsPeriodGameOddsLineMovement(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo3&gt;&gt; NhlV3OddsPeriodGameOddsLineMovement(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -40515,7 +40515,7 @@ Returns the non-full-game odds (spread, moneyline, total) for games on a given d
 try
 {
     var response = await client.NhlV3Odds.NhlV3OddsPeriodGameOddsLineMovement(format, gameid);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo3>
 }
 catch (SdkException<NhlV3OddsPeriodGameOddsLineMovementError> ex)
 {
@@ -40547,7 +40547,7 @@ catch (SdkException<NhlV3OddsPeriodGameOddsLineMovementError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo](Models/GameInfo.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo3](Models/GameInfo3.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NhlV3OddsPeriodGameOddsLineMovementError](Errors/NhlV3OddsPeriodGameOddsLineMovementError.cs)&gt;</code>
 
@@ -40560,7 +40560,7 @@ catch (SdkException<NhlV3OddsPeriodGameOddsLineMovementError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo&gt;&gt; NhlV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroup(Format format, string date, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo3&gt;&gt; NhlV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroup(Format format, string date, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -40586,7 +40586,7 @@ try
     var response = await client.NhlV3Odds.NhlV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroup(format,
         date,
         sportsbookgroup);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo3>
 }
 catch (SdkException<NhlV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError> ex)
 {
@@ -40619,7 +40619,7 @@ catch (SdkException<NhlV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError>
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo](Models/GameInfo.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo3](Models/GameInfo3.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NhlV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError](Errors/NhlV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError.cs)&gt;</code>
 
@@ -40632,7 +40632,7 @@ catch (SdkException<NhlV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError>
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo&gt;&gt; NhlV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup(Format format, string gameid, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo3&gt;&gt; NhlV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup(Format format, string gameid, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -40658,7 +40658,7 @@ try
     var response = await client.NhlV3Odds.NhlV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup(format,
         gameid,
         sportsbookgroup);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo3>
 }
 catch (SdkException<NhlV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError> ex)
 {
@@ -40691,7 +40691,7 @@ catch (SdkException<NhlV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo](Models/GameInfo.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo3](Models/GameInfo3.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NhlV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError](Errors/NhlV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError.cs)&gt;</code>
 
@@ -40704,7 +40704,7 @@ catch (SdkException<NhlV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfoResult5&gt;&gt; NhlV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroup(Format format, string gameid, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoResult3&gt;&gt; NhlV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroup(Format format, string gameid, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -40730,7 +40730,7 @@ try
     var response = await client.NhlV3Odds.NhlV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroup(format,
         gameid,
         sportsbookgroup);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfoResult5>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoResult3>
 }
 catch (SdkException<NhlV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError> ex)
 {
@@ -40763,7 +40763,7 @@ catch (SdkException<NhlV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSp
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoResult5](Models/GameInfoResult5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoResult3](Models/GameInfoResult3.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NhlV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError](Errors/NhlV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError.cs)&gt;</code>
 
@@ -40776,7 +40776,7 @@ catch (SdkException<NhlV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSp
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo&gt;&gt; NhlV3OddsPreGameOddsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo3&gt;&gt; NhlV3OddsPreGameOddsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -40800,7 +40800,7 @@ Returns full game odds (spread, moneyline, total) for games on a given date. Onl
 try
 {
     var response = await client.NhlV3Odds.NhlV3OddsPreGameOddsByDate(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo3>
 }
 catch (SdkException<NhlV3OddsPreGameOddsByDateError> ex)
 {
@@ -40832,7 +40832,7 @@ catch (SdkException<NhlV3OddsPreGameOddsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo](Models/GameInfo.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo3](Models/GameInfo3.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NhlV3OddsPreGameOddsByDateError](Errors/NhlV3OddsPreGameOddsByDateError.cs)&gt;</code>
 
@@ -40845,7 +40845,7 @@ catch (SdkException<NhlV3OddsPreGameOddsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo&gt;&gt; NhlV3OddsPreGameOddsLineMovement(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo3&gt;&gt; NhlV3OddsPreGameOddsLineMovement(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -40869,7 +40869,7 @@ Returns the non-full-game odds (spread, moneyline, total) for games on a given d
 try
 {
     var response = await client.NhlV3Odds.NhlV3OddsPreGameOddsLineMovement(format, gameid);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo3>
 }
 catch (SdkException<NhlV3OddsPreGameOddsLineMovementError> ex)
 {
@@ -40901,7 +40901,7 @@ catch (SdkException<NhlV3OddsPreGameOddsLineMovementError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo](Models/GameInfo.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo3](Models/GameInfo3.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NhlV3OddsPreGameOddsLineMovementError](Errors/NhlV3OddsPreGameOddsLineMovementError.cs)&gt;</code>
 
@@ -41198,7 +41198,7 @@ catch (SdkException<NhlV3PbpPlayByPlayDeltaError> ex)
 > Source: [NhlV3Projections](Api/NhlV3Projections.cs)
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;DfsSlate4&gt;&gt; NhlV3ProjectionsDfsSlatesByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;DfsSlate&gt;&gt; NhlV3ProjectionsDfsSlatesByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -41222,7 +41222,7 @@ Returns DFS Slates which have not yet started, with their player and salary info
 try
 {
     var response = await client.NhlV3Projections.NhlV3ProjectionsDfsSlatesByDate(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<DfsSlate4>
+    // TODO: Handle 'response' of type IReadOnlyList<DfsSlate>
 }
 catch (SdkException<NhlV3ProjectionsDfsSlatesByDateError> ex)
 {
@@ -41254,7 +41254,7 @@ catch (SdkException<NhlV3ProjectionsDfsSlatesByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[DfsSlate4](Models/DfsSlate4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[DfsSlate](Models/DfsSlate.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NhlV3ProjectionsDfsSlatesByDateError](Errors/NhlV3ProjectionsDfsSlatesByDateError.cs)&gt;</code>
 
@@ -41267,7 +41267,7 @@ catch (SdkException<NhlV3ProjectionsDfsSlatesByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Player6&gt;&gt; NhlV3ProjectionsPlayerDetailsByInjured(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Player3&gt;&gt; NhlV3ProjectionsPlayerDetailsByInjured(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -41291,7 +41291,7 @@ This endpoint provides all currently injured NHL players, along with injury deta
 try
 {
     var response = await client.NhlV3Projections.NhlV3ProjectionsPlayerDetailsByInjured(format);
-    // TODO: Handle 'response' of type IReadOnlyList<Player6>
+    // TODO: Handle 'response' of type IReadOnlyList<Player3>
 }
 catch (SdkException<NhlV3ProjectionsPlayerDetailsByInjuredError> ex)
 {
@@ -41322,7 +41322,7 @@ catch (SdkException<NhlV3ProjectionsPlayerDetailsByInjuredError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Player6](Models/Player6.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Player3](Models/Player3.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NhlV3ProjectionsPlayerDetailsByInjuredError](Errors/NhlV3ProjectionsPlayerDetailsByInjuredError.cs)&gt;</code>
 
@@ -41477,7 +41477,7 @@ catch (SdkException<NhlV3ProjectionsStartingGoaltendersByDateError> ex)
 > Source: [NhlV3RotoBallerPremiumNews](Api/NhlV3RotoBallerPremiumNews.cs)
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;News2&gt;&gt; NhlV3NewsRotoballerPremiumNews(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;News1&gt;&gt; NhlV3NewsRotoballerPremiumNews(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -41501,7 +41501,7 @@ RotoBaller's Premium News feed, with the latest updated stories in greater detai
 try
 {
     var response = await client.NhlV3RotoBallerPremiumNews.NhlV3NewsRotoballerPremiumNews(format);
-    // TODO: Handle 'response' of type IReadOnlyList<News2>
+    // TODO: Handle 'response' of type IReadOnlyList<News1>
 }
 catch (SdkException<NhlV3NewsRotoballerPremiumNewsError> ex)
 {
@@ -41532,7 +41532,7 @@ catch (SdkException<NhlV3NewsRotoballerPremiumNewsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[News2](Models/News2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[News1](Models/News1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NhlV3NewsRotoballerPremiumNewsError](Errors/NhlV3NewsRotoballerPremiumNewsError.cs)&gt;</code>
 
@@ -41545,7 +41545,7 @@ catch (SdkException<NhlV3NewsRotoballerPremiumNewsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;News2&gt;&gt; NhlV3NewsRotoballerPremiumNewsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;News1&gt;&gt; NhlV3NewsRotoballerPremiumNewsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -41569,7 +41569,7 @@ RotoBaller's Premium News feed, with the latest updated stories in greater detai
 try
 {
     var response = await client.NhlV3RotoBallerPremiumNews.NhlV3NewsRotoballerPremiumNewsByDate(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<News2>
+    // TODO: Handle 'response' of type IReadOnlyList<News1>
 }
 catch (SdkException<NhlV3NewsRotoballerPremiumNewsByDateError> ex)
 {
@@ -41601,7 +41601,7 @@ catch (SdkException<NhlV3NewsRotoballerPremiumNewsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[News2](Models/News2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[News1](Models/News1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NhlV3NewsRotoballerPremiumNewsByDateError](Errors/NhlV3NewsRotoballerPremiumNewsByDateError.cs)&gt;</code>
 
@@ -41754,7 +41754,7 @@ catch (SdkException<NhlV3ScoresDepthChartsGoaliesError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Game8&gt;&gt; NhlV3ScoresGamesByDateFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Game7&gt;&gt; NhlV3ScoresGamesByDateFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -41778,7 +41778,7 @@ Full scores and gameday info, including weather, referee, infotainment odds, as 
 try
 {
     var response = await client.NhlV3Scores.NhlV3ScoresGamesByDateFinal(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<Game8>
+    // TODO: Handle 'response' of type IReadOnlyList<Game7>
 }
 catch (SdkException<NhlV3ScoresGamesByDateFinalError> ex)
 {
@@ -41810,7 +41810,7 @@ catch (SdkException<NhlV3ScoresGamesByDateFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Game8](Models/Game8.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Game7](Models/Game7.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NhlV3ScoresGamesByDateFinalError](Errors/NhlV3ScoresGamesByDateFinalError.cs)&gt;</code>
 
@@ -41823,7 +41823,7 @@ catch (SdkException<NhlV3ScoresGamesByDateFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Game8&gt;&gt; NhlV3ScoresGamesByDateLiveFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Game7&gt;&gt; NhlV3ScoresGamesByDateLiveFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -41847,7 +41847,7 @@ Full scores and gameday info delivered live and post-game. Live data includes ha
 try
 {
     var response = await client.NhlV3Scores.NhlV3ScoresGamesByDateLiveFinal(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<Game8>
+    // TODO: Handle 'response' of type IReadOnlyList<Game7>
 }
 catch (SdkException<NhlV3ScoresGamesByDateLiveFinalError> ex)
 {
@@ -41879,7 +41879,7 @@ catch (SdkException<NhlV3ScoresGamesByDateLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Game8](Models/Game8.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Game7](Models/Game7.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NhlV3ScoresGamesByDateLiveFinalError](Errors/NhlV3ScoresGamesByDateLiveFinalError.cs)&gt;</code>
 
@@ -41892,7 +41892,7 @@ catch (SdkException<NhlV3ScoresGamesByDateLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;ScoreBasic5&gt;&gt; NhlV3ScoresGamesBasicByDateFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;ScoreBasic3&gt;&gt; NhlV3ScoresGamesBasicByDateFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -41916,7 +41916,7 @@ A slimmed-down score endpoint, giving just the period scores and final score, fo
 try
 {
     var response = await client.NhlV3Scores.NhlV3ScoresGamesBasicByDateFinal(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<ScoreBasic5>
+    // TODO: Handle 'response' of type IReadOnlyList<ScoreBasic3>
 }
 catch (SdkException<NhlV3ScoresGamesBasicByDateFinalError> ex)
 {
@@ -41948,7 +41948,7 @@ catch (SdkException<NhlV3ScoresGamesBasicByDateFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[ScoreBasic5](Models/ScoreBasic5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[ScoreBasic3](Models/ScoreBasic3.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NhlV3ScoresGamesBasicByDateFinalError](Errors/NhlV3ScoresGamesBasicByDateFinalError.cs)&gt;</code>
 
@@ -41961,7 +41961,7 @@ catch (SdkException<NhlV3ScoresGamesBasicByDateFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;ScoreBasic5&gt;&gt; NhlV3ScoresGamesBasicByDateLiveFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;ScoreBasic3&gt;&gt; NhlV3ScoresGamesBasicByDateLiveFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -41985,7 +41985,7 @@ This endpoint simply delivers period, clock, period score and total score live; 
 try
 {
     var response = await client.NhlV3Scores.NhlV3ScoresGamesBasicByDateLiveFinal(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<ScoreBasic5>
+    // TODO: Handle 'response' of type IReadOnlyList<ScoreBasic3>
 }
 catch (SdkException<NhlV3ScoresGamesBasicByDateLiveFinalError> ex)
 {
@@ -42017,7 +42017,7 @@ catch (SdkException<NhlV3ScoresGamesBasicByDateLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[ScoreBasic5](Models/ScoreBasic5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[ScoreBasic3](Models/ScoreBasic3.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NhlV3ScoresGamesBasicByDateLiveFinalError](Errors/NhlV3ScoresGamesBasicByDateLiveFinalError.cs)&gt;</code>
 
@@ -42030,7 +42030,7 @@ catch (SdkException<NhlV3ScoresGamesBasicByDateLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;News2&gt;&gt; NhlV3ScoresNews(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;News1&gt;&gt; NhlV3ScoresNews(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -42054,7 +42054,7 @@ Basic RotoBaller news feed, with limited stories available.
 try
 {
     var response = await client.NhlV3Scores.NhlV3ScoresNews(format);
-    // TODO: Handle 'response' of type IReadOnlyList<News2>
+    // TODO: Handle 'response' of type IReadOnlyList<News1>
 }
 catch (SdkException<NhlV3ScoresNewsError> ex)
 {
@@ -42085,7 +42085,7 @@ catch (SdkException<NhlV3ScoresNewsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[News2](Models/News2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[News1](Models/News1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NhlV3ScoresNewsError](Errors/NhlV3ScoresNewsError.cs)&gt;</code>
 
@@ -42098,7 +42098,7 @@ catch (SdkException<NhlV3ScoresNewsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;News2&gt;&gt; NhlV3ScoresNewsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;News1&gt;&gt; NhlV3ScoresNewsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -42122,7 +42122,7 @@ Basic RotoBaller news feed, with limited stories available, called by date.
 try
 {
     var response = await client.NhlV3Scores.NhlV3ScoresNewsByDate(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<News2>
+    // TODO: Handle 'response' of type IReadOnlyList<News1>
 }
 catch (SdkException<NhlV3ScoresNewsByDateError> ex)
 {
@@ -42154,7 +42154,7 @@ catch (SdkException<NhlV3ScoresNewsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[News2](Models/News2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[News1](Models/News1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NhlV3ScoresNewsByDateError](Errors/NhlV3ScoresNewsByDateError.cs)&gt;</code>
 
@@ -42167,7 +42167,7 @@ catch (SdkException<NhlV3ScoresNewsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Player6&gt;&gt; NhlV3ScoresPlayerDetailsByActive(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Player3&gt;&gt; NhlV3ScoresPlayerDetailsByActive(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -42191,7 +42191,7 @@ Full player bio and details, including injury notes, for all active players.
 try
 {
     var response = await client.NhlV3Scores.NhlV3ScoresPlayerDetailsByActive(format);
-    // TODO: Handle 'response' of type IReadOnlyList<Player6>
+    // TODO: Handle 'response' of type IReadOnlyList<Player3>
 }
 catch (SdkException<NhlV3ScoresPlayerDetailsByActiveError> ex)
 {
@@ -42222,7 +42222,7 @@ catch (SdkException<NhlV3ScoresPlayerDetailsByActiveError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Player6](Models/Player6.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Player3](Models/Player3.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NhlV3ScoresPlayerDetailsByActiveError](Errors/NhlV3ScoresPlayerDetailsByActiveError.cs)&gt;</code>
 
@@ -42235,7 +42235,7 @@ catch (SdkException<NhlV3ScoresPlayerDetailsByActiveError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerBasic5&gt;&gt; NhlV3ScoresPlayerDetailsByActive2(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerBasic3&gt;&gt; NhlV3ScoresPlayerDetailsByActive2(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -42259,7 +42259,7 @@ Full player bio and details, including injury notes, for all active players.
 try
 {
     var response = await client.NhlV3Scores.NhlV3ScoresPlayerDetailsByActive2(format);
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerBasic5>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerBasic3>
 }
 catch (SdkException<NhlV3ScoresPlayerDetailsByActive2Error> ex)
 {
@@ -42290,7 +42290,7 @@ catch (SdkException<NhlV3ScoresPlayerDetailsByActive2Error> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerBasic5](Models/PlayerBasic5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerBasic3](Models/PlayerBasic3.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NhlV3ScoresPlayerDetailsByActive2Error](Errors/NhlV3ScoresPlayerDetailsByActive2Error.cs)&gt;</code>
 
@@ -42303,7 +42303,7 @@ catch (SdkException<NhlV3ScoresPlayerDetailsByActive2Error> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Player6&gt;&gt; NhlV3ScoresPlayerDetailsByFreeAgents(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Player3&gt;&gt; NhlV3ScoresPlayerDetailsByFreeAgents(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -42327,7 +42327,7 @@ Full player bio and details, including injury notes, for all available free agen
 try
 {
     var response = await client.NhlV3Scores.NhlV3ScoresPlayerDetailsByFreeAgents(format);
-    // TODO: Handle 'response' of type IReadOnlyList<Player6>
+    // TODO: Handle 'response' of type IReadOnlyList<Player3>
 }
 catch (SdkException<NhlV3ScoresPlayerDetailsByFreeAgentsError> ex)
 {
@@ -42358,7 +42358,7 @@ catch (SdkException<NhlV3ScoresPlayerDetailsByFreeAgentsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Player6](Models/Player6.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Player3](Models/Player3.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NhlV3ScoresPlayerDetailsByFreeAgentsError](Errors/NhlV3ScoresPlayerDetailsByFreeAgentsError.cs)&gt;</code>
 
@@ -42371,7 +42371,7 @@ catch (SdkException<NhlV3ScoresPlayerDetailsByFreeAgentsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerBasic5&gt;&gt; NhlV3ScoresPlayerDetailsByFreeAgents2(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerBasic3&gt;&gt; NhlV3ScoresPlayerDetailsByFreeAgents2(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -42395,7 +42395,7 @@ Full player bio and details, including injury notes, for all available free agen
 try
 {
     var response = await client.NhlV3Scores.NhlV3ScoresPlayerDetailsByFreeAgents2(format);
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerBasic5>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerBasic3>
 }
 catch (SdkException<NhlV3ScoresPlayerDetailsByFreeAgents2Error> ex)
 {
@@ -42426,7 +42426,7 @@ catch (SdkException<NhlV3ScoresPlayerDetailsByFreeAgents2Error> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerBasic5](Models/PlayerBasic5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerBasic3](Models/PlayerBasic3.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NhlV3ScoresPlayerDetailsByFreeAgents2Error](Errors/NhlV3ScoresPlayerDetailsByFreeAgents2Error.cs)&gt;</code>
 
@@ -42439,7 +42439,7 @@ catch (SdkException<NhlV3ScoresPlayerDetailsByFreeAgents2Error> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Player6&gt;&gt; NhlV3ScoresPlayersDetailsByTeam(Format format, string team, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Player3&gt;&gt; NhlV3ScoresPlayersDetailsByTeam(Format format, string team, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -42463,7 +42463,7 @@ Full player bio and details, including injury notes, for all players on a given 
 try
 {
     var response = await client.NhlV3Scores.NhlV3ScoresPlayersDetailsByTeam(format, team);
-    // TODO: Handle 'response' of type IReadOnlyList<Player6>
+    // TODO: Handle 'response' of type IReadOnlyList<Player3>
 }
 catch (SdkException<NhlV3ScoresPlayersDetailsByTeamError> ex)
 {
@@ -42495,7 +42495,7 @@ catch (SdkException<NhlV3ScoresPlayersDetailsByTeamError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Player6](Models/Player6.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Player3](Models/Player3.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NhlV3ScoresPlayersDetailsByTeamError](Errors/NhlV3ScoresPlayersDetailsByTeamError.cs)&gt;</code>
 
@@ -42508,7 +42508,7 @@ catch (SdkException<NhlV3ScoresPlayersDetailsByTeamError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerBasic5&gt;&gt; NhlV3ScoresPlayersProfilesByTeam(Format format, string team, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerBasic3&gt;&gt; NhlV3ScoresPlayersProfilesByTeam(Format format, string team, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -42532,7 +42532,7 @@ Roster information for a given team. Player profiles include basic biographical 
 try
 {
     var response = await client.NhlV3Scores.NhlV3ScoresPlayersProfilesByTeam(format, team);
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerBasic5>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerBasic3>
 }
 catch (SdkException<NhlV3ScoresPlayersProfilesByTeamError> ex)
 {
@@ -42564,7 +42564,7 @@ catch (SdkException<NhlV3ScoresPlayersProfilesByTeamError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerBasic5](Models/PlayerBasic5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerBasic3](Models/PlayerBasic3.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NhlV3ScoresPlayersProfilesByTeamError](Errors/NhlV3ScoresPlayersProfilesByTeamError.cs)&gt;</code>
 
@@ -42577,7 +42577,7 @@ catch (SdkException<NhlV3ScoresPlayersProfilesByTeamError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Referee&gt;&gt; NhlV3ScoresReferees(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Referee1&gt;&gt; NhlV3ScoresReferees(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -42601,7 +42601,7 @@ Returns the full list of NHL Referees.
 try
 {
     var response = await client.NhlV3Scores.NhlV3ScoresReferees(format);
-    // TODO: Handle 'response' of type IReadOnlyList<Referee>
+    // TODO: Handle 'response' of type IReadOnlyList<Referee1>
 }
 catch (SdkException<NhlV3ScoresRefereesError> ex)
 {
@@ -42632,7 +42632,7 @@ catch (SdkException<NhlV3ScoresRefereesError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Referee](Models/Referee.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Referee1](Models/Referee1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NhlV3ScoresRefereesError](Errors/NhlV3ScoresRefereesError.cs)&gt;</code>
 
@@ -42645,7 +42645,7 @@ catch (SdkException<NhlV3ScoresRefereesError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Game8&gt;&gt; NhlV3ScoresSchedules(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Game7&gt;&gt; NhlV3ScoresSchedules(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -42669,7 +42669,7 @@ Home and away teams, date and time, season type and week etc. are included. Also
 try
 {
     var response = await client.NhlV3Scores.NhlV3ScoresSchedules(format, season);
-    // TODO: Handle 'response' of type IReadOnlyList<Game8>
+    // TODO: Handle 'response' of type IReadOnlyList<Game7>
 }
 catch (SdkException<NhlV3ScoresSchedulesError> ex)
 {
@@ -42701,7 +42701,7 @@ catch (SdkException<NhlV3ScoresSchedulesError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Game8](Models/Game8.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Game7](Models/Game7.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NhlV3ScoresSchedulesError](Errors/NhlV3ScoresSchedulesError.cs)&gt;</code>
 
@@ -42714,7 +42714,7 @@ catch (SdkException<NhlV3ScoresSchedulesError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;ScheduleBasic6&gt;&gt; NhlV3ScoresSchedulesBasic(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;ScheduleBasic3&gt;&gt; NhlV3ScoresSchedulesBasic(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -42738,7 +42738,7 @@ A lightweight schedule endpoint without gameday information. Home and away teams
 try
 {
     var response = await client.NhlV3Scores.NhlV3ScoresSchedulesBasic(format, season);
-    // TODO: Handle 'response' of type IReadOnlyList<ScheduleBasic6>
+    // TODO: Handle 'response' of type IReadOnlyList<ScheduleBasic3>
 }
 catch (SdkException<NhlV3ScoresSchedulesBasicError> ex)
 {
@@ -42770,7 +42770,7 @@ catch (SdkException<NhlV3ScoresSchedulesBasicError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[ScheduleBasic6](Models/ScheduleBasic6.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[ScheduleBasic3](Models/ScheduleBasic3.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NhlV3ScoresSchedulesBasicError](Errors/NhlV3ScoresSchedulesBasicError.cs)&gt;</code>
 
@@ -42783,7 +42783,7 @@ catch (SdkException<NhlV3ScoresSchedulesBasicError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;Season5&gt; NhlV3ScoresSeasonCurrent(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;Season&gt; NhlV3ScoresSeasonCurrent(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -42807,7 +42807,7 @@ Year of the current season. This value changes at the start of the new league ye
 try
 {
     var response = await client.NhlV3Scores.NhlV3ScoresSeasonCurrent(format);
-    // TODO: Handle 'response' of type Season5
+    // TODO: Handle 'response' of type Season
 }
 catch (SdkException<NhlV3ScoresSeasonCurrentError> ex)
 {
@@ -42838,7 +42838,7 @@ catch (SdkException<NhlV3ScoresSeasonCurrentError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[Season5](Models/Season5.cs)</code>
+**OnSuccess**: <code>[Season](Models/Season.cs)</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NhlV3ScoresSeasonCurrentError](Errors/NhlV3ScoresSeasonCurrentError.cs)&gt;</code>
 
@@ -42851,7 +42851,7 @@ catch (SdkException<NhlV3ScoresSeasonCurrentError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Stadium&gt;&gt; NhlV3ScoresStadiums(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Stadium1&gt;&gt; NhlV3ScoresStadiums(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -42875,7 +42875,7 @@ Returns all stadiums in the league with capacity, surface, latitude/longitude, c
 try
 {
     var response = await client.NhlV3Scores.NhlV3ScoresStadiums(format);
-    // TODO: Handle 'response' of type IReadOnlyList<Stadium>
+    // TODO: Handle 'response' of type IReadOnlyList<Stadium1>
 }
 catch (SdkException<NhlV3ScoresStadiumsError> ex)
 {
@@ -42906,7 +42906,7 @@ catch (SdkException<NhlV3ScoresStadiumsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Stadium](Models/Stadium.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Stadium1](Models/Stadium1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NhlV3ScoresStadiumsError](Errors/NhlV3ScoresStadiumsError.cs)&gt;</code>
 
@@ -42988,7 +42988,7 @@ catch (SdkException<NhlV3ScoresStandingsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamGame5&gt;&gt; NhlV3ScoresTeamGameLogsBySeason(Format format, string season, string teamid, string numberofgames, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamGame3&gt;&gt; NhlV3ScoresTeamGameLogsBySeason(Format format, string season, string teamid, string numberofgames, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -43012,7 +43012,7 @@ Game-by-game log of total team statistics for a given season, split up by game (
 try
 {
     var response = await client.NhlV3Scores.NhlV3ScoresTeamGameLogsBySeason(format, season, teamid, numberofgames);
-    // TODO: Handle 'response' of type IReadOnlyList<TeamGame5>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamGame3>
 }
 catch (SdkException<NhlV3ScoresTeamGameLogsBySeasonError> ex)
 {
@@ -43046,7 +43046,7 @@ catch (SdkException<NhlV3ScoresTeamGameLogsBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamGame5](Models/TeamGame5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamGame3](Models/TeamGame3.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NhlV3ScoresTeamGameLogsBySeasonError](Errors/NhlV3ScoresTeamGameLogsBySeasonError.cs)&gt;</code>
 
@@ -43059,7 +43059,7 @@ catch (SdkException<NhlV3ScoresTeamGameLogsBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamGame5&gt;&gt; NhlV3ScoresTeamGameStatsByDateLiveFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamGame3&gt;&gt; NhlV3ScoresTeamGameStatsByDateLiveFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -43083,7 +43083,7 @@ Returns the box score statistical record team-wide (aggregated from all players)
 try
 {
     var response = await client.NhlV3Scores.NhlV3ScoresTeamGameStatsByDateLiveFinal(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<TeamGame5>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamGame3>
 }
 catch (SdkException<NhlV3ScoresTeamGameStatsByDateLiveFinalError> ex)
 {
@@ -43115,7 +43115,7 @@ catch (SdkException<NhlV3ScoresTeamGameStatsByDateLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamGame5](Models/TeamGame5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamGame3](Models/TeamGame3.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NhlV3ScoresTeamGameStatsByDateLiveFinalError](Errors/NhlV3ScoresTeamGameStatsByDateLiveFinalError.cs)&gt;</code>
 
@@ -43128,7 +43128,7 @@ catch (SdkException<NhlV3ScoresTeamGameStatsByDateLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Team6&gt;&gt; NhlV3ScoresTeamProfilesAll(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Team3&gt;&gt; NhlV3ScoresTeamProfilesAll(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -43152,7 +43152,7 @@ Full team information: team name and city, conference and division, and colors. 
 try
 {
     var response = await client.NhlV3Scores.NhlV3ScoresTeamProfilesAll(format);
-    // TODO: Handle 'response' of type IReadOnlyList<Team6>
+    // TODO: Handle 'response' of type IReadOnlyList<Team3>
 }
 catch (SdkException<NhlV3ScoresTeamProfilesAllError> ex)
 {
@@ -43183,7 +43183,7 @@ catch (SdkException<NhlV3ScoresTeamProfilesAllError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Team6](Models/Team6.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Team3](Models/Team3.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NhlV3ScoresTeamProfilesAllError](Errors/NhlV3ScoresTeamProfilesAllError.cs)&gt;</code>
 
@@ -43196,7 +43196,7 @@ catch (SdkException<NhlV3ScoresTeamProfilesAllError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Team6&gt;&gt; NhlV3ScoresTeamProfilesByActive(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Team3&gt;&gt; NhlV3ScoresTeamProfilesByActive(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -43220,7 +43220,7 @@ Full team information: team name and city, conference and division, and colors. 
 try
 {
     var response = await client.NhlV3Scores.NhlV3ScoresTeamProfilesByActive(format);
-    // TODO: Handle 'response' of type IReadOnlyList<Team6>
+    // TODO: Handle 'response' of type IReadOnlyList<Team3>
 }
 catch (SdkException<NhlV3ScoresTeamProfilesByActiveError> ex)
 {
@@ -43251,7 +43251,7 @@ catch (SdkException<NhlV3ScoresTeamProfilesByActiveError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Team6](Models/Team6.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Team3](Models/Team3.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NhlV3ScoresTeamProfilesByActiveError](Errors/NhlV3ScoresTeamProfilesByActiveError.cs)&gt;</code>
 
@@ -43264,7 +43264,7 @@ catch (SdkException<NhlV3ScoresTeamProfilesByActiveError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Team6&gt;&gt; NhlV3ScoresTeamProfilesBySeason(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Team3&gt;&gt; NhlV3ScoresTeamProfilesBySeason(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -43288,7 +43288,7 @@ Full team information: team name and city, conference and division, and colors. 
 try
 {
     var response = await client.NhlV3Scores.NhlV3ScoresTeamProfilesBySeason(format, season);
-    // TODO: Handle 'response' of type IReadOnlyList<Team6>
+    // TODO: Handle 'response' of type IReadOnlyList<Team3>
 }
 catch (SdkException<NhlV3ScoresTeamProfilesBySeasonError> ex)
 {
@@ -43320,7 +43320,7 @@ catch (SdkException<NhlV3ScoresTeamProfilesBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Team6](Models/Team6.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Team3](Models/Team3.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NhlV3ScoresTeamProfilesBySeasonError](Errors/NhlV3ScoresTeamProfilesBySeasonError.cs)&gt;</code>
 
@@ -43333,7 +43333,7 @@ catch (SdkException<NhlV3ScoresTeamProfilesBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamSeason5&gt;&gt; NhlV3ScoresTeamSeasonStats(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamSeason3&gt;&gt; NhlV3ScoresTeamSeasonStats(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -43357,7 +43357,7 @@ Returns all season-long stats (i.e. the season total, not each individual game r
 try
 {
     var response = await client.NhlV3Scores.NhlV3ScoresTeamSeasonStats(format, season);
-    // TODO: Handle 'response' of type IReadOnlyList<TeamSeason5>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamSeason3>
 }
 catch (SdkException<NhlV3ScoresTeamSeasonStatsError> ex)
 {
@@ -43389,7 +43389,7 @@ catch (SdkException<NhlV3ScoresTeamSeasonStatsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamSeason5](Models/TeamSeason5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamSeason3](Models/TeamSeason3.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NhlV3ScoresTeamSeasonStatsError](Errors/NhlV3ScoresTeamSeasonStatsError.cs)&gt;</code>
 
@@ -43475,7 +43475,7 @@ catch (SdkException<NhlV3ScoresTransactionsError> ex)
 > Source: [NhlV3Stats](Api/NhlV3Stats.cs)
 
 <details>
-<summary><code>Task&lt;BoxScore4&gt; NhlV3StatsBoxScoreFinal(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;BoxScore2&gt; NhlV3StatsBoxScoreFinal(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -43499,7 +43499,7 @@ Full statistical information for a specified game, down to the team and player s
 try
 {
     var response = await client.NhlV3Stats.NhlV3StatsBoxScoreFinal(format, gameid);
-    // TODO: Handle 'response' of type BoxScore4
+    // TODO: Handle 'response' of type BoxScore2
 }
 catch (SdkException<NhlV3StatsBoxScoreFinalError> ex)
 {
@@ -43531,7 +43531,7 @@ catch (SdkException<NhlV3StatsBoxScoreFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BoxScore4](Models/BoxScore4.cs)</code>
+**OnSuccess**: <code>[BoxScore2](Models/BoxScore2.cs)</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NhlV3StatsBoxScoreFinalError](Errors/NhlV3StatsBoxScoreFinalError.cs)&gt;</code>
 
@@ -43544,7 +43544,7 @@ catch (SdkException<NhlV3StatsBoxScoreFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BoxScore4&gt; NhlV3StatsBoxScoreLiveFinal(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;BoxScore2&gt; NhlV3StatsBoxScoreLiveFinal(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -43568,7 +43568,7 @@ Full statistical information for a specified game, down to the team and player s
 try
 {
     var response = await client.NhlV3Stats.NhlV3StatsBoxScoreLiveFinal(format, gameid);
-    // TODO: Handle 'response' of type BoxScore4
+    // TODO: Handle 'response' of type BoxScore2
 }
 catch (SdkException<NhlV3StatsBoxScoreLiveFinalError> ex)
 {
@@ -43600,7 +43600,7 @@ catch (SdkException<NhlV3StatsBoxScoreLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BoxScore4](Models/BoxScore4.cs)</code>
+**OnSuccess**: <code>[BoxScore2](Models/BoxScore2.cs)</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NhlV3StatsBoxScoreLiveFinalError](Errors/NhlV3StatsBoxScoreLiveFinalError.cs)&gt;</code>
 
@@ -43613,7 +43613,7 @@ catch (SdkException<NhlV3StatsBoxScoreLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BoxScore4&gt;&gt; NhlV3StatsBoxScoresByDateFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BoxScore2&gt;&gt; NhlV3StatsBoxScoresByDateFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -43637,7 +43637,7 @@ Full statistical information for a specified date for each game that took place,
 try
 {
     var response = await client.NhlV3Stats.NhlV3StatsBoxScoresByDateFinal(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<BoxScore4>
+    // TODO: Handle 'response' of type IReadOnlyList<BoxScore2>
 }
 catch (SdkException<NhlV3StatsBoxScoresByDateFinalError> ex)
 {
@@ -43669,7 +43669,7 @@ catch (SdkException<NhlV3StatsBoxScoresByDateFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore4](Models/BoxScore4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore2](Models/BoxScore2.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NhlV3StatsBoxScoresByDateFinalError](Errors/NhlV3StatsBoxScoresByDateFinalError.cs)&gt;</code>
 
@@ -43682,7 +43682,7 @@ catch (SdkException<NhlV3StatsBoxScoresByDateFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BoxScore4&gt;&gt; NhlV3StatsBoxScoresByDateLiveFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BoxScore2&gt;&gt; NhlV3StatsBoxScoresByDateLiveFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -43706,7 +43706,7 @@ Full statistical information for a specified game, down to the team and player s
 try
 {
     var response = await client.NhlV3Stats.NhlV3StatsBoxScoresByDateLiveFinal(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<BoxScore4>
+    // TODO: Handle 'response' of type IReadOnlyList<BoxScore2>
 }
 catch (SdkException<NhlV3StatsBoxScoresByDateLiveFinalError> ex)
 {
@@ -43738,7 +43738,7 @@ catch (SdkException<NhlV3StatsBoxScoresByDateLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore4](Models/BoxScore4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore2](Models/BoxScore2.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NhlV3StatsBoxScoresByDateLiveFinalError](Errors/NhlV3StatsBoxScoresByDateLiveFinalError.cs)&gt;</code>
 
@@ -43751,7 +43751,7 @@ catch (SdkException<NhlV3StatsBoxScoresByDateLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BoxScore4&gt;&gt; NhlV3StatsBoxScoresDeltaByDate(Format format, string date, string minutes, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BoxScore2&gt;&gt; NhlV3StatsBoxScoresDeltaByDate(Format format, string date, string minutes, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -43775,7 +43775,7 @@ This method returns all box scores for a given date, but only returns player sta
 try
 {
     var response = await client.NhlV3Stats.NhlV3StatsBoxScoresDeltaByDate(format, date, minutes);
-    // TODO: Handle 'response' of type IReadOnlyList<BoxScore4>
+    // TODO: Handle 'response' of type IReadOnlyList<BoxScore2>
 }
 catch (SdkException<NhlV3StatsBoxScoresDeltaByDateError> ex)
 {
@@ -43808,7 +43808,7 @@ catch (SdkException<NhlV3StatsBoxScoresDeltaByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore4](Models/BoxScore4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore2](Models/BoxScore2.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NhlV3StatsBoxScoresDeltaByDateError](Errors/NhlV3StatsBoxScoresDeltaByDateError.cs)&gt;</code>
 
@@ -43959,7 +43959,7 @@ catch (SdkException<NhlV3StatsLineCombinationsBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerGame5&gt;&gt; NhlV3StatsPlayerGameLogsBySeason(Format format, string season, string playerid, string numberofgames, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerGame3&gt;&gt; NhlV3StatsPlayerGameLogsBySeason(Format format, string season, string playerid, string numberofgames, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -43983,7 +43983,7 @@ Specify a season, a player, and number of games (either an integer or <code>all<
 try
 {
     var response = await client.NhlV3Stats.NhlV3StatsPlayerGameLogsBySeason(format, season, playerid, numberofgames);
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerGame5>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerGame3>
 }
 catch (SdkException<NhlV3StatsPlayerGameLogsBySeasonError> ex)
 {
@@ -44017,7 +44017,7 @@ catch (SdkException<NhlV3StatsPlayerGameLogsBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGame5](Models/PlayerGame5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGame3](Models/PlayerGame3.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NhlV3StatsPlayerGameLogsBySeasonError](Errors/NhlV3StatsPlayerGameLogsBySeasonError.cs)&gt;</code>
 
@@ -44030,7 +44030,7 @@ catch (SdkException<NhlV3StatsPlayerGameLogsBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerGame5&gt;&gt; NhlV3StatsPlayerGameStatsByDateFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerGame3&gt;&gt; NhlV3StatsPlayerGameStatsByDateFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -44054,7 +44054,7 @@ Returns the box score statistical record for all involved players across all tea
 try
 {
     var response = await client.NhlV3Stats.NhlV3StatsPlayerGameStatsByDateFinal(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerGame5>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerGame3>
 }
 catch (SdkException<NhlV3StatsPlayerGameStatsByDateFinalError> ex)
 {
@@ -44086,7 +44086,7 @@ catch (SdkException<NhlV3StatsPlayerGameStatsByDateFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGame5](Models/PlayerGame5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGame3](Models/PlayerGame3.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NhlV3StatsPlayerGameStatsByDateFinalError](Errors/NhlV3StatsPlayerGameStatsByDateFinalError.cs)&gt;</code>
 
@@ -44099,7 +44099,7 @@ catch (SdkException<NhlV3StatsPlayerGameStatsByDateFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerGame5&gt;&gt; NhlV3StatsPlayerGameStatsByDateLiveFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerGame3&gt;&gt; NhlV3StatsPlayerGameStatsByDateLiveFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -44123,7 +44123,7 @@ Returns the box score statistical record for all involved players across a given
 try
 {
     var response = await client.NhlV3Stats.NhlV3StatsPlayerGameStatsByDateLiveFinal(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerGame5>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerGame3>
 }
 catch (SdkException<NhlV3StatsPlayerGameStatsByDateLiveFinalError> ex)
 {
@@ -44155,7 +44155,7 @@ catch (SdkException<NhlV3StatsPlayerGameStatsByDateLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGame5](Models/PlayerGame5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGame3](Models/PlayerGame3.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NhlV3StatsPlayerGameStatsByDateLiveFinalError](Errors/NhlV3StatsPlayerGameStatsByDateLiveFinalError.cs)&gt;</code>
 
@@ -44168,7 +44168,7 @@ catch (SdkException<NhlV3StatsPlayerGameStatsByDateLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeason6&gt;&gt; NhlV3StatsPlayerSeasonStats(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeason4&gt;&gt; NhlV3StatsPlayerSeasonStats(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -44192,7 +44192,7 @@ Returns all season-long stats (i.e. the season total, not each individual game r
 try
 {
     var response = await client.NhlV3Stats.NhlV3StatsPlayerSeasonStats(format, season);
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeason6>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeason4>
 }
 catch (SdkException<NhlV3StatsPlayerSeasonStatsError> ex)
 {
@@ -44224,7 +44224,7 @@ catch (SdkException<NhlV3StatsPlayerSeasonStatsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeason6](Models/PlayerSeason6.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeason4](Models/PlayerSeason4.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NhlV3StatsPlayerSeasonStatsError](Errors/NhlV3StatsPlayerSeasonStatsError.cs)&gt;</code>
 
@@ -44237,7 +44237,7 @@ catch (SdkException<NhlV3StatsPlayerSeasonStatsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeason6&gt;&gt; NhlV3StatsPlayerSeasonStatsByTeam(Format format, string season, string team, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeason4&gt;&gt; NhlV3StatsPlayerSeasonStatsByTeam(Format format, string season, string team, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -44261,7 +44261,7 @@ Returns all season-long stats (i.e. the season total, not each individual game r
 try
 {
     var response = await client.NhlV3Stats.NhlV3StatsPlayerSeasonStatsByTeam(format, season, team);
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeason6>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeason4>
 }
 catch (SdkException<NhlV3StatsPlayerSeasonStatsByTeamError> ex)
 {
@@ -44294,7 +44294,7 @@ catch (SdkException<NhlV3StatsPlayerSeasonStatsByTeamError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeason6](Models/PlayerSeason6.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeason4](Models/PlayerSeason4.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NhlV3StatsPlayerSeasonStatsByTeamError](Errors/NhlV3StatsPlayerSeasonStatsByTeamError.cs)&gt;</code>
 
@@ -44307,7 +44307,7 @@ catch (SdkException<NhlV3StatsPlayerSeasonStatsByTeamError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamGame5&gt;&gt; NhlV3StatsTeamGameStatsByDateFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamGame3&gt;&gt; NhlV3StatsTeamGameStatsByDateFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -44331,7 +44331,7 @@ Returns the box score statistical record team-wide (aggregated from all players)
 try
 {
     var response = await client.NhlV3Stats.NhlV3StatsTeamGameStatsByDateFinal(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<TeamGame5>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamGame3>
 }
 catch (SdkException<NhlV3StatsTeamGameStatsByDateFinalError> ex)
 {
@@ -44363,7 +44363,7 @@ catch (SdkException<NhlV3StatsTeamGameStatsByDateFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamGame5](Models/TeamGame5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamGame3](Models/TeamGame3.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NhlV3StatsTeamGameStatsByDateFinalError](Errors/NhlV3StatsTeamGameStatsByDateFinalError.cs)&gt;</code>
 
@@ -44376,7 +44376,7 @@ catch (SdkException<NhlV3StatsTeamGameStatsByDateFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamSeason5&gt;&gt; NhlV3StatsTeamStatsAllowedByPosition(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamSeason3&gt;&gt; NhlV3StatsTeamStatsAllowedByPosition(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -44400,7 +44400,7 @@ Aggregated season stats allowed by each team against a given position (e.g. C, L
 try
 {
     var response = await client.NhlV3Stats.NhlV3StatsTeamStatsAllowedByPosition(format, season);
-    // TODO: Handle 'response' of type IReadOnlyList<TeamSeason5>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamSeason3>
 }
 catch (SdkException<NhlV3StatsTeamStatsAllowedByPositionError> ex)
 {
@@ -44432,7 +44432,7 @@ catch (SdkException<NhlV3StatsTeamStatsAllowedByPositionError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamSeason5](Models/TeamSeason5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamSeason3](Models/TeamSeason3.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[NhlV3StatsTeamStatsAllowedByPositionError](Errors/NhlV3StatsTeamStatsAllowedByPositionError.cs)&gt;</code>
 
@@ -44449,7 +44449,7 @@ catch (SdkException<NhlV3StatsTeamStatsAllowedByPositionError> ex)
 > Source: [SoccerV4Headshots](Api/SoccerV4Headshots.cs)
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Headshot1&gt;&gt; SoccerV4HeadshotsHeadshots(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Headshot&gt;&gt; SoccerV4HeadshotsHeadshots(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -44473,7 +44473,7 @@ USA Today/IMAGN cropped action headshots for all active MLS players only, delive
 try
 {
     var response = await client.SoccerV4Headshots.SoccerV4HeadshotsHeadshots(format);
-    // TODO: Handle 'response' of type IReadOnlyList<Headshot1>
+    // TODO: Handle 'response' of type IReadOnlyList<Headshot>
 }
 catch (SdkException<SoccerV4HeadshotsHeadshotsError> ex)
 {
@@ -44504,7 +44504,7 @@ catch (SdkException<SoccerV4HeadshotsHeadshotsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Headshot1](Models/Headshot1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Headshot](Models/Headshot.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[SoccerV4HeadshotsHeadshotsError](Errors/SoccerV4HeadshotsHeadshotsError.cs)&gt;</code>
 
@@ -44521,7 +44521,7 @@ catch (SdkException<SoccerV4HeadshotsHeadshotsError> ex)
 > Source: [SoccerV4Odds](Api/SoccerV4Odds.cs)
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent6&gt;&gt; SoccerV4OddsBettingEventsByDate(Format format, string competition, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent3&gt;&gt; SoccerV4OddsBettingEventsByDate(Format format, string competition, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -44545,7 +44545,7 @@ The list of current BettingEvents for the given date and competition, from which
 try
 {
     var response = await client.SoccerV4Odds.SoccerV4OddsBettingEventsByDate(format, competition, date);
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent6>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent3>
 }
 catch (SdkException<SoccerV4OddsBettingEventsByDateError> ex)
 {
@@ -44578,7 +44578,7 @@ catch (SdkException<SoccerV4OddsBettingEventsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent6](Models/BettingEvent6.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent3](Models/BettingEvent3.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[SoccerV4OddsBettingEventsByDateError](Errors/SoccerV4OddsBettingEventsByDateError.cs)&gt;</code>
 
@@ -44591,7 +44591,7 @@ catch (SdkException<SoccerV4OddsBettingEventsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent6&gt;&gt; SoccerV4OddsBettingEventsBySeason(Format format, string competition, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent3&gt;&gt; SoccerV4OddsBettingEventsBySeason(Format format, string competition, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -44615,7 +44615,7 @@ The list of current BettingEvents for the given season within a given competitio
 try
 {
     var response = await client.SoccerV4Odds.SoccerV4OddsBettingEventsBySeason(format, competition, season);
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent6>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent3>
 }
 catch (SdkException<SoccerV4OddsBettingEventsBySeasonError> ex)
 {
@@ -44648,7 +44648,7 @@ catch (SdkException<SoccerV4OddsBettingEventsBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent6](Models/BettingEvent6.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent3](Models/BettingEvent3.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[SoccerV4OddsBettingEventsBySeasonError](Errors/SoccerV4OddsBettingEventsBySeasonError.cs)&gt;</code>
 
@@ -44661,7 +44661,7 @@ catch (SdkException<SoccerV4OddsBettingEventsBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent6&gt;&gt; SoccerV4OddsBettingFuturesBySeason(Format format, string competition, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent3&gt;&gt; SoccerV4OddsBettingFuturesBySeason(Format format, string competition, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -44685,7 +44685,7 @@ Returns available Futures markets for the given season and a given competition. 
 try
 {
     var response = await client.SoccerV4Odds.SoccerV4OddsBettingFuturesBySeason(format, competition, season);
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent6>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent3>
 }
 catch (SdkException<SoccerV4OddsBettingFuturesBySeasonError> ex)
 {
@@ -44718,7 +44718,7 @@ catch (SdkException<SoccerV4OddsBettingFuturesBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent6](Models/BettingEvent6.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent3](Models/BettingEvent3.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[SoccerV4OddsBettingFuturesBySeasonError](Errors/SoccerV4OddsBettingFuturesBySeasonError.cs)&gt;</code>
 
@@ -44731,7 +44731,7 @@ catch (SdkException<SoccerV4OddsBettingFuturesBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent6&gt;&gt; SoccerV4OddsBettingFuturesBySeasonSportsbookGroup(Format format, string competition, string season, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent3&gt;&gt; SoccerV4OddsBettingFuturesBySeasonSportsbookGroup(Format format, string competition, string season, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -44758,7 +44758,7 @@ try
         competition,
         season,
         sportsbookgroup);
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent6>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent3>
 }
 catch (SdkException<SoccerV4OddsBettingFuturesBySeasonSportsbookGroupError> ex)
 {
@@ -44792,7 +44792,7 @@ catch (SdkException<SoccerV4OddsBettingFuturesBySeasonSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent6](Models/BettingEvent6.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent3](Models/BettingEvent3.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[SoccerV4OddsBettingFuturesBySeasonSportsbookGroupError](Errors/SoccerV4OddsBettingFuturesBySeasonSportsbookGroupError.cs)&gt;</code>
 
@@ -44805,7 +44805,7 @@ catch (SdkException<SoccerV4OddsBettingFuturesBySeasonSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BettingMarket4&gt; SoccerV4OddsBettingMarket(Format format, string competition, string marketId, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;BettingMarket1&gt; SoccerV4OddsBettingMarket(Format format, string competition, string marketId, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -44829,7 +44829,7 @@ Returns full line movement for a given BettingMarket. Due to the sheer size of t
 try
 {
     var response = await client.SoccerV4Odds.SoccerV4OddsBettingMarket(format, competition, marketId);
-    // TODO: Handle 'response' of type BettingMarket4
+    // TODO: Handle 'response' of type BettingMarket1
 }
 catch (SdkException<SoccerV4OddsBettingMarketError> ex)
 {
@@ -44862,7 +44862,7 @@ catch (SdkException<SoccerV4OddsBettingMarketError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BettingMarket4](Models/BettingMarket4.cs)</code>
+**OnSuccess**: <code>[BettingMarket1](Models/BettingMarket1.cs)</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[SoccerV4OddsBettingMarketError](Errors/SoccerV4OddsBettingMarketError.cs)&gt;</code>
 
@@ -44875,7 +44875,7 @@ catch (SdkException<SoccerV4OddsBettingMarketError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BettingMarket4&gt; SoccerV4OddsBettingMarketSportsbookGroup(Format format, string competition, string marketId, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;BettingMarket1&gt; SoccerV4OddsBettingMarketSportsbookGroup(Format format, string competition, string marketId, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -44902,7 +44902,7 @@ try
         competition,
         marketId,
         sportsbookgroup);
-    // TODO: Handle 'response' of type BettingMarket4
+    // TODO: Handle 'response' of type BettingMarket1
 }
 catch (SdkException<SoccerV4OddsBettingMarketSportsbookGroupError> ex)
 {
@@ -44936,7 +44936,7 @@ catch (SdkException<SoccerV4OddsBettingMarketSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BettingMarket4](Models/BettingMarket4.cs)</code>
+**OnSuccess**: <code>[BettingMarket1](Models/BettingMarket1.cs)</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[SoccerV4OddsBettingMarketSportsbookGroupError](Errors/SoccerV4OddsBettingMarketSportsbookGroupError.cs)&gt;</code>
 
@@ -44949,7 +44949,7 @@ catch (SdkException<SoccerV4OddsBettingMarketSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket4&gt;&gt; SoccerV4OddsBettingMarketsByEvent(Format format, string competition, string eventId, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket1&gt;&gt; SoccerV4OddsBettingMarketsByEvent(Format format, string competition, string eventId, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -44973,7 +44973,7 @@ Returns the markets of all available types (e.g. Player Props, Team Props) and a
 try
 {
     var response = await client.SoccerV4Odds.SoccerV4OddsBettingMarketsByEvent(format, competition, eventId);
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket4>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket1>
 }
 catch (SdkException<SoccerV4OddsBettingMarketsByEventError> ex)
 {
@@ -45006,7 +45006,7 @@ catch (SdkException<SoccerV4OddsBettingMarketsByEventError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket4](Models/BettingMarket4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket1](Models/BettingMarket1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[SoccerV4OddsBettingMarketsByEventError](Errors/SoccerV4OddsBettingMarketsByEventError.cs)&gt;</code>
 
@@ -45019,7 +45019,7 @@ catch (SdkException<SoccerV4OddsBettingMarketsByEventError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket4&gt;&gt; SoccerV4OddsBettingMarketsByEventSportsbookGroup(Format format, string competition, string eventId, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket1&gt;&gt; SoccerV4OddsBettingMarketsByEventSportsbookGroup(Format format, string competition, string eventId, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -45046,7 +45046,7 @@ try
         competition,
         eventId,
         sportsbookgroup);
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket4>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket1>
 }
 catch (SdkException<SoccerV4OddsBettingMarketsByEventSportsbookGroupError> ex)
 {
@@ -45080,7 +45080,7 @@ catch (SdkException<SoccerV4OddsBettingMarketsByEventSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket4](Models/BettingMarket4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket1](Models/BettingMarket1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[SoccerV4OddsBettingMarketsByEventSportsbookGroupError](Errors/SoccerV4OddsBettingMarketsByEventSportsbookGroupError.cs)&gt;</code>
 
@@ -45093,7 +45093,7 @@ catch (SdkException<SoccerV4OddsBettingMarketsByEventSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket4&gt;&gt; SoccerV4OddsBettingMarketsByGame(Format format, string competition, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket1&gt;&gt; SoccerV4OddsBettingMarketsByGame(Format format, string competition, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -45117,7 +45117,7 @@ Returns the markets of all available types (e.g. Player Props, Team Props) and a
 try
 {
     var response = await client.SoccerV4Odds.SoccerV4OddsBettingMarketsByGame(format, competition, gameid);
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket4>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket1>
 }
 catch (SdkException<SoccerV4OddsBettingMarketsByGameError> ex)
 {
@@ -45150,7 +45150,7 @@ catch (SdkException<SoccerV4OddsBettingMarketsByGameError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket4](Models/BettingMarket4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket1](Models/BettingMarket1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[SoccerV4OddsBettingMarketsByGameError](Errors/SoccerV4OddsBettingMarketsByGameError.cs)&gt;</code>
 
@@ -45163,7 +45163,7 @@ catch (SdkException<SoccerV4OddsBettingMarketsByGameError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket4&gt;&gt; SoccerV4OddsBettingMarketsByGameSportsbookGroup(Format format, string competition, string gameid, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket1&gt;&gt; SoccerV4OddsBettingMarketsByGameSportsbookGroup(Format format, string competition, string gameid, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -45190,7 +45190,7 @@ try
         competition,
         gameid,
         sportsbookgroup);
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket4>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket1>
 }
 catch (SdkException<SoccerV4OddsBettingMarketsByGameSportsbookGroupError> ex)
 {
@@ -45224,7 +45224,7 @@ catch (SdkException<SoccerV4OddsBettingMarketsByGameSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket4](Models/BettingMarket4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket1](Models/BettingMarket1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[SoccerV4OddsBettingMarketsByGameSportsbookGroupError](Errors/SoccerV4OddsBettingMarketsByGameSportsbookGroupError.cs)&gt;</code>
 
@@ -45237,7 +45237,7 @@ catch (SdkException<SoccerV4OddsBettingMarketsByGameSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket4&gt;&gt; SoccerV4OddsBettingMarketsByMarketType(Format format, string competition, string eventId, string marketTypeId, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket1&gt;&gt; SoccerV4OddsBettingMarketsByMarketType(Format format, string competition, string eventId, string marketTypeId, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -45264,7 +45264,7 @@ try
         competition,
         eventId,
         marketTypeId);
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket4>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket1>
 }
 catch (SdkException<SoccerV4OddsBettingMarketsByMarketTypeError> ex)
 {
@@ -45298,7 +45298,7 @@ catch (SdkException<SoccerV4OddsBettingMarketsByMarketTypeError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket4](Models/BettingMarket4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket1](Models/BettingMarket1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[SoccerV4OddsBettingMarketsByMarketTypeError](Errors/SoccerV4OddsBettingMarketsByMarketTypeError.cs)&gt;</code>
 
@@ -45311,7 +45311,7 @@ catch (SdkException<SoccerV4OddsBettingMarketsByMarketTypeError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket4&gt;&gt; SoccerV4OddsBettingMarketsByMarketTypeSportsbookGroup(Format format, string competition, string eventId, string marketTypeId, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket1&gt;&gt; SoccerV4OddsBettingMarketsByMarketTypeSportsbookGroup(Format format, string competition, string eventId, string marketTypeId, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -45339,7 +45339,7 @@ try
         eventId,
         marketTypeId,
         sportsbookgroup);
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket4>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket1>
 }
 catch (SdkException<SoccerV4OddsBettingMarketsByMarketTypeSportsbookGroupError> ex)
 {
@@ -45374,7 +45374,7 @@ catch (SdkException<SoccerV4OddsBettingMarketsByMarketTypeSportsbookGroupError> 
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket4](Models/BettingMarket4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket1](Models/BettingMarket1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[SoccerV4OddsBettingMarketsByMarketTypeSportsbookGroupError](Errors/SoccerV4OddsBettingMarketsByMarketTypeSportsbookGroupError.cs)&gt;</code>
 
@@ -45455,7 +45455,7 @@ catch (SdkException<SoccerV4OddsBettingMetadataError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket4&gt;&gt; SoccerV4OddsBettingPlayerPropsByGame(Format format, string competition, string gameId, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket1&gt;&gt; SoccerV4OddsBettingPlayerPropsByGame(Format format, string competition, string gameId, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -45479,7 +45479,7 @@ This works in the same way as Betting Markets by Market Type but is prefiltered 
 try
 {
     var response = await client.SoccerV4Odds.SoccerV4OddsBettingPlayerPropsByGame(format, competition, gameId);
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket4>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket1>
 }
 catch (SdkException<SoccerV4OddsBettingPlayerPropsByGameError> ex)
 {
@@ -45512,7 +45512,7 @@ catch (SdkException<SoccerV4OddsBettingPlayerPropsByGameError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket4](Models/BettingMarket4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket1](Models/BettingMarket1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[SoccerV4OddsBettingPlayerPropsByGameError](Errors/SoccerV4OddsBettingPlayerPropsByGameError.cs)&gt;</code>
 
@@ -45525,7 +45525,7 @@ catch (SdkException<SoccerV4OddsBettingPlayerPropsByGameError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket4&gt;&gt; SoccerV4OddsBettingPlayerPropsByGameSportsbookGroup(Format format, string competition, string gameId, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket1&gt;&gt; SoccerV4OddsBettingPlayerPropsByGameSportsbookGroup(Format format, string competition, string gameId, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -45552,7 +45552,7 @@ try
         competition,
         gameId,
         sportsbookgroup);
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket4>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket1>
 }
 catch (SdkException<SoccerV4OddsBettingPlayerPropsByGameSportsbookGroupError> ex)
 {
@@ -45586,7 +45586,7 @@ catch (SdkException<SoccerV4OddsBettingPlayerPropsByGameSportsbookGroupError> ex
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket4](Models/BettingMarket4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket1](Models/BettingMarket1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[SoccerV4OddsBettingPlayerPropsByGameSportsbookGroupError](Errors/SoccerV4OddsBettingPlayerPropsByGameSportsbookGroupError.cs)&gt;</code>
 
@@ -45599,7 +45599,7 @@ catch (SdkException<SoccerV4OddsBettingPlayerPropsByGameSportsbookGroupError> ex
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo3&gt;&gt; SoccerV4OddsInGameOddsByDate(Format format, string competition, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo7&gt;&gt; SoccerV4OddsInGameOddsByDate(Format format, string competition, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -45623,7 +45623,7 @@ Returns in-play game odds (spread, moneyline, total) for games on a given date i
 try
 {
     var response = await client.SoccerV4Odds.SoccerV4OddsInGameOddsByDate(format, competition, date);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo3>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo7>
 }
 catch (SdkException<SoccerV4OddsInGameOddsByDateError> ex)
 {
@@ -45656,7 +45656,7 @@ catch (SdkException<SoccerV4OddsInGameOddsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo3](Models/GameInfo3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo7](Models/GameInfo7.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[SoccerV4OddsInGameOddsByDateError](Errors/SoccerV4OddsInGameOddsByDateError.cs)&gt;</code>
 
@@ -45669,7 +45669,7 @@ catch (SdkException<SoccerV4OddsInGameOddsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo3&gt;&gt; SoccerV4OddsInGameOddsByDateSportsbookGroup(Format format, string competition, string date, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo7&gt;&gt; SoccerV4OddsInGameOddsByDateSportsbookGroup(Format format, string competition, string date, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -45696,7 +45696,7 @@ try
         competition,
         date,
         sportsbookgroup);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo3>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo7>
 }
 catch (SdkException<SoccerV4OddsInGameOddsByDateSportsbookGroupError> ex)
 {
@@ -45730,7 +45730,7 @@ catch (SdkException<SoccerV4OddsInGameOddsByDateSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo3](Models/GameInfo3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo7](Models/GameInfo7.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[SoccerV4OddsInGameOddsByDateSportsbookGroupError](Errors/SoccerV4OddsInGameOddsByDateSportsbookGroupError.cs)&gt;</code>
 
@@ -45743,7 +45743,7 @@ catch (SdkException<SoccerV4OddsInGameOddsByDateSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo3&gt;&gt; SoccerV4OddsInGameOddsLineMovement(Format format, string competition, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo7&gt;&gt; SoccerV4OddsInGameOddsLineMovement(Format format, string competition, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -45767,7 +45767,7 @@ Returns in-play game odds (spread, moneyline, total) for a given game in a given
 try
 {
     var response = await client.SoccerV4Odds.SoccerV4OddsInGameOddsLineMovement(format, competition, gameid);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo3>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo7>
 }
 catch (SdkException<SoccerV4OddsInGameOddsLineMovementError> ex)
 {
@@ -45800,7 +45800,7 @@ catch (SdkException<SoccerV4OddsInGameOddsLineMovementError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo3](Models/GameInfo3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo7](Models/GameInfo7.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[SoccerV4OddsInGameOddsLineMovementError](Errors/SoccerV4OddsInGameOddsLineMovementError.cs)&gt;</code>
 
@@ -45813,7 +45813,7 @@ catch (SdkException<SoccerV4OddsInGameOddsLineMovementError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo3&gt;&gt; SoccerV4OddsInGameOddsLineMovementSportsbookGroup(Format format, string competition, string gameid, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo7&gt;&gt; SoccerV4OddsInGameOddsLineMovementSportsbookGroup(Format format, string competition, string gameid, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -45840,7 +45840,7 @@ try
         competition,
         gameid,
         sportsbookgroup);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo3>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo7>
 }
 catch (SdkException<SoccerV4OddsInGameOddsLineMovementSportsbookGroupError> ex)
 {
@@ -45874,7 +45874,7 @@ catch (SdkException<SoccerV4OddsInGameOddsLineMovementSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo3](Models/GameInfo3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo7](Models/GameInfo7.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[SoccerV4OddsInGameOddsLineMovementSportsbookGroupError](Errors/SoccerV4OddsInGameOddsLineMovementSportsbookGroupError.cs)&gt;</code>
 
@@ -45961,7 +45961,7 @@ catch (SdkException<SoccerV4OddsInGameOddsLineMovementWithResultingSportsbookGro
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo3&gt;&gt; SoccerV4OddsPeriodGameOddsByDate(Format format, string competition, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo7&gt;&gt; SoccerV4OddsPeriodGameOddsByDate(Format format, string competition, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -45985,7 +45985,7 @@ Returns the non-full-game odds (spread, moneyline, total) for games on a given d
 try
 {
     var response = await client.SoccerV4Odds.SoccerV4OddsPeriodGameOddsByDate(format, competition, date);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo3>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo7>
 }
 catch (SdkException<SoccerV4OddsPeriodGameOddsByDateError> ex)
 {
@@ -46018,7 +46018,7 @@ catch (SdkException<SoccerV4OddsPeriodGameOddsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo3](Models/GameInfo3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo7](Models/GameInfo7.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[SoccerV4OddsPeriodGameOddsByDateError](Errors/SoccerV4OddsPeriodGameOddsByDateError.cs)&gt;</code>
 
@@ -46031,7 +46031,7 @@ catch (SdkException<SoccerV4OddsPeriodGameOddsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo3&gt;&gt; SoccerV4OddsPeriodGameOddsLineMovement(Format format, string competition, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo7&gt;&gt; SoccerV4OddsPeriodGameOddsLineMovement(Format format, string competition, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -46055,7 +46055,7 @@ Returns the non-full-game odds (spread, moneyline, total) for games on a given d
 try
 {
     var response = await client.SoccerV4Odds.SoccerV4OddsPeriodGameOddsLineMovement(format, competition, gameid);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo3>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo7>
 }
 catch (SdkException<SoccerV4OddsPeriodGameOddsLineMovementError> ex)
 {
@@ -46088,7 +46088,7 @@ catch (SdkException<SoccerV4OddsPeriodGameOddsLineMovementError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo3](Models/GameInfo3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo7](Models/GameInfo7.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[SoccerV4OddsPeriodGameOddsLineMovementError](Errors/SoccerV4OddsPeriodGameOddsLineMovementError.cs)&gt;</code>
 
@@ -46101,7 +46101,7 @@ catch (SdkException<SoccerV4OddsPeriodGameOddsLineMovementError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo3&gt;&gt; SoccerV4OddsPreGameAndPeriodGameOddsByDateSportsbookGroup(Format format, string competition, string date, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo7&gt;&gt; SoccerV4OddsPreGameAndPeriodGameOddsByDateSportsbookGroup(Format format, string competition, string date, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -46128,7 +46128,7 @@ try
         competition,
         date,
         sportsbookgroup);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo3>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo7>
 }
 catch (SdkException<SoccerV4OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError> ex)
 {
@@ -46162,7 +46162,7 @@ catch (SdkException<SoccerV4OddsPreGameAndPeriodGameOddsByDateSportsbookGroupErr
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo3](Models/GameInfo3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo7](Models/GameInfo7.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[SoccerV4OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError](Errors/SoccerV4OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError.cs)&gt;</code>
 
@@ -46175,7 +46175,7 @@ catch (SdkException<SoccerV4OddsPreGameAndPeriodGameOddsByDateSportsbookGroupErr
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo3&gt;&gt; SoccerV4OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup(Format format, string competition, string gameid, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo7&gt;&gt; SoccerV4OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup(Format format, string competition, string gameid, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -46202,7 +46202,7 @@ try
         competition,
         gameid,
         sportsbookgroup);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo3>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo7>
 }
 catch (SdkException<SoccerV4OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError> ex)
 {
@@ -46236,7 +46236,7 @@ catch (SdkException<SoccerV4OddsPreGameAndPeriodGameOddsLineMovementSportsbookGr
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo3](Models/GameInfo3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo7](Models/GameInfo7.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[SoccerV4OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError](Errors/SoccerV4OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError.cs)&gt;</code>
 
@@ -46323,7 +46323,7 @@ catch (SdkException<SoccerV4OddsPreGameAndPeriodGameOddsLineMovementWithResultin
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo3&gt;&gt; SoccerV4OddsPreGameOddsByDate(Format format, string competition, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo7&gt;&gt; SoccerV4OddsPreGameOddsByDate(Format format, string competition, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -46347,7 +46347,7 @@ Returns full game odds (spread, moneyline, total) for games from a given competi
 try
 {
     var response = await client.SoccerV4Odds.SoccerV4OddsPreGameOddsByDate(format, competition, date);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo3>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo7>
 }
 catch (SdkException<SoccerV4OddsPreGameOddsByDateError> ex)
 {
@@ -46380,7 +46380,7 @@ catch (SdkException<SoccerV4OddsPreGameOddsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo3](Models/GameInfo3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo7](Models/GameInfo7.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[SoccerV4OddsPreGameOddsByDateError](Errors/SoccerV4OddsPreGameOddsByDateError.cs)&gt;</code>
 
@@ -46393,7 +46393,7 @@ catch (SdkException<SoccerV4OddsPreGameOddsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo3&gt;&gt; SoccerV4OddsPreGameOddsLineMovement(Format format, string competition, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo7&gt;&gt; SoccerV4OddsPreGameOddsLineMovement(Format format, string competition, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -46417,7 +46417,7 @@ Returns the non-full-game odds (spread, moneyline, total) for games on a given d
 try
 {
     var response = await client.SoccerV4Odds.SoccerV4OddsPreGameOddsLineMovement(format, competition, gameid);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo3>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo7>
 }
 catch (SdkException<SoccerV4OddsPreGameOddsLineMovementError> ex)
 {
@@ -46450,7 +46450,7 @@ catch (SdkException<SoccerV4OddsPreGameOddsLineMovementError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo3](Models/GameInfo3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo7](Models/GameInfo7.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[SoccerV4OddsPreGameOddsLineMovementError](Errors/SoccerV4OddsPreGameOddsLineMovementError.cs)&gt;</code>
 
@@ -46535,7 +46535,7 @@ catch (SdkException<SoccerV4OddsSportsbooksByActiveError> ex)
 > Source: [SoccerV4Projections](Api/SoccerV4Projections.cs)
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;DfsSlate5&gt;&gt; SoccerV4ProjectionsDfsSlatesByDate(Format format, string competition, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;DfsSlate1&gt;&gt; SoccerV4ProjectionsDfsSlatesByDate(Format format, string competition, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -46559,7 +46559,7 @@ Returns DFS Slates which have not yet started, with their player and salary info
 try
 {
     var response = await client.SoccerV4Projections.SoccerV4ProjectionsDfsSlatesByDate(format, competition, date);
-    // TODO: Handle 'response' of type IReadOnlyList<DfsSlate5>
+    // TODO: Handle 'response' of type IReadOnlyList<DfsSlate1>
 }
 catch (SdkException<SoccerV4ProjectionsDfsSlatesByDateError> ex)
 {
@@ -46592,7 +46592,7 @@ catch (SdkException<SoccerV4ProjectionsDfsSlatesByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[DfsSlate5](Models/DfsSlate5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[DfsSlate1](Models/DfsSlate1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[SoccerV4ProjectionsDfsSlatesByDateError](Errors/SoccerV4ProjectionsDfsSlatesByDateError.cs)&gt;</code>
 
@@ -46746,7 +46746,7 @@ catch (SdkException<SoccerV4ProjectionsProjectedPlayerGameStatsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;DfsSlate5&gt;&gt; SoccerV4ProjectionsUpcomingDfsSlatesByCompetition(Format format, string competition, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;DfsSlate1&gt;&gt; SoccerV4ProjectionsUpcomingDfsSlatesByCompetition(Format format, string competition, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -46771,7 +46771,7 @@ try
 {
     var response = await client.SoccerV4Projections.SoccerV4ProjectionsUpcomingDfsSlatesByCompetition(format,
         competition);
-    // TODO: Handle 'response' of type IReadOnlyList<DfsSlate5>
+    // TODO: Handle 'response' of type IReadOnlyList<DfsSlate1>
 }
 catch (SdkException<SoccerV4ProjectionsUpcomingDfsSlatesByCompetitionError> ex)
 {
@@ -46803,7 +46803,7 @@ catch (SdkException<SoccerV4ProjectionsUpcomingDfsSlatesByCompetitionError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[DfsSlate5](Models/DfsSlate5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[DfsSlate1](Models/DfsSlate1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[SoccerV4ProjectionsUpcomingDfsSlatesByCompetitionError](Errors/SoccerV4ProjectionsUpcomingDfsSlatesByCompetitionError.cs)&gt;</code>
 
@@ -47025,7 +47025,7 @@ catch (SdkException<SoccerV4ScoresGamesByCompetitionLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Game9&gt;&gt; SoccerV4ScoresGamesByDateFinal(Format format, string competition, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Game17&gt;&gt; SoccerV4ScoresGamesByDateFinal(Format format, string competition, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -47049,7 +47049,7 @@ Full scores and gameday info, as well as half and full-time score, delivered pos
 try
 {
     var response = await client.SoccerV4Scores.SoccerV4ScoresGamesByDateFinal(format, competition, date);
-    // TODO: Handle 'response' of type IReadOnlyList<Game9>
+    // TODO: Handle 'response' of type IReadOnlyList<Game17>
 }
 catch (SdkException<SoccerV4ScoresGamesByDateFinalError> ex)
 {
@@ -47082,7 +47082,7 @@ catch (SdkException<SoccerV4ScoresGamesByDateFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Game9](Models/Game9.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Game17](Models/Game17.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[SoccerV4ScoresGamesByDateFinalError](Errors/SoccerV4ScoresGamesByDateFinalError.cs)&gt;</code>
 
@@ -47095,7 +47095,7 @@ catch (SdkException<SoccerV4ScoresGamesByDateFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Game9&gt;&gt; SoccerV4ScoresGamesByDateLiveFinal(Format format, string competition, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Game17&gt;&gt; SoccerV4ScoresGamesByDateLiveFinal(Format format, string competition, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -47119,7 +47119,7 @@ Full scores and gameday info delivered live and post-game. Live data includes ha
 try
 {
     var response = await client.SoccerV4Scores.SoccerV4ScoresGamesByDateLiveFinal(format, competition, date);
-    // TODO: Handle 'response' of type IReadOnlyList<Game9>
+    // TODO: Handle 'response' of type IReadOnlyList<Game17>
 }
 catch (SdkException<SoccerV4ScoresGamesByDateLiveFinalError> ex)
 {
@@ -47152,7 +47152,7 @@ catch (SdkException<SoccerV4ScoresGamesByDateLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Game9](Models/Game9.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Game17](Models/Game17.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[SoccerV4ScoresGamesByDateLiveFinalError](Errors/SoccerV4ScoresGamesByDateLiveFinalError.cs)&gt;</code>
 
@@ -47165,7 +47165,7 @@ catch (SdkException<SoccerV4ScoresGamesByDateLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;ScoreBasic6&gt;&gt; SoccerV4ScoresGamesBasicByDateFinal(Format format, string competition, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;ScoreBasic7&gt;&gt; SoccerV4ScoresGamesBasicByDateFinal(Format format, string competition, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -47189,7 +47189,7 @@ The most top-line full-time information, ideal for basic applications, called by
 try
 {
     var response = await client.SoccerV4Scores.SoccerV4ScoresGamesBasicByDateFinal(format, competition, date);
-    // TODO: Handle 'response' of type IReadOnlyList<ScoreBasic6>
+    // TODO: Handle 'response' of type IReadOnlyList<ScoreBasic7>
 }
 catch (SdkException<SoccerV4ScoresGamesBasicByDateFinalError> ex)
 {
@@ -47222,7 +47222,7 @@ catch (SdkException<SoccerV4ScoresGamesBasicByDateFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[ScoreBasic6](Models/ScoreBasic6.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[ScoreBasic7](Models/ScoreBasic7.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[SoccerV4ScoresGamesBasicByDateFinalError](Errors/SoccerV4ScoresGamesBasicByDateFinalError.cs)&gt;</code>
 
@@ -47235,7 +47235,7 @@ catch (SdkException<SoccerV4ScoresGamesBasicByDateFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;ScoreBasic6&gt;&gt; SoccerV4ScoresGamesBasicByDateLiveFinal(Format format, string competition, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;ScoreBasic7&gt;&gt; SoccerV4ScoresGamesBasicByDateLiveFinal(Format format, string competition, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -47259,7 +47259,7 @@ Full scores and gameday info delivered live and post-game, called by date and co
 try
 {
     var response = await client.SoccerV4Scores.SoccerV4ScoresGamesBasicByDateLiveFinal(format, competition, date);
-    // TODO: Handle 'response' of type IReadOnlyList<ScoreBasic6>
+    // TODO: Handle 'response' of type IReadOnlyList<ScoreBasic7>
 }
 catch (SdkException<SoccerV4ScoresGamesBasicByDateLiveFinalError> ex)
 {
@@ -47292,7 +47292,7 @@ catch (SdkException<SoccerV4ScoresGamesBasicByDateLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[ScoreBasic6](Models/ScoreBasic6.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[ScoreBasic7](Models/ScoreBasic7.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[SoccerV4ScoresGamesBasicByDateLiveFinalError](Errors/SoccerV4ScoresGamesBasicByDateLiveFinalError.cs)&gt;</code>
 
@@ -47722,7 +47722,7 @@ catch (SdkException<SoccerV4ScoresPlayerProfilesByTeamError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Round1&gt;&gt; SoccerV4ScoresSchedules(Format format, string competition, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Round&gt;&gt; SoccerV4ScoresSchedules(Format format, string competition, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -47746,7 +47746,7 @@ Home and away teams, date and time, season type and week etc. are included. Also
 try
 {
     var response = await client.SoccerV4Scores.SoccerV4ScoresSchedules(format, competition, season);
-    // TODO: Handle 'response' of type IReadOnlyList<Round1>
+    // TODO: Handle 'response' of type IReadOnlyList<Round>
 }
 catch (SdkException<SoccerV4ScoresSchedulesError> ex)
 {
@@ -47779,7 +47779,7 @@ catch (SdkException<SoccerV4ScoresSchedulesError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Round1](Models/Round1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Round](Models/Round.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[SoccerV4ScoresSchedulesError](Errors/SoccerV4ScoresSchedulesError.cs)&gt;</code>
 
@@ -47862,7 +47862,7 @@ catch (SdkException<SoccerV4ScoresSchedulesBasicError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Round1&gt;&gt; SoccerV4ScoresStandings(Format format, string competition, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Round&gt;&gt; SoccerV4ScoresStandings(Format format, string competition, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -47886,7 +47886,7 @@ Includes regular season standings in a given league or tournament and season.
 try
 {
     var response = await client.SoccerV4Scores.SoccerV4ScoresStandings(format, competition, season);
-    // TODO: Handle 'response' of type IReadOnlyList<Round1>
+    // TODO: Handle 'response' of type IReadOnlyList<Round>
 }
 catch (SdkException<SoccerV4ScoresStandingsError> ex)
 {
@@ -47919,7 +47919,7 @@ catch (SdkException<SoccerV4ScoresStandingsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Round1](Models/Round1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Round](Models/Round.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[SoccerV4ScoresStandingsError](Errors/SoccerV4ScoresStandingsError.cs)&gt;</code>
 
@@ -47932,7 +47932,7 @@ catch (SdkException<SoccerV4ScoresStandingsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamGame6&gt;&gt; SoccerV4ScoresTeamGameStatsByDateLiveFinal(Format format, string competition, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamGame7&gt;&gt; SoccerV4ScoresTeamGameStatsByDateLiveFinal(Format format, string competition, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -47956,7 +47956,7 @@ Returns the box score statistical record team-wide (aggregated from all players)
 try
 {
     var response = await client.SoccerV4Scores.SoccerV4ScoresTeamGameStatsByDateLiveFinal(format, competition, date);
-    // TODO: Handle 'response' of type IReadOnlyList<TeamGame6>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamGame7>
 }
 catch (SdkException<SoccerV4ScoresTeamGameStatsByDateLiveFinalError> ex)
 {
@@ -47989,7 +47989,7 @@ catch (SdkException<SoccerV4ScoresTeamGameStatsByDateLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamGame6](Models/TeamGame6.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamGame7](Models/TeamGame7.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[SoccerV4ScoresTeamGameStatsByDateLiveFinalError](Errors/SoccerV4ScoresTeamGameStatsByDateLiveFinalError.cs)&gt;</code>
 
@@ -48002,7 +48002,7 @@ catch (SdkException<SoccerV4ScoresTeamGameStatsByDateLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Team7&gt;&gt; SoccerV4ScoresTeamProfilesByCompetition(Format format, string competition, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Team8&gt;&gt; SoccerV4ScoresTeamProfilesByCompetition(Format format, string competition, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -48026,7 +48026,7 @@ Full team information: team name and city, conference and division, and colors. 
 try
 {
     var response = await client.SoccerV4Scores.SoccerV4ScoresTeamProfilesByCompetition(format, competition);
-    // TODO: Handle 'response' of type IReadOnlyList<Team7>
+    // TODO: Handle 'response' of type IReadOnlyList<Team8>
 }
 catch (SdkException<SoccerV4ScoresTeamProfilesByCompetitionError> ex)
 {
@@ -48058,7 +48058,7 @@ catch (SdkException<SoccerV4ScoresTeamProfilesByCompetitionError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Team7](Models/Team7.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Team8](Models/Team8.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[SoccerV4ScoresTeamProfilesByCompetitionError](Errors/SoccerV4ScoresTeamProfilesByCompetitionError.cs)&gt;</code>
 
@@ -48141,7 +48141,7 @@ catch (SdkException<SoccerV4ScoresTeamProfilesBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Round1&gt;&gt; SoccerV4ScoresTeamSeasonStats(Format format, string competition, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Round&gt;&gt; SoccerV4ScoresTeamSeasonStats(Format format, string competition, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -48165,7 +48165,7 @@ Returns all season-long stats (i.e. the season total, not each individual game r
 try
 {
     var response = await client.SoccerV4Scores.SoccerV4ScoresTeamSeasonStats(format, competition, season);
-    // TODO: Handle 'response' of type IReadOnlyList<Round1>
+    // TODO: Handle 'response' of type IReadOnlyList<Round>
 }
 catch (SdkException<SoccerV4ScoresTeamSeasonStatsError> ex)
 {
@@ -48198,7 +48198,7 @@ catch (SdkException<SoccerV4ScoresTeamSeasonStatsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Round1](Models/Round1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Round](Models/Round.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[SoccerV4ScoresTeamSeasonStatsError](Errors/SoccerV4ScoresTeamSeasonStatsError.cs)&gt;</code>
 
@@ -48283,7 +48283,7 @@ catch (SdkException<SoccerV4ScoresVenuesError> ex)
 > Source: [SoccerV4Stats](Api/SoccerV4Stats.cs)
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BoxScore5&gt;&gt; SoccerV4StatsBoxScoreFinal(Format format, string competition, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BoxScore6&gt;&gt; SoccerV4StatsBoxScoreFinal(Format format, string competition, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -48307,7 +48307,7 @@ Full statistical information for a specified game, down to the team and player s
 try
 {
     var response = await client.SoccerV4Stats.SoccerV4StatsBoxScoreFinal(format, competition, gameid);
-    // TODO: Handle 'response' of type IReadOnlyList<BoxScore5>
+    // TODO: Handle 'response' of type IReadOnlyList<BoxScore6>
 }
 catch (SdkException<SoccerV4StatsBoxScoreFinalError> ex)
 {
@@ -48340,7 +48340,7 @@ catch (SdkException<SoccerV4StatsBoxScoreFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore5](Models/BoxScore5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore6](Models/BoxScore6.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[SoccerV4StatsBoxScoreFinalError](Errors/SoccerV4StatsBoxScoreFinalError.cs)&gt;</code>
 
@@ -48353,7 +48353,7 @@ catch (SdkException<SoccerV4StatsBoxScoreFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BoxScore5&gt;&gt; SoccerV4StatsBoxScoreLiveFinal(Format format, string competition, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BoxScore6&gt;&gt; SoccerV4StatsBoxScoreLiveFinal(Format format, string competition, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -48377,7 +48377,7 @@ Full statistical information for a specified game, down to the team and player s
 try
 {
     var response = await client.SoccerV4Stats.SoccerV4StatsBoxScoreLiveFinal(format, competition, gameid);
-    // TODO: Handle 'response' of type IReadOnlyList<BoxScore5>
+    // TODO: Handle 'response' of type IReadOnlyList<BoxScore6>
 }
 catch (SdkException<SoccerV4StatsBoxScoreLiveFinalError> ex)
 {
@@ -48410,7 +48410,7 @@ catch (SdkException<SoccerV4StatsBoxScoreLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore5](Models/BoxScore5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore6](Models/BoxScore6.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[SoccerV4StatsBoxScoreLiveFinalError](Errors/SoccerV4StatsBoxScoreLiveFinalError.cs)&gt;</code>
 
@@ -48423,7 +48423,7 @@ catch (SdkException<SoccerV4StatsBoxScoreLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BoxScore5&gt;&gt; SoccerV4StatsBoxScoresByDateFinal(Format format, string competition, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BoxScore6&gt;&gt; SoccerV4StatsBoxScoresByDateFinal(Format format, string competition, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -48447,7 +48447,7 @@ Full statistical information for a specified date for each game that took place,
 try
 {
     var response = await client.SoccerV4Stats.SoccerV4StatsBoxScoresByDateFinal(format, competition, date);
-    // TODO: Handle 'response' of type IReadOnlyList<BoxScore5>
+    // TODO: Handle 'response' of type IReadOnlyList<BoxScore6>
 }
 catch (SdkException<SoccerV4StatsBoxScoresByDateFinalError> ex)
 {
@@ -48480,7 +48480,7 @@ catch (SdkException<SoccerV4StatsBoxScoresByDateFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore5](Models/BoxScore5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore6](Models/BoxScore6.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[SoccerV4StatsBoxScoresByDateFinalError](Errors/SoccerV4StatsBoxScoresByDateFinalError.cs)&gt;</code>
 
@@ -48493,7 +48493,7 @@ catch (SdkException<SoccerV4StatsBoxScoresByDateFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BoxScore5&gt;&gt; SoccerV4StatsBoxScoresByDateLiveFinal(Format format, string competition, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BoxScore6&gt;&gt; SoccerV4StatsBoxScoresByDateLiveFinal(Format format, string competition, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -48517,7 +48517,7 @@ Full statistical information for a specified game, down to the team and player s
 try
 {
     var response = await client.SoccerV4Stats.SoccerV4StatsBoxScoresByDateLiveFinal(format, competition, date);
-    // TODO: Handle 'response' of type IReadOnlyList<BoxScore5>
+    // TODO: Handle 'response' of type IReadOnlyList<BoxScore6>
 }
 catch (SdkException<SoccerV4StatsBoxScoresByDateLiveFinalError> ex)
 {
@@ -48550,7 +48550,7 @@ catch (SdkException<SoccerV4StatsBoxScoresByDateLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore5](Models/BoxScore5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore6](Models/BoxScore6.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[SoccerV4StatsBoxScoresByDateLiveFinalError](Errors/SoccerV4StatsBoxScoresByDateLiveFinalError.cs)&gt;</code>
 
@@ -48563,7 +48563,7 @@ catch (SdkException<SoccerV4StatsBoxScoresByDateLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BoxScore5&gt;&gt; SoccerV4StatsBoxScoresDeltaByDate(Format format, string competition, string date, string minutes, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BoxScore6&gt;&gt; SoccerV4StatsBoxScoresDeltaByDate(Format format, string competition, string date, string minutes, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -48587,7 +48587,7 @@ This method returns all box scores for a given date in a given competition, but 
 try
 {
     var response = await client.SoccerV4Stats.SoccerV4StatsBoxScoresDeltaByDate(format, competition, date, minutes);
-    // TODO: Handle 'response' of type IReadOnlyList<BoxScore5>
+    // TODO: Handle 'response' of type IReadOnlyList<BoxScore6>
 }
 catch (SdkException<SoccerV4StatsBoxScoresDeltaByDateError> ex)
 {
@@ -48621,7 +48621,7 @@ catch (SdkException<SoccerV4StatsBoxScoresDeltaByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore5](Models/BoxScore5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore6](Models/BoxScore6.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[SoccerV4StatsBoxScoresDeltaByDateError](Errors/SoccerV4StatsBoxScoresDeltaByDateError.cs)&gt;</code>
 
@@ -48774,7 +48774,7 @@ catch (SdkException<SoccerV4StatsLineupsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerGame6&gt;&gt; SoccerV4StatsPlayerGameStatsByDateFinal(Format format, string competition, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerGame7&gt;&gt; SoccerV4StatsPlayerGameStatsByDateFinal(Format format, string competition, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -48798,7 +48798,7 @@ Returns the box score statistical record for all involved players across all tea
 try
 {
     var response = await client.SoccerV4Stats.SoccerV4StatsPlayerGameStatsByDateFinal(format, competition, date);
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerGame6>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerGame7>
 }
 catch (SdkException<SoccerV4StatsPlayerGameStatsByDateFinalError> ex)
 {
@@ -48831,7 +48831,7 @@ catch (SdkException<SoccerV4StatsPlayerGameStatsByDateFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGame6](Models/PlayerGame6.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGame7](Models/PlayerGame7.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[SoccerV4StatsPlayerGameStatsByDateFinalError](Errors/SoccerV4StatsPlayerGameStatsByDateFinalError.cs)&gt;</code>
 
@@ -48844,7 +48844,7 @@ catch (SdkException<SoccerV4StatsPlayerGameStatsByDateFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerGame6&gt;&gt; SoccerV4StatsPlayerGameStatsByDateLiveFinal(Format format, string competition, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerGame7&gt;&gt; SoccerV4StatsPlayerGameStatsByDateLiveFinal(Format format, string competition, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -48868,7 +48868,7 @@ Returns the box score statistical record for all involved players across all tea
 try
 {
     var response = await client.SoccerV4Stats.SoccerV4StatsPlayerGameStatsByDateLiveFinal(format, competition, date);
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerGame6>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerGame7>
 }
 catch (SdkException<SoccerV4StatsPlayerGameStatsByDateLiveFinalError> ex)
 {
@@ -48901,7 +48901,7 @@ catch (SdkException<SoccerV4StatsPlayerGameStatsByDateLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGame6](Models/PlayerGame6.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGame7](Models/PlayerGame7.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[SoccerV4StatsPlayerGameStatsByDateLiveFinalError](Errors/SoccerV4StatsPlayerGameStatsByDateLiveFinalError.cs)&gt;</code>
 
@@ -48914,7 +48914,7 @@ catch (SdkException<SoccerV4StatsPlayerGameStatsByDateLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Round1&gt;&gt; SoccerV4StatsPlayerSeasonStats(Format format, string competition, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Round&gt;&gt; SoccerV4StatsPlayerSeasonStats(Format format, string competition, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -48938,7 +48938,7 @@ Returns all season-long stats (i.e. the season total, not each individual game r
 try
 {
     var response = await client.SoccerV4Stats.SoccerV4StatsPlayerSeasonStats(format, competition, season);
-    // TODO: Handle 'response' of type IReadOnlyList<Round1>
+    // TODO: Handle 'response' of type IReadOnlyList<Round>
 }
 catch (SdkException<SoccerV4StatsPlayerSeasonStatsError> ex)
 {
@@ -48971,7 +48971,7 @@ catch (SdkException<SoccerV4StatsPlayerSeasonStatsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Round1](Models/Round1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Round](Models/Round.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[SoccerV4StatsPlayerSeasonStatsError](Errors/SoccerV4StatsPlayerSeasonStatsError.cs)&gt;</code>
 
@@ -48984,7 +48984,7 @@ catch (SdkException<SoccerV4StatsPlayerSeasonStatsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamGame6&gt;&gt; SoccerV4StatsTeamGameStatsByDateFinal(Format format, string competition, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamGame7&gt;&gt; SoccerV4StatsTeamGameStatsByDateFinal(Format format, string competition, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -49008,7 +49008,7 @@ Returns the box score statistical record team-wide (aggregated from all players)
 try
 {
     var response = await client.SoccerV4Stats.SoccerV4StatsTeamGameStatsByDateFinal(format, competition, date);
-    // TODO: Handle 'response' of type IReadOnlyList<TeamGame6>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamGame7>
 }
 catch (SdkException<SoccerV4StatsTeamGameStatsByDateFinalError> ex)
 {
@@ -49041,7 +49041,7 @@ catch (SdkException<SoccerV4StatsTeamGameStatsByDateFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamGame6](Models/TeamGame6.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamGame7](Models/TeamGame7.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[SoccerV4StatsTeamGameStatsByDateFinalError](Errors/SoccerV4StatsTeamGameStatsByDateFinalError.cs)&gt;</code>
 
@@ -49126,7 +49126,7 @@ catch (SdkException<WnbaV3ScoresAreGamesInProgressError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent2&gt;&gt; WnbaV3ScoresBettingEventsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent1&gt;&gt; WnbaV3ScoresBettingEventsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -49150,7 +49150,7 @@ The list of current BettingEvents for the given date. Events in this include mar
 try
 {
     var response = await client.WnbaV3Scores.WnbaV3ScoresBettingEventsByDate(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent2>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent1>
 }
 catch (SdkException<WnbaV3ScoresBettingEventsByDateError> ex)
 {
@@ -49182,7 +49182,7 @@ catch (SdkException<WnbaV3ScoresBettingEventsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent2](Models/BettingEvent2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent1](Models/BettingEvent1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[WnbaV3ScoresBettingEventsByDateError](Errors/WnbaV3ScoresBettingEventsByDateError.cs)&gt;</code>
 
@@ -49195,7 +49195,7 @@ catch (SdkException<WnbaV3ScoresBettingEventsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent2&gt;&gt; WnbaV3ScoresBettingEventsBySeason(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent1&gt;&gt; WnbaV3ScoresBettingEventsBySeason(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -49219,7 +49219,7 @@ Returns the full list of BetttingEvents for the given season. Intended for those
 try
 {
     var response = await client.WnbaV3Scores.WnbaV3ScoresBettingEventsBySeason(format, season);
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent2>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent1>
 }
 catch (SdkException<WnbaV3ScoresBettingEventsBySeasonError> ex)
 {
@@ -49251,7 +49251,7 @@ catch (SdkException<WnbaV3ScoresBettingEventsBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent2](Models/BettingEvent2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent1](Models/BettingEvent1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[WnbaV3ScoresBettingEventsBySeasonError](Errors/WnbaV3ScoresBettingEventsBySeasonError.cs)&gt;</code>
 
@@ -49264,7 +49264,7 @@ catch (SdkException<WnbaV3ScoresBettingEventsBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent2&gt;&gt; WnbaV3ScoresBettingFuturesBySeason(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent1&gt;&gt; WnbaV3ScoresBettingFuturesBySeason(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -49288,7 +49288,7 @@ Returns available Futures outcomes for the given season. Does not include line m
 try
 {
     var response = await client.WnbaV3Scores.WnbaV3ScoresBettingFuturesBySeason(format, season);
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent2>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent1>
 }
 catch (SdkException<WnbaV3ScoresBettingFuturesBySeasonError> ex)
 {
@@ -49320,7 +49320,7 @@ catch (SdkException<WnbaV3ScoresBettingFuturesBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent2](Models/BettingEvent2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent1](Models/BettingEvent1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[WnbaV3ScoresBettingFuturesBySeasonError](Errors/WnbaV3ScoresBettingFuturesBySeasonError.cs)&gt;</code>
 
@@ -49333,7 +49333,7 @@ catch (SdkException<WnbaV3ScoresBettingFuturesBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent2&gt;&gt; WnbaV3ScoresBettingFuturesBySeasonSportsbookGroup(Format format, string season, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent1&gt;&gt; WnbaV3ScoresBettingFuturesBySeasonSportsbookGroup(Format format, string season, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -49359,7 +49359,7 @@ try
     var response = await client.WnbaV3Scores.WnbaV3ScoresBettingFuturesBySeasonSportsbookGroup(format,
         season,
         sportsbookgroup);
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent2>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent1>
 }
 catch (SdkException<WnbaV3ScoresBettingFuturesBySeasonSportsbookGroupError> ex)
 {
@@ -49392,7 +49392,7 @@ catch (SdkException<WnbaV3ScoresBettingFuturesBySeasonSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent2](Models/BettingEvent2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent1](Models/BettingEvent1.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[WnbaV3ScoresBettingFuturesBySeasonSportsbookGroupError](Errors/WnbaV3ScoresBettingFuturesBySeasonSportsbookGroupError.cs)&gt;</code>
 
@@ -50181,7 +50181,7 @@ catch (SdkException<WnbaV3ScoresBettingPlayerPropsByGameSportsbookGroupError> ex
 </details>
 
 <details>
-<summary><code>Task&lt;BoxScore6&gt; WnbaV3ScoresBoxScoreFinal(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;BoxScore5&gt; WnbaV3ScoresBoxScoreFinal(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -50205,7 +50205,7 @@ Full statistical information for a specified game, down to the team and player s
 try
 {
     var response = await client.WnbaV3Scores.WnbaV3ScoresBoxScoreFinal(format, gameid);
-    // TODO: Handle 'response' of type BoxScore6
+    // TODO: Handle 'response' of type BoxScore5
 }
 catch (SdkException<WnbaV3ScoresBoxScoreFinalError> ex)
 {
@@ -50237,7 +50237,7 @@ catch (SdkException<WnbaV3ScoresBoxScoreFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BoxScore6](Models/BoxScore6.cs)</code>
+**OnSuccess**: <code>[BoxScore5](Models/BoxScore5.cs)</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[WnbaV3ScoresBoxScoreFinalError](Errors/WnbaV3ScoresBoxScoreFinalError.cs)&gt;</code>
 
@@ -50250,7 +50250,7 @@ catch (SdkException<WnbaV3ScoresBoxScoreFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BoxScore6&gt; WnbaV3ScoresBoxScoreLiveFinal(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;BoxScore5&gt; WnbaV3ScoresBoxScoreLiveFinal(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -50274,7 +50274,7 @@ Full statistical information for a specified game, down to the team and player s
 try
 {
     var response = await client.WnbaV3Scores.WnbaV3ScoresBoxScoreLiveFinal(format, gameid);
-    // TODO: Handle 'response' of type BoxScore6
+    // TODO: Handle 'response' of type BoxScore5
 }
 catch (SdkException<WnbaV3ScoresBoxScoreLiveFinalError> ex)
 {
@@ -50306,7 +50306,7 @@ catch (SdkException<WnbaV3ScoresBoxScoreLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BoxScore6](Models/BoxScore6.cs)</code>
+**OnSuccess**: <code>[BoxScore5](Models/BoxScore5.cs)</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[WnbaV3ScoresBoxScoreLiveFinalError](Errors/WnbaV3ScoresBoxScoreLiveFinalError.cs)&gt;</code>
 
@@ -50319,7 +50319,7 @@ catch (SdkException<WnbaV3ScoresBoxScoreLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BoxScore6&gt;&gt; WnbaV3ScoresBoxScoresByDateFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BoxScore5&gt;&gt; WnbaV3ScoresBoxScoresByDateFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -50343,7 +50343,7 @@ Full statistical information for a specified date for each game that took place,
 try
 {
     var response = await client.WnbaV3Scores.WnbaV3ScoresBoxScoresByDateFinal(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<BoxScore6>
+    // TODO: Handle 'response' of type IReadOnlyList<BoxScore5>
 }
 catch (SdkException<WnbaV3ScoresBoxScoresByDateFinalError> ex)
 {
@@ -50375,7 +50375,7 @@ catch (SdkException<WnbaV3ScoresBoxScoresByDateFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore6](Models/BoxScore6.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore5](Models/BoxScore5.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[WnbaV3ScoresBoxScoresByDateFinalError](Errors/WnbaV3ScoresBoxScoresByDateFinalError.cs)&gt;</code>
 
@@ -50388,7 +50388,7 @@ catch (SdkException<WnbaV3ScoresBoxScoresByDateFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BoxScore6&gt;&gt; WnbaV3ScoresBoxScoresByDateLiveFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BoxScore5&gt;&gt; WnbaV3ScoresBoxScoresByDateLiveFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -50412,7 +50412,7 @@ Full statistical information for a specified game, down to the team and player s
 try
 {
     var response = await client.WnbaV3Scores.WnbaV3ScoresBoxScoresByDateLiveFinal(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<BoxScore6>
+    // TODO: Handle 'response' of type IReadOnlyList<BoxScore5>
 }
 catch (SdkException<WnbaV3ScoresBoxScoresByDateLiveFinalError> ex)
 {
@@ -50444,7 +50444,7 @@ catch (SdkException<WnbaV3ScoresBoxScoresByDateLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore6](Models/BoxScore6.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore5](Models/BoxScore5.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[WnbaV3ScoresBoxScoresByDateLiveFinalError](Errors/WnbaV3ScoresBoxScoresByDateLiveFinalError.cs)&gt;</code>
 
@@ -50595,7 +50595,7 @@ catch (SdkException<WnbaV3ScoresGamesByDateLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;ScoreBasic7&gt;&gt; WnbaV3ScoresGamesBasicByDateFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;ScoreBasic6&gt;&gt; WnbaV3ScoresGamesBasicByDateFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -50619,7 +50619,7 @@ A slimmed-down score endpoint, giving just the quarter scores and final score, f
 try
 {
     var response = await client.WnbaV3Scores.WnbaV3ScoresGamesBasicByDateFinal(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<ScoreBasic7>
+    // TODO: Handle 'response' of type IReadOnlyList<ScoreBasic6>
 }
 catch (SdkException<WnbaV3ScoresGamesBasicByDateFinalError> ex)
 {
@@ -50651,7 +50651,7 @@ catch (SdkException<WnbaV3ScoresGamesBasicByDateFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[ScoreBasic7](Models/ScoreBasic7.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[ScoreBasic6](Models/ScoreBasic6.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[WnbaV3ScoresGamesBasicByDateFinalError](Errors/WnbaV3ScoresGamesBasicByDateFinalError.cs)&gt;</code>
 
@@ -50664,7 +50664,7 @@ catch (SdkException<WnbaV3ScoresGamesBasicByDateFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;ScoreBasic7&gt;&gt; WnbaV3ScoresGamesBasicByDateLiveFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;ScoreBasic6&gt;&gt; WnbaV3ScoresGamesBasicByDateLiveFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -50688,7 +50688,7 @@ A slimmed-down score endpoint, giving just the quarter scores and full gane scor
 try
 {
     var response = await client.WnbaV3Scores.WnbaV3ScoresGamesBasicByDateLiveFinal(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<ScoreBasic7>
+    // TODO: Handle 'response' of type IReadOnlyList<ScoreBasic6>
 }
 catch (SdkException<WnbaV3ScoresGamesBasicByDateLiveFinalError> ex)
 {
@@ -50720,7 +50720,7 @@ catch (SdkException<WnbaV3ScoresGamesBasicByDateLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[ScoreBasic7](Models/ScoreBasic7.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[ScoreBasic6](Models/ScoreBasic6.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[WnbaV3ScoresGamesBasicByDateLiveFinalError](Errors/WnbaV3ScoresGamesBasicByDateLiveFinalError.cs)&gt;</code>
 
@@ -50733,7 +50733,7 @@ catch (SdkException<WnbaV3ScoresGamesBasicByDateLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Player8&gt;&gt; WnbaV3ScoresPlayerDetailsByActive(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Player6&gt;&gt; WnbaV3ScoresPlayerDetailsByActive(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -50757,7 +50757,7 @@ Full player bio and details, including injury notes, for all active players.
 try
 {
     var response = await client.WnbaV3Scores.WnbaV3ScoresPlayerDetailsByActive(format);
-    // TODO: Handle 'response' of type IReadOnlyList<Player8>
+    // TODO: Handle 'response' of type IReadOnlyList<Player6>
 }
 catch (SdkException<WnbaV3ScoresPlayerDetailsByActiveError> ex)
 {
@@ -50788,7 +50788,7 @@ catch (SdkException<WnbaV3ScoresPlayerDetailsByActiveError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Player8](Models/Player8.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Player6](Models/Player6.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[WnbaV3ScoresPlayerDetailsByActiveError](Errors/WnbaV3ScoresPlayerDetailsByActiveError.cs)&gt;</code>
 
@@ -50801,7 +50801,7 @@ catch (SdkException<WnbaV3ScoresPlayerDetailsByActiveError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Player8&gt;&gt; WnbaV3ScoresPlayerDetailsByTeam(Format format, string team, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Player6&gt;&gt; WnbaV3ScoresPlayerDetailsByTeam(Format format, string team, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -50825,7 +50825,7 @@ Full player bio and details, including injury notes, for all available players b
 try
 {
     var response = await client.WnbaV3Scores.WnbaV3ScoresPlayerDetailsByTeam(format, team);
-    // TODO: Handle 'response' of type IReadOnlyList<Player8>
+    // TODO: Handle 'response' of type IReadOnlyList<Player6>
 }
 catch (SdkException<WnbaV3ScoresPlayerDetailsByTeamError> ex)
 {
@@ -50857,7 +50857,7 @@ catch (SdkException<WnbaV3ScoresPlayerDetailsByTeamError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Player8](Models/Player8.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Player6](Models/Player6.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[WnbaV3ScoresPlayerDetailsByTeamError](Errors/WnbaV3ScoresPlayerDetailsByTeamError.cs)&gt;</code>
 
@@ -50870,7 +50870,7 @@ catch (SdkException<WnbaV3ScoresPlayerDetailsByTeamError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeason8&gt;&gt; WnbaV3ScoresPlayerSeasonStats(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeason7&gt;&gt; WnbaV3ScoresPlayerSeasonStats(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -50894,7 +50894,7 @@ Returns all season-long stats (i.e. the season total, not each individual game r
 try
 {
     var response = await client.WnbaV3Scores.WnbaV3ScoresPlayerSeasonStats(format, season);
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeason8>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeason7>
 }
 catch (SdkException<WnbaV3ScoresPlayerSeasonStatsError> ex)
 {
@@ -50926,7 +50926,7 @@ catch (SdkException<WnbaV3ScoresPlayerSeasonStatsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeason8](Models/PlayerSeason8.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeason7](Models/PlayerSeason7.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[WnbaV3ScoresPlayerSeasonStatsError](Errors/WnbaV3ScoresPlayerSeasonStatsError.cs)&gt;</code>
 
@@ -50939,7 +50939,7 @@ catch (SdkException<WnbaV3ScoresPlayerSeasonStatsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeason8&gt;&gt; WnbaV3ScoresPlayerSeasonStatsByTeam(Format format, string season, string team, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeason7&gt;&gt; WnbaV3ScoresPlayerSeasonStatsByTeam(Format format, string season, string team, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -50963,7 +50963,7 @@ Returns all season-long stats (i.e. the season total, not each individual game r
 try
 {
     var response = await client.WnbaV3Scores.WnbaV3ScoresPlayerSeasonStatsByTeam(format, season, team);
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeason8>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeason7>
 }
 catch (SdkException<WnbaV3ScoresPlayerSeasonStatsByTeamError> ex)
 {
@@ -50996,7 +50996,7 @@ catch (SdkException<WnbaV3ScoresPlayerSeasonStatsByTeamError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeason8](Models/PlayerSeason8.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeason7](Models/PlayerSeason7.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[WnbaV3ScoresPlayerSeasonStatsByTeamError](Errors/WnbaV3ScoresPlayerSeasonStatsByTeamError.cs)&gt;</code>
 
@@ -51009,7 +51009,7 @@ catch (SdkException<WnbaV3ScoresPlayerSeasonStatsByTeamError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo4&gt;&gt; WnbaV3ScoresPreGameOddsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo6&gt;&gt; WnbaV3ScoresPreGameOddsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -51033,7 +51033,7 @@ Returns full game odds (spread, moneyline, total) for games on a given date. Onl
 try
 {
     var response = await client.WnbaV3Scores.WnbaV3ScoresPreGameOddsByDate(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo4>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo6>
 }
 catch (SdkException<WnbaV3ScoresPreGameOddsByDateError> ex)
 {
@@ -51065,7 +51065,7 @@ catch (SdkException<WnbaV3ScoresPreGameOddsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo4](Models/GameInfo4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo6](Models/GameInfo6.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[WnbaV3ScoresPreGameOddsByDateError](Errors/WnbaV3ScoresPreGameOddsByDateError.cs)&gt;</code>
 
@@ -51078,7 +51078,7 @@ catch (SdkException<WnbaV3ScoresPreGameOddsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo4&gt;&gt; WnbaV3ScoresPreGameOddsLineMovement(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfo6&gt;&gt; WnbaV3ScoresPreGameOddsLineMovement(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -51102,7 +51102,7 @@ Returns the full-game odds (spread, moneyline, total) for games on a given date.
 try
 {
     var response = await client.WnbaV3Scores.WnbaV3ScoresPreGameOddsLineMovement(format, gameid);
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo4>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfo6>
 }
 catch (SdkException<WnbaV3ScoresPreGameOddsLineMovementError> ex)
 {
@@ -51134,7 +51134,7 @@ catch (SdkException<WnbaV3ScoresPreGameOddsLineMovementError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo4](Models/GameInfo4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo6](Models/GameInfo6.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[WnbaV3ScoresPreGameOddsLineMovementError](Errors/WnbaV3ScoresPreGameOddsLineMovementError.cs)&gt;</code>
 
@@ -51285,7 +51285,7 @@ catch (SdkException<WnbaV3ScoresSchedulesBasicError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;Season7&gt; WnbaV3ScoresSeasonCurrent(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;Season4&gt; WnbaV3ScoresSeasonCurrent(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -51309,7 +51309,7 @@ Year of the current season. This value changes at the start of the new league ye
 try
 {
     var response = await client.WnbaV3Scores.WnbaV3ScoresSeasonCurrent(format);
-    // TODO: Handle 'response' of type Season7
+    // TODO: Handle 'response' of type Season4
 }
 catch (SdkException<WnbaV3ScoresSeasonCurrentError> ex)
 {
@@ -51340,7 +51340,7 @@ catch (SdkException<WnbaV3ScoresSeasonCurrentError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[Season7](Models/Season7.cs)</code>
+**OnSuccess**: <code>[Season4](Models/Season4.cs)</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[WnbaV3ScoresSeasonCurrentError](Errors/WnbaV3ScoresSeasonCurrentError.cs)&gt;</code>
 
@@ -51557,7 +51557,7 @@ catch (SdkException<WnbaV3ScoresStandingsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamGame7&gt;&gt; WnbaV3ScoresTeamGameStatsByDateFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamGame6&gt;&gt; WnbaV3ScoresTeamGameStatsByDateFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -51581,7 +51581,7 @@ Returns the box score statistical record team-wide (aggregated from all players)
 try
 {
     var response = await client.WnbaV3Scores.WnbaV3ScoresTeamGameStatsByDateFinal(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<TeamGame7>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamGame6>
 }
 catch (SdkException<WnbaV3ScoresTeamGameStatsByDateFinalError> ex)
 {
@@ -51613,7 +51613,7 @@ catch (SdkException<WnbaV3ScoresTeamGameStatsByDateFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamGame7](Models/TeamGame7.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamGame6](Models/TeamGame6.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[WnbaV3ScoresTeamGameStatsByDateFinalError](Errors/WnbaV3ScoresTeamGameStatsByDateFinalError.cs)&gt;</code>
 
@@ -51626,7 +51626,7 @@ catch (SdkException<WnbaV3ScoresTeamGameStatsByDateFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamGame7&gt;&gt; WnbaV3ScoresTeamGameStatsByDateLiveFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamGame6&gt;&gt; WnbaV3ScoresTeamGameStatsByDateLiveFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -51650,7 +51650,7 @@ Returns the box score statistical record team-wide (aggregated from all players)
 try
 {
     var response = await client.WnbaV3Scores.WnbaV3ScoresTeamGameStatsByDateLiveFinal(format, date);
-    // TODO: Handle 'response' of type IReadOnlyList<TeamGame7>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamGame6>
 }
 catch (SdkException<WnbaV3ScoresTeamGameStatsByDateLiveFinalError> ex)
 {
@@ -51682,7 +51682,7 @@ catch (SdkException<WnbaV3ScoresTeamGameStatsByDateLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamGame7](Models/TeamGame7.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamGame6](Models/TeamGame6.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[WnbaV3ScoresTeamGameStatsByDateLiveFinalError](Errors/WnbaV3ScoresTeamGameStatsByDateLiveFinalError.cs)&gt;</code>
 
@@ -51695,7 +51695,7 @@ catch (SdkException<WnbaV3ScoresTeamGameStatsByDateLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Team8&gt;&gt; WnbaV3ScoresTeamProfilesAll(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Team6&gt;&gt; WnbaV3ScoresTeamProfilesAll(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -51719,7 +51719,7 @@ Full team information: team name and city, conference and division, and colors. 
 try
 {
     var response = await client.WnbaV3Scores.WnbaV3ScoresTeamProfilesAll(format);
-    // TODO: Handle 'response' of type IReadOnlyList<Team8>
+    // TODO: Handle 'response' of type IReadOnlyList<Team6>
 }
 catch (SdkException<WnbaV3ScoresTeamProfilesAllError> ex)
 {
@@ -51750,7 +51750,7 @@ catch (SdkException<WnbaV3ScoresTeamProfilesAllError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Team8](Models/Team8.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Team6](Models/Team6.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[WnbaV3ScoresTeamProfilesAllError](Errors/WnbaV3ScoresTeamProfilesAllError.cs)&gt;</code>
 
@@ -51763,7 +51763,7 @@ catch (SdkException<WnbaV3ScoresTeamProfilesAllError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamSeason7&gt;&gt; WnbaV3ScoresTeamSeasonStats(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamSeason6&gt;&gt; WnbaV3ScoresTeamSeasonStats(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
 
 <dl>
 <dd>
@@ -51787,7 +51787,7 @@ Returns all season-long stats (i.e. the season total, not each individual game r
 try
 {
     var response = await client.WnbaV3Scores.WnbaV3ScoresTeamSeasonStats(format, season);
-    // TODO: Handle 'response' of type IReadOnlyList<TeamSeason7>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamSeason6>
 }
 catch (SdkException<WnbaV3ScoresTeamSeasonStatsError> ex)
 {
@@ -51819,7 +51819,7 @@ catch (SdkException<WnbaV3ScoresTeamSeasonStatsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamSeason7](Models/TeamSeason7.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamSeason6](Models/TeamSeason6.cs)&gt;</code>
 
 **OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[WnbaV3ScoresTeamSeasonStatsError](Errors/WnbaV3ScoresTeamSeasonStatsError.cs)&gt;</code>
 

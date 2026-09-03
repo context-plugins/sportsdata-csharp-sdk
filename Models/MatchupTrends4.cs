@@ -1,34 +1,34 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
 public record MatchupTrends4
 {
     /// <summary>
-    /// Upcoming game between the team and the opponent
+    /// The most recent future game for the team and their opponent
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("UpcomingGame")]
-    public Game34? UpcomingGame { get; init; }
+    public Game23? UpcomingGame { get; init; }
 
     /// <summary>
     /// The collection of team trends between each team
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("TeamTrends")]
-    public IReadOnlyList<TeamTrends4>? TeamTrends { get; init; }
+    public IReadOnlyList<TeamTrends2>? TeamTrends { get; init; }
 
     /// <summary>
-    /// The collection of team game trends against opponent
+    /// The collection of team game trends against the opponent
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("TeamMatchupTrends")]
     public IReadOnlyList<TeamGameTrends>? TeamMatchupTrends { get; init; }
 
     /// <summary>
-    /// The collection of opponent game trends against a specific team
+    /// The collection of opponent game trends against team
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("OpponentMatchupTrends")]

@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
 public record BoxScoreV3
 {
@@ -18,21 +18,21 @@ public record BoxScoreV3
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Quarters")]
-    public IReadOnlyList<Quarter1>? Quarters { get; init; }
+    public IReadOnlyList<Quarter>? Quarters { get; init; }
 
     /// <summary>
     /// The TeamGame objects related to this game
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("TeamGames")]
-    public IReadOnlyList<TeamGame4>? TeamGames { get; init; }
+    public IReadOnlyList<TeamGame>? TeamGames { get; init; }
 
     /// <summary>
     /// The PlayerGame objects related to this game
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("PlayerGames")]
-    public IReadOnlyList<PlayerGame4>? PlayerGames { get; init; }
+    public IReadOnlyList<PlayerGame>? PlayerGames { get; init; }
 
     /// <summary>
     /// The FantasyDefenseGame objects related to this game
@@ -46,7 +46,7 @@ public record BoxScoreV3
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("ScoringPlays")]
-    public IReadOnlyList<ScoringPlay1>? ScoringPlays { get; init; }
+    public IReadOnlyList<ScoringPlay>? ScoringPlays { get; init; }
 
     /// <summary>
     /// The ScoringDetail objects related to this game

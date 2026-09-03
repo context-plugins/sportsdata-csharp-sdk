@@ -1,7 +1,7 @@
 using System.Net.Http;
-using SportsData.Core.Extensions;
+using SportsDataIo.Core.Extensions;
 
-namespace SportsData.Core.Request;
+namespace SportsDataIo.Core.Request;
 
 internal sealed class EmptyBody : IRequest
 {

@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
 public record PlayerDetail
 {
@@ -11,14 +11,14 @@ public record PlayerDetail
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("PlayerSeason")]
-    public PlayerSeason21? PlayerSeason { get; init; }
+    public PlayerSeason2? PlayerSeason { get; init; }
 
     /// <summary>
     /// The latest news associated with this player
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("LatestNews")]
-    public IReadOnlyList<News1>? LatestNews { get; init; }
+    public IReadOnlyList<News>? LatestNews { get; init; }
 
     /// <summary>
     /// The unique PlayerID of the player as assigned by SportsDataIO. Note: this ID will stay with the player throughout their entire career.

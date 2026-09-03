@@ -1,14 +1,14 @@
-using SportsData.Core.Authentication;
-using SportsData.Core.Authentication.ApiKey;
+using SportsDataIo.Core.Authentication;
+using SportsDataIo.Core.Authentication.ApiKey;
 
-namespace SportsData;
+namespace SportsDataIo;
 
 internal sealed class AuthSchemes
 {
     public IAuthScheme ApiKeyHeader { get; }
     public IAuthScheme ApiKeyQuery { get; }
 
-    public AuthSchemes(SportsDataClientOptions options)
+    public AuthSchemes(SportsDataIoClientOptions options)
     {
         ApiKeyHeader = ApiKeyHeaderScheme.Create("Ocp-Apim-Subscription-Key", options.ApiKeyHeader);
         ApiKeyQuery = ApiKeyQueryScheme.Create("key", options.ApiKeyQuery);

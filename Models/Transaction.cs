@@ -1,12 +1,12 @@
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
 public record Transaction
 {
     /// <summary>
-    /// The player's unique PlayerID as assigned by SportsDataIO. Note: this ID will stay with the player throughout their MLB career.
+    /// The unique PlayerID of the player as assigned by SportsDataIO tied to this transaction. Note: this ID will stay with the player throughout their entire career
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("PlayerID")]
@@ -20,21 +20,21 @@ public record Transaction
     public string? Name { get; init; }
 
     /// <summary>
-    /// TeamID of player's former team
+    /// ID of Player's former team
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("FormerTeamID")]
     public int? FormerTeamId { get; init; }
 
     /// <summary>
-    /// Player's former team in abbreviated format [Key] (e.g. SD; PHI; LAD; ATL etc.)
+    /// Player's former team abbreviation [Key] (e.g. LAC; PHI; NE; IND etc.)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("FormerTeam")]
     public string? FormerTeam { get; init; }
 
     /// <summary>
-    /// The team's unique TeamID as assigned by SportsDataIO
+    /// The unique ID of the team
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("TeamID")]
@@ -55,28 +55,28 @@ public record Transaction
     public string? Type { get; init; }
 
     /// <summary>
-    /// The date that this transaction took place
+    /// Date &amp; time that the transaction took place (in US Eastern Time)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Date")]
     public string? Date { get; init; }
 
     /// <summary>
-    /// A summary of the transaction (e.g. "Harris has signed with the Diamondbacks.")
+    /// Transaction Summary (e.g. "Harris has signed with the Commanders.")
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Note")]
     public string? Note { get; init; }
 
     /// <summary>
-    /// The date and time this transaction was created in US Eastern Time
+    /// Date and time of the transaction creation (in US Eastern Time)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Created")]
     public string? Created { get; init; }
 
     /// <summary>
-    /// The date and time of the last update made to this transaction (in US Eastern Time)
+    /// Date and time last updated (in US Eastern Time)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Updated")]

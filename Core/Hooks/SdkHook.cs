@@ -4,7 +4,7 @@ using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace SportsData.Core.Hooks;
+namespace SportsDataIo.Core.Hooks;
 
 public abstract class SdkHook
 {

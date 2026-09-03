@@ -1,7 +1,7 @@
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
 public record Stadium5
 {
@@ -13,11 +13,25 @@ public record Stadium5
     public int? StadiumId { get; init; }
 
     /// <summary>
+    /// Whether or not this stadium is the home venue for an active team
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Active")]
+    public bool? Active { get; init; }
+
+    /// <summary>
     /// The full name of the stadium
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Name")]
     public string? Name { get; init; }
+
+    /// <summary>
+    /// Indicates whether this stadium is a dome
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Dome")]
+    public bool? Dome { get; init; }
 
     /// <summary>
     /// The city where the stadium is located
@@ -27,32 +41,11 @@ public record Stadium5
     public string? City { get; init; }
 
     /// <summary>
-    /// The city where the venue is located
+    /// The US state where the stadium is located  Note: if stadium is outside United States; this value is NULL
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("State")]
     public string? State { get; init; }
-
-    /// <summary>
-    /// The 3-digit country code where the stadium is located
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("Country")]
-    public string? Country { get; init; }
-
-    /// <summary>
-    /// The estimated seating capacity of the stadium
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("Capacity")]
-    public int? Capacity { get; init; }
-
-    /// <summary>
-    /// The playing surface of the stadium (Grass, Artificial or Dome)
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("PlayingSurface")]
-    public string? PlayingSurface { get; init; }
 
     /// <summary>
     /// The geographic latitude coordinate of this venue
@@ -62,18 +55,11 @@ public record Stadium5
     public double? GeoLat { get; init; }
 
     /// <summary>
-    /// The geographic longitude coordinate of this venue.
+    /// The geographic longitude coordinate of this venue
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("GeoLong")]
     public double? GeoLong { get; init; }
-
-    /// <summary>
-    /// The type of the stadium (possible values: Outdoor, Dome, RetractableDome)
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("Type")]
-    public string? Type { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

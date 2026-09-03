@@ -1,8 +1,8 @@
 using System;
 using System.Text.Json.Serialization;
-using SportsData.Core.Enum;
+using SportsDataIo.Core.Enum;
 
-namespace SportsData.Servers;
+namespace SportsDataIo.Servers;
 
 [JsonConverter(typeof(StringEnumConverter<ServerEnvironment>))]
 public record ServerEnvironment : StringEnum<ServerEnvironment>

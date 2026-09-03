@@ -1,7 +1,7 @@
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
 public record DfsSlateGame1
 {
@@ -31,7 +31,7 @@ public record DfsSlateGame1
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Game")]
-    public Game13? Game { get; init; }
+    public Game1? Game { get; init; }
 
     /// <summary>
     /// Unique ID of a SlateGame (assigned by the operator).

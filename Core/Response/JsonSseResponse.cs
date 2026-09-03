@@ -7,10 +7,10 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Threading;
 using System.Threading.Tasks;
-using SportsData.Core.Exceptions;
-using SportsData.Core.Extensions;
+using SportsDataIo.Core.Exceptions;
+using SportsDataIo.Core.Extensions;
 
-namespace SportsData.Core.Response;
+namespace SportsDataIo.Core.Response;
 
 internal sealed class JsonSseResponse<TResponse> : IResponse<IAsyncEnumerable<TResponse>>
 {

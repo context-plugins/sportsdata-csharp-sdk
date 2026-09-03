@@ -4,12 +4,12 @@ using System.Net.Http;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using SportsData.Core.ErrorResponse;
-using SportsData.Core.Models;
-using SportsData.Core.Request;
-using SportsData.Core.Response;
+using SportsDataIo.Core.ErrorResponse;
+using SportsDataIo.Core.Models;
+using SportsDataIo.Core.Request;
+using SportsDataIo.Core.Response;
 
-namespace SportsData.Core.Authentication.OAuth2.Password;
+namespace SportsDataIo.Core.Authentication.OAuth2.Password;
 
 internal sealed class OAuth2PasswordCredentialsStrategy : IOAuth2TokenStrategy<OAuth2PasswordCredentials>
 {

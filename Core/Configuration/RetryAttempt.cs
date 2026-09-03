@@ -1,7 +1,7 @@
 using System;
 using System.Net;
 
-namespace SportsData.Core.Configuration;
+namespace SportsDataIo.Core.Configuration;
 
 public sealed record RetryAttempt
 {

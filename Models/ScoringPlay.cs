@@ -1,93 +1,121 @@
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
 public record ScoringPlay
 {
     /// <summary>
-    /// The unique id of the scoring play
+    /// A 9 digit unique code identifying the game that this record corresponds to. The GameID is composed of Season; SeasonType; Week and HomeTeam. Note: This value will be NULL for bye weeks
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("GameKey")]
+    public string? GameKey { get; init; }
+
+    /// <summary>
+    /// The type of season that this game corresponds to (1=Regular Season; 2=Preseason; 3=Postseason; 4=Offseason; 5=All-Star)
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("SeasonType")]
+    public int? SeasonType { get; init; }
+
+    /// <summary>
+    /// Unique ID of the scoring play
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("ScoringPlayID")]
     public int? ScoringPlayId { get; init; }
 
     /// <summary>
-    /// The unique ID of this game
+    /// The NFL season of the game
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("GameID")]
-    public int? GameId { get; init; }
+    [JsonPropertyName("Season")]
+    public int? Season { get; init; }
 
     /// <summary>
-    /// The period of the score
+    /// The NFL week of the game (regular season: 1 to 18; preseason: 0 to 4; postseason: 1 to 4). Note: seasons after 2021 will have only 3 preseason weeks
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("Period")]
-    public string? Period { get; init; }
+    [JsonPropertyName("Week")]
+    public int? Week { get; init; }
 
     /// <summary>
-    /// Total number of minutes remaining in the quarter when the scoring play happened
+    /// The abbreviation [Key} of the away team
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("TimeRemainingMinutes")]
-    public int? TimeRemainingMinutes { get; init; }
+    [JsonPropertyName("AwayTeam")]
+    public string? AwayTeam { get; init; }
 
     /// <summary>
-    /// Total number of seconds remaining in the quarter when the scoring play happened
+    /// The abbreviation [Key] of the home team
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("TimeRemainingSeconds")]
-    public int? TimeRemainingSeconds { get; init; }
+    [JsonPropertyName("HomeTeam")]
+    public string? HomeTeam { get; init; }
 
     /// <summary>
-    /// The description of the play
+    /// The date and time of the game (in US Eastern Time)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("Description")]
-    public string? Description { get; init; }
+    [JsonPropertyName("Date")]
+    public string? Date { get; init; }
 
     /// <summary>
-    /// The summary of the drive in plays, yards and time elapsed
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("DriveSummary")]
-    public string? DriveSummary { get; init; }
-
-    /// <summary>
-    /// The score of the home team after the play
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("HomeTeamScore")]
-    public int? HomeTeamScore { get; init; }
-
-    /// <summary>
-    /// Total number of points of the away team after the play
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("AwayTeamScore")]
-    public int? AwayTeamScore { get; init; }
-
-    /// <summary>
-    /// The ID of the team who scord on the play
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("ScoringTeamID")]
-    public int? ScoringTeamId { get; init; }
-
-    /// <summary>
-    /// The type of score on the play (ex. TD; FG; SF; D2P for Touchdown; Field Goal; Safety; Defensive 2pt conversion respectively)
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("ScoringType")]
-    public string? ScoringType { get; init; }
-
-    /// <summary>
-    /// The order in which the scoring plays happened
+    /// The order in which the scoring play happened
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Sequence")]
     public int? Sequence { get; init; }
+
+    /// <summary>
+    /// The abbreviation [Key] of the team
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Team")]
+    public string? Team { get; init; }
+
+    /// <summary>
+    /// The quarter of the scoring play (1; 2; 3; 4; OT)
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Quarter")]
+    public string? Quarter { get; init; }
+
+    /// <summary>
+    /// The amount of time remaining in the current quarter when the scoring play occurred (e.g. 11:23; 5:34; NULL if game is not in progress or at halftime)
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("TimeRemaining")]
+    public string? TimeRemaining { get; init; }
+
+    /// <summary>
+    /// The detailed description of the play for display purposes
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("PlayDescription")]
+    public string? PlayDescription { get; init; }
+
+    /// <summary>
+    /// The away team's score as a result of the scoring play (includes point after)
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("AwayScore")]
+    public int? AwayScore { get; init; }
+
+    /// <summary>
+    /// The home team's score as a result of the scoring play (includes point after)
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("HomeScore")]
+    public int? HomeScore { get; init; }
+
+    /// <summary>
+    /// Unique ID of the score/game
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("ScoreID")]
+    public int? ScoreId { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

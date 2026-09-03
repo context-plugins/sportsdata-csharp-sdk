@@ -1,12 +1,12 @@
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
 public record ConsensusOutcome1
 {
     /// <summary>
-    /// The total number of sportsbooks odds that went into creating this consensus outcome
+    /// The number of sportsbooks odds that went into creating this consensus outcome
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("NumberOfSportsbooks")]
@@ -20,7 +20,7 @@ public record ConsensusOutcome1
     public int? BettingOutcomeId { get; init; }
 
     /// <summary>
-    /// The unique ID associated with the betting market
+    /// The unique ID of the betting market
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("BettingMarketID")]
@@ -34,14 +34,14 @@ public record ConsensusOutcome1
     public Sportsbook? SportsBook { get; init; }
 
     /// <summary>
-    /// The ID of this specific outcome type
+    /// The ID associated with the betting outcome type
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("BettingOutcomeTypeID")]
     public int? BettingOutcomeTypeId { get; init; }
 
     /// <summary>
-    /// The name of betting outcome type
+    /// The name of the betting outcome within a betting market (e.g. Home; Away; Under; Over)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("BettingOutcomeType")]
@@ -62,21 +62,21 @@ public record ConsensusOutcome1
     public double? PayoutDecimal { get; init; }
 
     /// <summary>
-    /// The number associated with the outcome (spread/total/etc)
+    /// The number associated with the outcome of a market (e.g. the spread, game total, etc.)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Value")]
     public double? Value { get; init; }
 
     /// <summary>
-    /// The name of the participant (typically team or player) associated with the outcome. NOTE: This is provided by the sportsbook. In the case of Player odds, we highly recommend using PlayerID as names of players can be inconsistent between sportsbooks.
+    /// The name of the participant (typically team or player) associated with the outcome.  NOTE: This is provided by the sportsbook. In the case of Player odds, we highly recommend using PlayerID as names of players can be inconsistent between sportsbooks.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Participant")]
     public string? Participant { get; init; }
 
     /// <summary>
-    /// Indicates if this outcome is available for betting as of last update
+    /// Indicates if this outcome is available for betting as of the last update
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("IsAvailable")]
@@ -90,32 +90,46 @@ public record ConsensusOutcome1
     public bool? IsAlternate { get; init; }
 
     /// <summary>
-    /// The timestamp of when this betting outcome was created
+    /// The created date of the outcome (in US Eastern Time)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Created")]
     public string? Created { get; init; }
 
     /// <summary>
-    /// The last updated date of the outcome
+    /// The timestamp of when the betting outcome was last updated (US Eastern Time)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Updated")]
     public string? Updated { get; init; }
 
     /// <summary>
-    /// The datetime the outcome was unlisted (no longer available for bets)
+    /// The timestamp of when the outcome was no longer available for betting
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Unlisted")]
     public string? Unlisted { get; init; }
 
     /// <summary>
-    /// The unique ID of the golfer tied to this outcome
+    /// The unique ID of the team associated with betting outcome
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("TeamID")]
+    public int? TeamId { get; init; }
+
+    /// <summary>
+    /// The player's unique PlayerID as assigned by SportsDataIO. Note: this ID stays with the player their entire career
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("PlayerID")]
     public int? PlayerId { get; init; }
+
+    /// <summary>
+    /// A globally unique ID for this team associated with this outcome (where applicable)
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("GlobalTeamID")]
+    public int? GlobalTeamId { get; init; }
 
     /// <summary>
     /// The URL for sportsbook event
@@ -125,32 +139,11 @@ public record ConsensusOutcome1
     public string? SportsbookUrl { get; init; }
 
     /// <summary>
-    /// A key to identify outcomes which are related and part of the same offering at a sportsbook (for instance, with SixShooter markets, this key would identify all the options for a particular group of golfers)
+    /// Was this outcome created after the start time of the game (only applies when the betting event is of type game)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("GroupKey")]
-    public int? GroupKey { get; init; }
-
-    /// <summary>
-    /// Indicates if this outcome is considered in-play/live (i.e. was created after the tournament start date)
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("IsInPlayTournamentOdd")]
-    public bool? IsInPlayTournamentOdd { get; init; }
-
-    /// <summary>
-    /// The market ID of the given sportsbook when available for deep links
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("SportsbookMarketID")]
-    public string? SportsbookMarketId { get; init; }
-
-    /// <summary>
-    /// The outcome ID of the given sportsbook when available for deep links
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("SportsbookOutcomeID")]
-    public string? SportsbookOutcomeId { get; init; }
+    [JsonPropertyName("IsInPlay")]
+    public bool? IsInPlay { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

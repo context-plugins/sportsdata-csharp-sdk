@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
 /// <summary>
 /// The details of the tournament for this leaderboard
@@ -154,7 +154,7 @@ public record Tournament11
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Rounds")]
-    public IReadOnlyList<Round>? Rounds { get; init; }
+    public IReadOnlyList<Round1>? Rounds { get; init; }
 
     /// <summary>
     /// The unique ID of this tournament in the SportRadar API

@@ -1,7 +1,7 @@
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
 public record DfsSlatePlayerOwnershipProjection
 {
@@ -13,11 +13,18 @@ public record DfsSlatePlayerOwnershipProjection
     public int? SlateId { get; init; }
 
     /// <summary>
-    /// Unique ID of the Associated Player.
+    /// Unique ID of the Associated Player (can be null when it is a Team Defense)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("PlayerID")]
     public int? PlayerId { get; init; }
+
+    /// <summary>
+    /// Unique ID of the Team Defense (only set for Team Defenses)
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("FantasyDefensePlayerID")]
+    public int? FantasyDefensePlayerId { get; init; }
 
     /// <summary>
     /// Projected Ownership Percentage (0-100)
@@ -25,6 +32,13 @@ public record DfsSlatePlayerOwnershipProjection
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("ProjectedOwnershipPercentage")]
     public double? ProjectedOwnershipPercentage { get; init; }
+
+    /// <summary>
+    /// Indicates if this is the MVP/Captain slot for single game slates
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("IsCaptain")]
+    public bool? IsCaptain { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

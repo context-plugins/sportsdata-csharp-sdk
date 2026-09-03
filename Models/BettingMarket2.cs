@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
 public record BettingMarket2
 {
@@ -14,21 +14,21 @@ public record BettingMarket2
     public int? BettingMarketId { get; init; }
 
     /// <summary>
-    /// The unique ID associated with the betting event
+    /// The unique ID associated with the betting market within the betting event
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("BettingEventID")]
     public int? BettingEventId { get; init; }
 
     /// <summary>
-    /// ID that distinguishes the different types of Market Types
+    /// The ID that distinguishes the different types of Market Types
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("BettingMarketTypeID")]
     public int? BettingMarketTypeId { get; init; }
 
     /// <summary>
-    /// The name of the Market Type (e.g. Fighter Prop, Fight Prop, etc.)
+    /// The name of the market type within a market (e.g. Golfer Prop, Tournament Prop, etc.)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("BettingMarketType")]
@@ -42,7 +42,7 @@ public record BettingMarket2
     public int? BettingBetTypeId { get; init; }
 
     /// <summary>
-    /// The name of the bet type within a market
+    /// The name of the bet type within a market (e.g. Tournament Winner, Best Score, etc.)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("BettingBetType")]
@@ -56,63 +56,63 @@ public record BettingMarket2
     public int? BettingPeriodTypeId { get; init; }
 
     /// <summary>
-    /// The BettingPeriodType of this market (e.g. Full Fight; 1st Round, etc.)
+    /// The name of the period type of this market (e.g. Round 1, Tournament, etc.)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("BettingPeriodType")]
     public string? BettingPeriodType { get; init; }
 
     /// <summary>
-    /// The name of the betting market
+    /// The generic name of this market
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Name")]
     public string? Name { get; init; }
 
     /// <summary>
-    /// The unique ID of the fighter tied to this market (where applicable)
+    /// The unique ID of the golfer tied to this market (if applicable)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("FighterId")]
-    public int? FighterId { get; init; }
+    [JsonPropertyName("PlayerID")]
+    public int? PlayerId { get; init; }
 
     /// <summary>
-    /// The full name of the fighter tied to this market (where applicable)
+    /// The name of the golfer tied to this market (if applicable)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("FighterName")]
-    public string? FighterName { get; init; }
+    [JsonPropertyName("PlayerName")]
+    public string? PlayerName { get; init; }
 
     /// <summary>
-    /// The timestamp of when this market was created
+    /// The timestamp of when this betting market was created
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Created")]
     public string? Created { get; init; }
 
     /// <summary>
-    /// The updated timestamp of this market (in US Eastern Time)
+    /// The last updated date of this market
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Updated")]
     public string? Updated { get; init; }
 
     /// <summary>
-    /// The sportsbooks which have had odds in this market
+    /// The sportsbooks that have had odds in this market
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("AvailableSportsbooks")]
     public IReadOnlyList<Sportsbook>? AvailableSportsbooks { get; init; }
 
     /// <summary>
-    /// A field that returns "True" if there are any available bets to make within the market in question. If there are no bets available to make, the field returns "False"
+    /// Shows if any bets are currently available for betting in this market
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("AnyBetsAvailable")]
     public bool? AnyBetsAvailable { get; init; }
 
     /// <summary>
-    /// The list of betting outcomes from each sportsbook in the market
+    /// A list of the possible betting outcomes from each sportsbook in this market
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("BettingOutcomes")]

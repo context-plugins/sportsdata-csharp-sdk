@@ -1,9 +1,9 @@
 using System.Net.Http;
 using System.Net.Http.Headers;
-using SportsData.Core.Extensions;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Extensions;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Core.Request;
+namespace SportsDataIo.Core.Request;
 
 internal sealed class BinaryRequest : IRequest
 {

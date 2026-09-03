@@ -1,111 +1,90 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
 public record DfsSlatePlayer2
 {
     /// <summary>
-    /// Unique ID of a SlatePlayer (assigned by SportsDataIO)
+    /// Unique ID of a SlatePlayer (assigned by SportsDataIO).
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("SlatePlayerID")]
     public int? SlatePlayerId { get; init; }
 
     /// <summary>
-    /// Unique ID of a Slate (assigned by SportsDataIO)
+    /// Unique ID of a Slate (assigned by SportsDataIO).
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("SlateID")]
     public int? SlateId { get; init; }
 
     /// <summary>
-    /// Unique ID of a SlateGame (assigned by SportsDataIO)
+    /// The unique ID of a SlateTournament (assigned by SportsDataIO).
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("SlateGameID")]
-    public int? SlateGameId { get; init; }
+    [JsonPropertyName("SlateTournamentID")]
+    public int? SlateTournamentId { get; init; }
 
     /// <summary>
-    /// The unique PlayerID of the player as assigned by SportsDataIO tied to this SlatePlayer. This points to data in the respective sports' player feeds Note: this ID will stay with the player throughout their entire career
+    /// The unique SportsDataIO ID of the golfer that this slate refers to
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("PlayerID")]
     public int? PlayerId { get; init; }
 
     /// <summary>
-    /// The SportsDataIO StatID that this SlatePlayer refers to. This points to data in the respective sports' projected player game stats feeds. This field is only filled for Players. For the NFL feeds; this is the PlayerGameProjection.PlayerGameID
+    /// The unique ID for the player tournament projection that this SlatePlayer refers to. Note: This points to data in the respective sports' projected player game stats feeds.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("PlayerGameProjectionStatID")]
-    public int? PlayerGameProjectionStatId { get; init; }
+    [JsonPropertyName("PlayerTournamentProjectionID")]
+    public int? PlayerTournamentProjectionId { get; init; }
 
     /// <summary>
-    /// The SportsDataIO StatID that this SlatePlayer refers to. This field is only filled for Defense/Special Teams. For the NFL feeds, this is the FantasyDefenseGameProjection.FantasyDefenseID.
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("FantasyDefenseProjectionStatID")]
-    public int? FantasyDefenseProjectionStatId { get; init; }
-
-    /// <summary>
-    /// Unique ID of the Player (assigned by the operator)
+    /// The unique ID of the golfer as assigned by the operator
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("OperatorPlayerID")]
     public string? OperatorPlayerId { get; init; }
 
     /// <summary>
-    /// Unique ID of the SlatePlayer (assigned by the operator)
+    /// The unique ID of the SlatePlayer as assigned by the operator
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("OperatorSlatePlayerID")]
     public string? OperatorSlatePlayerId { get; init; }
 
     /// <summary>
-    /// The player's name (assigned by the operator)
+    /// The golfer's name as assigned by the operator
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("OperatorPlayerName")]
     public string? OperatorPlayerName { get; init; }
 
     /// <summary>
-    /// The player's eligible positions (assigned by the operator)
+    /// The golfer's eligible positions for the contest as assigned by the operator
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("OperatorPosition")]
     public string? OperatorPosition { get; init; }
 
     /// <summary>
-    /// The player's eligible positions to be played in the contest (assigned by the operator).  Note: This would include FLEX; etc plays for those that are eligible
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("OperatorRosterSlots")]
-    public IReadOnlyList<string>? OperatorRosterSlots { get; init; }
-
-    /// <summary>
-    /// The player's salary for the contest (assigned by the operator).
+    /// The golfer's salary for the contest as assigned by the operator
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("OperatorSalary")]
     public int? OperatorSalary { get; init; }
 
     /// <summary>
-    /// The abbreviation [Key] of the team
+    /// The golfer's eligible positions for the contest as assigned by the operator; This would include UTIL, etc. plays for those that are eligible
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("Team")]
-    public string? Team { get; init; }
+    [JsonPropertyName("OperatorRosterSlots")]
+    public IReadOnlyList<string>? OperatorRosterSlots { get; init; }
 
     /// <summary>
-    /// The unique ID of the team that the player is on. Note: If the player is a free agent; this field is NULL
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("TeamID")]
-    public int? TeamId { get; init; }
-
-    /// <summary>
-    /// Indicates whether this player was removed/deleted by the operator.
+    /// Indicates whether this player was removed/deleted by the operator
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("RemovedByOperator")]

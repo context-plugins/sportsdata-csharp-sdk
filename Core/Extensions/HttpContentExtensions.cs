@@ -1,6 +1,6 @@
 using System.Net.Http;
 
-namespace SportsData.Core.Extensions;
+namespace SportsDataIo.Core.Extensions;
 
 internal static class HttpContentExtension
 {

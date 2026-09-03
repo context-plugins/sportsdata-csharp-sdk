@@ -1,3 +1,3 @@
-namespace SportsData.Core.Models;
+namespace SportsDataIo.Core.Models;
 
 public readonly record struct HeaderParam(string Key, object? Value);

@@ -5,12 +5,12 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using SportsData.Core.ErrorResponse;
-using SportsData.Core.Models;
-using SportsData.Core.Request;
-using SportsData.Core.Response;
+using SportsDataIo.Core.ErrorResponse;
+using SportsDataIo.Core.Models;
+using SportsDataIo.Core.Request;
+using SportsDataIo.Core.Response;
 
-namespace SportsData.Core.Authentication.OAuth2.AuthorizationCode;
+namespace SportsDataIo.Core.Authentication.OAuth2.AuthorizationCode;
 
 internal sealed class OAuth2AuthorizationCodeStrategy
     : IOAuth2RefreshableTokenStrategy<OAuth2AuthorizationCodeCredentials>

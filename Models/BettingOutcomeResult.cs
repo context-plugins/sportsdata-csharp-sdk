@@ -1,47 +1,47 @@
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
 public record BettingOutcomeResult
 {
     /// <summary>
-    /// The unique ID associated with this specific outcome
+    /// The unique ID associated with the betting outcome
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("BettingOutcomeID")]
     public int? BettingOutcomeId { get; init; }
 
     /// <summary>
-    /// The BettingResultType of this outcome
+    /// The BettingResultTypeID of this outcome
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("BettingResultTypeID")]
     public int? BettingResultTypeId { get; init; }
 
     /// <summary>
-    /// The BettingResultTypeID of this outcome
+    /// The string identifier of the BettingResultType of this outcome (e.g. Win; Loss; Push; Not Resulted; Incomplete)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("BettingResultType")]
     public string? BettingResultType { get; init; }
 
     /// <summary>
-    /// The BettingOutcomeTypeID of this outcome
+    /// The unique ID associated with this BettingOutcomeType
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("BettingOutcomeTypeID")]
     public int? BettingOutcomeTypeId { get; init; }
 
     /// <summary>
-    /// The name of betting outcome type (e.g. Home; Away; Under; Over)
+    /// The name of BettingOutcomeType (e.g. Home; Away; Under; Over)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("BettingOutcomeType")]
     public string? BettingOutcomeType { get; init; }
 
     /// <summary>
-    /// The value of the given result from a sportsbook for a game (i.e. If a team won a game by 5 and the spread was -6.5, the actual value would be 5 and the bet value would be -6.5)
+    /// The offered betting line from a sportsbook for a game (i.e. If a team won a game by 5 and the spread was -6.5, the actual value would be 5 and the bet value would be -6.5)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("BetValue")]

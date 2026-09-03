@@ -2,17 +2,17 @@ using System.Collections.Generic;
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
-using SportsData.Core;
-using SportsData.Core.Authentication;
-using SportsData.Core.Exceptions;
-using SportsData.Core.Models;
-using SportsData.Core.Request;
-using SportsData.Core.Response;
-using SportsData.Errors;
-using SportsData.Models;
-using SportsData.Models.Enums;
+using SportsDataIo.Core;
+using SportsDataIo.Core.Authentication;
+using SportsDataIo.Core.Exceptions;
+using SportsDataIo.Core.Models;
+using SportsDataIo.Core.Request;
+using SportsDataIo.Core.Response;
+using SportsDataIo.Errors;
+using SportsDataIo.Models;
+using SportsDataIo.Models.Enums;
 
-namespace SportsData.Api;
+namespace SportsDataIo.Api;
 
 public sealed class CfbV3Scores
 {
@@ -59,12 +59,12 @@ public sealed class CfbV3Scores
     /// <param name="format">Desired response format. Valid entries are &lt;code&gt;JSON&lt;/code&gt; or &lt;code&gt;XML&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Conference1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Conference"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="CfbV3ScoresConferenceHierarchyError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// A list of all conferences and their associated teams. Standings can be found here for each conference.
     /// </remarks>
-    public Task<IReadOnlyList<Conference1>> CfbV3ScoresConferenceHierarchy(Format format,
+    public Task<IReadOnlyList<Conference>> CfbV3ScoresConferenceHierarchy(Format format,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
         _rawClient.Execute(_server.Default("/v3/cfb/scores/{format}/LeagueHierarchy"),
@@ -73,7 +73,7 @@ public sealed class CfbV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Conference1>>(),
+            JsonResponse.Create<IReadOnlyList<Conference>>(),
             CfbV3ScoresConferenceHierarchyErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -86,12 +86,12 @@ public sealed class CfbV3Scores
     /// <param name="date">The date of the game(s).           &lt;br&gt;Examples: &lt;code&gt;2016-SEP-01&lt;/code&gt;, &lt;code&gt;2017-SEP-10&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Game4"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Game8"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="CfbV3ScoresGamesByDateLiveFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full scores and gameday info delivered live and post-game for a given date. Live data includes down and distance, as well as game clock. Gameday info includes referee, weather, TV channel etc.
     /// </remarks>
-    public Task<IReadOnlyList<Game4>> CfbV3ScoresGamesByDateLiveFinal(Format format,
+    public Task<IReadOnlyList<Game8>> CfbV3ScoresGamesByDateLiveFinal(Format format,
         string date,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -101,7 +101,7 @@ public sealed class CfbV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Game4>>(),
+            JsonResponse.Create<IReadOnlyList<Game8>>(),
             CfbV3ScoresGamesByDateLiveFinalErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -115,12 +115,12 @@ public sealed class CfbV3Scores
     /// <param name="week">The week of the game(s).           &lt;br&gt;Examples: &lt;code&gt;1&lt;/code&gt;, &lt;code&gt;2&lt;/code&gt;, &lt;code&gt;3&lt;/code&gt;, etc.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Game4"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Game8"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="CfbV3ScoresGamesByWeekFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full scores and gameday info, including weather, referee, infotainment odds, as well as all of the quarter scores and full-time score, delivered as the game ends.
     /// </remarks>
-    public Task<IReadOnlyList<Game4>> CfbV3ScoresGamesByWeekFinal(Format format,
+    public Task<IReadOnlyList<Game8>> CfbV3ScoresGamesByWeekFinal(Format format,
         string season,
         string week,
         RequestOptions? requestOptions = null,
@@ -133,7 +133,7 @@ public sealed class CfbV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Game4>>(),
+            JsonResponse.Create<IReadOnlyList<Game8>>(),
             CfbV3ScoresGamesByWeekFinalErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -147,12 +147,12 @@ public sealed class CfbV3Scores
     /// <param name="week">The week of the game(s).           &lt;br&gt;Examples: &lt;code&gt;1&lt;/code&gt;, &lt;code&gt;2&lt;/code&gt;, &lt;code&gt;3&lt;/code&gt;, etc.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Game4"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Game8"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="CfbV3ScoresGamesByWeekLiveFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full scores and gameday info delivered live and post-game for a given gameweek. Live data includes down and distance, as well as game clock. Gameday info includes referee, weather, TV channel etc.
     /// </remarks>
-    public Task<IReadOnlyList<Game4>> CfbV3ScoresGamesByWeekLiveFinal(Format format,
+    public Task<IReadOnlyList<Game8>> CfbV3ScoresGamesByWeekLiveFinal(Format format,
         string season,
         string week,
         RequestOptions? requestOptions = null,
@@ -165,7 +165,7 @@ public sealed class CfbV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Game4>>(),
+            JsonResponse.Create<IReadOnlyList<Game8>>(),
             CfbV3ScoresGamesByWeekLiveFinalErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -178,12 +178,12 @@ public sealed class CfbV3Scores
     /// <param name="date">The date of the game(s).           &lt;br&gt;Examples: &lt;code&gt;2016-SEP-01&lt;/code&gt;, &lt;code&gt;2017-SEP-10&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ScoreBasic1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ScoreBasic4"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="CfbV3ScoresGamesBasicByDateLiveFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// This endpoint simply delivers quarter, clock, and total score live; no down and distance and no gameday info such as weather.
     /// </remarks>
-    public Task<IReadOnlyList<ScoreBasic1>> CfbV3ScoresGamesBasicByDateLiveFinal(Format format,
+    public Task<IReadOnlyList<ScoreBasic4>> CfbV3ScoresGamesBasicByDateLiveFinal(Format format,
         string date,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -193,7 +193,7 @@ public sealed class CfbV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<ScoreBasic1>>(),
+            JsonResponse.Create<IReadOnlyList<ScoreBasic4>>(),
             CfbV3ScoresGamesBasicByDateLiveFinalErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -207,12 +207,12 @@ public sealed class CfbV3Scores
     /// <param name="week">The week of the game(s).           &lt;br&gt;Examples: &lt;code&gt;1&lt;/code&gt;, &lt;code&gt;2&lt;/code&gt;, &lt;code&gt;3&lt;/code&gt;, etc.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ScoreBasic1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ScoreBasic4"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="CfbV3ScoresGamesBasicByWeekFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// A slimmed-down score endpoint, giving just the quarter scores and final score, for simple applications, delivered as the game ends, called by week.
     /// </remarks>
-    public Task<IReadOnlyList<ScoreBasic1>> CfbV3ScoresGamesBasicByWeekFinal(Format format,
+    public Task<IReadOnlyList<ScoreBasic4>> CfbV3ScoresGamesBasicByWeekFinal(Format format,
         string season,
         string week,
         RequestOptions? requestOptions = null,
@@ -225,7 +225,7 @@ public sealed class CfbV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<ScoreBasic1>>(),
+            JsonResponse.Create<IReadOnlyList<ScoreBasic4>>(),
             CfbV3ScoresGamesBasicByWeekFinalErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -238,12 +238,12 @@ public sealed class CfbV3Scores
     /// <param name="date">The date of the games.&lt;br&gt;Examples: &lt;code&gt;2021-SEP-12&lt;/code&gt;, &lt;code&gt;2021-NOV-28&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ScoreBasic1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ScoreBasic4"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="CfbV3ScoresGamesBasicByDateFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// A slimmed-down score endpoint, giving just the quarter scores and final score, for simple applications, delivered as the game ends, called by date.
     /// </remarks>
-    public Task<IReadOnlyList<ScoreBasic1>> CfbV3ScoresGamesBasicByDateFinal(Format format,
+    public Task<IReadOnlyList<ScoreBasic4>> CfbV3ScoresGamesBasicByDateFinal(Format format,
         string date,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -253,7 +253,7 @@ public sealed class CfbV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<ScoreBasic1>>(),
+            JsonResponse.Create<IReadOnlyList<ScoreBasic4>>(),
             CfbV3ScoresGamesBasicByDateFinalErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -266,12 +266,12 @@ public sealed class CfbV3Scores
     /// <param name="date">The date of the game(s).           &lt;br&gt;Examples: &lt;code&gt;2016-SEP-01&lt;/code&gt;, &lt;code&gt;2017-SEP-10&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Game4"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Game8"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="CfbV3ScoresGamesByDateFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full scores and gameday info, including weather, referee, infotainment odds, as well as all of the quarter scores and full-time score as the game ends.
     /// </remarks>
-    public Task<IReadOnlyList<Game4>> CfbV3ScoresGamesByDateFinal(Format format,
+    public Task<IReadOnlyList<Game8>> CfbV3ScoresGamesByDateFinal(Format format,
         string date,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -281,7 +281,7 @@ public sealed class CfbV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Game4>>(),
+            JsonResponse.Create<IReadOnlyList<Game8>>(),
             CfbV3ScoresGamesByDateFinalErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -293,12 +293,12 @@ public sealed class CfbV3Scores
     /// <param name="format">Desired response format. Valid entries are &lt;code&gt;JSON&lt;/code&gt; or &lt;code&gt;XML&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Player1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Player4"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="CfbV3ScoresPlayerDetailsByActiveError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full player bio and details, including injury notes, for all active players.
     /// </remarks>
-    public Task<IReadOnlyList<Player1>> CfbV3ScoresPlayerDetailsByActive(Format format,
+    public Task<IReadOnlyList<Player4>> CfbV3ScoresPlayerDetailsByActive(Format format,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
         _rawClient.Execute(_server.Default("/v3/cfb/scores/{format}/Players"),
@@ -307,7 +307,7 @@ public sealed class CfbV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Player1>>(),
+            JsonResponse.Create<IReadOnlyList<Player4>>(),
             CfbV3ScoresPlayerDetailsByActiveErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -319,12 +319,12 @@ public sealed class CfbV3Scores
     /// <param name="format">Desired response format. Valid entries are &lt;code&gt;JSON&lt;/code&gt; or &lt;code&gt;XML&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerBasic1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerBasic4"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="CfbV3ScoresPlayerDetailsByActive2Error"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full player bio and details, including injury notes, for all active players.
     /// </remarks>
-    public Task<IReadOnlyList<PlayerBasic1>> CfbV3ScoresPlayerDetailsByActive2(Format format,
+    public Task<IReadOnlyList<PlayerBasic4>> CfbV3ScoresPlayerDetailsByActive2(Format format,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
         _rawClient.Execute(_server.Default("/v3/cfb/scores/{format}/PlayersByActive"),
@@ -333,7 +333,7 @@ public sealed class CfbV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<PlayerBasic1>>(),
+            JsonResponse.Create<IReadOnlyList<PlayerBasic4>>(),
             CfbV3ScoresPlayerDetailsByActive2ErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -345,12 +345,12 @@ public sealed class CfbV3Scores
     /// <param name="format">Desired response format. Valid entries are &lt;code&gt;JSON&lt;/code&gt; or &lt;code&gt;XML&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Player1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Player4"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="CfbV3ScoresPlayerDetailsByInjuredError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// This endpoint provides all currently injured college football players, along with injury details.
     /// </remarks>
-    public Task<IReadOnlyList<Player1>> CfbV3ScoresPlayerDetailsByInjured(Format format,
+    public Task<IReadOnlyList<Player4>> CfbV3ScoresPlayerDetailsByInjured(Format format,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
         _rawClient.Execute(_server.Default("/v3/cfb/scores/{format}/InjuredPlayers"),
@@ -359,7 +359,7 @@ public sealed class CfbV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Player1>>(),
+            JsonResponse.Create<IReadOnlyList<Player4>>(),
             CfbV3ScoresPlayerDetailsByInjuredErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -372,12 +372,12 @@ public sealed class CfbV3Scores
     /// <param name="team">The abbreviation of the requested team.           &lt;br&gt;Examples: &lt;code&gt;SF&lt;/code&gt;, &lt;code&gt;NYY&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Player1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Player4"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="CfbV3ScoresPlayerDetailsByTeamError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full player bio and details, including injury notes, for all available players by team.
     /// </remarks>
-    public Task<IReadOnlyList<Player1>> CfbV3ScoresPlayerDetailsByTeam(Format format,
+    public Task<IReadOnlyList<Player4>> CfbV3ScoresPlayerDetailsByTeam(Format format,
         string team,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -387,7 +387,7 @@ public sealed class CfbV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Player1>>(),
+            JsonResponse.Create<IReadOnlyList<Player4>>(),
             CfbV3ScoresPlayerDetailsByTeamErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -400,12 +400,12 @@ public sealed class CfbV3Scores
     /// <param name="team">The abbreviation of the requested team.           &lt;br&gt;Examples: &lt;code&gt;SF&lt;/code&gt;, &lt;code&gt;NYY&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerBasic1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerBasic4"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="CfbV3ScoresPlayerProfilesByTeamError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Roster information for a given team. Player profiles include basic biographical information, position, college, and current team (if attached to a team.) Specify a team tricode parameter to receive all players currently on that team.
     /// </remarks>
-    public Task<IReadOnlyList<PlayerBasic1>> CfbV3ScoresPlayerProfilesByTeam(Format format,
+    public Task<IReadOnlyList<PlayerBasic4>> CfbV3ScoresPlayerProfilesByTeam(Format format,
         string team,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -415,7 +415,7 @@ public sealed class CfbV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<PlayerBasic1>>(),
+            JsonResponse.Create<IReadOnlyList<PlayerBasic4>>(),
             CfbV3ScoresPlayerProfilesByTeamErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -428,12 +428,12 @@ public sealed class CfbV3Scores
     /// <param name="season">Year of the season (with optional season type).&lt;br&gt;Examples: &lt;code&gt;2018&lt;/code&gt;, &lt;code&gt;2018PRE&lt;/code&gt;, &lt;code&gt;2018POST&lt;/code&gt;, &lt;code&gt;2018STAR&lt;/code&gt;, &lt;code&gt;2019&lt;/code&gt;, etc.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Game4"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Game8"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="CfbV3ScoresSchedulesError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Home and away teams, date and time, season type and week etc. are included. Also includes gameday information. This includes full stadium information (capacity, lat/long, surface etc.), top-line betting information (spread, moneyline, total), weather conditions, and broadcast information.
     /// </remarks>
-    public Task<IReadOnlyList<Game4>> CfbV3ScoresSchedules(Format format,
+    public Task<IReadOnlyList<Game8>> CfbV3ScoresSchedules(Format format,
         string season,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -443,7 +443,7 @@ public sealed class CfbV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Game4>>(),
+            JsonResponse.Create<IReadOnlyList<Game8>>(),
             CfbV3ScoresSchedulesErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -456,12 +456,12 @@ public sealed class CfbV3Scores
     /// <param name="season">Year of the season (with optional season type).&lt;br&gt;Examples: &lt;code&gt;2018&lt;/code&gt;, &lt;code&gt;2018PRE&lt;/code&gt;, &lt;code&gt;2018POST&lt;/code&gt;, &lt;code&gt;2018STAR&lt;/code&gt;, &lt;code&gt;2019&lt;/code&gt;, etc.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ScheduleBasic1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ScheduleBasic4"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="CfbV3ScoresSchedulesBasicError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// A lightweight schedule endpoint without gameday information. Home and away teams, the date and time of the game, and season type, week etc. are included. Ideal for the most basic information required to build a schedule.
     /// </remarks>
-    public Task<IReadOnlyList<ScheduleBasic1>> CfbV3ScoresSchedulesBasic(Format format,
+    public Task<IReadOnlyList<ScheduleBasic4>> CfbV3ScoresSchedulesBasic(Format format,
         string season,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -471,7 +471,7 @@ public sealed class CfbV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<ScheduleBasic1>>(),
+            JsonResponse.Create<IReadOnlyList<ScheduleBasic4>>(),
             CfbV3ScoresSchedulesBasicErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -509,12 +509,12 @@ public sealed class CfbV3Scores
     /// <param name="format">Desired response format. Valid entries are &lt;code&gt;JSON&lt;/code&gt; or &lt;code&gt;XML&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="Season1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="Season2"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="CfbV3ScoresSeasonCurrentDetailsError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// The current season year, its start and end years, season type, week etc.
     /// </remarks>
-    public Task<Season1> CfbV3ScoresSeasonCurrentDetails(Format format,
+    public Task<Season2> CfbV3ScoresSeasonCurrentDetails(Format format,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
         _rawClient.Execute(_server.Default("/v3/cfb/scores/{format}/CurrentSeasonDetails"),
@@ -523,7 +523,7 @@ public sealed class CfbV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<Season1>(),
+            JsonResponse.Create<Season2>(),
             CfbV3ScoresSeasonCurrentDetailsErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -561,12 +561,12 @@ public sealed class CfbV3Scores
     /// <param name="format">Desired response format. Valid entries are &lt;code&gt;JSON&lt;/code&gt; or &lt;code&gt;XML&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Stadium1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Stadium5"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="CfbV3ScoresStadiumsError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns all stadiums in the league with capacity, surface, latitude/longitude, city and state (and where applicable country.)
     /// </remarks>
-    public Task<IReadOnlyList<Stadium1>> CfbV3ScoresStadiums(Format format,
+    public Task<IReadOnlyList<Stadium5>> CfbV3ScoresStadiums(Format format,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
         _rawClient.Execute(_server.Default("/v3/cfb/scores/{format}/Stadiums"),
@@ -575,7 +575,7 @@ public sealed class CfbV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Stadium1>>(),
+            JsonResponse.Create<IReadOnlyList<Stadium5>>(),
             CfbV3ScoresStadiumsErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -590,12 +590,12 @@ public sealed class CfbV3Scores
     /// <param name="numberofgames">How many games to return. Example &lt;code&gt;all&lt;/code&gt;, &lt;code&gt;10&lt;/code&gt;, &lt;code&gt;25&lt;/code&gt;</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamGame1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamGame4"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="CfbV3ScoresTeamGameLogsBySeasonError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Game by game log of total team statistics.
     /// </remarks>
-    public Task<IReadOnlyList<TeamGame1>> CfbV3ScoresTeamGameLogsBySeason(Format format,
+    public Task<IReadOnlyList<TeamGame4>> CfbV3ScoresTeamGameLogsBySeason(Format format,
         string season,
         string teamid,
         string numberofgames,
@@ -610,7 +610,7 @@ public sealed class CfbV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<TeamGame1>>(),
+            JsonResponse.Create<IReadOnlyList<TeamGame4>>(),
             CfbV3ScoresTeamGameLogsBySeasonErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -624,12 +624,12 @@ public sealed class CfbV3Scores
     /// <param name="week">The week of the game(s).           &lt;br&gt;Examples: &lt;code&gt;1&lt;/code&gt;, &lt;code&gt;2&lt;/code&gt;, &lt;code&gt;3&lt;/code&gt;, etc.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamGame1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamGame4"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="CfbV3ScoresTeamGameStatsByWeekLiveFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the box score statistical record team-wide (aggregated from all players) for a all teams' games in a given week, both live and post-game.
     /// </remarks>
-    public Task<IReadOnlyList<TeamGame1>> CfbV3ScoresTeamGameStatsByWeekLiveFinal(Format format,
+    public Task<IReadOnlyList<TeamGame4>> CfbV3ScoresTeamGameStatsByWeekLiveFinal(Format format,
         string season,
         string week,
         RequestOptions? requestOptions = null,
@@ -642,7 +642,7 @@ public sealed class CfbV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<TeamGame1>>(),
+            JsonResponse.Create<IReadOnlyList<TeamGame4>>(),
             CfbV3ScoresTeamGameStatsByWeekLiveFinalErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -654,12 +654,12 @@ public sealed class CfbV3Scores
     /// <param name="format">Desired response format. Valid entries are &lt;code&gt;JSON&lt;/code&gt; or &lt;code&gt;XML&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Team1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Team4"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="CfbV3ScoresTeamProfilesAllError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full team information: team name, school and city, conference and division, and colors. Also contains basic fantasy info such as IDs as well as full stadium data. This endpoint returns all teams regardless of current active status.
     /// </remarks>
-    public Task<IReadOnlyList<Team1>> CfbV3ScoresTeamProfilesAll(Format format,
+    public Task<IReadOnlyList<Team4>> CfbV3ScoresTeamProfilesAll(Format format,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
         _rawClient.Execute(_server.Default("/v3/cfb/scores/{format}/Teams"),
@@ -668,7 +668,7 @@ public sealed class CfbV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Team1>>(),
+            JsonResponse.Create<IReadOnlyList<Team4>>(),
             CfbV3ScoresTeamProfilesAllErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -681,12 +681,12 @@ public sealed class CfbV3Scores
     /// <param name="season">Year of the season (with optional season type).&lt;br&gt;Examples: &lt;code&gt;2017&lt;/code&gt;, &lt;code&gt;2017POST&lt;/code&gt;, &lt;code&gt;2018&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamSeason1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamSeason4"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="CfbV3ScoresTeamSeasonStatsStandingsError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns all season-long stats (i.e. the season total, not each individual game record) for all teams (aggregated from all players) for a given season. Also includes their standing information.
     /// </remarks>
-    public Task<IReadOnlyList<TeamSeason1>> CfbV3ScoresTeamSeasonStatsStandings(Format format,
+    public Task<IReadOnlyList<TeamSeason4>> CfbV3ScoresTeamSeasonStatsStandings(Format format,
         string season,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -696,7 +696,7 @@ public sealed class CfbV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<TeamSeason1>>(),
+            JsonResponse.Create<IReadOnlyList<TeamSeason4>>(),
             CfbV3ScoresTeamSeasonStatsStandingsErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,

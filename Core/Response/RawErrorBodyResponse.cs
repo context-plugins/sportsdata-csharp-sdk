@@ -1,9 +1,9 @@
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
-using SportsData.Core.ErrorResponse;
+using SportsDataIo.Core.ErrorResponse;
 
-namespace SportsData.Core.Response;
+namespace SportsDataIo.Core.Response;
 
 internal sealed class RawErrorBodyResponse : IResponse<RawError>
 {

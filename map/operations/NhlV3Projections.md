@@ -8,34 +8,37 @@ Accessor: `client.NhlV3Projections` · Source: `Api/NhlV3Projections.cs` · 4 op
 
 ### NhlV3ProjectionsDfsSlatesByDate
 
+- **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NhlV3ProjectionsDfsSlatesByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default)`
-- **Returns**: `IReadOnlyList<DfsSlate4>`
+- **Returns**: `IReadOnlyList<DfsSlate>`
 - **Error**: `SdkException<NhlV3ProjectionsDfsSlatesByDateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `Format` | `Models/Enums/Format.cs` |
-| `DfsSlate4` | `Models/DfsSlate4.cs` |
+| `DfsSlate` | `Models/DfsSlate.cs` |
 | `NhlV3ProjectionsDfsSlatesByDateError` | `Errors/NhlV3ProjectionsDfsSlatesByDateError.cs` |
 | `Unauthorized` | `Models/Unauthorized.cs` |
 
 ### NhlV3ProjectionsPlayerDetailsByInjured
 
+- **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NhlV3ProjectionsPlayerDetailsByInjured(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default)`
-- **Returns**: `IReadOnlyList<Player6>`
+- **Returns**: `IReadOnlyList<Player3>`
 - **Error**: `SdkException<NhlV3ProjectionsPlayerDetailsByInjuredError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `Format` | `Models/Enums/Format.cs` |
-| `Player6` | `Models/Player6.cs` |
+| `Player3` | `Models/Player3.cs` |
 | `NhlV3ProjectionsPlayerDetailsByInjuredError` | `Errors/NhlV3ProjectionsPlayerDetailsByInjuredError.cs` |
 | `Unauthorized` | `Models/Unauthorized.cs` |
 
 ### NhlV3ProjectionsProjectedPlayerGameStatsByDate
 
+- **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NhlV3ProjectionsProjectedPlayerGameStatsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `IReadOnlyList<PlayerGameProjection3>`
 - **Error**: `SdkException<NhlV3ProjectionsProjectedPlayerGameStatsByDateError>` — **Case A (typed)**
@@ -50,6 +53,7 @@ Accessor: `client.NhlV3Projections` · Source: `Api/NhlV3Projections.cs` · 4 op
 
 ### NhlV3ProjectionsStartingGoaltendersByDate
 
+- **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NhlV3ProjectionsStartingGoaltendersByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `IReadOnlyList<StartingGoaltenders>`
 - **Error**: `SdkException<NhlV3ProjectionsStartingGoaltendersByDateError>` — **Case A (typed)**

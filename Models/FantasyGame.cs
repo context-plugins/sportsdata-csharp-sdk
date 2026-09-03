@@ -1,7 +1,7 @@
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
 public record FantasyGame
 {
@@ -13,39 +13,46 @@ public record FantasyGame
     public int? GameId { get; init; }
 
     /// <summary>
-    /// The player's unique PlayerID as assigned by SportsDataIO. Note: this ID will stay with the player throughout their MLB career
+    /// The unique PlayerID of the player as assigned by SportsDataIO tied to this FantasyGame record Note: this ID will stay with the player throughout their entire career
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("PlayerID")]
     public int? PlayerId { get; init; }
 
     /// <summary>
-    /// The type of season that this record corresponds to (1=Regular Season; 2=Preseason; 3=Postseason; 4=Offseason; 5=AllStar).
+    /// The type of season that this player corresponds to (1=Regular Season; 2=Preseason; 3=Postseason; 4=Offseason; 5=All-Star).
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("SeasonType")]
     public int? SeasonType { get; init; }
 
     /// <summary>
-    /// The MLB season of the game
+    /// The NFL season of the game
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Season")]
     public int? Season { get; init; }
 
     /// <summary>
-    /// The date of the game
+    /// The date of the game (in US Eastern Time)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Day")]
     public string? Day { get; init; }
 
     /// <summary>
-    /// The date and time of the game in US Eastern Time
+    /// The date and time of the game (in US Eastern Time)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("DateTime")]
     public string? DateTime { get; init; }
+
+    /// <summary>
+    /// The NFL week of the game (regular season: 1 to 18; preseason: 0 to 4; postseason: 1 to 4). Note: seasons after 2021 will have only 3 preseason weeks
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Week")]
+    public int? Week { get; init; }
 
     /// <summary>
     /// The abbreviation [Key] of the team
@@ -55,7 +62,7 @@ public record FantasyGame
     public string? Team { get; init; }
 
     /// <summary>
-    /// The name [Key] of the player's opponent in the game
+    /// The abbreviation [Key] of the opponent team
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Opponent")]
@@ -69,11 +76,11 @@ public record FantasyGame
     public string? HomeOrAway { get; init; }
 
     /// <summary>
-    /// The player's jersey number.
+    /// Player's jersey number
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("Jersey")]
-    public int? Jersey { get; init; }
+    [JsonPropertyName("Number")]
+    public int? Number { get; init; }
 
     /// <summary>
     /// Player's full name
@@ -83,91 +90,98 @@ public record FantasyGame
     public string? Name { get; init; }
 
     /// <summary>
-    /// The player's position associated with the given game or season. Possible values: 1B, 2B, 3B, C, CF, DH, IF, LF, OF, P, PH, PR, RF, RP, SP, SS
+    /// The primary position of the player Possible Values: C; CB; DB; DE; DL; DT; FB; FS; G; ILB; K; KR; LB; LS; NT; OL; OLB; OT; P; QB; RB; S; SS; T; TE; WR
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Position")]
     public string? Position { get; init; }
 
     /// <summary>
-    /// The player's position category. Possible values: DH; IF; OF; P; PH; PR
+    /// The category of the player's position (OFF; DEF; ST)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("PositionCategory")]
     public string? PositionCategory { get; init; }
 
     /// <summary>
-    /// The number of games played by the player. Note: for game feeds this will always = 1
+    /// Whether or not the player was active for the game
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("Games")]
-    public int? Games { get; init; }
+    [JsonPropertyName("Activated")]
+    public int? Activated { get; init; }
 
     /// <summary>
-    /// Whether the player started in the game. Note: started = 1 and not starting = 0
+    /// Whether the player played at least one snap in the game Note: Will return "1" if player played at least one snap and "0" if they did not
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Played")]
+    public int? Played { get; init; }
+
+    /// <summary>
+    /// Whether the player started the game (on offensive or defense) Note: Started = 1 / Did Not Start = 0
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Started")]
     public int? Started { get; init; }
 
     /// <summary>
-    /// Total fantasy points by the player during the game
+    /// Total fantasy points by the player in the game
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("FantasyPoints")]
     public double? FantasyPoints { get; init; }
 
     /// <summary>
-    /// Total batting fantasy points by the player in the game
+    /// Fantasy points scored based on basic PPR fantasy scoring system by the player in the game
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("FantasyPointsBatting")]
-    public double? FantasyPointsBatting { get; init; }
+    [JsonPropertyName("FantasyPointsPPR")]
+    public double? FantasyPointsPpr { get; init; }
 
     /// <summary>
-    /// Total pitching fantasy points by the player in the game
+    /// The player's fantasy football position Possible values: QB; RB; WR; TE; DL; LB; DB; K; P; OL
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("FantasyPointsPitching")]
-    public double? FantasyPointsPitching { get; init; }
+    [JsonPropertyName("FantasyPosition")]
+    public string? FantasyPosition { get; init; }
 
     /// <summary>
-    /// Whether or not the game is over (returns ture/false)
+    /// Whether the game is over (true/false)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("IsGameOver")]
     public bool? IsGameOver { get; init; }
 
     /// <summary>
-    /// Total FanDuel fantasy points by the player in the game
+    /// Fantasy points based on FanDuel's scoring system by the player in the game
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("FantasyPointsFanDuel")]
     public double? FantasyPointsFanDuel { get; init; }
 
     /// <summary>
-    /// Total Yahoo fantasy points by the player in the game
+    /// Fantasy points based on Yahoo's daily fantasy scoring system by the player in the game
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("FantasyPointsYahoo")]
     public double? FantasyPointsYahoo { get; init; }
 
     /// <summary>
-    /// Total DraftKings fantasy points by the player in the game
+    /// Total DraftKings daily fantasy points scored by the player in the game
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("FantasyPointsDraftKings")]
     public double? FantasyPointsDraftKings { get; init; }
 
     /// <summary>
-    /// The player's eligible position in FanDuel's daily fantasy sports platform.
+    /// The player's eligible position in FanDuel's daily fantasy sports platform
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("FanDuelPosition")]
     public string? FanDuelPosition { get; init; }
 
     /// <summary>
-    /// The player's eligible position in DraftKings' daily fantasy sports platform.
+    /// The player's eligible position in DraftKings' daily fantasy sports platform
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("DraftKingsPosition")]
@@ -191,18 +205,18 @@ public record FantasyGame
     /// The ranking of the player's opponent by position with regards to fantasy points allowed
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("OppositionPositionRank")]
-    public int? OppositionPositionRank { get; init; }
+    [JsonPropertyName("OpponentPositionRank")]
+    public int? OpponentPositionRank { get; init; }
 
     /// <summary>
-    /// A globally unique ID for this game. This value is guaranteed to be unique across all sports/leagues.
+    /// A globally unique ID for this game. This value is guaranteed to be unique across all sports/leagues
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("GlobalGameID")]
     public int? GlobalGameId { get; init; }
 
     /// <summary>
-    /// The date and time of the late update made to this record (in US Eastern Time)
+    /// Time of last update (in US Eastern time) Note: this does not indicate that stats changed
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Updated")]

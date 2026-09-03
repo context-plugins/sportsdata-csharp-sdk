@@ -8,15 +8,16 @@ Accessor: `client.NbaV3Headshots` · Source: `Api/NbaV3Headshots.cs` · 1 operat
 
 ### NbaV3HeadshotsHeadshots
 
+- **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NbaV3HeadshotsHeadshots(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default)`
-- **Returns**: `IReadOnlyList<Headshot1>`
+- **Returns**: `IReadOnlyList<Headshot>`
 - **Error**: `SdkException<NbaV3HeadshotsHeadshotsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `Format` | `Models/Enums/Format.cs` |
-| `Headshot1` | `Models/Headshot1.cs` |
+| `Headshot` | `Models/Headshot.cs` |
 | `NbaV3HeadshotsHeadshotsError` | `Errors/NbaV3HeadshotsHeadshotsError.cs` |
 | `Unauthorized` | `Models/Unauthorized.cs` |
 

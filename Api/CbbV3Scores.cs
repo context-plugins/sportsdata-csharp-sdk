@@ -2,17 +2,17 @@ using System.Collections.Generic;
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
-using SportsData.Core;
-using SportsData.Core.Authentication;
-using SportsData.Core.Exceptions;
-using SportsData.Core.Models;
-using SportsData.Core.Request;
-using SportsData.Core.Response;
-using SportsData.Errors;
-using SportsData.Models;
-using SportsData.Models.Enums;
+using SportsDataIo.Core;
+using SportsDataIo.Core.Authentication;
+using SportsDataIo.Core.Exceptions;
+using SportsDataIo.Core.Models;
+using SportsDataIo.Core.Request;
+using SportsDataIo.Core.Response;
+using SportsDataIo.Errors;
+using SportsDataIo.Models;
+using SportsDataIo.Models.Enums;
 
-namespace SportsData.Api;
+namespace SportsDataIo.Api;
 
 public sealed class CbbV3Scores
 {
@@ -60,12 +60,12 @@ public sealed class CbbV3Scores
     /// <param name="date">The date of the game(s). &lt;br&gt;Examples: &lt;code&gt;2018-FEB-27&lt;/code&gt;, &lt;code&gt;2017-DEC-01&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Game"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Game9"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="CbbV3ScoresGamesByDateFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full scores and gameday info, including half scores, delivered after the game ends.
     /// </remarks>
-    public Task<IReadOnlyList<Game>> CbbV3ScoresGamesByDateFinal(Format format,
+    public Task<IReadOnlyList<Game9>> CbbV3ScoresGamesByDateFinal(Format format,
         string date,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -75,7 +75,7 @@ public sealed class CbbV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Game>>(),
+            JsonResponse.Create<IReadOnlyList<Game9>>(),
             CbbV3ScoresGamesByDateFinalErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -88,12 +88,12 @@ public sealed class CbbV3Scores
     /// <param name="date">The date of the game(s). &lt;br&gt;Examples: &lt;code&gt;2018-FEB-27&lt;/code&gt;, &lt;code&gt;2017-DEC-01&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Game"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Game9"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="CbbV3ScoresGamesByDateLiveFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full scores and gameday info delivered live and post-game. Live data includes half and score info. Gameday info includes weather, TV channel etc
     /// </remarks>
-    public Task<IReadOnlyList<Game>> CbbV3ScoresGamesByDateLiveFinal(Format format,
+    public Task<IReadOnlyList<Game9>> CbbV3ScoresGamesByDateLiveFinal(Format format,
         string date,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -103,7 +103,7 @@ public sealed class CbbV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Game>>(),
+            JsonResponse.Create<IReadOnlyList<Game9>>(),
             CbbV3ScoresGamesByDateLiveFinalErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -116,12 +116,12 @@ public sealed class CbbV3Scores
     /// <param name="season">Year of the season (with optional season type).&lt;br&gt;Examples: &lt;code&gt;2018&lt;/code&gt;, &lt;code&gt;2018PRE&lt;/code&gt;, &lt;code&gt;2018POST&lt;/code&gt;, &lt;code&gt;2018STAR&lt;/code&gt;, &lt;code&gt;2019&lt;/code&gt;, etc.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Game"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Game9"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="CbbV3ScoresGamesBySeasonError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// A full schedule of games for a given season.
     /// </remarks>
-    public Task<IReadOnlyList<Game>> CbbV3ScoresGamesBySeason(Format format,
+    public Task<IReadOnlyList<Game9>> CbbV3ScoresGamesBySeason(Format format,
         string season,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -131,7 +131,7 @@ public sealed class CbbV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Game>>(),
+            JsonResponse.Create<IReadOnlyList<Game9>>(),
             CbbV3ScoresGamesBySeasonErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -144,12 +144,12 @@ public sealed class CbbV3Scores
     /// <param name="season">Year of the season (with optional season type).&lt;br&gt;Examples: &lt;code&gt;2018&lt;/code&gt;, &lt;code&gt;2018PRE&lt;/code&gt;, &lt;code&gt;2018POST&lt;/code&gt;, &lt;code&gt;2018STAR&lt;/code&gt;, &lt;code&gt;2019&lt;/code&gt;, etc.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Game"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Game9"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="CbbV3ScoresGamesBySeasonFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full scores and gameday info, including half scores, for all games of a given season, delivered after each game ends
     /// </remarks>
-    public Task<IReadOnlyList<Game>> CbbV3ScoresGamesBySeasonFinal(Format format,
+    public Task<IReadOnlyList<Game9>> CbbV3ScoresGamesBySeasonFinal(Format format,
         string season,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -159,7 +159,7 @@ public sealed class CbbV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Game>>(),
+            JsonResponse.Create<IReadOnlyList<Game9>>(),
             CbbV3ScoresGamesBySeasonFinalErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -172,12 +172,12 @@ public sealed class CbbV3Scores
     /// <param name="date">The date of the game(s). &lt;br&gt;Examples: &lt;code&gt;2018-FEB-27&lt;/code&gt;, &lt;code&gt;2017-DEC-01&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ScoreBasic"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ScoreBasic5"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="CbbV3ScoresGamesBasicByDateError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// A slimmed-down score endpoint, giving just the quarter scores and final score, for simple applications.
     /// </remarks>
-    public Task<IReadOnlyList<ScoreBasic>> CbbV3ScoresGamesBasicByDate(Format format,
+    public Task<IReadOnlyList<ScoreBasic5>> CbbV3ScoresGamesBasicByDate(Format format,
         string date,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -187,7 +187,7 @@ public sealed class CbbV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<ScoreBasic>>(),
+            JsonResponse.Create<IReadOnlyList<ScoreBasic5>>(),
             CbbV3ScoresGamesBasicByDateErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -199,12 +199,12 @@ public sealed class CbbV3Scores
     /// <param name="format">Desired response format. Valid entries are &lt;code&gt;JSON&lt;/code&gt; or &lt;code&gt;XML&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Conference"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Conference1"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="CbbV3ScoresLeagueHierarchyError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the list of conferences, their teams, and standings.
     /// </remarks>
-    public Task<IReadOnlyList<Conference>> CbbV3ScoresLeagueHierarchy(Format format,
+    public Task<IReadOnlyList<Conference1>> CbbV3ScoresLeagueHierarchy(Format format,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
         _rawClient.Execute(_server.Default("/v3/cbb/scores/{format}/LeagueHierarchy"),
@@ -213,7 +213,7 @@ public sealed class CbbV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Conference>>(),
+            JsonResponse.Create<IReadOnlyList<Conference1>>(),
             CbbV3ScoresLeagueHierarchyErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -225,12 +225,12 @@ public sealed class CbbV3Scores
     /// <param name="format">Desired response format. Valid entries are &lt;code&gt;JSON&lt;/code&gt; or &lt;code&gt;XML&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Player"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Player5"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="CbbV3ScoresPlayerDetailsByActiveError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full player bio and details, including injury notes, for all active players.
     /// </remarks>
-    public Task<IReadOnlyList<Player>> CbbV3ScoresPlayerDetailsByActive(Format format,
+    public Task<IReadOnlyList<Player5>> CbbV3ScoresPlayerDetailsByActive(Format format,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
         _rawClient.Execute(_server.Default("/v3/cbb/scores/{format}/Players"),
@@ -239,7 +239,7 @@ public sealed class CbbV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Player>>(),
+            JsonResponse.Create<IReadOnlyList<Player5>>(),
             CbbV3ScoresPlayerDetailsByActiveErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -251,12 +251,12 @@ public sealed class CbbV3Scores
     /// <param name="format">Desired response format. Valid entries are &lt;code&gt;JSON&lt;/code&gt; or &lt;code&gt;XML&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerBasic"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerBasic5"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="CbbV3ScoresPlayerDetailsByActive2Error"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full player bio and details, including injury notes, for all active players.
     /// </remarks>
-    public Task<IReadOnlyList<PlayerBasic>> CbbV3ScoresPlayerDetailsByActive2(Format format,
+    public Task<IReadOnlyList<PlayerBasic5>> CbbV3ScoresPlayerDetailsByActive2(Format format,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
         _rawClient.Execute(_server.Default("/v3/cbb/scores/{format}/PlayersByActive"),
@@ -265,7 +265,7 @@ public sealed class CbbV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<PlayerBasic>>(),
+            JsonResponse.Create<IReadOnlyList<PlayerBasic5>>(),
             CbbV3ScoresPlayerDetailsByActive2ErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -277,12 +277,12 @@ public sealed class CbbV3Scores
     /// <param name="format">Desired response format. Valid entries are &lt;code&gt;JSON&lt;/code&gt; or &lt;code&gt;XML&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Player"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Player5"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="CbbV3ScoresPlayerDetailsByInjuredError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// This endpoint provides all currently injured college basketball players, along with injury details.
     /// </remarks>
-    public Task<IReadOnlyList<Player>> CbbV3ScoresPlayerDetailsByInjured(Format format,
+    public Task<IReadOnlyList<Player5>> CbbV3ScoresPlayerDetailsByInjured(Format format,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
         _rawClient.Execute(_server.Default("/v3/cbb/scores/{format}/InjuredPlayers"),
@@ -291,7 +291,7 @@ public sealed class CbbV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Player>>(),
+            JsonResponse.Create<IReadOnlyList<Player5>>(),
             CbbV3ScoresPlayerDetailsByInjuredErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -304,12 +304,12 @@ public sealed class CbbV3Scores
     /// <param name="team">The abbreviation of the requested team. &lt;br&gt;Examples: &lt;code&gt;SF&lt;/code&gt;, &lt;code&gt;NYY&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Player"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Player5"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="CbbV3ScoresPlayerDetailsByTeamError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full player bio and details, including injury notes, for all available players by team.
     /// </remarks>
-    public Task<IReadOnlyList<Player>> CbbV3ScoresPlayerDetailsByTeam(Format format,
+    public Task<IReadOnlyList<Player5>> CbbV3ScoresPlayerDetailsByTeam(Format format,
         string team,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -319,7 +319,7 @@ public sealed class CbbV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Player>>(),
+            JsonResponse.Create<IReadOnlyList<Player5>>(),
             CbbV3ScoresPlayerDetailsByTeamErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -332,12 +332,12 @@ public sealed class CbbV3Scores
     /// <param name="team">The abbreviation of the requested team. &lt;br&gt;Examples: &lt;code&gt;SMU&lt;/code&gt;, &lt;code&gt;UCLA&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerBasic"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerBasic5"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="CbbV3ScoresPlayerProfilesByTeamError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Roster information for a given team. Player profiles include basic biographical information, position, etc. Specify a team code parameter to receive all players currently on that team.
     /// </remarks>
-    public Task<IReadOnlyList<PlayerBasic>> CbbV3ScoresPlayerProfilesByTeam(Format format,
+    public Task<IReadOnlyList<PlayerBasic5>> CbbV3ScoresPlayerProfilesByTeam(Format format,
         string team,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -347,7 +347,7 @@ public sealed class CbbV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<PlayerBasic>>(),
+            JsonResponse.Create<IReadOnlyList<PlayerBasic5>>(),
             CbbV3ScoresPlayerProfilesByTeamErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -361,12 +361,12 @@ public sealed class CbbV3Scores
     /// <param name="team">The abbreviation of the requested team. Examples: &lt;code&gt;SF&lt;/code&gt;, &lt;code&gt;NYY&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Game"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Game9"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="CbbV3ScoresSchedulesByTeamError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// A list of all a team's games for a given season.
     /// </remarks>
-    public Task<IReadOnlyList<Game>> CbbV3ScoresSchedulesByTeam(Format format,
+    public Task<IReadOnlyList<Game9>> CbbV3ScoresSchedulesByTeam(Format format,
         string season,
         string team,
         RequestOptions? requestOptions = null,
@@ -379,7 +379,7 @@ public sealed class CbbV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Game>>(),
+            JsonResponse.Create<IReadOnlyList<Game9>>(),
             CbbV3ScoresSchedulesByTeamErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -392,12 +392,12 @@ public sealed class CbbV3Scores
     /// <param name="season">Year of the season (with optional season type).&lt;br&gt;Examples: &lt;code&gt;2018&lt;/code&gt;, &lt;code&gt;2018PRE&lt;/code&gt;, &lt;code&gt;2018POST&lt;/code&gt;, &lt;code&gt;2018STAR&lt;/code&gt;, &lt;code&gt;2019&lt;/code&gt;, etc.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ScheduleBasic"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ScheduleBasic5"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="CbbV3ScoresSchedulesBasicError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// A lightweight schedule endpoint without gameday information. Home and away teams, the date and time of the game, and season type etc. are included. Ideal for the most basic information required to build a schedule.
     /// </remarks>
-    public Task<IReadOnlyList<ScheduleBasic>> CbbV3ScoresSchedulesBasic(Format format,
+    public Task<IReadOnlyList<ScheduleBasic5>> CbbV3ScoresSchedulesBasic(Format format,
         string season,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -407,7 +407,7 @@ public sealed class CbbV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<ScheduleBasic>>(),
+            JsonResponse.Create<IReadOnlyList<ScheduleBasic5>>(),
             CbbV3ScoresSchedulesBasicErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -419,12 +419,12 @@ public sealed class CbbV3Scores
     /// <param name="format">Desired response format. Valid entries are &lt;code&gt;JSON&lt;/code&gt; or &lt;code&gt;XML&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="Season"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="Season3"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="CbbV3ScoresSeasonCurrentError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Year of the current season. This value changes at the start of the new league year. For leagues that run over two years, this is the year the season starts, not ends.
     /// </remarks>
-    public Task<Season> CbbV3ScoresSeasonCurrent(Format format,
+    public Task<Season3> CbbV3ScoresSeasonCurrent(Format format,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
         _rawClient.Execute(_server.Default("/v3/cbb/scores/{format}/CurrentSeason"),
@@ -433,7 +433,7 @@ public sealed class CbbV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<Season>(),
+            JsonResponse.Create<Season3>(),
             CbbV3ScoresSeasonCurrentErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -445,12 +445,12 @@ public sealed class CbbV3Scores
     /// <param name="format">Desired response format. Valid entries are &lt;code&gt;JSON&lt;/code&gt; or &lt;code&gt;XML&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Stadium"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Stadium1"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="CbbV3ScoresStadiumsError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns all stadiums in CBB with school, capacity, latitude/longitude, city and state (and where applicable country.)
     /// </remarks>
-    public Task<IReadOnlyList<Stadium>> CbbV3ScoresStadiums(Format format,
+    public Task<IReadOnlyList<Stadium1>> CbbV3ScoresStadiums(Format format,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
         _rawClient.Execute(_server.Default("/v3/cbb/scores/{format}/Stadiums"),
@@ -459,7 +459,7 @@ public sealed class CbbV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Stadium>>(),
+            JsonResponse.Create<IReadOnlyList<Stadium1>>(),
             CbbV3ScoresStadiumsErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -474,12 +474,12 @@ public sealed class CbbV3Scores
     /// <param name="numberofgames">How many games to return. Example &lt;code&gt;all&lt;/code&gt;, &lt;code&gt;10&lt;/code&gt;, &lt;code&gt;25&lt;/code&gt;</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamGame"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamGame5"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="CbbV3ScoresTeamGameLogsBySeasonError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Game by game log of total team statistics.
     /// </remarks>
-    public Task<IReadOnlyList<TeamGame>> CbbV3ScoresTeamGameLogsBySeason(Format format,
+    public Task<IReadOnlyList<TeamGame5>> CbbV3ScoresTeamGameLogsBySeason(Format format,
         string season,
         string teamid,
         string numberofgames,
@@ -494,7 +494,7 @@ public sealed class CbbV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<TeamGame>>(),
+            JsonResponse.Create<IReadOnlyList<TeamGame5>>(),
             CbbV3ScoresTeamGameLogsBySeasonErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -507,12 +507,12 @@ public sealed class CbbV3Scores
     /// <param name="date">The date of the game(s). &lt;br&gt;Examples: &lt;code&gt;2018-FEB-27&lt;/code&gt;, &lt;code&gt;2017-DEC-01&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamGame"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamGame5"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="CbbV3ScoresTeamGameStatsByDateLiveFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the box score statistical record team-wide (aggregated from all players) for teams playing on a given date, both live and post-game.
     /// </remarks>
-    public Task<IReadOnlyList<TeamGame>> CbbV3ScoresTeamGameStatsByDateLiveFinal(Format format,
+    public Task<IReadOnlyList<TeamGame5>> CbbV3ScoresTeamGameStatsByDateLiveFinal(Format format,
         string date,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -522,7 +522,7 @@ public sealed class CbbV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<TeamGame>>(),
+            JsonResponse.Create<IReadOnlyList<TeamGame5>>(),
             CbbV3ScoresTeamGameStatsByDateLiveFinalErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -534,12 +534,12 @@ public sealed class CbbV3Scores
     /// <param name="format">Desired response format. Valid entries are &lt;code&gt;JSON&lt;/code&gt; or &lt;code&gt;XML&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Team"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Team5"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="CbbV3ScoresTeamProfilesAllError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full team information: team name and city, school, conference, and colors. Also contains full stadium data. This endpoint returns all teams regardless of current active status.
     /// </remarks>
-    public Task<IReadOnlyList<Team>> CbbV3ScoresTeamProfilesAll(Format format,
+    public Task<IReadOnlyList<Team5>> CbbV3ScoresTeamProfilesAll(Format format,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
         _rawClient.Execute(_server.Default("/v3/cbb/scores/{format}/teams"),
@@ -548,7 +548,7 @@ public sealed class CbbV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Team>>(),
+            JsonResponse.Create<IReadOnlyList<Team5>>(),
             CbbV3ScoresTeamProfilesAllErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -561,12 +561,12 @@ public sealed class CbbV3Scores
     /// <param name="season">Year of the season (with optional season type).&lt;br&gt;Examples: &lt;code&gt;2018&lt;/code&gt;, &lt;code&gt;2018POST&lt;/code&gt;, &lt;code&gt;2019&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamSeason"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamSeason5"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="CbbV3ScoresTeamSeasonStatsError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns all season-long stats (i.e. the season total, not each individual game record) for all teams (aggregated from all players) for a given season.
     /// </remarks>
-    public Task<IReadOnlyList<TeamSeason>> CbbV3ScoresTeamSeasonStats(Format format,
+    public Task<IReadOnlyList<TeamSeason5>> CbbV3ScoresTeamSeasonStats(Format format,
         string season,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -576,7 +576,7 @@ public sealed class CbbV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<TeamSeason>>(),
+            JsonResponse.Create<IReadOnlyList<TeamSeason5>>(),
             CbbV3ScoresTeamSeasonStatsErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -588,12 +588,12 @@ public sealed class CbbV3Scores
     /// <param name="format">Desired response format. Valid entries are &lt;code&gt;JSON&lt;/code&gt; or &lt;code&gt;XML&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamBasic"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamBasic2"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="CbbV3ScoresTeamsBasicAllError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// The most basic top-line team information, such as team name, school and city, conference and division, stadium ID, and team colors. Returns all teams regardless of current active status.
     /// </remarks>
-    public Task<IReadOnlyList<TeamBasic>> CbbV3ScoresTeamsBasicAll(Format format,
+    public Task<IReadOnlyList<TeamBasic2>> CbbV3ScoresTeamsBasicAll(Format format,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
         _rawClient.Execute(_server.Default("/v3/cbb/scores/{format}/TeamsBasic"),
@@ -602,7 +602,7 @@ public sealed class CbbV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<TeamBasic>>(),
+            JsonResponse.Create<IReadOnlyList<TeamBasic2>>(),
             CbbV3ScoresTeamsBasicAllErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,

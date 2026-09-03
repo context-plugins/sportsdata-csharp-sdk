@@ -1,17 +1,17 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
 public record MatchupTrends
 {
     /// <summary>
-    /// Next scheduled game for the team with a specified opposing team
+    /// Upcoming game between the team and the opponent
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("UpcomingGame")]
-    public Game2? UpcomingGame { get; init; }
+    public Score2? UpcomingGame { get; init; }
 
     /// <summary>
     /// The collection of team trends between each team
@@ -39,7 +39,7 @@ public record MatchupTrends
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("PreviousGames")]
-    public IReadOnlyList<Game>? PreviousGames { get; init; }
+    public IReadOnlyList<Score>? PreviousGames { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

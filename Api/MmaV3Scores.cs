@@ -2,17 +2,17 @@ using System.Collections.Generic;
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
-using SportsData.Core;
-using SportsData.Core.Authentication;
-using SportsData.Core.Exceptions;
-using SportsData.Core.Models;
-using SportsData.Core.Request;
-using SportsData.Core.Response;
-using SportsData.Errors;
-using SportsData.Models;
-using SportsData.Models.Enums;
+using SportsDataIo.Core;
+using SportsDataIo.Core.Authentication;
+using SportsDataIo.Core.Exceptions;
+using SportsDataIo.Core.Models;
+using SportsDataIo.Core.Request;
+using SportsDataIo.Core.Response;
+using SportsDataIo.Errors;
+using SportsDataIo.Models;
+using SportsDataIo.Models.Enums;
 
-namespace SportsData.Api;
+namespace SportsDataIo.Api;
 
 public sealed class MmaV3Scores
 {

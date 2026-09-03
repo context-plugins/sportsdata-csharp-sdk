@@ -8,6 +8,7 @@ Accessor: `client.MmaV3Stats` · Source: `Api/MmaV3Stats.cs` · 4 operations
 
 ### MmaV3StatsFightBasicFinal
 
+- **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MmaV3StatsFightBasicFinal(Format format, string fightid, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `FightBasic`
 - **Error**: `SdkException<MmaV3StatsFightBasicFinalError>` — **Case A (typed)**
@@ -22,6 +23,7 @@ Accessor: `client.MmaV3Stats` · Source: `Api/MmaV3Stats.cs` · 4 operations
 
 ### MmaV3StatsFightBasicLiveFinal
 
+- **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MmaV3StatsFightBasicLiveFinal(Format format, string fightid, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `FightBasic`
 - **Error**: `SdkException<MmaV3StatsFightBasicLiveFinalError>` — **Case A (typed)**
@@ -36,6 +38,7 @@ Accessor: `client.MmaV3Stats` · Source: `Api/MmaV3Stats.cs` · 4 operations
 
 ### MmaV3StatsFightFinal
 
+- **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MmaV3StatsFightFinal(Format format, string fightid, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `FightDetail`
 - **Error**: `SdkException<MmaV3StatsFightFinalError>` — **Case A (typed)**
@@ -50,6 +53,7 @@ Accessor: `client.MmaV3Stats` · Source: `Api/MmaV3Stats.cs` · 4 operations
 
 ### MmaV3StatsFightLiveFinal
 
+- **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MmaV3StatsFightLiveFinal(Format format, string fightid, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `FightDetail`
 - **Error**: `SdkException<MmaV3StatsFightLiveFinalError>` — **Case A (typed)**

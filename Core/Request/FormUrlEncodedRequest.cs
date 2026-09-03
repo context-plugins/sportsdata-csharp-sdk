@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Net.Http;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Core.Request;
+namespace SportsDataIo.Core.Request;
 
 internal sealed class FormUrlEncodedRequest : IRequest
 {

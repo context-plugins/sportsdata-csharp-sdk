@@ -2,17 +2,17 @@ using System.Collections.Generic;
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
-using SportsData.Core;
-using SportsData.Core.Authentication;
-using SportsData.Core.Exceptions;
-using SportsData.Core.Models;
-using SportsData.Core.Request;
-using SportsData.Core.Response;
-using SportsData.Errors;
-using SportsData.Models;
-using SportsData.Models.Enums;
+using SportsDataIo.Core;
+using SportsDataIo.Core.Authentication;
+using SportsDataIo.Core.Exceptions;
+using SportsDataIo.Core.Models;
+using SportsDataIo.Core.Request;
+using SportsDataIo.Core.Response;
+using SportsDataIo.Errors;
+using SportsDataIo.Models;
+using SportsDataIo.Models.Enums;
 
-namespace SportsData.Api;
+namespace SportsDataIo.Api;
 
 public sealed class GolfV2
 {
@@ -59,12 +59,12 @@ public sealed class GolfV2
     /// <param name="format">Desired response format. Valid entries are &lt;code&gt;JSON&lt;/code&gt; or &lt;code&gt;XML&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="Season3"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="Season7"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="GolfV2CurrentseasonSeasonCurrentError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Season Current
     /// </remarks>
-    public Task<Season3> GolfV2CurrentseasonSeasonCurrent(Format format,
+    public Task<Season7> GolfV2CurrentseasonSeasonCurrent(Format format,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
         _rawClient.Execute(_server.Default("/golf/v2/{format}/CurrentSeason"),
@@ -73,7 +73,7 @@ public sealed class GolfV2
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<Season3>(),
+            JsonResponse.Create<Season7>(),
             GolfV2CurrentseasonSeasonCurrentErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -114,12 +114,12 @@ public sealed class GolfV2
     /// <param name="tournamentid">The TournamentID of a tournament.  TournamentIDs can be found in the Tournaments API.  Valid entries are &lt;code&gt;58&lt;/code&gt;, &lt;code&gt;61&lt;/code&gt;, etc.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="DfsSlate"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="DfsSlate2"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="GolfV2DfsslatesbytournamentDfsSlatesByTournamentError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// DFS Slates - by Tournament
     /// </remarks>
-    public Task<IReadOnlyList<DfsSlate>> GolfV2DfsslatesbytournamentDfsSlatesByTournament(Format format,
+    public Task<IReadOnlyList<DfsSlate2>> GolfV2DfsslatesbytournamentDfsSlatesByTournament(Format format,
         string tournamentid,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -129,7 +129,7 @@ public sealed class GolfV2
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<DfsSlate>>(),
+            JsonResponse.Create<IReadOnlyList<DfsSlate2>>(),
             GolfV2DfsslatesbytournamentDfsSlatesByTournamentErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -281,12 +281,12 @@ public sealed class GolfV2
     /// <param name="format">Desired response format. Valid entries are &lt;code&gt;JSON&lt;/code&gt; or &lt;code&gt;XML&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="News"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="News2"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="GolfV2NewsNewsError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Basic RotoBaller news feed, with limited stories available - usually 0-1 stories per day. Ideal for test purposes.
     /// </remarks>
-    public Task<IReadOnlyList<News>> GolfV2NewsNews(Format format,
+    public Task<IReadOnlyList<News2>> GolfV2NewsNews(Format format,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
         _rawClient.Execute(_server.Default("/golf/v2/{format}/News"),
@@ -295,7 +295,7 @@ public sealed class GolfV2
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<News>>(),
+            JsonResponse.Create<IReadOnlyList<News2>>(),
             GolfV2NewsNewsErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -308,12 +308,12 @@ public sealed class GolfV2
     /// <param name="date">The date of the game(s). &lt;br&gt;Examples: &lt;code&gt;2015-JUL-31&lt;/code&gt;, &lt;code&gt;2015-SEP-01&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="News"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="News2"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="GolfV2NewsbydateNewsByDateError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Basic RotoBaller news feed, with limited stories available - usually 0-1 stories per day. Ideal for test purposes.
     /// </remarks>
-    public Task<IReadOnlyList<News>> GolfV2NewsbydateNewsByDate(Format format,
+    public Task<IReadOnlyList<News2>> GolfV2NewsbydateNewsByDate(Format format,
         string date,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -323,7 +323,7 @@ public sealed class GolfV2
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<News>>(),
+            JsonResponse.Create<IReadOnlyList<News2>>(),
             GolfV2NewsbydateNewsByDateErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -336,12 +336,12 @@ public sealed class GolfV2
     /// <param name="playerid">Unique FantasyData Player ID. Example:&lt;code&gt;40000019&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="Player2"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="Player8"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="GolfV2PlayerPlayerError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Player
     /// </remarks>
-    public Task<Player2> GolfV2PlayerPlayer(Format format,
+    public Task<Player8> GolfV2PlayerPlayer(Format format,
         string playerid,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -351,7 +351,7 @@ public sealed class GolfV2
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<Player2>(),
+            JsonResponse.Create<Player8>(),
             GolfV2PlayerPlayerErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -363,12 +363,12 @@ public sealed class GolfV2
     /// <param name="format">Desired response format. Valid entries are &lt;code&gt;JSON&lt;/code&gt; or &lt;code&gt;XML&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Player2"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Player8"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="GolfV2PlayersPlayerProfilesAllError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Player Profiles - All
     /// </remarks>
-    public Task<IReadOnlyList<Player2>> GolfV2PlayersPlayerProfilesAll(Format format,
+    public Task<IReadOnlyList<Player8>> GolfV2PlayersPlayerProfilesAll(Format format,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
         _rawClient.Execute(_server.Default("/golf/v2/{format}/Players"),
@@ -377,7 +377,7 @@ public sealed class GolfV2
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Player2>>(),
+            JsonResponse.Create<IReadOnlyList<Player8>>(),
             GolfV2PlayersPlayerProfilesAllErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -390,12 +390,12 @@ public sealed class GolfV2
     /// <param name="season">Year of the season. &lt;br&gt;Examples: &lt;code&gt;2016&lt;/code&gt;, &lt;code&gt;2017&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerSeason2"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerSeason9"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="GolfV2PlayerseasonstatsPlayerSeasonStatsError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Player Season Stats
     /// </remarks>
-    public Task<IReadOnlyList<PlayerSeason2>> GolfV2PlayerseasonstatsPlayerSeasonStats(Format format,
+    public Task<IReadOnlyList<PlayerSeason9>> GolfV2PlayerseasonstatsPlayerSeasonStats(Format format,
         string season,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -405,7 +405,7 @@ public sealed class GolfV2
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<PlayerSeason2>>(),
+            JsonResponse.Create<IReadOnlyList<PlayerSeason9>>(),
             GolfV2PlayerseasonstatsPlayerSeasonStatsErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -558,12 +558,12 @@ public sealed class GolfV2
     /// <param name="season">Year of the season. &lt;br&gt;Examples: &lt;code&gt;2016&lt;/code&gt;, &lt;code&gt;2017&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerSeason2"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerSeason9"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="GolfV2RankingsRankingsError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Rankings
     /// </remarks>
-    public Task<IReadOnlyList<PlayerSeason2>> GolfV2RankingsRankings(Format format,
+    public Task<IReadOnlyList<PlayerSeason9>> GolfV2RankingsRankings(Format format,
         string season,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -573,7 +573,7 @@ public sealed class GolfV2
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<PlayerSeason2>>(),
+            JsonResponse.Create<IReadOnlyList<PlayerSeason9>>(),
             GolfV2RankingsRankingsErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,

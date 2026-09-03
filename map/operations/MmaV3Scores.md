@@ -8,6 +8,7 @@ Accessor: `client.MmaV3Scores` · Source: `Api/MmaV3Scores.cs` · 6 operations
 
 ### MmaV3ScoresEvent
 
+- **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MmaV3ScoresEvent(Format format, string eventid, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `EventDetail`
 - **Error**: `SdkException<MmaV3ScoresEventError>` — **Case A (typed)**
@@ -22,6 +23,7 @@ Accessor: `client.MmaV3Scores` · Source: `Api/MmaV3Scores.cs` · 6 operations
 
 ### MmaV3ScoresFighterProfileByFighter
 
+- **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MmaV3ScoresFighterProfileByFighter(Format format, string fighterid, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `Fighter`
 - **Error**: `SdkException<MmaV3ScoresFighterProfileByFighterError>` — **Case A (typed)**
@@ -36,6 +38,7 @@ Accessor: `client.MmaV3Scores` · Source: `Api/MmaV3Scores.cs` · 6 operations
 
 ### MmaV3ScoresFighterProfilesAll
 
+- **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MmaV3ScoresFighterProfilesAll(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `IReadOnlyList<Fighter>`
 - **Error**: `SdkException<MmaV3ScoresFighterProfilesAllError>` — **Case A (typed)**
@@ -50,6 +53,7 @@ Accessor: `client.MmaV3Scores` · Source: `Api/MmaV3Scores.cs` · 6 operations
 
 ### MmaV3ScoresFighterProfilesBasicAll
 
+- **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MmaV3ScoresFighterProfilesBasicAll(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `IReadOnlyList<FighterBasic>`
 - **Error**: `SdkException<MmaV3ScoresFighterProfilesBasicAllError>` — **Case A (typed)**
@@ -64,6 +68,7 @@ Accessor: `client.MmaV3Scores` · Source: `Api/MmaV3Scores.cs` · 6 operations
 
 ### MmaV3ScoresLeagues
 
+- **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MmaV3ScoresLeagues(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `IReadOnlyList<League>`
 - **Error**: `SdkException<MmaV3ScoresLeaguesError>` — **Case A (typed)**
@@ -78,6 +83,7 @@ Accessor: `client.MmaV3Scores` · Source: `Api/MmaV3Scores.cs` · 6 operations
 
 ### MmaV3ScoresSchedules
 
+- **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MmaV3ScoresSchedules(Format format, string league, string season, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `IReadOnlyList<Event>`
 - **Error**: `SdkException<MmaV3ScoresSchedulesError>` — **Case A (typed)**

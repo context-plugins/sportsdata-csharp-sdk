@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 
-namespace SportsData.Core;
+namespace SportsDataIo.Core;
 
 internal sealed class HttpStatusPolicy
 {

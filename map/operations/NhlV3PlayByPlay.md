@@ -8,6 +8,7 @@ Accessor: `client.NhlV3PlayByPlay` · Source: `Api/NhlV3PlayByPlay.cs` · 3 oper
 
 ### NhlV3PbpPlayByPlayDelta
 
+- **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NhlV3PbpPlayByPlayDelta(Format format, string date, string minutes, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `IReadOnlyList<PlayByPlay3>`
 - **Error**: `SdkException<NhlV3PbpPlayByPlayDeltaError>` — **Case A (typed)**
@@ -22,6 +23,7 @@ Accessor: `client.NhlV3PlayByPlay` · Source: `Api/NhlV3PlayByPlay.cs` · 3 oper
 
 ### NhlV3PbpPlayByPlayFinal
 
+- **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NhlV3PbpPlayByPlayFinal(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `PlayByPlay3`
 - **Error**: `SdkException<NhlV3PbpPlayByPlayFinalError>` — **Case A (typed)**
@@ -36,6 +38,7 @@ Accessor: `client.NhlV3PlayByPlay` · Source: `Api/NhlV3PlayByPlay.cs` · 3 oper
 
 ### NhlV3PbpPlayByPlayLiveFinal
 
+- **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NhlV3PbpPlayByPlayLiveFinal(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `PlayByPlay3`
 - **Error**: `SdkException<NhlV3PbpPlayByPlayLiveFinalError>` — **Case A (typed)**

@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
 public record GameInfoResult2
 {
@@ -102,7 +102,7 @@ public record GameInfoResult2
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("PregameOdds")]
-    public IReadOnlyList<GameOddResult>? PregameOdds { get; init; }
+    public IReadOnlyList<GameOddResult2>? PregameOdds { get; init; }
 
     /// <summary>
     /// Score of the home team (updated after game ends to allow for resolving bets)
@@ -144,7 +144,7 @@ public record GameInfoResult2
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("AlternateMarketPregameOdds")]
-    public IReadOnlyList<GameOddResult>? AlternateMarketPregameOdds { get; init; }
+    public IReadOnlyList<GameOddResult2>? AlternateMarketPregameOdds { get; init; }
 
     /// <summary>
     /// The inning that the game is currently in, or the inning in which the game ended. Possible values include: NULL, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, etc)
@@ -179,7 +179,7 @@ public record GameInfoResult2
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("LiveOdds")]
-    public IReadOnlyList<GameOddResult>? LiveOdds { get; init; }
+    public IReadOnlyList<GameOddResult2>? LiveOdds { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

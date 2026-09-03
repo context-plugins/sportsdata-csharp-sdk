@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
 public record Game10
 {
@@ -151,7 +151,7 @@ public record Game10
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Quarters")]
-    public IReadOnlyList<Quarter>? Quarters { get; init; }
+    public IReadOnlyList<Quarter1>? Quarters { get; init; }
 
     /// <summary>
     /// Money line from the perspective of the home team

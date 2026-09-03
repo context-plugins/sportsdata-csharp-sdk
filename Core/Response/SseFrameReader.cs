@@ -5,9 +5,9 @@ using System.Net.ServerSentEvents;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
-using SportsData.Core.Exceptions;
+using SportsDataIo.Core.Exceptions;
 
-namespace SportsData.Core.Response;
+namespace SportsDataIo.Core.Response;
 
 internal static class SseFrameReader
 {

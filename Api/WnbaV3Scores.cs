@@ -2,17 +2,17 @@ using System.Collections.Generic;
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
-using SportsData.Core;
-using SportsData.Core.Authentication;
-using SportsData.Core.Exceptions;
-using SportsData.Core.Models;
-using SportsData.Core.Request;
-using SportsData.Core.Response;
-using SportsData.Errors;
-using SportsData.Models;
-using SportsData.Models.Enums;
+using SportsDataIo.Core;
+using SportsDataIo.Core.Authentication;
+using SportsDataIo.Core.Exceptions;
+using SportsDataIo.Core.Models;
+using SportsDataIo.Core.Request;
+using SportsDataIo.Core.Response;
+using SportsDataIo.Errors;
+using SportsDataIo.Models;
+using SportsDataIo.Models.Enums;
 
-namespace SportsData.Api;
+namespace SportsDataIo.Api;
 
 public sealed class WnbaV3Scores
 {
@@ -60,12 +60,12 @@ public sealed class WnbaV3Scores
     /// <param name="date">The date of the game(s). &lt;br&gt;Examples: &lt;code&gt;2025-05-30&lt;/code&gt;, &lt;code&gt;2025-MAY-28&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingEvent2"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingEvent1"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="WnbaV3ScoresBettingEventsByDateError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// The list of current BettingEvents for the given date. Events in this include market information but no outcomes will be included here. Intended to allow both visibility to Events in order to match up Events -&gt; Games via the included GameID (where applicable) as well as provide a list of MarketIDs which are included in the given event.
     /// </remarks>
-    public Task<IReadOnlyList<BettingEvent2>> WnbaV3ScoresBettingEventsByDate(Format format,
+    public Task<IReadOnlyList<BettingEvent1>> WnbaV3ScoresBettingEventsByDate(Format format,
         string date,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -75,7 +75,7 @@ public sealed class WnbaV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingEvent2>>(),
+            JsonResponse.Create<IReadOnlyList<BettingEvent1>>(),
             WnbaV3ScoresBettingEventsByDateErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -88,12 +88,12 @@ public sealed class WnbaV3Scores
     /// <param name="season">Year of the season. Just the api year, no season codes. &lt;br&gt;Examples: &lt;code&gt;2025&lt;/code&gt;, etc</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingEvent2"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingEvent1"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="WnbaV3ScoresBettingEventsBySeasonError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the full list of BetttingEvents for the given season. Intended for those who need to tie BettingEventIDs to GameIDs.
     /// </remarks>
-    public Task<IReadOnlyList<BettingEvent2>> WnbaV3ScoresBettingEventsBySeason(Format format,
+    public Task<IReadOnlyList<BettingEvent1>> WnbaV3ScoresBettingEventsBySeason(Format format,
         string season,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -103,7 +103,7 @@ public sealed class WnbaV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingEvent2>>(),
+            JsonResponse.Create<IReadOnlyList<BettingEvent1>>(),
             WnbaV3ScoresBettingEventsBySeasonErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -116,12 +116,12 @@ public sealed class WnbaV3Scores
     /// <param name="season">Year of the season. Just the api year, no season codes. &lt;br&gt;Examples: &lt;code&gt;2025&lt;/code&gt;, etc</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingEvent2"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingEvent1"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="WnbaV3ScoresBettingFuturesBySeasonError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns available Futures outcomes for the given season. Does not include line movement.
     /// </remarks>
-    public Task<IReadOnlyList<BettingEvent2>> WnbaV3ScoresBettingFuturesBySeason(Format format,
+    public Task<IReadOnlyList<BettingEvent1>> WnbaV3ScoresBettingFuturesBySeason(Format format,
         string season,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -131,7 +131,7 @@ public sealed class WnbaV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingEvent2>>(),
+            JsonResponse.Create<IReadOnlyList<BettingEvent1>>(),
             WnbaV3ScoresBettingFuturesBySeasonErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -145,12 +145,12 @@ public sealed class WnbaV3Scores
     /// <param name="sportsbookgroup">The name of the Sportsbook grouping. &lt;br&gt;Examples: &lt;code&gt;G1100&lt;/code&gt;</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingEvent2"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingEvent1"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="WnbaV3ScoresBettingFuturesBySeasonSportsbookGroupError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns available Futures markets for the given season. Does not include line movement. A Sportsbook Group must be specified as a URL parameter.
     /// </remarks>
-    public Task<IReadOnlyList<BettingEvent2>> WnbaV3ScoresBettingFuturesBySeasonSportsbookGroup(Format format,
+    public Task<IReadOnlyList<BettingEvent1>> WnbaV3ScoresBettingFuturesBySeasonSportsbookGroup(Format format,
         string season,
         string sportsbookgroup,
         RequestOptions? requestOptions = null,
@@ -163,7 +163,7 @@ public sealed class WnbaV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingEvent2>>(),
+            JsonResponse.Create<IReadOnlyList<BettingEvent1>>(),
             WnbaV3ScoresBettingFuturesBySeasonSportsbookGroupErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -509,12 +509,12 @@ public sealed class WnbaV3Scores
     /// <param name="gameid">The GameID of an WNBA game.  GameIDs can be found in the Games API.  Valid entries are &lt;code&gt;1686&lt;/code&gt;, &lt;code&gt;1899&lt;/code&gt;, etc.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="BoxScore6"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="BoxScore5"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="WnbaV3ScoresBoxScoreFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full statistical information for a specified game, down to the team and player stat level, delivered after the game is complete.
     /// </remarks>
-    public Task<BoxScore6> WnbaV3ScoresBoxScoreFinal(Format format,
+    public Task<BoxScore5> WnbaV3ScoresBoxScoreFinal(Format format,
         string gameid,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -524,7 +524,7 @@ public sealed class WnbaV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<BoxScore6>(),
+            JsonResponse.Create<BoxScore5>(),
             WnbaV3ScoresBoxScoreFinalErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -537,12 +537,12 @@ public sealed class WnbaV3Scores
     /// <param name="gameid">The GameID of an WNBA game.  GameIDs can be found in the Games API.  Valid entries are &lt;code&gt;1686&lt;/code&gt;, &lt;code&gt;1899&lt;/code&gt;, etc.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="BoxScore6"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="BoxScore5"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="WnbaV3ScoresBoxScoreLiveFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full statistical information for a specified game, down to the team and player stat level, delivered live during the game, called per individual game.
     /// </remarks>
-    public Task<BoxScore6> WnbaV3ScoresBoxScoreLiveFinal(Format format,
+    public Task<BoxScore5> WnbaV3ScoresBoxScoreLiveFinal(Format format,
         string gameid,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -552,7 +552,7 @@ public sealed class WnbaV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<BoxScore6>(),
+            JsonResponse.Create<BoxScore5>(),
             WnbaV3ScoresBoxScoreLiveFinalErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -565,12 +565,12 @@ public sealed class WnbaV3Scores
     /// <param name="date">The date of the game(s).&lt;br&gt;Examples: &lt;code&gt;2024-MAY-16&lt;/code&gt;, &lt;code&gt;2023-OCT-20&lt;/code&gt;, etc.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BoxScore6"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BoxScore5"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="WnbaV3ScoresBoxScoresByDateFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full statistical information for a specified date for each game that took place, down to the team and player stat level, delivered after the game is complete.
     /// </remarks>
-    public Task<IReadOnlyList<BoxScore6>> WnbaV3ScoresBoxScoresByDateFinal(Format format,
+    public Task<IReadOnlyList<BoxScore5>> WnbaV3ScoresBoxScoresByDateFinal(Format format,
         string date,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -580,7 +580,7 @@ public sealed class WnbaV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BoxScore6>>(),
+            JsonResponse.Create<IReadOnlyList<BoxScore5>>(),
             WnbaV3ScoresBoxScoresByDateFinalErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -593,12 +593,12 @@ public sealed class WnbaV3Scores
     /// <param name="date">The date of the game(s).&lt;br&gt;Examples: &lt;code&gt;2024-MAY-16&lt;/code&gt;, &lt;code&gt;2024-OCT-20&lt;/code&gt;, etc.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BoxScore6"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BoxScore5"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="WnbaV3ScoresBoxScoresByDateLiveFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full statistical information for a specified game, down to the team and player stat level, delivered live during the games, called for all games on a given date.
     /// </remarks>
-    public Task<IReadOnlyList<BoxScore6>> WnbaV3ScoresBoxScoresByDateLiveFinal(Format format,
+    public Task<IReadOnlyList<BoxScore5>> WnbaV3ScoresBoxScoresByDateLiveFinal(Format format,
         string date,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -608,7 +608,7 @@ public sealed class WnbaV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BoxScore6>>(),
+            JsonResponse.Create<IReadOnlyList<BoxScore5>>(),
             WnbaV3ScoresBoxScoresByDateLiveFinalErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -677,12 +677,12 @@ public sealed class WnbaV3Scores
     /// <param name="date"></param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ScoreBasic7"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ScoreBasic6"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="WnbaV3ScoresGamesBasicByDateFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// A slimmed-down score endpoint, giving just the quarter scores and final score, for simple applications.
     /// </remarks>
-    public Task<IReadOnlyList<ScoreBasic7>> WnbaV3ScoresGamesBasicByDateFinal(Format format,
+    public Task<IReadOnlyList<ScoreBasic6>> WnbaV3ScoresGamesBasicByDateFinal(Format format,
         string date,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -692,7 +692,7 @@ public sealed class WnbaV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<ScoreBasic7>>(),
+            JsonResponse.Create<IReadOnlyList<ScoreBasic6>>(),
             WnbaV3ScoresGamesBasicByDateFinalErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -705,12 +705,12 @@ public sealed class WnbaV3Scores
     /// <param name="date"></param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ScoreBasic7"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ScoreBasic6"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="WnbaV3ScoresGamesBasicByDateLiveFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// A slimmed-down score endpoint, giving just the quarter scores and full gane score, for simple applications, updated live.
     /// </remarks>
-    public Task<IReadOnlyList<ScoreBasic7>> WnbaV3ScoresGamesBasicByDateLiveFinal(Format format,
+    public Task<IReadOnlyList<ScoreBasic6>> WnbaV3ScoresGamesBasicByDateLiveFinal(Format format,
         string date,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -720,7 +720,7 @@ public sealed class WnbaV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<ScoreBasic7>>(),
+            JsonResponse.Create<IReadOnlyList<ScoreBasic6>>(),
             WnbaV3ScoresGamesBasicByDateLiveFinalErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -732,12 +732,12 @@ public sealed class WnbaV3Scores
     /// <param name="format">Desired response format. Valid entries are &lt;code&gt;JSON&lt;/code&gt; or &lt;code&gt;XML&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Player8"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Player6"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="WnbaV3ScoresPlayerDetailsByActiveError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full player bio and details, including injury notes, for all active players.
     /// </remarks>
-    public Task<IReadOnlyList<Player8>> WnbaV3ScoresPlayerDetailsByActive(Format format,
+    public Task<IReadOnlyList<Player6>> WnbaV3ScoresPlayerDetailsByActive(Format format,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
         _rawClient.Execute(_server.Default("/v3/wnba/scores/{format}/Players"),
@@ -746,7 +746,7 @@ public sealed class WnbaV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Player8>>(),
+            JsonResponse.Create<IReadOnlyList<Player6>>(),
             WnbaV3ScoresPlayerDetailsByActiveErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -759,12 +759,12 @@ public sealed class WnbaV3Scores
     /// <param name="team">The abbreviation of the requested team. &lt;br&gt;Examples: &lt;code&gt;LA&lt;/code&gt;, &lt;code&gt;IND&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Player8"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Player6"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="WnbaV3ScoresPlayerDetailsByTeamError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full player bio and details, including injury notes, for all available players by team.
     /// </remarks>
-    public Task<IReadOnlyList<Player8>> WnbaV3ScoresPlayerDetailsByTeam(Format format,
+    public Task<IReadOnlyList<Player6>> WnbaV3ScoresPlayerDetailsByTeam(Format format,
         string team,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -774,7 +774,7 @@ public sealed class WnbaV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Player8>>(),
+            JsonResponse.Create<IReadOnlyList<Player6>>(),
             WnbaV3ScoresPlayerDetailsByTeamErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -787,12 +787,12 @@ public sealed class WnbaV3Scores
     /// <param name="season"></param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerSeason8"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerSeason7"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="WnbaV3ScoresPlayerSeasonStatsError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns all season-long stats (i.e. the season total, not each individual game record) for all players for a given season.
     /// </remarks>
-    public Task<IReadOnlyList<PlayerSeason8>> WnbaV3ScoresPlayerSeasonStats(Format format,
+    public Task<IReadOnlyList<PlayerSeason7>> WnbaV3ScoresPlayerSeasonStats(Format format,
         string season,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -802,7 +802,7 @@ public sealed class WnbaV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<PlayerSeason8>>(),
+            JsonResponse.Create<IReadOnlyList<PlayerSeason7>>(),
             WnbaV3ScoresPlayerSeasonStatsErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -816,12 +816,12 @@ public sealed class WnbaV3Scores
     /// <param name="team"></param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerSeason8"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerSeason7"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="WnbaV3ScoresPlayerSeasonStatsByTeamError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns all season-long stats (i.e. the season total, not each individual game record) for all players for a given season on a given team.
     /// </remarks>
-    public Task<IReadOnlyList<PlayerSeason8>> WnbaV3ScoresPlayerSeasonStatsByTeam(Format format,
+    public Task<IReadOnlyList<PlayerSeason7>> WnbaV3ScoresPlayerSeasonStatsByTeam(Format format,
         string season,
         string team,
         RequestOptions? requestOptions = null,
@@ -834,7 +834,7 @@ public sealed class WnbaV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<PlayerSeason8>>(),
+            JsonResponse.Create<IReadOnlyList<PlayerSeason7>>(),
             WnbaV3ScoresPlayerSeasonStatsByTeamErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -847,12 +847,12 @@ public sealed class WnbaV3Scores
     /// <param name="date">The date of the game(s).&lt;br&gt;Examples: &lt;code&gt;2019-MAY-16&lt;/code&gt;, &lt;code&gt;2019-MAY-25&lt;/code&gt;, etc.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo4"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo6"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="WnbaV3ScoresPreGameOddsByDateError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns full game odds (spread, moneyline, total) for games on a given date. Only returns the most recently seen odds, not inclusive of line movement.
     /// </remarks>
-    public Task<IReadOnlyList<GameInfo4>> WnbaV3ScoresPreGameOddsByDate(Format format,
+    public Task<IReadOnlyList<GameInfo6>> WnbaV3ScoresPreGameOddsByDate(Format format,
         string date,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -862,7 +862,7 @@ public sealed class WnbaV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<GameInfo4>>(),
+            JsonResponse.Create<IReadOnlyList<GameInfo6>>(),
             WnbaV3ScoresPreGameOddsByDateErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -875,12 +875,12 @@ public sealed class WnbaV3Scores
     /// <param name="gameid">The unique GameID of the game for which to pull data.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo4"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo6"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="WnbaV3ScoresPreGameOddsLineMovementError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the full-game odds (spread, moneyline, total) for games on a given date. Returns the full line movement for the given game. This endpoint has a longer cache as it is meant for historical data/line movement rather than the most up to the second line.
     /// </remarks>
-    public Task<IReadOnlyList<GameInfo4>> WnbaV3ScoresPreGameOddsLineMovement(Format format,
+    public Task<IReadOnlyList<GameInfo6>> WnbaV3ScoresPreGameOddsLineMovement(Format format,
         string gameid,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -890,7 +890,7 @@ public sealed class WnbaV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<GameInfo4>>(),
+            JsonResponse.Create<IReadOnlyList<GameInfo6>>(),
             WnbaV3ScoresPreGameOddsLineMovementErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -958,12 +958,12 @@ public sealed class WnbaV3Scores
     /// <param name="format">Desired response format. Valid entries are &lt;code&gt;JSON&lt;/code&gt; or &lt;code&gt;XML&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="Season7"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="Season4"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="WnbaV3ScoresSeasonCurrentError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Year of the current season. This value changes at the start of the new league year. For leagues that run over two years, this is the year the season starts, not ends.
     /// </remarks>
-    public Task<Season7> WnbaV3ScoresSeasonCurrent(Format format,
+    public Task<Season4> WnbaV3ScoresSeasonCurrent(Format format,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
         _rawClient.Execute(_server.Default("/v3/wnba/scores/{format}/CurrentSeason"),
@@ -972,7 +972,7 @@ public sealed class WnbaV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<Season7>(),
+            JsonResponse.Create<Season4>(),
             WnbaV3ScoresSeasonCurrentErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -1065,12 +1065,12 @@ public sealed class WnbaV3Scores
     /// <param name="date"></param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamGame7"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamGame6"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="WnbaV3ScoresTeamGameStatsByDateFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the box score statistical record team-wide (aggregated from all players) for a games on a given date, delivered as each game concludes.
     /// </remarks>
-    public Task<IReadOnlyList<TeamGame7>> WnbaV3ScoresTeamGameStatsByDateFinal(Format format,
+    public Task<IReadOnlyList<TeamGame6>> WnbaV3ScoresTeamGameStatsByDateFinal(Format format,
         string date,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -1080,7 +1080,7 @@ public sealed class WnbaV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<TeamGame7>>(),
+            JsonResponse.Create<IReadOnlyList<TeamGame6>>(),
             WnbaV3ScoresTeamGameStatsByDateFinalErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -1093,12 +1093,12 @@ public sealed class WnbaV3Scores
     /// <param name="date"></param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamGame7"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamGame6"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="WnbaV3ScoresTeamGameStatsByDateLiveFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the box score statistical record team-wide (aggregated from all players) for all games on a given date, both live and post-game.
     /// </remarks>
-    public Task<IReadOnlyList<TeamGame7>> WnbaV3ScoresTeamGameStatsByDateLiveFinal(Format format,
+    public Task<IReadOnlyList<TeamGame6>> WnbaV3ScoresTeamGameStatsByDateLiveFinal(Format format,
         string date,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -1108,7 +1108,7 @@ public sealed class WnbaV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<TeamGame7>>(),
+            JsonResponse.Create<IReadOnlyList<TeamGame6>>(),
             WnbaV3ScoresTeamGameStatsByDateLiveFinalErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -1120,12 +1120,12 @@ public sealed class WnbaV3Scores
     /// <param name="format">Desired response format. Valid entries are &lt;code&gt;JSON&lt;/code&gt; or &lt;code&gt;XML&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Team8"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Team6"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="WnbaV3ScoresTeamProfilesAllError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full team information: team name and city, conference and division, and colors. Also contains basic fantasy info such as IDs as well as full stadium data. This endpoint returns all teams regardless of current active status.
     /// </remarks>
-    public Task<IReadOnlyList<Team8>> WnbaV3ScoresTeamProfilesAll(Format format,
+    public Task<IReadOnlyList<Team6>> WnbaV3ScoresTeamProfilesAll(Format format,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
         _rawClient.Execute(_server.Default("/v3/wnba/scores/{format}/Teams"),
@@ -1134,7 +1134,7 @@ public sealed class WnbaV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Team8>>(),
+            JsonResponse.Create<IReadOnlyList<Team6>>(),
             WnbaV3ScoresTeamProfilesAllErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -1147,12 +1147,12 @@ public sealed class WnbaV3Scores
     /// <param name="season"></param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamSeason7"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamSeason6"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="WnbaV3ScoresTeamSeasonStatsError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns all season-long stats (i.e. the season total, not each individual game record) for all teams (aggregated from all players) for a given season.
     /// </remarks>
-    public Task<IReadOnlyList<TeamSeason7>> WnbaV3ScoresTeamSeasonStats(Format format,
+    public Task<IReadOnlyList<TeamSeason6>> WnbaV3ScoresTeamSeasonStats(Format format,
         string season,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -1162,7 +1162,7 @@ public sealed class WnbaV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<TeamSeason7>>(),
+            JsonResponse.Create<IReadOnlyList<TeamSeason6>>(),
             WnbaV3ScoresTeamSeasonStatsErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,

@@ -8,29 +8,31 @@ Accessor: `client.GolfV3RotoBallerPremiumNews` · Source: `Api/GolfV3RotoBallerP
 
 ### GolfV3NewsRotoballerPremiumNews
 
+- **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `GolfV3NewsRotoballerPremiumNews(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default)`
-- **Returns**: `IReadOnlyList<News>`
+- **Returns**: `IReadOnlyList<News2>`
 - **Error**: `SdkException<GolfV3NewsRotoballerPremiumNewsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `Format` | `Models/Enums/Format.cs` |
-| `News` | `Models/News.cs` |
+| `News2` | `Models/News2.cs` |
 | `GolfV3NewsRotoballerPremiumNewsError` | `Errors/GolfV3NewsRotoballerPremiumNewsError.cs` |
 | `Unauthorized` | `Models/Unauthorized.cs` |
 
 ### GolfV3NewsRotoballerPremiumNewsByDate
 
+- **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `GolfV3NewsRotoballerPremiumNewsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default)`
-- **Returns**: `IReadOnlyList<News>`
+- **Returns**: `IReadOnlyList<News2>`
 - **Error**: `SdkException<GolfV3NewsRotoballerPremiumNewsByDateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `Format` | `Models/Enums/Format.cs` |
-| `News` | `Models/News.cs` |
+| `News2` | `Models/News2.cs` |
 | `GolfV3NewsRotoballerPremiumNewsByDateError` | `Errors/GolfV3NewsRotoballerPremiumNewsByDateError.cs` |
 | `Unauthorized` | `Models/Unauthorized.cs` |
 

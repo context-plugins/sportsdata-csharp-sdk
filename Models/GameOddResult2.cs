@@ -1,13 +1,13 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
 public record GameOddResult2
 {
     /// <summary>
-    /// The unique ID of this odd
+    /// Unique ID of this odd
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("GameOddID")]
@@ -21,70 +21,70 @@ public record GameOddResult2
     public string? Sportsbook { get; init; }
 
     /// <summary>
-    /// The unique ID of the game associated with this GameOdd
+    /// The unique ID of this game
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("GameID")]
     public int? GameId { get; init; }
 
     /// <summary>
-    /// The timestamp of when these odds were first created (in US Eastern Time)
+    /// The date and time when these odds were first created in US Eastern Time
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Created")]
     public string? Created { get; init; }
 
     /// <summary>
-    /// The timestamp of when these odds were last updated (US Eastern Time). If these are the latest odds for this game; and they have not been updated within the last few minutes; then it indicates that there were problems connecting to the sportsbook
+    /// The date and time of when these odds were last updated (in US Eatern Time). If these are the latest odds for this game; and they have not been updated within the last few minutes; then it indicates that there were problems connecting to the sportsbook.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Updated")]
     public string? Updated { get; init; }
 
     /// <summary>
-    /// The sportsbook's money line for the home team
+    /// The sportsbook's moneyline for the home team
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("HomeMoneyLine")]
     public int? HomeMoneyLine { get; init; }
 
     /// <summary>
-    /// The sportsbook's money line for the away team
+    /// The sportsbook's moneyline for the away team
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("AwayMoneyLine")]
     public int? AwayMoneyLine { get; init; }
 
     /// <summary>
-    /// The sportsbook's point spread for the home team
+    /// The sportsbook's run line for the home team
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("HomePointSpread")]
     public double? HomePointSpread { get; init; }
 
     /// <summary>
-    /// The sportsbook's point spread for the away team
+    /// The sportsbook's run line for the away team
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("AwayPointSpread")]
     public double? AwayPointSpread { get; init; }
 
     /// <summary>
-    /// The sportsbook's point spread payout for the home team
+    /// The sportsbook's run line payout for the home team
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("HomePointSpreadPayout")]
     public int? HomePointSpreadPayout { get; init; }
 
     /// <summary>
-    /// The sportsbook's point spread payout for the away team
+    /// The sportsbook's run line payout for the away team
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("AwayPointSpreadPayout")]
     public int? AwayPointSpreadPayout { get; init; }
 
     /// <summary>
-    /// The sportsbook's total points scored over under for the game
+    /// The total points line as given by the sportsbook
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("OverUnder")]
@@ -105,7 +105,7 @@ public record GameOddResult2
     public int? UnderPayout { get; init; }
 
     /// <summary>
-    /// Unique ID of the Sportsbook
+    /// Unique ID of the sportsbook
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("SportsbookID")]
@@ -119,7 +119,7 @@ public record GameOddResult2
     public string? SportsbookUrl { get; init; }
 
     /// <summary>
-    /// The market type of the odd (ex: live, pregame, 1st-half, 2nd-quarter)
+    /// The market type of the odd (ex: live; pregame; 1st inning; etc)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("OddType")]
@@ -130,7 +130,7 @@ public record GameOddResult2
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("GameOddOutcomeResults")]
-    public IReadOnlyList<GameOddOutcome>? GameOddOutcomeResults { get; init; }
+    public IReadOnlyList<GameOddOutcome1>? GameOddOutcomeResults { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

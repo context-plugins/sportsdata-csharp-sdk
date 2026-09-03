@@ -1,45 +1,38 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
 public record BoxScore4
 {
     /// <summary>
-    /// The details of the game associated with this box score
+    /// Returns the game details for a given game's box score
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Game")]
-    public Game43? Game { get; init; }
+    public Game34? Game { get; init; }
 
     /// <summary>
-    /// The details of the periods associated with this box score
+    /// The details of the periods (halves &amp; overtime) for this game. Note: the scores are for that half/period only, not total score of game at that point.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Periods")]
     public IReadOnlyList<Period2>? Periods { get; init; }
 
     /// <summary>
-    /// The team game stats associated with this box score
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("TeamGames")]
-    public IReadOnlyList<TeamGame5>? TeamGames { get; init; }
-
-    /// <summary>
-    /// The player game stats associated with this box score
+    /// The player game stats of this box score
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("PlayerGames")]
     public IReadOnlyList<PlayerGame5>? PlayerGames { get; init; }
 
     /// <summary>
-    /// The details of any shootout plays associated with this box score
+    /// The team game stats of this box score
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("ShootoutPlays")]
-    public IReadOnlyList<Play3>? ShootoutPlays { get; init; }
+    [JsonPropertyName("TeamGames")]
+    public IReadOnlyList<TeamGame5>? TeamGames { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

@@ -1,163 +1,177 @@
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
 public record Player8
 {
     /// <summary>
-    /// The player's unique PlayerID as assigned by SportsDataIO. Note: this ID will stay with the player through their career
+    /// The unique ID of the golfer
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("PlayerID")]
     public int? PlayerId { get; init; }
 
     /// <summary>
-    /// The player's first name.
+    /// The first name of the golfer
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("FirstName")]
     public string? FirstName { get; init; }
 
     /// <summary>
-    /// The player's last name.
+    /// The last name of the golfer
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("LastName")]
     public string? LastName { get; init; }
 
     /// <summary>
-    /// Indicates the player's status of being on an active roster. Possible values include: Active; Inactive; Suspended; Maternity; Bereavement
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("Status")]
-    public string? Status { get; init; }
-
-    /// <summary>
-    /// The timestamp of when this record was last updated (in US Eastern time)
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("Updated")]
-    public string? Updated { get; init; }
-
-    /// <summary>
-    /// Designates whether or not the player is available (returns true/false)
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("Available")]
-    public bool? Available { get; init; }
-
-    /// <summary>
-    /// The unique ID of the player's team
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("TeamID")]
-    public int? TeamId { get; init; }
-
-    /// <summary>
-    /// The abbreviation [Key] of the team
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("Team")]
-    public string? Team { get; init; }
-
-    /// <summary>
-    /// The jersey number of the player
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("Jersey")]
-    public int? Jersey { get; init; }
-
-    /// <summary>
-    /// The player's primary position. Possible values: PG; SG; SF; PF; C
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("Position")]
-    public string? Position { get; init; }
-
-    /// <summary>
-    /// The height of the player in inches
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("Height")]
-    public int? Height { get; init; }
-
-    /// <summary>
-    /// The weight of the player in pounds (lbs.)
+    /// The golfer's weight (in pounds)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Weight")]
     public int? Weight { get; init; }
 
     /// <summary>
-    /// The date (MM/DD/YYYY) the player was born
+    /// Indicates whether this golfer swings right-handed (R) or left-handed (L)
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Swings")]
+    public string? Swings { get; init; }
+
+    /// <summary>
+    /// The year that this golfer made his PGA debut
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("PgaDebut")]
+    public int? PgaDebut { get; init; }
+
+    /// <summary>
+    /// The country where this golfer is from
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Country")]
+    public string? Country { get; init; }
+
+    /// <summary>
+    /// The golfer's date of birth
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("BirthDate")]
     public string? BirthDate { get; init; }
 
     /// <summary>
-    /// The city in which the player was born
+    /// The city where this golfer was born
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("BirthCity")]
     public string? BirthCity { get; init; }
 
     /// <summary>
-    /// The state in which the player was born (2-letter abbreviation). Note: If the player was born outside of North America or Australia, this field will be blank
+    /// The state where this golfer was born. Note: This field is null for any golfer born outside the US, Canada, and Australia
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("BirthState")]
     public string? BirthState { get; init; }
 
     /// <summary>
-    /// The country in which the player was born
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("BirthCountry")]
-    public string? BirthCountry { get; init; }
-
-    /// <summary>
-    /// The last college attened by the player. Note: If the player did not attend a college, this field will be "None"
+    /// The college that this golfer attended (if applicable)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("College")]
     public string? College { get; init; }
 
     /// <summary>
-    /// Injury status used to project availability Statuses: Probable; Questionable; Doubtful; Out. If a player has a NULL injury status, they are healthy/available to play
+    /// This field is deprecated
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("InjuryStatus")]
-    public string? InjuryStatus { get; init; }
+    [JsonPropertyName("PhotoUrl")]
+    public string? PhotoUrl { get; init; }
 
     /// <summary>
-    /// The player's body part(s) that are injured (e.g. Knee; Groin; Calf; Hamstring; etc.)  Note: if a player has multiple injured body parts they will appear as such - Hamstring/Ankle
+    /// The unique ID of this golfer in the SportRadar API
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("InjuryBodyPart")]
-    public string? InjuryBodyPart { get; init; }
+    [JsonPropertyName("SportRadarPlayerID")]
+    public string? SportRadarPlayerId { get; init; }
 
     /// <summary>
-    /// Short description of injury involving injured body part(s), game status, player name, team name, and other extra news necessary. Notes are custom and can be unique
+    /// The unique ID of the golfer from PGATour(dot)Com
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("InjuryNotes")]
-    public string? InjuryNotes { get; init; }
+    [JsonPropertyName("PgaTourPlayerID")]
+    public int? PgaTourPlayerId { get; init; }
 
     /// <summary>
-    /// The date that the injury occurred, was first discovered, or was freshly updated
+    /// The unique ID of this golfer on Rotoworld
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("InjuryStartDate")]
-    public string? InjuryStartDate { get; init; }
+    [JsonPropertyName("RotoworldPlayerID")]
+    public int? RotoworldPlayerId { get; init; }
 
     /// <summary>
-    /// A globally unique ID for this team. This value is guaranteed to be unique across all sports/leagues.
+    /// The unique ID of this golfer on RotoWire
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("GlobalTeamID")]
-    public int? GlobalTeamId { get; init; }
+    [JsonPropertyName("RotoWirePlayerID")]
+    public int? RotoWirePlayerId { get; init; }
+
+    /// <summary>
+    /// The golfer's cross reference Player ID to FantasyAlarm
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("FantasyAlarmPlayerID")]
+    public int? FantasyAlarmPlayerId { get; init; }
+
+    /// <summary>
+    /// The golfer's full name in DraftKings' daily fantasy sports platform
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("DraftKingsName")]
+    public string? DraftKingsName { get; init; }
+
+    /// <summary>
+    /// The golfer's full name in FantasyDraft's daily fantasy sports platform
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("FantasyDraftName")]
+    public string? FantasyDraftName { get; init; }
+
+    /// <summary>
+    /// The golfer's full name in Fanduel's daily fantasy sports platform
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("FanDuelName")]
+    public string? FanDuelName { get; init; }
+
+    /// <summary>
+    /// The golfer's cross reference PlayerID to FantasyDraft
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("FantasyDraftPlayerID")]
+    public int? FantasyDraftPlayerId { get; init; }
+
+    /// <summary>
+    /// The golfer's cross reference PlayerID to DraftKings
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("DraftKingsPlayerID")]
+    public int? DraftKingsPlayerId { get; init; }
+
+    /// <summary>
+    /// The golfer's cross reference PlayerID to FanDuel
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("FanDuelPlayerID")]
+    public int? FanDuelPlayerId { get; init; }
+
+    /// <summary>
+    /// The unique ID of this golfer on Yahoo
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("YahooPlayerID")]
+    public int? YahooPlayerId { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

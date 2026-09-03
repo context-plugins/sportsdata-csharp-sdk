@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
 public record BoxScore2
 {
@@ -11,28 +11,35 @@ public record BoxScore2
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Game")]
-    public Game41? Game { get; init; }
+    public Game42? Game { get; init; }
 
     /// <summary>
-    /// The inning details associated with the box score
+    /// The details of the periods associated with this box score
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("Innings")]
-    public IReadOnlyList<Inning>? Innings { get; init; }
+    [JsonPropertyName("Periods")]
+    public IReadOnlyList<Period>? Periods { get; init; }
 
     /// <summary>
     /// The team game stats associated with this box score
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("TeamGames")]
-    public IReadOnlyList<TeamGame2>? TeamGames { get; init; }
+    public IReadOnlyList<TeamGame3>? TeamGames { get; init; }
 
     /// <summary>
     /// The player game stats associated with this box score
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("PlayerGames")]
-    public IReadOnlyList<PlayerGame2>? PlayerGames { get; init; }
+    public IReadOnlyList<PlayerGame3>? PlayerGames { get; init; }
+
+    /// <summary>
+    /// The details of any shootout plays associated with this box score
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("ShootoutPlays")]
+    public IReadOnlyList<Play3>? ShootoutPlays { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

@@ -1,6 +1,6 @@
 using System;
 
-namespace SportsData.Core.Exceptions;
+namespace SportsDataIo.Core.Exceptions;
 
 public sealed class SdkException<TError> : Exception
 {

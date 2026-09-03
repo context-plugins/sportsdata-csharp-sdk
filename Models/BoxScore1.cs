@@ -1,45 +1,38 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
 public record BoxScore1
 {
     /// <summary>
-    /// The game details of this box score
+    /// The details of the game associated with this box score
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Game")]
-    public Game31? Game { get; init; }
+    public Game41? Game { get; init; }
 
     /// <summary>
-    /// The details of the periods (quarters &amp; overtime) for this box score
+    /// The inning details associated with the box score
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("Periods")]
-    public IReadOnlyList<Period1>? Periods { get; init; }
+    [JsonPropertyName("Innings")]
+    public IReadOnlyList<Inning>? Innings { get; init; }
 
     /// <summary>
-    /// The player game stats of this box score
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("PlayerGames")]
-    public IReadOnlyList<PlayerGame1>? PlayerGames { get; init; }
-
-    /// <summary>
-    /// The team game stats of this box score
+    /// The team game stats associated with this box score
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("TeamGames")]
-    public IReadOnlyList<TeamGame1>? TeamGames { get; init; }
+    public IReadOnlyList<TeamGame2>? TeamGames { get; init; }
 
     /// <summary>
-    /// The plays in which either team scoring during the game
+    /// The player game stats associated with this box score
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("ScoringPlays")]
-    public IReadOnlyList<ScoringPlay>? ScoringPlays { get; init; }
+    [JsonPropertyName("PlayerGames")]
+    public IReadOnlyList<PlayerGame2>? PlayerGames { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

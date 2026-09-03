@@ -1,8 +1,8 @@
 using System;
 using Microsoft.Extensions.Logging;
-using SportsData.Core.Configuration;
+using SportsDataIo.Core.Configuration;
 
-namespace SportsData.Core.Logging;
+namespace SportsDataIo.Core.Logging;
 
 internal static class LoggingEnvironment
 {

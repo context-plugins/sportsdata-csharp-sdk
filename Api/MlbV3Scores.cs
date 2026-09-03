@@ -2,17 +2,17 @@ using System.Collections.Generic;
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
-using SportsData.Core;
-using SportsData.Core.Authentication;
-using SportsData.Core.Exceptions;
-using SportsData.Core.Models;
-using SportsData.Core.Request;
-using SportsData.Core.Response;
-using SportsData.Errors;
-using SportsData.Models;
-using SportsData.Models.Enums;
+using SportsDataIo.Core;
+using SportsDataIo.Core.Authentication;
+using SportsDataIo.Core.Exceptions;
+using SportsDataIo.Core.Models;
+using SportsDataIo.Core.Request;
+using SportsDataIo.Core.Response;
+using SportsDataIo.Errors;
+using SportsDataIo.Models;
+using SportsDataIo.Models.Enums;
 
-namespace SportsData.Api;
+namespace SportsDataIo.Api;
 
 public sealed class MlbV3Scores
 {
@@ -171,12 +171,12 @@ public sealed class MlbV3Scores
     /// <param name="format">Desired response format. Valid entries are &lt;code&gt;JSON&lt;/code&gt; or &lt;code&gt;XML&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="News1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="News"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="MlbV3ScoresNewsError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Basic RotoBaller news feed, with limited stories available - usually 0-1 stories per day. Ideal for test purposes.
     /// </remarks>
-    public Task<IReadOnlyList<News1>> MlbV3ScoresNews(Format format,
+    public Task<IReadOnlyList<News>> MlbV3ScoresNews(Format format,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
         _rawClient.Execute(_server.Default("/v3/mlb/scores/{format}/News"),
@@ -185,7 +185,7 @@ public sealed class MlbV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<News1>>(),
+            JsonResponse.Create<IReadOnlyList<News>>(),
             MlbV3ScoresNewsErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -198,12 +198,12 @@ public sealed class MlbV3Scores
     /// <param name="date">The date of the news. &lt;br&gt;Examples: &lt;code&gt;2017-JUL-31&lt;/code&gt;, &lt;code&gt;2017-SEP-01&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="News1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="News"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="MlbV3ScoresNewsByDateError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Basic RotoBaller news feed, with limited stories available - usually 0-1 stories per day. Ideal for test purposes.
     /// </remarks>
-    public Task<IReadOnlyList<News1>> MlbV3ScoresNewsByDate(Format format,
+    public Task<IReadOnlyList<News>> MlbV3ScoresNewsByDate(Format format,
         string date,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -213,7 +213,7 @@ public sealed class MlbV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<News1>>(),
+            JsonResponse.Create<IReadOnlyList<News>>(),
             MlbV3ScoresNewsByDateErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -225,12 +225,12 @@ public sealed class MlbV3Scores
     /// <param name="format">Desired response format. Valid entries are &lt;code&gt;JSON&lt;/code&gt; or &lt;code&gt;XML&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Player3"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Player2"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="MlbV3ScoresPlayerDetailsByActiveError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full player bio and details, including injury notes, for all active players.
     /// </remarks>
-    public Task<IReadOnlyList<Player3>> MlbV3ScoresPlayerDetailsByActive(Format format,
+    public Task<IReadOnlyList<Player2>> MlbV3ScoresPlayerDetailsByActive(Format format,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
         _rawClient.Execute(_server.Default("/v3/mlb/scores/{format}/Players"),
@@ -239,7 +239,7 @@ public sealed class MlbV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Player3>>(),
+            JsonResponse.Create<IReadOnlyList<Player2>>(),
             MlbV3ScoresPlayerDetailsByActiveErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -251,12 +251,12 @@ public sealed class MlbV3Scores
     /// <param name="format">Desired response format. Valid entries are &lt;code&gt;JSON&lt;/code&gt; or &lt;code&gt;XML&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Player3"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Player2"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="MlbV3ScoresPlayerDetailsByFreeAgentsError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full player bio and details, including injury notes, for all available free agents unattached to a team.
     /// </remarks>
-    public Task<IReadOnlyList<Player3>> MlbV3ScoresPlayerDetailsByFreeAgents(Format format,
+    public Task<IReadOnlyList<Player2>> MlbV3ScoresPlayerDetailsByFreeAgents(Format format,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
         _rawClient.Execute(_server.Default("/v3/mlb/scores/{format}/FreeAgents"),
@@ -265,7 +265,7 @@ public sealed class MlbV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Player3>>(),
+            JsonResponse.Create<IReadOnlyList<Player2>>(),
             MlbV3ScoresPlayerDetailsByFreeAgentsErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -358,12 +358,12 @@ public sealed class MlbV3Scores
     /// <param name="team">The abbreviation of the requested team. &lt;br&gt;Examples: &lt;code&gt;SF&lt;/code&gt;, &lt;code&gt;NYY&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Player3"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Player2"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="MlbV3ScoresPlayersDetailsByTeamError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full player bio and details, including injury notes, for all available players by team.
     /// </remarks>
-    public Task<IReadOnlyList<Player3>> MlbV3ScoresPlayersDetailsByTeam(Format format,
+    public Task<IReadOnlyList<Player2>> MlbV3ScoresPlayersDetailsByTeam(Format format,
         string team,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -373,7 +373,7 @@ public sealed class MlbV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Player3>>(),
+            JsonResponse.Create<IReadOnlyList<Player2>>(),
             MlbV3ScoresPlayersDetailsByTeamErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -414,12 +414,12 @@ public sealed class MlbV3Scores
     /// <param name="season">Year of the season (with optional season type).&lt;br&gt;Examples: &lt;code&gt;2018&lt;/code&gt;, &lt;code&gt;2018PRE&lt;/code&gt;, &lt;code&gt;2018POST&lt;/code&gt;, &lt;code&gt;2018STAR&lt;/code&gt;, &lt;code&gt;2019&lt;/code&gt;, etc.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ScheduleBasic3"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ScheduleBasic2"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="MlbV3ScoresSchedulesBasicError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// A lightweight schedule endpoint without gameday information. Home and away teams, the date and time of the game, and season type, week etc. are included. Ideal for the most basic information required to build a schedule.
     /// </remarks>
-    public Task<IReadOnlyList<ScheduleBasic3>> MlbV3ScoresSchedulesBasic(Format format,
+    public Task<IReadOnlyList<ScheduleBasic2>> MlbV3ScoresSchedulesBasic(Format format,
         string season,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -429,7 +429,7 @@ public sealed class MlbV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<ScheduleBasic3>>(),
+            JsonResponse.Create<IReadOnlyList<ScheduleBasic2>>(),
             MlbV3ScoresSchedulesBasicErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -441,12 +441,12 @@ public sealed class MlbV3Scores
     /// <param name="format">Desired response format. Valid entries are &lt;code&gt;JSON&lt;/code&gt; or &lt;code&gt;XML&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="Season4"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="Season1"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="MlbV3ScoresSeasonCurrentError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Year of the current season. This value changes at the start of the new league year. For leagues that run over two years, this is the year the season starts, not ends.
     /// </remarks>
-    public Task<Season4> MlbV3ScoresSeasonCurrent(Format format,
+    public Task<Season1> MlbV3ScoresSeasonCurrent(Format format,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
         _rawClient.Execute(_server.Default("/v3/mlb/scores/{format}/CurrentSeason"),
@@ -455,7 +455,7 @@ public sealed class MlbV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<Season4>(),
+            JsonResponse.Create<Season1>(),
             MlbV3ScoresSeasonCurrentErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -467,12 +467,12 @@ public sealed class MlbV3Scores
     /// <param name="format">Desired response format. Valid entries are &lt;code&gt;JSON&lt;/code&gt; or &lt;code&gt;XML&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Stadium4"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Stadium3"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="MlbV3ScoresStadiumsError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns all stadiums in the league with capacity, surface, latitude/longitude, city and state (and where applicable country.)
     /// </remarks>
-    public Task<IReadOnlyList<Stadium4>> MlbV3ScoresStadiums(Format format,
+    public Task<IReadOnlyList<Stadium3>> MlbV3ScoresStadiums(Format format,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
         _rawClient.Execute(_server.Default("/v3/mlb/scores/{format}/Stadiums"),
@@ -481,7 +481,7 @@ public sealed class MlbV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Stadium4>>(),
+            JsonResponse.Create<IReadOnlyList<Stadium3>>(),
             MlbV3ScoresStadiumsErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -494,12 +494,12 @@ public sealed class MlbV3Scores
     /// <param name="season">Year of the season. &lt;br&gt;Examples: &lt;code&gt;2017&lt;/code&gt;, &lt;code&gt;2018&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Standing"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Standing2"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="MlbV3ScoresStandingsError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Includes regular season standings in division and league, from which postseason seeding can be derived.
     /// </remarks>
-    public Task<IReadOnlyList<Standing>> MlbV3ScoresStandings(Format format,
+    public Task<IReadOnlyList<Standing2>> MlbV3ScoresStandings(Format format,
         string season,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -509,7 +509,7 @@ public sealed class MlbV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Standing>>(),
+            JsonResponse.Create<IReadOnlyList<Standing2>>(),
             MlbV3ScoresStandingsErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -612,12 +612,12 @@ public sealed class MlbV3Scores
     /// <param name="format">Desired response format. Valid entries are &lt;code&gt;JSON&lt;/code&gt; or &lt;code&gt;XML&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Team3"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Team2"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="MlbV3ScoresTeamProfilesAllError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full team information: team name and city, league and division, and colors. Also contains basic fantasy info such as IDs as well as full stadium data. This endpoint returns all teams regardless of current active status.
     /// </remarks>
-    public Task<IReadOnlyList<Team3>> MlbV3ScoresTeamProfilesAll(Format format,
+    public Task<IReadOnlyList<Team2>> MlbV3ScoresTeamProfilesAll(Format format,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
         _rawClient.Execute(_server.Default("/v3/mlb/scores/{format}/AllTeams"),
@@ -626,7 +626,7 @@ public sealed class MlbV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Team3>>(),
+            JsonResponse.Create<IReadOnlyList<Team2>>(),
             MlbV3ScoresTeamProfilesAllErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -638,12 +638,12 @@ public sealed class MlbV3Scores
     /// <param name="format">Desired response format. Valid entries are &lt;code&gt;JSON&lt;/code&gt; or &lt;code&gt;XML&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Team3"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Team2"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="MlbV3ScoresTeamProfilesByActiveError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full team information: team name and city, league and division, and colors. Also contains basic fantasy info such as IDs as well as full stadium data. This endpoint returns the teams currently active in the league.
     /// </remarks>
-    public Task<IReadOnlyList<Team3>> MlbV3ScoresTeamProfilesByActive(Format format,
+    public Task<IReadOnlyList<Team2>> MlbV3ScoresTeamProfilesByActive(Format format,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
         _rawClient.Execute(_server.Default("/v3/mlb/scores/{format}/teams"),
@@ -652,7 +652,7 @@ public sealed class MlbV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Team3>>(),
+            JsonResponse.Create<IReadOnlyList<Team2>>(),
             MlbV3ScoresTeamProfilesByActiveErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -665,12 +665,12 @@ public sealed class MlbV3Scores
     /// <param name="season">Year of the season and the season type. If no season type is provided, then the default is regular season.           &lt;br&gt;Examples: &lt;code&gt;2015REG&lt;/code&gt;, &lt;code&gt;2015PRE&lt;/code&gt;, &lt;code&gt;2015POST&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Team3"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Team2"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="MlbV3ScoresTeamProfilesBySeasonError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// List of teams playing in a specified season, with their profile info.
     /// </remarks>
-    public Task<IReadOnlyList<Team3>> MlbV3ScoresTeamProfilesBySeason(Format format,
+    public Task<IReadOnlyList<Team2>> MlbV3ScoresTeamProfilesBySeason(Format format,
         string season,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -680,7 +680,7 @@ public sealed class MlbV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Team3>>(),
+            JsonResponse.Create<IReadOnlyList<Team2>>(),
             MlbV3ScoresTeamProfilesBySeasonErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,

@@ -2,9 +2,9 @@ using System;
 using System.Diagnostics.CodeAnalysis;
 using System.Net;
 using System.Net.Http.Headers;
-using SportsData.Core.Exceptions;
+using SportsDataIo.Core.Exceptions;
 
-namespace SportsData.Core.Models;
+namespace SportsDataIo.Core.Models;
 
 /// <summary>
 ///     Represents either a successful response of type <typeparamref name="TResponse" />

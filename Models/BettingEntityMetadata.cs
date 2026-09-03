@@ -1,30 +1,23 @@
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
 public record BettingEntityMetadata
 {
     /// <summary>
-    /// The id of the record.  Unique only within the same entity type (i.e. BettingMarketType Ids overlap with BettingBetType Ids)
+    /// The ID of the record. Unique only within the same entity type (i.e. BettingMarketType IDs overlap with BettingBetType IDs)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("RecordId")]
     public int? RecordId { get; init; }
 
     /// <summary>
-    /// A text value for the record (e.g. Moneyline, Player Prop, 3rd Quarter)
+    /// A text value for the record (e.g. Moneyline; Player Prop; 3rd Quarter)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Name")]
     public string? Name { get; init; }
-
-    /// <summary>
-    /// Denotes the name of the type  (e.g. Betting Market Type, Betting Event Type, Betting Period Type)
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("Active")]
-    public bool? Active { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

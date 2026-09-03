@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
 public record CompetitionDetail
 {
@@ -25,7 +25,7 @@ public record CompetitionDetail
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Games")]
-    public IReadOnlyList<Game9>? Games { get; init; }
+    public IReadOnlyList<Game17>? Games { get; init; }
 
     /// <summary>
     /// The unique ID of the competition/league

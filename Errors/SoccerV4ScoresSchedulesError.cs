@@ -1,11 +1,11 @@
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
-using SportsData.Core.ErrorResponse;
-using SportsData.Core.Models;
-using SportsData.Models;
+using SportsDataIo.Core.ErrorResponse;
+using SportsDataIo.Core.Models;
+using SportsDataIo.Models;
 
-namespace SportsData.Errors;
+namespace SportsDataIo.Errors;
 
 public sealed class SoccerV4ScoresSchedulesError : ApiError
 {

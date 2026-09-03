@@ -2,17 +2,17 @@ using System.Collections.Generic;
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
-using SportsData.Core;
-using SportsData.Core.Authentication;
-using SportsData.Core.Exceptions;
-using SportsData.Core.Models;
-using SportsData.Core.Request;
-using SportsData.Core.Response;
-using SportsData.Errors;
-using SportsData.Models;
-using SportsData.Models.Enums;
+using SportsDataIo.Core;
+using SportsDataIo.Core.Authentication;
+using SportsDataIo.Core.Exceptions;
+using SportsDataIo.Core.Models;
+using SportsDataIo.Core.Request;
+using SportsDataIo.Core.Response;
+using SportsDataIo.Errors;
+using SportsDataIo.Models;
+using SportsDataIo.Models.Enums;
 
-namespace SportsData.Api;
+namespace SportsDataIo.Api;
 
 public sealed class NflV3Scores
 {
@@ -87,12 +87,12 @@ public sealed class NflV3Scores
     /// <param name="format">Desired response format. Valid entries are &lt;code&gt;JSON&lt;/code&gt; or &lt;code&gt;XML&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamDepthChart1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamDepthChart"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="NflV3ScoresDepthChartsAllError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Depth charts for all players in all NFL teams split by offensive, defensive, and special teams position groupings.
     /// </remarks>
-    public Task<IReadOnlyList<TeamDepthChart1>> NflV3ScoresDepthChartsAll(Format format,
+    public Task<IReadOnlyList<TeamDepthChart>> NflV3ScoresDepthChartsAll(Format format,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
         _rawClient.Execute(_server.Default("/v3/nfl/scores/{format}/DepthChartsAll"),
@@ -101,7 +101,7 @@ public sealed class NflV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<TeamDepthChart1>>(),
+            JsonResponse.Create<IReadOnlyList<TeamDepthChart>>(),
             NflV3ScoresDepthChartsAllErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -113,12 +113,12 @@ public sealed class NflV3Scores
     /// <param name="format">Desired response format. Valid entries are &lt;code&gt;JSON&lt;/code&gt; or &lt;code&gt;XML&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamDepthChart1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamDepthChart"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="NflV3ScoresDepthChartsByActiveError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Depth charts for all active players NFL teams split by offensive, defensive, and special teams position groupings.
     /// </remarks>
-    public Task<IReadOnlyList<TeamDepthChart1>> NflV3ScoresDepthChartsByActive(Format format,
+    public Task<IReadOnlyList<TeamDepthChart>> NflV3ScoresDepthChartsByActive(Format format,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
         _rawClient.Execute(_server.Default("/v3/nfl/scores/{format}/DepthCharts"),
@@ -127,7 +127,7 @@ public sealed class NflV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<TeamDepthChart1>>(),
+            JsonResponse.Create<IReadOnlyList<TeamDepthChart>>(),
             NflV3ScoresDepthChartsByActiveErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -321,12 +321,12 @@ public sealed class NflV3Scores
     /// <param name="week">Week of the season. Valid values are as follows: Preseason 0 to 4, Regular Season 1 to 17, Postseason 1 to 4.           Example: &lt;code&gt;1&lt;/code&gt;</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ScoreBasic4"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ScoreBasic"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="NflV3ScoresGamesBasicByWeekFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// A slimmed-down score endpoint, giving just the quarter scores and final score, for simple applications.
     /// </remarks>
-    public Task<IReadOnlyList<ScoreBasic4>> NflV3ScoresGamesBasicByWeekFinal(Format format,
+    public Task<IReadOnlyList<ScoreBasic>> NflV3ScoresGamesBasicByWeekFinal(Format format,
         string season,
         string week,
         RequestOptions? requestOptions = null,
@@ -339,7 +339,7 @@ public sealed class NflV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<ScoreBasic4>>(),
+            JsonResponse.Create<IReadOnlyList<ScoreBasic>>(),
             NflV3ScoresGamesBasicByWeekFinalErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -353,12 +353,12 @@ public sealed class NflV3Scores
     /// <param name="week">Week of the season. Valid values are as follows: Preseason 0 to 4, Regular Season 1 to 17, Postseason 1 to 4.           Example: &lt;code&gt;1&lt;/code&gt;</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ScoreBasic4"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ScoreBasic"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="NflV3ScoresGamesBasicByWeekLiveFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// This endpoint simply delivers the game clock and quarter and total scores live; no down and distance and no gameday info such as weather.
     /// </remarks>
-    public Task<IReadOnlyList<ScoreBasic4>> NflV3ScoresGamesBasicByWeekLiveFinal(Format format,
+    public Task<IReadOnlyList<ScoreBasic>> NflV3ScoresGamesBasicByWeekLiveFinal(Format format,
         string season,
         string week,
         RequestOptions? requestOptions = null,
@@ -371,7 +371,7 @@ public sealed class NflV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<ScoreBasic4>>(),
+            JsonResponse.Create<IReadOnlyList<ScoreBasic>>(),
             NflV3ScoresGamesBasicByWeekLiveFinalErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -383,12 +383,12 @@ public sealed class NflV3Scores
     /// <param name="format">Desired response format. Valid entries are &lt;code&gt;JSON&lt;/code&gt; or &lt;code&gt;XML&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="News1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="News"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="NflV3ScoresNewsError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Basic RotoBaller news feed, with limited stories available - usually 0-1 stories per day. Ideal for test purposes.
     /// </remarks>
-    public Task<IReadOnlyList<News1>> NflV3ScoresNews(Format format,
+    public Task<IReadOnlyList<News>> NflV3ScoresNews(Format format,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
         _rawClient.Execute(_server.Default("/v3/nfl/scores/{format}/News"),
@@ -397,7 +397,7 @@ public sealed class NflV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<News1>>(),
+            JsonResponse.Create<IReadOnlyList<News>>(),
             NflV3ScoresNewsErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -410,12 +410,12 @@ public sealed class NflV3Scores
     /// <param name="date">The date of the news. &lt;br&gt;Examples: &lt;code&gt;2017-JUL-31&lt;/code&gt;, &lt;code&gt;2017-SEP-01&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="News1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="News"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="NflV3ScoresNewsByDateError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Basic RotoBaller news feed, with limited stories available - usually 0-1 stories per day. Ideal for test purposes.
     /// </remarks>
-    public Task<IReadOnlyList<News1>> NflV3ScoresNewsByDate(Format format,
+    public Task<IReadOnlyList<News>> NflV3ScoresNewsByDate(Format format,
         string date,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -425,7 +425,7 @@ public sealed class NflV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<News1>>(),
+            JsonResponse.Create<IReadOnlyList<News>>(),
             NflV3ScoresNewsByDateErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -438,12 +438,12 @@ public sealed class NflV3Scores
     /// <param name="team">Abbreviation of the team. Example: &lt;code&gt;WAS&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="News1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="News"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="NflV3ScoresNewsByTeamError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Basic RotoBaller news feed, with limited stories available - usually 0-1 stories per day. Ideal for test purposes.
     /// </remarks>
-    public Task<IReadOnlyList<News1>> NflV3ScoresNewsByTeam(Format format,
+    public Task<IReadOnlyList<News>> NflV3ScoresNewsByTeam(Format format,
         string team,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -453,7 +453,7 @@ public sealed class NflV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<News1>>(),
+            JsonResponse.Create<IReadOnlyList<News>>(),
             NflV3ScoresNewsByTeamErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -465,12 +465,12 @@ public sealed class NflV3Scores
     /// <param name="format">Desired response format. Valid entries are &lt;code&gt;JSON&lt;/code&gt; or &lt;code&gt;XML&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Player5"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Player"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="NflV3ScoresPlayerDetailsAllError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full player bio and details, including injury notes, for all NFL players in our database.
     /// </remarks>
-    public Task<IReadOnlyList<Player5>> NflV3ScoresPlayerDetailsAll(Format format,
+    public Task<IReadOnlyList<Player>> NflV3ScoresPlayerDetailsAll(Format format,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
         _rawClient.Execute(_server.Default("/v3/nfl/scores/{format}/Players"),
@@ -479,7 +479,7 @@ public sealed class NflV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Player5>>(),
+            JsonResponse.Create<IReadOnlyList<Player>>(),
             NflV3ScoresPlayerDetailsAllErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -491,12 +491,12 @@ public sealed class NflV3Scores
     /// <param name="format">Desired response format. Valid entries are &lt;code&gt;JSON&lt;/code&gt; or &lt;code&gt;XML&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Player5"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Player"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="NflV3ScoresPlayerDetailsByFreeAgentsError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full player bio and details, including injury notes, for all available NFL free agents unattached to a team.
     /// </remarks>
-    public Task<IReadOnlyList<Player5>> NflV3ScoresPlayerDetailsByFreeAgents(Format format,
+    public Task<IReadOnlyList<Player>> NflV3ScoresPlayerDetailsByFreeAgents(Format format,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
         _rawClient.Execute(_server.Default("/v3/nfl/scores/{format}/FreeAgents"),
@@ -505,7 +505,7 @@ public sealed class NflV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Player5>>(),
+            JsonResponse.Create<IReadOnlyList<Player>>(),
             NflV3ScoresPlayerDetailsByFreeAgentsErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -518,12 +518,12 @@ public sealed class NflV3Scores
     /// <param name="season">Year of the season.&lt;br&gt;Examples: &lt;code&gt;2018&lt;/code&gt;, &lt;code&gt;2019&lt;/code&gt;, etc.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Player5"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Player"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="NflV3ScoresPlayerDetailsByRookieDraftYearError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full player bio and details, including injury notes, for all available NFL players by a specified draft year.
     /// </remarks>
-    public Task<IReadOnlyList<Player5>> NflV3ScoresPlayerDetailsByRookieDraftYear(Format format,
+    public Task<IReadOnlyList<Player>> NflV3ScoresPlayerDetailsByRookieDraftYear(Format format,
         string season,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -533,7 +533,7 @@ public sealed class NflV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Player5>>(),
+            JsonResponse.Create<IReadOnlyList<Player>>(),
             NflV3ScoresPlayerDetailsByRookieDraftYearErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -576,12 +576,12 @@ public sealed class NflV3Scores
     /// <param name="numberofgames">How many games to return. Example &lt;code&gt;all&lt;/code&gt;, &lt;code&gt;10&lt;/code&gt;, &lt;code&gt;25&lt;/code&gt;</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamGame4"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamGame"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="NflV3ScoresPlayerGameLogsBySeasonError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Specify a season, a player, and number of games (either an integer or &lt;code&gt;all&lt;/code&gt;) to see all of their box score logs. Refreshed after their most recent game is complete.
     /// </remarks>
-    public Task<IReadOnlyList<TeamGame4>> NflV3ScoresPlayerGameLogsBySeason(Format format,
+    public Task<IReadOnlyList<TeamGame>> NflV3ScoresPlayerGameLogsBySeason(Format format,
         string season,
         string teamid,
         string numberofgames,
@@ -596,7 +596,7 @@ public sealed class NflV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<TeamGame4>>(),
+            JsonResponse.Create<IReadOnlyList<TeamGame>>(),
             NflV3ScoresPlayerGameLogsBySeasonErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -608,12 +608,12 @@ public sealed class NflV3Scores
     /// <param name="format">Desired response format. Valid entries are &lt;code&gt;JSON&lt;/code&gt; or &lt;code&gt;XML&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerBasic4"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerBasic"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="NflV3ScoresPlayerProfilesAllError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Player profiles include basic biographical information, position, college, and current team (if attached to a team.) This returns all players.
     /// </remarks>
-    public Task<IReadOnlyList<PlayerBasic4>> NflV3ScoresPlayerProfilesAll(Format format,
+    public Task<IReadOnlyList<PlayerBasic>> NflV3ScoresPlayerProfilesAll(Format format,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
         _rawClient.Execute(_server.Default("/v3/nfl/scores/{format}/PlayersByAvailable"),
@@ -622,7 +622,7 @@ public sealed class NflV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<PlayerBasic4>>(),
+            JsonResponse.Create<IReadOnlyList<PlayerBasic>>(),
             NflV3ScoresPlayerProfilesAllErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -634,12 +634,12 @@ public sealed class NflV3Scores
     /// <param name="format">Desired response format. Valid entries are &lt;code&gt;JSON&lt;/code&gt; or &lt;code&gt;XML&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerBasic4"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerBasic"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="NflV3ScoresPlayerProfilesByFreeAgentError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Player profiles include basic biographical information, position, college, and current team (if attached to a team.) This returns all free agents not currently attached to a team.
     /// </remarks>
-    public Task<IReadOnlyList<PlayerBasic4>> NflV3ScoresPlayerProfilesByFreeAgent(Format format,
+    public Task<IReadOnlyList<PlayerBasic>> NflV3ScoresPlayerProfilesByFreeAgent(Format format,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
         _rawClient.Execute(_server.Default("/v3/nfl/scores/{format}/PlayersByFreeAgents"),
@@ -648,7 +648,7 @@ public sealed class NflV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<PlayerBasic4>>(),
+            JsonResponse.Create<IReadOnlyList<PlayerBasic>>(),
             NflV3ScoresPlayerProfilesByFreeAgentErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -661,12 +661,12 @@ public sealed class NflV3Scores
     /// <param name="season">Year of the season.&lt;br&gt;Examples: &lt;code&gt;2018&lt;/code&gt;, &lt;code&gt;2019&lt;/code&gt;, etc.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerBasic4"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerBasic"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="NflV3ScoresPlayerProfilesByRookieDraftYearError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Player profiles include basic biographical information, position, college, and current team (if attached to a team.) Specify a year parameter to receive all player profiles from that rookie draft year.
     /// </remarks>
-    public Task<IReadOnlyList<PlayerBasic4>> NflV3ScoresPlayerProfilesByRookieDraftYear(Format format,
+    public Task<IReadOnlyList<PlayerBasic>> NflV3ScoresPlayerProfilesByRookieDraftYear(Format format,
         string season,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -676,7 +676,7 @@ public sealed class NflV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<PlayerBasic4>>(),
+            JsonResponse.Create<IReadOnlyList<PlayerBasic>>(),
             NflV3ScoresPlayerProfilesByRookieDraftYearErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -689,12 +689,12 @@ public sealed class NflV3Scores
     /// <param name="team">Abbreviation of the team. Example: &lt;code&gt;WAS&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerBasic4"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerBasic"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="NflV3ScoresPlayerProfilesByTeamError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Roster information for a given team. Player profiles include basic biographical information, position, college, and current team (if attached to a team.) Specify a team tricode parameter to receive all players currently on that team.
     /// </remarks>
-    public Task<IReadOnlyList<PlayerBasic4>> NflV3ScoresPlayerProfilesByTeam(Format format,
+    public Task<IReadOnlyList<PlayerBasic>> NflV3ScoresPlayerProfilesByTeam(Format format,
         string team,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -704,7 +704,7 @@ public sealed class NflV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<PlayerBasic4>>(),
+            JsonResponse.Create<IReadOnlyList<PlayerBasic>>(),
             NflV3ScoresPlayerProfilesByTeamErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -716,12 +716,12 @@ public sealed class NflV3Scores
     /// <param name="format">Desired response format. Valid entries are &lt;code&gt;JSON&lt;/code&gt; or &lt;code&gt;XML&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Referee1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Referee"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="NflV3ScoresRefereesError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns referees with name, numbers, position (e.g. FJ for Field Judge), college, and years of experience.
     /// </remarks>
-    public Task<IReadOnlyList<Referee1>> NflV3ScoresReferees(Format format,
+    public Task<IReadOnlyList<Referee>> NflV3ScoresReferees(Format format,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
         _rawClient.Execute(_server.Default("/v3/nfl/scores/{format}/Referees"),
@@ -730,7 +730,7 @@ public sealed class NflV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Referee1>>(),
+            JsonResponse.Create<IReadOnlyList<Referee>>(),
             NflV3ScoresRefereesErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -771,12 +771,12 @@ public sealed class NflV3Scores
     /// <param name="season">Year of the season (with optional season type).&lt;br&gt;Examples: &lt;code&gt;2018&lt;/code&gt;, &lt;code&gt;2018PRE&lt;/code&gt;, &lt;code&gt;2018POST&lt;/code&gt;, &lt;code&gt;2018STAR&lt;/code&gt;, &lt;code&gt;2019&lt;/code&gt;, etc.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ScheduleBasic5"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ScheduleBasic"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="NflV3ScoresSchedulesBasicError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// A lightweight schedule endpoint without gameday information. Home and away teams, the date and time of the game, and season type, week etc. are included. Ideal for the most basic information required to build a schedule.
     /// </remarks>
-    public Task<IReadOnlyList<ScheduleBasic5>> NflV3ScoresSchedulesBasic(Format format,
+    public Task<IReadOnlyList<ScheduleBasic>> NflV3ScoresSchedulesBasic(Format format,
         string season,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -786,7 +786,7 @@ public sealed class NflV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<ScheduleBasic5>>(),
+            JsonResponse.Create<IReadOnlyList<ScheduleBasic>>(),
             NflV3ScoresSchedulesBasicErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -904,12 +904,12 @@ public sealed class NflV3Scores
     /// <param name="format">Desired response format. Valid entries are &lt;code&gt;JSON&lt;/code&gt; or &lt;code&gt;XML&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Stadium5"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Stadium"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="NflV3ScoresStadiumsError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns all stadiums in the NFL with capacity, surface, latitude/longitude, city and state (and, where applicable, country.)
     /// </remarks>
-    public Task<IReadOnlyList<Stadium5>> NflV3ScoresStadiums(Format format,
+    public Task<IReadOnlyList<Stadium>> NflV3ScoresStadiums(Format format,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
         _rawClient.Execute(_server.Default("/v3/nfl/scores/{format}/Stadiums"),
@@ -918,7 +918,7 @@ public sealed class NflV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Stadium5>>(),
+            JsonResponse.Create<IReadOnlyList<Stadium>>(),
             NflV3ScoresStadiumsErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -931,12 +931,12 @@ public sealed class NflV3Scores
     /// <param name="season">Year of the season and the season type. If no season type is provided, then the default is regular season.           &lt;br&gt;Examples: &lt;code&gt;2015REG&lt;/code&gt;, &lt;code&gt;2015PRE&lt;/code&gt;, &lt;code&gt;2015POST&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Standing2"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Standing"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="NflV3ScoresStandingsError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Includes regular season standings in division and conference, from which postseason seeding can be derived.
     /// </remarks>
-    public Task<IReadOnlyList<Standing2>> NflV3ScoresStandings(Format format,
+    public Task<IReadOnlyList<Standing>> NflV3ScoresStandings(Format format,
         string season,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -946,7 +946,7 @@ public sealed class NflV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Standing2>>(),
+            JsonResponse.Create<IReadOnlyList<Standing>>(),
             NflV3ScoresStandingsErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -960,12 +960,12 @@ public sealed class NflV3Scores
     /// <param name="week">Week of the season. Valid values are as follows: Preseason 0 to 4, Regular Season 1 to 17, Postseason 1 to 4.           Example: &lt;code&gt;1&lt;/code&gt;</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamGame4"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamGame"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="NflV3ScoresTeamGameStatsLiveFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the box score statistical record team-wide (aggregated from all players) for a given team's game in a given week, during the game and with final stats after it ends.
     /// </remarks>
-    public Task<IReadOnlyList<TeamGame4>> NflV3ScoresTeamGameStatsLiveFinal(Format format,
+    public Task<IReadOnlyList<TeamGame>> NflV3ScoresTeamGameStatsLiveFinal(Format format,
         string season,
         string week,
         RequestOptions? requestOptions = null,
@@ -978,7 +978,7 @@ public sealed class NflV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<TeamGame4>>(),
+            JsonResponse.Create<IReadOnlyList<TeamGame>>(),
             NflV3ScoresTeamGameStatsLiveFinalErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -990,12 +990,12 @@ public sealed class NflV3Scores
     /// <param name="format">Desired response format. Valid entries are &lt;code&gt;JSON&lt;/code&gt; or &lt;code&gt;XML&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Team5"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Team"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="NflV3ScoresTeamProfilesAllError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full team information: team name and city, conference and division, colors, coaching and scheme info. Also contains basic fantasy info such as IDs as well as full stadium data. This endpoint returns all teams regardless of current active status.
     /// </remarks>
-    public Task<IReadOnlyList<Team5>> NflV3ScoresTeamProfilesAll(Format format,
+    public Task<IReadOnlyList<Team>> NflV3ScoresTeamProfilesAll(Format format,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
         _rawClient.Execute(_server.Default("/v3/nfl/scores/{format}/AllTeams"),
@@ -1004,7 +1004,7 @@ public sealed class NflV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Team5>>(),
+            JsonResponse.Create<IReadOnlyList<Team>>(),
             NflV3ScoresTeamProfilesAllErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -1016,12 +1016,12 @@ public sealed class NflV3Scores
     /// <param name="format">Desired response format. Valid entries are &lt;code&gt;JSON&lt;/code&gt; or &lt;code&gt;XML&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Team5"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Team"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="NflV3ScoresTeamProfilesByActiveError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full team information: team name and city, conference and division, colors, coaching and scheme info. Also contains basic fantasy info such as IDs as well as full stadium data. This endpoint returns the teams currently active in the league.
     /// </remarks>
-    public Task<IReadOnlyList<Team5>> NflV3ScoresTeamProfilesByActive(Format format,
+    public Task<IReadOnlyList<Team>> NflV3ScoresTeamProfilesByActive(Format format,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
         _rawClient.Execute(_server.Default("/v3/nfl/scores/{format}/Teams"),
@@ -1030,7 +1030,7 @@ public sealed class NflV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Team5>>(),
+            JsonResponse.Create<IReadOnlyList<Team>>(),
             NflV3ScoresTeamProfilesByActiveErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -1043,12 +1043,12 @@ public sealed class NflV3Scores
     /// <param name="season">Year of the season and the season type. If no season type is provided, then the default is regular season.           &lt;br&gt;Examples: &lt;code&gt;2015REG&lt;/code&gt;, &lt;code&gt;2015PRE&lt;/code&gt;, &lt;code&gt;2015POST&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Team5"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Team"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="NflV3ScoresTeamProfilesBySeasonError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full team information: team name and city, conference and division, colors, coaching and scheme info. Also contains basic fantasy info such as IDs as well as full stadium data. This endpoint returns the active teams for a given season.
     /// </remarks>
-    public Task<IReadOnlyList<Team5>> NflV3ScoresTeamProfilesBySeason(Format format,
+    public Task<IReadOnlyList<Team>> NflV3ScoresTeamProfilesBySeason(Format format,
         string season,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -1058,7 +1058,7 @@ public sealed class NflV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Team5>>(),
+            JsonResponse.Create<IReadOnlyList<Team>>(),
             NflV3ScoresTeamProfilesBySeasonErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -1070,12 +1070,12 @@ public sealed class NflV3Scores
     /// <param name="format">Desired response format. Valid entries are &lt;code&gt;JSON&lt;/code&gt; or &lt;code&gt;XML&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamBasic2"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamBasic"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="NflV3ScoresTeamProfilesBasicAllError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// The most basic top-line team information, such as team name and city, conference and division, stadium ID, coach info, and team colors. Returns all teams regardless of current active status.
     /// </remarks>
-    public Task<IReadOnlyList<TeamBasic2>> NflV3ScoresTeamProfilesBasicAll(Format format,
+    public Task<IReadOnlyList<TeamBasic>> NflV3ScoresTeamProfilesBasicAll(Format format,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
         _rawClient.Execute(_server.Default("/v3/nfl/scores/{format}/TeamsBasic"),
@@ -1084,7 +1084,7 @@ public sealed class NflV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<TeamBasic2>>(),
+            JsonResponse.Create<IReadOnlyList<TeamBasic>>(),
             NflV3ScoresTeamProfilesBasicAllErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -1097,12 +1097,12 @@ public sealed class NflV3Scores
     /// <param name="season">Year of the season and the season type. If no season type is provided, then the default is regular season.           &lt;br&gt;Examples: &lt;code&gt;2015REG&lt;/code&gt;, &lt;code&gt;2015PRE&lt;/code&gt;, &lt;code&gt;2015POST&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamSeason4"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamSeason"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="NflV3ScoresTeamSeasonStatsError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns all season-long stats (i.e. the season total, not each individual game record) for all teams (aggregated from all players) for a given season.
     /// </remarks>
-    public Task<IReadOnlyList<TeamSeason4>> NflV3ScoresTeamSeasonStats(Format format,
+    public Task<IReadOnlyList<TeamSeason>> NflV3ScoresTeamSeasonStats(Format format,
         string season,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -1112,7 +1112,7 @@ public sealed class NflV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<TeamSeason4>>(),
+            JsonResponse.Create<IReadOnlyList<TeamSeason>>(),
             NflV3ScoresTeamSeasonStatsErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,

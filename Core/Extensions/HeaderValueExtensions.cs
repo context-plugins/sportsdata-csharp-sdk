@@ -3,7 +3,7 @@ using System.Globalization;
 using System.Linq;
 using System.Net.Http.Headers;
 
-namespace SportsData.Core.Extensions;
+namespace SportsDataIo.Core.Extensions;
 
 internal static class HeaderValueExtensions
 {

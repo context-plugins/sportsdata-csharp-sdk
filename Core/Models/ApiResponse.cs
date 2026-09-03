@@ -1,7 +1,7 @@
-using SportsData.Core.ErrorResponse;
-using SportsData.Core.Response;
+using SportsDataIo.Core.ErrorResponse;
+using SportsDataIo.Core.Response;
 
-namespace SportsData.Core.Models;
+namespace SportsDataIo.Core.Models;
 
 internal sealed class ApiResponse<TResponse, TError>
 {

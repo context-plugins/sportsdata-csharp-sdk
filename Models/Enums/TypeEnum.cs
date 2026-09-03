@@ -1,7 +1,7 @@
 using System.Text.Json.Serialization;
-using SportsData.Core.Enum;
+using SportsDataIo.Core.Enum;
 
-namespace SportsData.Models.Enums;
+namespace SportsDataIo.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<TypeEnum>))]
 public sealed record TypeEnum : StringEnum<TypeEnum>

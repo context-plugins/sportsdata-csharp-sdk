@@ -1,8 +1,8 @@
-# SportsData
+# SportsDataIO
 
 [![Built with APIMatic][apimatic-badge]][apimatic-url] [![License: MIT][license-badge]][license-url]
 
-The SportsData SDK for .NET provides access to the SportsData REST APIs from .NET applications.
+The SportsDataIO SDK for .NET provides access to the SportsDataIO REST APIs from .NET applications.
 
 > [!TIP]
 > **Looking for a specific signature, model, enum, or error type?** This SDK ships a generated,
@@ -10,7 +10,7 @@ The SportsData SDK for .NET provides access to the SportsData REST APIs from .NE
 > **before** grepping or scanning the source tree; it answers most contract questions directly and,
 > when a source file is genuinely needed, names the exact one to open. Details under [SDK map](#sdk-map).
 
-CBB API - OpenAPI 3.1 Specification, CFB API - OpenAPI 3.1 Specification, CWBB API - OpenAPI 3.1 Specification, GOLF API - OpenAPI 3.1 Specification, MLB API - OpenAPI 3.1 Specification, MMA API - OpenAPI 3.1 Specification, NASCAR API - OpenAPI 3.1 Specification, NBA API - OpenAPI 3.1 Specification, NFL API - OpenAPI 3.1 Specification, NHL API - OpenAPI 3.1 Specification, SOCCER API - OpenAPI 3.1 Specification, WNBA API - OpenAPI 3.1 Specification
+NFL API - OpenAPI 3.1 Specification, NBA API - OpenAPI 3.1 Specification, MLB API - OpenAPI 3.1 Specification, NHL API - OpenAPI 3.1 Specification, CFB API - OpenAPI 3.1 Specification, CBB API - OpenAPI 3.1 Specification, WNBA API - OpenAPI 3.1 Specification, CWBB API - OpenAPI 3.1 Specification, SOCCER API - OpenAPI 3.1 Specification, GOLF API - OpenAPI 3.1 Specification, NASCAR API - OpenAPI 3.1 Specification, MMA API - OpenAPI 3.1 Specification
 
 ---
 
@@ -19,7 +19,7 @@ CBB API - OpenAPI 3.1 Specification, CFB API - OpenAPI 3.1 Specification, CWBB A
 Add the .NET SDK as a project reference into your solution:
 
 ```bash
-dotnet add reference <path-to-sdk>/SportsData.csproj
+dotnet add reference <path-to-sdk>/SportsDataIo.csproj
 ```
 
 ---
@@ -28,10 +28,10 @@ dotnet add reference <path-to-sdk>/SportsData.csproj
 
 ### Dependency Injection
 
-Register the client with `IServiceCollection` and resolve it from the container. The `HttpClient` is managed by `IHttpClientFactory`. Configure the client's behavior through [SportsDataClientOptions](SportsDataClientOptions.cs).
+Register the client with `IServiceCollection` and resolve it from the container. The `HttpClient` is managed by `IHttpClientFactory`. Configure the client's behavior through [SportsDataIoClientOptions](SportsDataIoClientOptions.cs).
 
 ```csharp
-services.AddSportsDataClient(options =>
+services.AddSportsDataIoClient(options =>
     {
         options.ApiKeyHeader = "YOUR_API_KEY";
         options.ApiKeyQuery = "YOUR_API_KEY";
@@ -42,19 +42,19 @@ services.AddSportsDataClient(options =>
 
 ### Direct Instantiation
 
-Create the client by passing an `HttpClient` you manage yourself. Configure the client's behavior through [SportsDataClientOptions](SportsDataClientOptions.cs).
+Create the client by passing an `HttpClient` you manage yourself. Configure the client's behavior through [SportsDataIoClientOptions](SportsDataIoClientOptions.cs).
 
 ```csharp
 var httpClient = new HttpClient();
 // TODO: configure more client options here
 var options =
-    new SportsDataClientOptions
+    new SportsDataIoClientOptions
     {
         ApiKeyHeader = "YOUR_API_KEY",
         ApiKeyQuery = "YOUR_API_KEY",
         Environment = ServerEnvironment.Production,
     };
-var client = new SportsDataClient(httpClient, options);
+var client = new SportsDataIoClient(httpClient, options);
 ```
 
 ---
@@ -92,7 +92,7 @@ The map and the [API Reference](api-reference.md) answer different questions, an
 ## Best Practices
 
 > [!TIP]
-> Use a **single `SportsDataClient` instance** for the lifetime of your application and
+> Use a **single `SportsDataIoClient` instance** for the lifetime of your application and
 > reuse it across all requests. Creating a new instance per request might exhaust the
 > connection pool.
 

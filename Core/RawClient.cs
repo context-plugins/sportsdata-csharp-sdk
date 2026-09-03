@@ -6,18 +6,18 @@ using System.Threading;
 using System.Threading.Tasks;
 using Polly;
 using Polly.Timeout;
-using SportsData.Core.Authentication;
-using SportsData.Core.ErrorResponse;
-using SportsData.Core.Extensions;
-using SportsData.Core.Hooks;
-using SportsData.Core.Logging;
-using SportsData.Core.Models;
-using SportsData.Core.Pagination;
-using SportsData.Core.Pagination.States;
-using SportsData.Core.Request;
-using SportsData.Core.Response;
+using SportsDataIo.Core.Authentication;
+using SportsDataIo.Core.ErrorResponse;
+using SportsDataIo.Core.Extensions;
+using SportsDataIo.Core.Hooks;
+using SportsDataIo.Core.Logging;
+using SportsDataIo.Core.Models;
+using SportsDataIo.Core.Pagination;
+using SportsDataIo.Core.Pagination.States;
+using SportsDataIo.Core.Request;
+using SportsDataIo.Core.Response;
 
-namespace SportsData.Core;
+namespace SportsDataIo.Core;
 
 internal sealed class RawClient
 {

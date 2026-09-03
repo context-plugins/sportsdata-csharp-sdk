@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
 public record GameInfoResult6
 {
@@ -102,7 +102,7 @@ public record GameInfoResult6
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("PregameOdds")]
-    public IReadOnlyList<GameOddResult>? PregameOdds { get; init; }
+    public IReadOnlyList<GameOddResult3>? PregameOdds { get; init; }
 
     /// <summary>
     /// Score of the home team (updated after game ends to allow for resolving bets)
@@ -144,7 +144,7 @@ public record GameInfoResult6
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("AlternateMarketPregameOdds")]
-    public IReadOnlyList<GameOddResult>? AlternateMarketPregameOdds { get; init; }
+    public IReadOnlyList<GameOddResult3>? AlternateMarketPregameOdds { get; init; }
 
     /// <summary>
     /// The final period of the game. Possible values: Regular = Game ended in 90 minutes of regular time; ExtraTime = Game ended in extra time / overtime; PenaltyShootout = Game finished in penalty shootout time
@@ -249,7 +249,7 @@ public record GameInfoResult6
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("LiveOdds")]
-    public IReadOnlyList<GameOddResult>? LiveOdds { get; init; }
+    public IReadOnlyList<GameOddResult3>? LiveOdds { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

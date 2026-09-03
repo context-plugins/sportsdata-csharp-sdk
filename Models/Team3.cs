@@ -1,19 +1,19 @@
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
 public record Team3
 {
     /// <summary>
-    /// The team's unique TeamID as assigned by SportsDataIO
+    /// The unique ID of the team
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("TeamID")]
     public int? TeamId { get; init; }
 
     /// <summary>
-    /// Abbreviation of the team (e.g. LAD, PHI, BOS, CHC, etc.)
+    /// Abbreviation of the team (e.g. LA, PHI, BOS, CHI, etc.)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Key")]
@@ -34,56 +34,56 @@ public record Team3
     public string? City { get; init; }
 
     /// <summary>
-    /// The mascot of the team (e.g. Dodgers, Phillies, Red Sox, Cubs, etc.)
+    /// The mascot of the team (e.g. Kings, Flyers, Bruins, Blackhawks, etc.)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Name")]
     public string? Name { get; init; }
 
     /// <summary>
-    /// The unique ID of the team's current home stadium
+    /// The unique ID of the team's current home arena
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("StadiumID")]
     public int? StadiumId { get; init; }
 
     /// <summary>
-    /// The league of the team (possible values: AL, NL)
+    /// The conference of the team (possible values: Eastern, Western)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("League")]
-    public string? League { get; init; }
+    [JsonPropertyName("Conference")]
+    public string? Conference { get; init; }
 
     /// <summary>
-    /// The division of the team (e.g. East; Central; West)
+    /// The division of the team (e.g. Atlantic; Metropolitan; Central; or Pacific)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Division")]
     public string? Division { get; init; }
 
     /// <summary>
-    /// The team's primary color. (This is not licensed for public or commercial use)
+    /// The team's first color (This is not licensed for public or commercial use)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("PrimaryColor")]
     public string? PrimaryColor { get; init; }
 
     /// <summary>
-    /// The team's secondary color. (This is not licensed for public or commercial use)
+    /// The team's second color (This is not licensed for public or commercial use)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("SecondaryColor")]
     public string? SecondaryColor { get; init; }
 
     /// <summary>
-    /// The team's tertiary color. (This is not licensed for public or commercial use)
+    /// The team's third color (This is not licensed for public or commercial use)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("TertiaryColor")]
     public string? TertiaryColor { get; init; }
 
     /// <summary>
-    /// The team's quaternary color. (This is not licensed for public or commercial use)
+    /// The team's fourth color (This is not licensed for public or commercial use)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("QuaternaryColor")]
@@ -104,32 +104,18 @@ public record Team3
     public string? WikipediaWordMarkUrl { get; init; }
 
     /// <summary>
-    /// A globally unique ID for this team. This value is guaranteed to be unique across all sports/leagues
+    /// A globally unique ID for this team. This value is guaranteed to be unique across all sports/leagues.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("GlobalTeamID")]
     public int? GlobalTeamId { get; init; }
 
     /// <summary>
-    /// The current head coach (manager) of the team
+    /// The current head coach of the team
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("HeadCoach")]
     public string? HeadCoach { get; init; }
-
-    /// <summary>
-    /// The current hitting coach of the team. Note: some teams may have multiple or no hitting coaches
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("HittingCoach")]
-    public string? HittingCoach { get; init; }
-
-    /// <summary>
-    /// The current pitching coach of the team. Note: some teams may have multiple or no pitching coaches
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("PitchingCoach")]
-    public string? PitchingCoach { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

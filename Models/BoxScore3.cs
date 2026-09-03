@@ -1,38 +1,45 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
 public record BoxScore3
 {
     /// <summary>
-    /// The details of the game associated with this box score
+    /// The game details of this box score
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Game")]
-    public Game42? Game { get; init; }
+    public Game33? Game { get; init; }
 
     /// <summary>
-    /// The details of the quarters associated with this box score
+    /// The details of the periods (quarters &amp; overtime) for this box score
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("Quarters")]
-    public IReadOnlyList<Quarter>? Quarters { get; init; }
+    [JsonPropertyName("Periods")]
+    public IReadOnlyList<Period1>? Periods { get; init; }
 
     /// <summary>
-    /// The team game stats associated with this box score
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("TeamGames")]
-    public IReadOnlyList<TeamGame3>? TeamGames { get; init; }
-
-    /// <summary>
-    /// The player game stats associated with this box score
+    /// The player game stats of this box score
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("PlayerGames")]
-    public IReadOnlyList<PlayerGame3>? PlayerGames { get; init; }
+    public IReadOnlyList<PlayerGame4>? PlayerGames { get; init; }
+
+    /// <summary>
+    /// The team game stats of this box score
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("TeamGames")]
+    public IReadOnlyList<TeamGame4>? TeamGames { get; init; }
+
+    /// <summary>
+    /// The plays in which either team scoring during the game
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("ScoringPlays")]
+    public IReadOnlyList<ScoringPlay3>? ScoringPlays { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

@@ -8,15 +8,16 @@ Accessor: `client.SoccerV4Headshots` · Source: `Api/SoccerV4Headshots.cs` · 1 
 
 ### SoccerV4HeadshotsHeadshots
 
+- **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `SoccerV4HeadshotsHeadshots(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default)`
-- **Returns**: `IReadOnlyList<Headshot1>`
+- **Returns**: `IReadOnlyList<Headshot>`
 - **Error**: `SdkException<SoccerV4HeadshotsHeadshotsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `Format` | `Models/Enums/Format.cs` |
-| `Headshot1` | `Models/Headshot1.cs` |
+| `Headshot` | `Models/Headshot.cs` |
 | `SoccerV4HeadshotsHeadshotsError` | `Errors/SoccerV4HeadshotsHeadshotsError.cs` |
 | `Unauthorized` | `Models/Unauthorized.cs` |
 

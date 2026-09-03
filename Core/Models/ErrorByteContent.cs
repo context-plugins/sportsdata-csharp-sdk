@@ -1,7 +1,7 @@
 using System;
 using System.Net.Http.Headers;
 
-namespace SportsData.Core.Models;
+namespace SportsDataIo.Core.Models;
 
 public sealed class ErrorByteContent
 {

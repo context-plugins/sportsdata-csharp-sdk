@@ -1,26 +1,20 @@
+using System.Collections.Generic;
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
 public record Game9
 {
     /// <summary>
-    /// The unique ID of the game
+    /// The unique ID of this game
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("GameId")]
+    [JsonPropertyName("GameID")]
     public int? GameId { get; init; }
 
     /// <summary>
-    /// The unique ID of the round that this game is associated with.
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("RoundId")]
-    public int? RoundId { get; init; }
-
-    /// <summary>
-    /// The soccer regular season for which these totals apply
+    /// The season that the game occurs in. Note: season is a single year that the majority of the season occurs in
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Season")]
@@ -34,347 +28,347 @@ public record Game9
     public int? SeasonType { get; init; }
 
     /// <summary>
-    /// The name of the group in which this game occurs. Note: This is used in tournaments &amp; cups
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("Group")]
-    public string? Group { get; init; }
-
-    /// <summary>
-    /// The unique ID of the away team
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("AwayTeamId")]
-    public int? AwayTeamId { get; init; }
-
-    /// <summary>
-    /// The unique ID of the home team
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("HomeTeamId")]
-    public int? HomeTeamId { get; init; }
-
-    /// <summary>
-    /// The unique ID of the venue
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("VenueId")]
-    public int? VenueId { get; init; }
-
-    /// <summary>
-    /// The day of the game
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("Day")]
-    public string? Day { get; init; }
-
-    /// <summary>
-    /// The date and time of the game (in UTC)
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("DateTime")]
-    public string? DateTime { get; init; }
-
-    /// <summary>
-    /// Indicates the game's status. Possible values include: Scheduled, InProgress, Break, Final, Awarded, Postponed, Canceled, Suspended, Start Delay, Rain Delay, No Result, &amp; NotNecessary. If a game is called off before it starts, the Status is set to Postponed, until a new date/time is scheduled, at which point, the DateTime is updated, and the Status is set back to Scheduled. If a game has already started, and temporarily interrupted, it's Status is set to Suspended, until it either resumes, or gets postponed and replayed at a later date. If the game is at halftime, then the Status will be Break. Awarded is used in cases where a game is decided on the so called "green table." That means that a game was decided by the Federation/League to one team for a reason. This can include situations like riots, where the opponent team gets 3:0 win awarded as punishment. Awarded is also used when a club withdraws during the season from the competition then all the remaining matches getting awarded 3:0.
+    /// Indicates the game's status. Possible values include: Scheduled, InProgress, Final, F/OT, Suspended, Postponed, Delayed, Canceled, Forfeit
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Status")]
     public string? Status { get; init; }
 
     /// <summary>
-    /// The week during the season/round in which this game occurs
+    /// The day that the game is scheduled to be played in
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("Week")]
-    public int? Week { get; init; }
+    [JsonPropertyName("Day")]
+    public string? Day { get; init; }
 
     /// <summary>
-    /// The final period of the game. Possible values: Regular = Game ended in 90 minutes of regular time; ExtraTime = Game ended in extra time / overtime; PenaltyShootout = Game finished in penalty shootout time
+    /// The date and time of the game (in US Eastern Time)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("Period")]
-    public string? Period { get; init; }
-
-    /// <summary>
-    /// The clock for the game if it is in progress.  Note: if the game hasn't started or the game is over; then this will be NULL
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("Clock")]
-    public int? Clock { get; init; }
-
-    /// <summary>
-    /// The winner of the game. Possible values: AwayTeam; HomeTeam; Draw
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("Winner")]
-    public string? Winner { get; init; }
-
-    /// <summary>
-    /// Shows which team has home field advantage. Possible values: Home; Away; Neutral
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("VenueType")]
-    public string? VenueType { get; init; }
+    [JsonPropertyName("DateTime")]
+    public string? DateTime { get; init; }
 
     /// <summary>
     /// The abbreviation [Key] of the away team
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("AwayTeamKey")]
-    public string? AwayTeamKey { get; init; }
+    [JsonPropertyName("AwayTeam")]
+    public string? AwayTeam { get; init; }
 
     /// <summary>
-    /// The name of the away team
+    /// The abbreviation [Key] of the home team
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("AwayTeamName")]
-    public string? AwayTeamName { get; init; }
+    [JsonPropertyName("HomeTeam")]
+    public string? HomeTeam { get; init; }
 
     /// <summary>
-    /// The country code of the away team.
+    /// The unique ID of the away team
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("AwayTeamCountryCode")]
-    public string? AwayTeamCountryCode { get; init; }
+    [JsonPropertyName("AwayTeamID")]
+    public int? AwayTeamId { get; init; }
 
     /// <summary>
-    /// The final score of the away team
+    /// The unique ID of the home team
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("HomeTeamID")]
+    public int? HomeTeamId { get; init; }
+
+    /// <summary>
+    /// Total number of points the away team scored in the game
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("AwayTeamScore")]
     public int? AwayTeamScore { get; init; }
 
     /// <summary>
-    /// The first period score of the away team.
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("AwayTeamScorePeriod1")]
-    public int? AwayTeamScorePeriod1 { get; init; }
-
-    /// <summary>
-    /// The second period score of the away team.
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("AwayTeamScorePeriod2")]
-    public int? AwayTeamScorePeriod2 { get; init; }
-
-    /// <summary>
-    /// The extra time (overtime) score of the away team (if applicable).
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("AwayTeamScoreExtraTime")]
-    public int? AwayTeamScoreExtraTime { get; init; }
-
-    /// <summary>
-    /// The penalty shootout score of the away team (if applicable).
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("AwayTeamScorePenalty")]
-    public int? AwayTeamScorePenalty { get; init; }
-
-    /// <summary>
-    /// The abbreviation [Key] of the home team
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("HomeTeamKey")]
-    public string? HomeTeamKey { get; init; }
-
-    /// <summary>
-    /// The name of the home team
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("HomeTeamName")]
-    public string? HomeTeamName { get; init; }
-
-    /// <summary>
-    /// The country code of the home team
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("HomeTeamCountryCode")]
-    public string? HomeTeamCountryCode { get; init; }
-
-    /// <summary>
-    /// The final score of the home team
+    /// Total number of points the home team scored in this game
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("HomeTeamScore")]
     public int? HomeTeamScore { get; init; }
 
     /// <summary>
-    /// The first period score of the home team
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("HomeTeamScorePeriod1")]
-    public int? HomeTeamScorePeriod1 { get; init; }
-
-    /// <summary>
-    /// The second period score of the home team
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("HomeTeamScorePeriod2")]
-    public int? HomeTeamScorePeriod2 { get; init; }
-
-    /// <summary>
-    /// The extra time (overtime) score of the home team (if applicable)
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("HomeTeamScoreExtraTime")]
-    public int? HomeTeamScoreExtraTime { get; init; }
-
-    /// <summary>
-    /// The penalty shootout score of the home team (if applicable)
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("HomeTeamScorePenalty")]
-    public int? HomeTeamScorePenalty { get; init; }
-
-    /// <summary>
-    /// Payout on a bet that the away home wins
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("HomeTeamMoneyLine")]
-    public int? HomeTeamMoneyLine { get; init; }
-
-    /// <summary>
-    /// Payout on a bet that the away team wins.
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("AwayTeamMoneyLine")]
-    public int? AwayTeamMoneyLine { get; init; }
-
-    /// <summary>
-    /// The sportsbook's money line for a draw
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("DrawMoneyLine")]
-    public int? DrawMoneyLine { get; init; }
-
-    /// <summary>
-    /// Point spread for the home team
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("PointSpread")]
-    public double? PointSpread { get; init; }
-
-    /// <summary>
-    /// Payout if the home team covers the spread
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("HomeTeamPointSpreadPayout")]
-    public int? HomeTeamPointSpreadPayout { get; init; }
-
-    /// <summary>
-    /// Payout if the away team covers the spread
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("AwayTeamPointSpreadPayout")]
-    public int? AwayTeamPointSpreadPayout { get; init; }
-
-    /// <summary>
-    /// The sportsbook's total goals line (over/under) for the game
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("OverUnder")]
-    public double? OverUnder { get; init; }
-
-    /// <summary>
-    /// The sportsbook's payout for the over bet on the total goals line
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("OverPayout")]
-    public int? OverPayout { get; init; }
-
-    /// <summary>
-    /// The sportsbook's payout for the under
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("UnderPayout")]
-    public int? UnderPayout { get; init; }
-
-    /// <summary>
-    /// The attendance for the game.
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("Attendance")]
-    public int? Attendance { get; init; }
-
-    /// <summary>
-    /// The timestamp of when the record was last updated (US Eastern Time)
+    /// The timestamp of when this game was last updated (in US Eastern Time)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Updated")]
     public string? Updated { get; init; }
 
     /// <summary>
-    /// The timestamp of when this record was updated (in UTC)
+    /// The current period of the game (Possible Values: 1; 2; Half; OT; NULL)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("UpdatedUtc")]
-    public string? UpdatedUtc { get; init; }
+    [JsonPropertyName("Period")]
+    public string? Period { get; init; }
+
+    /// <summary>
+    /// Number of minutes remaining in the half (from 0 to 20). Note: if game is scheduled or final this field is NULL
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("TimeRemainingMinutes")]
+    public int? TimeRemainingMinutes { get; init; }
+
+    /// <summary>
+    /// Number of seconds remaining in the half (from 0 to 59). Note: if game is scheduled or final this field is NULL
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("TimeRemainingSeconds")]
+    public int? TimeRemainingSeconds { get; init; }
+
+    /// <summary>
+    /// The consensus Point Spread at game start from the perspective of the HomeTeam (in the Game table, the PointSpread field's negative numbers indicate the HomeTeam is favored; positive numbers indicate the AwayTeam is favored. Note that this rule does not hold in betting-related tables, where the spread is contingent on the bet line.)
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("PointSpread")]
+    public double? PointSpread { get; init; }
+
+    /// <summary>
+    /// The total points line (over/under) as given by the sportsbook
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("OverUnder")]
+    public double? OverUnder { get; init; }
+
+    /// <summary>
+    /// Money line from the perspective of the away team
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("AwayTeamMoneyLine")]
+    public int? AwayTeamMoneyLine { get; init; }
+
+    /// <summary>
+    /// Money line from the perspective of the home team
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("HomeTeamMoneyLine")]
+    public int? HomeTeamMoneyLine { get; init; }
 
     /// <summary>
     /// A globally unique ID for this game. This value is guaranteed to be unique across all sports/leagues.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("GlobalGameId")]
+    [JsonPropertyName("GlobalGameID")]
     public int? GlobalGameId { get; init; }
 
     /// <summary>
     /// A globally unique ID for the away team. This value is guaranteed to be unique across all sports/leagues.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("GlobalAwayTeamId")]
+    [JsonPropertyName("GlobalAwayTeamID")]
     public int? GlobalAwayTeamId { get; init; }
 
     /// <summary>
     /// A globally unique ID for the home team. This value is guaranteed to be unique across all sports/leagues.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("GlobalHomeTeamId")]
+    [JsonPropertyName("GlobalHomeTeamID")]
     public int? GlobalHomeTeamId { get; init; }
 
     /// <summary>
-    /// The added stoppage time minute the game is currently in.  Note: will be null when game is not in stoppage time
+    /// The unique ID of the tournament. Note: this field is specific to the NCAA tournament &amp; does not include other tournaments
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("ClockExtra")]
-    public int? ClockExtra { get; init; }
+    [JsonPropertyName("TournamentID")]
+    public int? TournamentId { get; init; }
 
     /// <summary>
-    /// A convenient string display of the current clock with format Clock+ClockExtra (example: 90+3)
+    /// The specific bracket of the tournament (e.g. East; West; Midwest; South). Note: this is specific to the NCAA tournament
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("ClockDisplay")]
-    public string? ClockDisplay { get; init; }
+    [JsonPropertyName("Bracket")]
+    public string? Bracket { get; init; }
 
     /// <summary>
-    /// Indicates whether the game is over and the final score and stats have been verified and closed out
+    /// The current round of the NCAA tournament. Rounds: 1 = Round of 64, 2 = Round of 32, 3 = Sweet Sixteen, 4 = Elite Eight, 5 = Final Four, 6 = Championship Note: First Four games Round = NULL
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Round")]
+    public int? Round { get; init; }
+
+    /// <summary>
+    /// The seed of the away team (1-16). Note: this is specific to the NCAA tournament &amp; does not include other tournaments
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("AwayTeamSeed")]
+    public int? AwayTeamSeed { get; init; }
+
+    /// <summary>
+    /// The seed of the home team (1-16). Note: this is specific to the NCAA tournament &amp; does not include other tournaments
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("HomeTeamSeed")]
+    public int? HomeTeamSeed { get; init; }
+
+    /// <summary>
+    /// The Id of one of the NCAA tournament games which feeds this game.  This gameid will be inaccurate/invalid in free trial as it is scrambled.  Null for some Round 1 and all play-in games.  Used for rendering.  Does not change after tournament records have been created.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("AwayTeamPreviousGameID")]
+    public int? AwayTeamPreviousGameId { get; init; }
+
+    /// <summary>
+    /// The Id of one of the NCAA tournament games which feeds this game.  This gameid will be inaccurate/invalid in free trial as it is scrambled.  Null for some Round 1 and all play-in games.  Used for rendering.  Does not change after tournament records have been created.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("HomeTeamPreviousGameID")]
+    public int? HomeTeamPreviousGameId { get; init; }
+
+    /// <summary>
+    /// The unique global ID of the away team's previous game (This gameid will be inaccurate/invalid in free trial as it is scrambled)
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("AwayTeamPreviousGlobalGameID")]
+    public int? AwayTeamPreviousGlobalGameId { get; init; }
+
+    /// <summary>
+    /// The unique global ID of the away team's previous game (This gameid will be inaccurate/invalid in free trial as it is scrambled)
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("HomeTeamPreviousGlobalGameID")]
+    public int? HomeTeamPreviousGlobalGameId { get; init; }
+
+    /// <summary>
+    /// The display order of this game. This is used for rendering NCAA Tournament bracket.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("TournamentDisplayOrder")]
+    public int? TournamentDisplayOrder { get; init; }
+
+    /// <summary>
+    /// The display order of the home team for this game. This is used for rendering the NCAA Tournament bracket, and it indicates whether the home team should be displayed at the top or bottom of the game card. Possible values: Top, Bottom
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("TournamentDisplayOrderForHomeTeam")]
+    public string? TournamentDisplayOrderForHomeTeam { get; init; }
+
+    /// <summary>
+    /// The details of the periods (halves &amp; overtime) for this game. Note: the scores are for that half/period only, not total score of game at that point
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Periods")]
+    public IReadOnlyList<Period2>? Periods { get; init; }
+
+    /// <summary>
+    /// Indicates whether the game is over and the final score has been verified and closed out. Note: it is recommend for bet resulting to use IsClosed = True rather than simply Final game status
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("IsClosed")]
     public bool? IsClosed { get; init; }
 
     /// <summary>
-    /// The formation for the home team (4-4-2; 4-3-3; etc.)
+    /// The date and time that the game ended (in US Eastern Time)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("HomeTeamFormation")]
-    public string? HomeTeamFormation { get; init; }
+    [JsonPropertyName("GameEndDateTime")]
+    public string? GameEndDateTime { get; init; }
 
     /// <summary>
-    /// The formation for the away team (4-4-2, 4-3-3, etc.)
+    /// The stadium details of where this game was played
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("AwayTeamFormation")]
-    public string? AwayTeamFormation { get; init; }
+    [JsonPropertyName("Stadium")]
+    public Stadium1? Stadium { get; init; }
 
     /// <summary>
-    /// Aggregate scoring information for 2-leg/home-and-home games (i.e. Champions League Round of 16). Team A is determined by the first legs home team.
+    /// Rotation number of home team for this game
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("PlayoffAggregateScore")]
-    public PlayoffAggregateScore2? PlayoffAggregateScore { get; init; }
+    [JsonPropertyName("HomeRotationNumber")]
+    public int? HomeRotationNumber { get; init; }
+
+    /// <summary>
+    /// Rotation number of away team for this game.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("AwayRotationNumber")]
+    public int? AwayRotationNumber { get; init; }
+
+    /// <summary>
+    /// Previous game id of the team in the top slot of an NCAA tournament game.  Used for rendering.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("TopTeamPreviousGameId")]
+    public int? TopTeamPreviousGameId { get; init; }
+
+    /// <summary>
+    /// Previous game id of the team in the bottom slot of an NCAA tournament game.  Used for rendering.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("BottomTeamPreviousGameId")]
+    public int? BottomTeamPreviousGameId { get; init; }
+
+    /// <summary>
+    /// The television station broadcasting the game
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Channel")]
+    public string? Channel { get; init; }
+
+    /// <summary>
+    /// Indicates whether this game is played in a neutral venue. Note: Neutral = True, Not Neutral = False
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("NeutralVenue")]
+    public bool? NeutralVenue { get; init; }
+
+    /// <summary>
+    /// The sportsbook's point spread payout for the away team. Note: this line is a consensus
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("AwayPointSpreadPayout")]
+    public int? AwayPointSpreadPayout { get; init; }
+
+    /// <summary>
+    /// The sportsbook's point spread payout for the home team
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("HomePointSpreadPayout")]
+    public int? HomePointSpreadPayout { get; init; }
+
+    /// <summary>
+    /// The odds at which the sportsbook will pay out winning over bets at
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("OverPayout")]
+    public int? OverPayout { get; init; }
+
+    /// <summary>
+    /// The payout when betting the Under of the Over/Under
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("UnderPayout")]
+    public int? UnderPayout { get; init; }
+
+    /// <summary>
+    /// The date and time of the game in UTC
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("DateTimeUTC")]
+    public string? DateTimeUtc { get; init; }
+
+    /// <summary>
+    /// The attendance of the game when available
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Attendance")]
+    public int? Attendance { get; init; }
+
+    /// <summary>
+    /// The GameID of the originally scheduled, postponed game, that this game was rescheduled from. This only pertains to games that are scheduled as "make up" games.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("RescheduledFromGameID")]
+    public int? RescheduledFromGameId { get; init; }
+
+    /// <summary>
+    /// The GameID of the game that was rescheduled from this game. This only pertains to postponed games that require rescheduling.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("RescheduledGameID")]
+    public int? RescheduledGameId { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

@@ -4,7 +4,7 @@ using System.Globalization;
 using System.Runtime.CompilerServices;
 using System.Text;
 
-namespace SportsData.Core.Webhooks.Signing;
+namespace SportsDataIo.Core.Webhooks.Signing;
 
 internal sealed class SignatureVerifier
 {

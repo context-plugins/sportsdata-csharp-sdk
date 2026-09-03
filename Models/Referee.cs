@@ -1,47 +1,47 @@
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
 public record Referee
 {
     /// <summary>
-    /// Unique ID of Referee
+    /// The unique ID of the referee
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("RefereeID")]
     public int? RefereeId { get; init; }
 
     /// <summary>
-    /// The referee's full name
+    /// The name of the referee
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Name")]
     public string? Name { get; init; }
 
     /// <summary>
-    /// The number of the referee
+    /// The referee's number
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Number")]
     public int? Number { get; init; }
 
     /// <summary>
-    /// The position of the referee in the crew
+    /// The referee's position
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Position")]
     public string? Position { get; init; }
 
     /// <summary>
-    /// The college of the referee
+    /// The referee's college
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("College")]
     public string? College { get; init; }
 
     /// <summary>
-    /// The number of years of experience the referee has in the NBA
+    /// The referee's years of experience
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Experience")]

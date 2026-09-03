@@ -4,9 +4,9 @@ using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Text.Json;
-using SportsData.Core.Extensions;
+using SportsDataIo.Core.Extensions;
 
-namespace SportsData.Core.Models;
+namespace SportsDataIo.Core.Models;
 
 public sealed class AdditionalProperties : IDictionary<string, JsonElement>, IEquatable<AdditionalProperties>
 {

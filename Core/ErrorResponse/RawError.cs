@@ -6,7 +6,7 @@ using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace SportsData.Core.ErrorResponse;
+namespace SportsDataIo.Core.ErrorResponse;
 
 public sealed class RawError
 {

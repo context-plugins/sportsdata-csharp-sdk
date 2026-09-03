@@ -1,121 +1,128 @@
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
 public record PlayerBasic1
 {
     /// <summary>
-    /// The unique ID of the player as assigned by SportsDataIO. Note: this ID remains with the player their entire collegiate career
+    /// The player's unique PlayerID as assigned by SportsDataIO. Note: this ID will stay with the player throughout their entire career
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("PlayerID")]
     public int? PlayerId { get; init; }
 
     /// <summary>
-    /// The player's first name
+    /// Deprecated. Use SportRadarPlayerID instead.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("FirstName")]
-    public string? FirstName { get; init; }
+    [JsonPropertyName("SportsDataID")]
+    public string? SportsDataId { get; init; }
 
     /// <summary>
-    /// The player's last name
+    /// Indicates the player's status of being on an active roster. Possible values include: Active, Inactive
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("LastName")]
-    public string? LastName { get; init; }
+    [JsonPropertyName("Status")]
+    public string? Status { get; init; }
 
     /// <summary>
-    /// The unique ID of the team associated with this player
+    /// The unique ID of the player's team
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("TeamID")]
     public int? TeamId { get; init; }
 
     /// <summary>
-    /// The abbreviation [Key] of the team that the player is on Note: If this player is a free agent; this field is NULL
+    /// The abbreviation [Key] of the player's team
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Team")]
     public string? Team { get; init; }
 
     /// <summary>
-    /// The player's jersey number
+    /// The player's jersey number.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Jersey")]
     public int? Jersey { get; init; }
 
     /// <summary>
-    /// The player's primary position. Possible values: C; CB; DB; DE; DL; DT; FB; G; K; KR; LB; LS; NT; OL; OLB; OT; P; PR; QB; RB; S; SS; TE; WR
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("Position")]
-    public string? Position { get; init; }
-
-    /// <summary>
-    /// The category (Offense, Defense or Special Teams) of the players position (OFF, DEF, ST)
+    /// The player's position category. Possible values: C, F, G
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("PositionCategory")]
     public string? PositionCategory { get; init; }
 
     /// <summary>
-    /// The class of the player.  Possible values: Freshman; Sophomore; Junior; Senior; Graduate Student; as well as Redshirt for all classes
+    /// The player's primary position. Possible values: PG; SG; SF; PF; C
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("Class")]
-    public string? Class { get; init; }
+    [JsonPropertyName("Position")]
+    public string? Position { get; init; }
 
     /// <summary>
-    /// The player's height in inches
+    /// The player's first name.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("Height")]
-    public int? Height { get; init; }
+    [JsonPropertyName("FirstName")]
+    public string? FirstName { get; init; }
 
     /// <summary>
-    /// The player's weight in pounds (lbs)
+    /// The player's last name.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("Weight")]
-    public int? Weight { get; init; }
+    [JsonPropertyName("LastName")]
+    public string? LastName { get; init; }
 
     /// <summary>
-    /// The city in which the player was born
+    /// The player's date of birth.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("BirthDate")]
+    public string? BirthDate { get; init; }
+
+    /// <summary>
+    /// The city in which the player was born.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("BirthCity")]
     public string? BirthCity { get; init; }
 
     /// <summary>
-    /// The state in which the player was born
+    /// The state in which the player was born.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("BirthState")]
     public string? BirthState { get; init; }
 
     /// <summary>
-    /// The timestamp of when this player was last updated (US Eastern Time)
+    /// The country in which the player was born.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("Updated")]
-    public string? Updated { get; init; }
+    [JsonPropertyName("BirthCountry")]
+    public string? BirthCountry { get; init; }
 
     /// <summary>
-    /// The date and time the player was created (US Eastern Time)
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("Created")]
-    public string? Created { get; init; }
-
-    /// <summary>
-    /// A globally unique ID for the player's team. Note: This value is guaranteed to be unique across all sports/leagues
+    /// A globally unique ID for this team. This value is guaranteed to be unique across all sports/leagues.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("GlobalTeamID")]
     public int? GlobalTeamId { get; init; }
+
+    /// <summary>
+    /// The player's height in inches.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Height")]
+    public int? Height { get; init; }
+
+    /// <summary>
+    /// The player's weight in pounds (lbs).
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Weight")]
+    public int? Weight { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

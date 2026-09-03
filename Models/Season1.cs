@@ -1,51 +1,44 @@
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
 public record Season1
 {
     /// <summary>
-    /// The NCAA football season
+    /// The MLB season for which these totals apply
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Season")]
     public int? Season { get; init; }
 
     /// <summary>
-    /// The year in which the season started
+    /// The start date of the regular season
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("StartYear")]
-    public int? StartYear { get; init; }
+    [JsonPropertyName("RegularSeasonStartDate")]
+    public string? RegularSeasonStartDate { get; init; }
 
     /// <summary>
-    /// The year in which the season ended
+    /// The start date of the postseason
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("EndYear")]
-    public int? EndYear { get; init; }
+    [JsonPropertyName("PostSeasonStartDate")]
+    public string? PostSeasonStartDate { get; init; }
 
     /// <summary>
-    /// The description of this season for display purposes
+    /// The type of season that this record corresponds to (1=Regular Season, 2=Preseason, 3=Postseason, 4=Offseason, 5=AllStar).
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("Description")]
-    public string? Description { get; init; }
+    [JsonPropertyName("SeasonType")]
+    public string? SeasonType { get; init; }
 
     /// <summary>
-    /// The string to pass into subsequent API calls in the season parameter
+    /// The string to pass into subsequent API calls in the season parameter (e.g. 2025REG, 2025POST, etc.).
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("ApiSeason")]
     public string? ApiSeason { get; init; }
-
-    /// <summary>
-    /// The current week which can be passed into subsequent API calls in the week parameter
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("ApiWeek")]
-    public int? ApiWeek { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

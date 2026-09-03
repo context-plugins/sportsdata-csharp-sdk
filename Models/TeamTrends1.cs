@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
 public record TeamTrends1
 {
@@ -14,7 +14,7 @@ public record TeamTrends1
     public string? Team { get; init; }
 
     /// <summary>
-    /// The team's unique TeamID as assigned by SportsDataIO
+    /// The unique ID of the team
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("TeamID")]
@@ -25,7 +25,7 @@ public record TeamTrends1
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("UpcomingGame")]
-    public Game22? UpcomingGame { get; init; }
+    public Game2? UpcomingGame { get; init; }
 
     /// <summary>
     /// The collection of Game Trends for this team

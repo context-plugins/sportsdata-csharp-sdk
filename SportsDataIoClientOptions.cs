@@ -1,11 +1,11 @@
 using System.Collections.Generic;
-using SportsData.Core.Configuration;
-using SportsData.Core.Hooks;
-using SportsData.Servers;
+using SportsDataIo.Core.Configuration;
+using SportsDataIo.Core.Hooks;
+using SportsDataIo.Servers;
 
-namespace SportsData;
+namespace SportsDataIo;
 
-public class SportsDataClientOptions
+public class SportsDataIoClientOptions
 {
     public ServerEnvironment Environment { get; set; } = ServerEnvironment.Default();
     public RetryOptions Retry { get; set; } = RetryOptions.Default();

@@ -2,17 +2,17 @@ using System.Collections.Generic;
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
-using SportsData.Core;
-using SportsData.Core.Authentication;
-using SportsData.Core.Exceptions;
-using SportsData.Core.Models;
-using SportsData.Core.Request;
-using SportsData.Core.Response;
-using SportsData.Errors;
-using SportsData.Models;
-using SportsData.Models.Enums;
+using SportsDataIo.Core;
+using SportsDataIo.Core.Authentication;
+using SportsDataIo.Core.Exceptions;
+using SportsDataIo.Core.Models;
+using SportsDataIo.Core.Request;
+using SportsDataIo.Core.Response;
+using SportsDataIo.Errors;
+using SportsDataIo.Models;
+using SportsDataIo.Models.Enums;
 
-namespace SportsData.Api;
+namespace SportsDataIo.Api;
 
 public sealed class NflV3Odds
 {
@@ -34,12 +34,12 @@ public sealed class NflV3Odds
     /// <param name="date">The date of the game(s). &lt;br&gt;Examples: &lt;code&gt;2020-09-10&lt;/code&gt;, &lt;code&gt;2020-09-13&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingEvent5"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingEvent"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="NflV3OddsBettingEventsByDateError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// The list of current BettingEvents for the given date, from which Betting Market data can be gathered via the Betting Markets by Event endpoint, for all available Betting Market types (e.g. Player Props, Team Props.)
     /// </remarks>
-    public Task<IReadOnlyList<BettingEvent5>> NflV3OddsBettingEventsByDate(Format format,
+    public Task<IReadOnlyList<BettingEvent>> NflV3OddsBettingEventsByDate(Format format,
         string date,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -49,7 +49,7 @@ public sealed class NflV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingEvent5>>(),
+            JsonResponse.Create<IReadOnlyList<BettingEvent>>(),
             NflV3OddsBettingEventsByDateErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -62,12 +62,12 @@ public sealed class NflV3Odds
     /// <param name="season">Year of the season&lt;br&gt;Examples: &lt;code&gt;2020&lt;/code&gt;, &lt;code&gt;2021&lt;/code&gt;, etc.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingEvent5"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingEvent"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="NflV3OddsBettingEventsBySeasonError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// The list of current BettingEvents for the given season, from which Betting Market data can be gathered via the Betting Markets by Event endpoint, for all available Betting Market types (e.g. Player Props, Team Props.)
     /// </remarks>
-    public Task<IReadOnlyList<BettingEvent5>> NflV3OddsBettingEventsBySeason(Format format,
+    public Task<IReadOnlyList<BettingEvent>> NflV3OddsBettingEventsBySeason(Format format,
         string season,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -77,7 +77,7 @@ public sealed class NflV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingEvent5>>(),
+            JsonResponse.Create<IReadOnlyList<BettingEvent>>(),
             NflV3OddsBettingEventsBySeasonErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -90,12 +90,12 @@ public sealed class NflV3Odds
     /// <param name="season">Year of the season (with optional season type).&lt;br&gt;Examples: &lt;code&gt;2020REG&lt;/code&gt;, &lt;code&gt;2020PRE&lt;/code&gt;, &lt;code&gt;2020POST&lt;/code&gt;, &lt;code&gt;2021&lt;/code&gt;, etc.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingEvent5"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingEvent"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="NflV3OddsBettingFuturesBySeasonError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns available Futures markets for the given season. Does not include line movement.
     /// </remarks>
-    public Task<IReadOnlyList<BettingEvent5>> NflV3OddsBettingFuturesBySeason(Format format,
+    public Task<IReadOnlyList<BettingEvent>> NflV3OddsBettingFuturesBySeason(Format format,
         string season,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -105,7 +105,7 @@ public sealed class NflV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingEvent5>>(),
+            JsonResponse.Create<IReadOnlyList<BettingEvent>>(),
             NflV3OddsBettingFuturesBySeasonErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -119,12 +119,12 @@ public sealed class NflV3Odds
     /// <param name="sportsbookgroup">The name of the Sportsbook grouping. &lt;br&gt;Examples: &lt;code&gt;G1100&lt;/code&gt;</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingEvent5"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingEvent"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="NflV3OddsBettingFuturesBySeasonSportsbookGroupError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns available Futures markets for the given season. Does not include line movement. A Sportsbook Group must be specified as a URL parameter.
     /// </remarks>
-    public Task<IReadOnlyList<BettingEvent5>> NflV3OddsBettingFuturesBySeasonSportsbookGroup(Format format,
+    public Task<IReadOnlyList<BettingEvent>> NflV3OddsBettingFuturesBySeasonSportsbookGroup(Format format,
         string season,
         string sportsbookgroup,
         RequestOptions? requestOptions = null,
@@ -137,7 +137,7 @@ public sealed class NflV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingEvent5>>(),
+            JsonResponse.Create<IReadOnlyList<BettingEvent>>(),
             NflV3OddsBettingFuturesBySeasonSportsbookGroupErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -587,12 +587,12 @@ public sealed class NflV3Odds
     /// <param name="scoreId">The ScoreID of the desired game to get Betting Market Splits for</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="GameBettingSplit2"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="GameBettingSplit"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="NflV3OddsBettingSplitsByGameError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// List of Money and Bet Percentage splits for each market and their respective outcome types available in this game. This specific endpoint will return current splits for each available market and no line movement.
     /// </remarks>
-    public Task<GameBettingSplit2> NflV3OddsBettingSplitsByGame(Format format,
+    public Task<GameBettingSplit> NflV3OddsBettingSplitsByGame(Format format,
         string scoreId,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -602,7 +602,7 @@ public sealed class NflV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<GameBettingSplit2>(),
+            JsonResponse.Create<GameBettingSplit>(),
             NflV3OddsBettingSplitsByGameErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -616,12 +616,12 @@ public sealed class NflV3Odds
     /// <param name="opponent">Abbreviation of an opponent. Example: &lt;code&gt;NE&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="MatchupTrends3"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="MatchupTrends"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="NflV3OddsBettingTrendsByMatchupError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns trends data for a given pairing of teams. Will return data even if the teams are not set to play this season. Intended for use on a specific game, though it will work for other comparisons if applicable.
     /// </remarks>
-    public Task<MatchupTrends3> NflV3OddsBettingTrendsByMatchup(Format format,
+    public Task<MatchupTrends> NflV3OddsBettingTrendsByMatchup(Format format,
         string team,
         string opponent,
         RequestOptions? requestOptions = null,
@@ -634,7 +634,7 @@ public sealed class NflV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<MatchupTrends3>(),
+            JsonResponse.Create<MatchupTrends>(),
             NflV3OddsBettingTrendsByMatchupErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -647,12 +647,12 @@ public sealed class NflV3Odds
     /// <param name="team">Abbreviation of a team. Example: &lt;code&gt;PHI&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="TeamTrends3"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="TeamTrends"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="NflV3OddsBettingTrendsByTeamError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Describes recent team trends and performance against betting data in recent sets of games.
     /// </remarks>
-    public Task<TeamTrends3> NflV3OddsBettingTrendsByTeam(Format format,
+    public Task<TeamTrends> NflV3OddsBettingTrendsByTeam(Format format,
         string team,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -662,7 +662,7 @@ public sealed class NflV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<TeamTrends3>(),
+            JsonResponse.Create<TeamTrends>(),
             NflV3OddsBettingTrendsByTeamErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -676,12 +676,12 @@ public sealed class NflV3Odds
     /// <param name="week">The week of the scores (games). &lt;br&gt;Examples: &lt;code&gt;1&lt;/code&gt;, &lt;code&gt;2&lt;/code&gt;, etc.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo2"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="NflV3OddsInGameOddsByWeekError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns in-play game odds (spread, moneyline, total) for games in a given week and season. Only returns the most recently seen odds, not inclusive of line movement. As this is in-game, it will only return results while the game is in progress.
     /// </remarks>
-    public Task<IReadOnlyList<GameInfo2>> NflV3OddsInGameOddsByWeek(Format format,
+    public Task<IReadOnlyList<GameInfo>> NflV3OddsInGameOddsByWeek(Format format,
         string season,
         string week,
         RequestOptions? requestOptions = null,
@@ -694,7 +694,7 @@ public sealed class NflV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<GameInfo2>>(),
+            JsonResponse.Create<IReadOnlyList<GameInfo>>(),
             NflV3OddsInGameOddsByWeekErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -709,12 +709,12 @@ public sealed class NflV3Odds
     /// <param name="sportsbookgroup">The name of the Sportsbook grouping. &lt;br&gt;Examples: &lt;code&gt;G1100&lt;/code&gt;</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo2"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="NflV3OddsInGameOddsByWeekSportsbookGroupError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns in-play game odds (spread, moneyline, total) for games in a given week and season. Only returns the most recently seen odds, not inclusive of line movement. As this is in-game, it will only return results while the game is in progress. A Sportsbook Group must be specified as a URL parameter.
     /// </remarks>
-    public Task<IReadOnlyList<GameInfo2>> NflV3OddsInGameOddsByWeekSportsbookGroup(Format format,
+    public Task<IReadOnlyList<GameInfo>> NflV3OddsInGameOddsByWeekSportsbookGroup(Format format,
         string season,
         string week,
         string sportsbookgroup,
@@ -729,7 +729,7 @@ public sealed class NflV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<GameInfo2>>(),
+            JsonResponse.Create<IReadOnlyList<GameInfo>>(),
             NflV3OddsInGameOddsByWeekSportsbookGroupErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -742,12 +742,12 @@ public sealed class NflV3Odds
     /// <param name="scoreid">The ScoreID of an NFL score (game).  ScoreIDs can be found in the Scores API.  Valid entries are &lt;code&gt;16654&lt;/code&gt; or &lt;code&gt;16667&lt;/code&gt;</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo2"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="NflV3OddsInGameOddsLineMovementError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns in-play game odds (spread, moneyline, total) for games in a given week and season. Returns the full line movement for the given game. This endpoint has a longer cache as it is meant for historical data/line movement rather than the most up to the second line.
     /// </remarks>
-    public Task<IReadOnlyList<GameInfo2>> NflV3OddsInGameOddsLineMovement(Format format,
+    public Task<IReadOnlyList<GameInfo>> NflV3OddsInGameOddsLineMovement(Format format,
         string scoreid,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -757,7 +757,7 @@ public sealed class NflV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<GameInfo2>>(),
+            JsonResponse.Create<IReadOnlyList<GameInfo>>(),
             NflV3OddsInGameOddsLineMovementErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -771,12 +771,12 @@ public sealed class NflV3Odds
     /// <param name="sportsbookgroup">The name of the Sportsbook grouping. &lt;br&gt;Examples: &lt;code&gt;G1100&lt;/code&gt;</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo2"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="NflV3OddsInGameOddsLineMovementSportsbookGroupError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns in-play game odds (spread, moneyline, total) for games in a given week and season. Returns the full line movement for the given game. This endpoint has a longer cache as it is meant for historical data/line movement rather than the most up to the second line. A Sportsbook Group must be specified as a URL parameter.
     /// </remarks>
-    public Task<IReadOnlyList<GameInfo2>> NflV3OddsInGameOddsLineMovementSportsbookGroup(Format format,
+    public Task<IReadOnlyList<GameInfo>> NflV3OddsInGameOddsLineMovementSportsbookGroup(Format format,
         string scoreid,
         string sportsbookgroup,
         RequestOptions? requestOptions = null,
@@ -789,7 +789,7 @@ public sealed class NflV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<GameInfo2>>(),
+            JsonResponse.Create<IReadOnlyList<GameInfo>>(),
             NflV3OddsInGameOddsLineMovementSportsbookGroupErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -803,12 +803,12 @@ public sealed class NflV3Odds
     /// <param name="sportsbookgroup">The name of the Sportsbook grouping. &lt;br&gt;Examples: &lt;code&gt;G1100&lt;/code&gt;</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfoResult4"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfoResult"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="NflV3OddsInGameOddsLineMovementWithResultingSportsbookGroupError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Provides in-play odds line movement data for a given game. This means odds for games which are in-progress. Serves full line movement and is intended for showing the trend over a game rather than the most up-to-the second lines.
     /// </remarks>
-    public Task<IReadOnlyList<GameInfoResult4>> NflV3OddsInGameOddsLineMovementWithResultingSportsbookGroup(Format format,
+    public Task<IReadOnlyList<GameInfoResult>> NflV3OddsInGameOddsLineMovementWithResultingSportsbookGroup(Format format,
         string scoreid,
         string sportsbookgroup,
         RequestOptions? requestOptions = null,
@@ -821,7 +821,7 @@ public sealed class NflV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<GameInfoResult4>>(),
+            JsonResponse.Create<IReadOnlyList<GameInfoResult>>(),
             NflV3OddsInGameOddsLineMovementWithResultingSportsbookGroupErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -835,12 +835,12 @@ public sealed class NflV3Odds
     /// <param name="week">The week of the scores (games). &lt;br&gt;Examples: &lt;code&gt;1&lt;/code&gt;, &lt;code&gt;2&lt;/code&gt;, etc.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo2"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="NflV3OddsPeriodGameOddsByWeekError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the non-full-game odds (spread, moneyline, total) for games in a given week and season. Non-full-game means 1st-half or 1st-quarter, for example, rather than full game. Only returns the most recently seen odds, not inclusive of line movement.
     /// </remarks>
-    public Task<IReadOnlyList<GameInfo2>> NflV3OddsPeriodGameOddsByWeek(Format format,
+    public Task<IReadOnlyList<GameInfo>> NflV3OddsPeriodGameOddsByWeek(Format format,
         string season,
         string week,
         RequestOptions? requestOptions = null,
@@ -853,7 +853,7 @@ public sealed class NflV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<GameInfo2>>(),
+            JsonResponse.Create<IReadOnlyList<GameInfo>>(),
             NflV3OddsPeriodGameOddsByWeekErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -866,12 +866,12 @@ public sealed class NflV3Odds
     /// <param name="scoreid">The ScoreID of an NFL score (game).  ScoreIDs can be found in the Scores API.  Valid entries are &lt;code&gt;16654&lt;/code&gt; or &lt;code&gt;16667&lt;/code&gt;</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo2"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="NflV3OddsPeriodGameOddsLineMovementError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the non-full-game odds (spread, moneyline, total) for games in a given week and season. Non-full-game means 1st-half or 1st-quarter, for example, rather than full game. Only returns the most recently seen odds, not inclusive of line movement.
     /// </remarks>
-    public Task<IReadOnlyList<GameInfo2>> NflV3OddsPeriodGameOddsLineMovement(Format format,
+    public Task<IReadOnlyList<GameInfo>> NflV3OddsPeriodGameOddsLineMovement(Format format,
         string scoreid,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -881,7 +881,7 @@ public sealed class NflV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<GameInfo2>>(),
+            JsonResponse.Create<IReadOnlyList<GameInfo>>(),
             NflV3OddsPeriodGameOddsLineMovementErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -896,12 +896,12 @@ public sealed class NflV3Odds
     /// <param name="sportsbookgroup">The name of the Sportsbook grouping. &lt;br&gt;Examples: &lt;code&gt;G1100&lt;/code&gt;</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo2"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="NflV3OddsPreGameAndPeriodGameOddsByWeekSportsbookGroupError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the full-game and non-full-game odds (spread, moneyline, total) for games in a given week and season. Only returns the most recently seen odds, not inclusive of line movement. A Sportsbook Group must be specified as a URL parameter.
     /// </remarks>
-    public Task<IReadOnlyList<GameInfo2>> NflV3OddsPreGameAndPeriodGameOddsByWeekSportsbookGroup(Format format,
+    public Task<IReadOnlyList<GameInfo>> NflV3OddsPreGameAndPeriodGameOddsByWeekSportsbookGroup(Format format,
         string season,
         string week,
         string sportsbookgroup,
@@ -916,7 +916,7 @@ public sealed class NflV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<GameInfo2>>(),
+            JsonResponse.Create<IReadOnlyList<GameInfo>>(),
             NflV3OddsPreGameAndPeriodGameOddsByWeekSportsbookGroupErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -930,12 +930,12 @@ public sealed class NflV3Odds
     /// <param name="sportsbookgroup">The name of the Sportsbook grouping. &lt;br&gt;Examples: &lt;code&gt;G1100&lt;/code&gt;</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo2"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="NflV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the game odds (for games in a given week and season. In this endpoint both full-game and partial-game odds are included. Returns the full line movement for the given game. This endpoint has a longer cache as it is meant for historical data/line movement rather than the most up to the second line. A Sportsbook Group must be specified as a URL parameter.
     /// </remarks>
-    public Task<IReadOnlyList<GameInfo2>> NflV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup(Format format,
+    public Task<IReadOnlyList<GameInfo>> NflV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup(Format format,
         string scoreid,
         string sportsbookgroup,
         RequestOptions? requestOptions = null,
@@ -948,7 +948,7 @@ public sealed class NflV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<GameInfo2>>(),
+            JsonResponse.Create<IReadOnlyList<GameInfo>>(),
             NflV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -962,12 +962,12 @@ public sealed class NflV3Odds
     /// <param name="sportsbookgroup">The name of the Sportsbook grouping. &lt;br&gt;Examples: &lt;code&gt;G1100&lt;/code&gt;</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfoResult4"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfoResult"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="NflV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the game odds ( for games in a given week and season. In this endpoint both full-game and partial-game odds are included.&lt;br&gt;&lt;br&gt;This also includes Resulting: for markets with a ResultType, each line will be graded and it will be determined whether the bet would have won or lost.&lt;br&gt;&lt;br&gt;Returns the full line movement for the given game. This endpoint has a longer cache as it is meant for historical data/line movement rather than the most up to the second line.&lt;br&gt;&lt;br&gt;A Sportsbook Group must be specified as a URL parameter.
     /// </remarks>
-    public Task<IReadOnlyList<GameInfoResult4>> NflV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroup(Format format,
+    public Task<IReadOnlyList<GameInfoResult>> NflV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroup(Format format,
         string scoreid,
         string sportsbookgroup,
         RequestOptions? requestOptions = null,
@@ -980,7 +980,7 @@ public sealed class NflV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<GameInfoResult4>>(),
+            JsonResponse.Create<IReadOnlyList<GameInfoResult>>(),
             NflV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -994,12 +994,12 @@ public sealed class NflV3Odds
     /// <param name="week">The week of the scores (games). &lt;br&gt;Examples: &lt;code&gt;1&lt;/code&gt;, &lt;code&gt;2&lt;/code&gt;, etc.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo2"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="NflV3OddsPreGameOddsByWeekError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the full-game core odds for games in a given week &amp; season. This means moneyline, spread, and total. Only returns the most recently seen odds, not-including line movement.
     /// </remarks>
-    public Task<IReadOnlyList<GameInfo2>> NflV3OddsPreGameOddsByWeek(Format format,
+    public Task<IReadOnlyList<GameInfo>> NflV3OddsPreGameOddsByWeek(Format format,
         string season,
         string week,
         RequestOptions? requestOptions = null,
@@ -1012,7 +1012,7 @@ public sealed class NflV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<GameInfo2>>(),
+            JsonResponse.Create<IReadOnlyList<GameInfo>>(),
             NflV3OddsPreGameOddsByWeekErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -1025,12 +1025,12 @@ public sealed class NflV3Odds
     /// <param name="scoreid">The ScoreID of an NFL score (game).  ScoreIDs can be found in the Scores API.  Valid entries are &lt;code&gt;16654&lt;/code&gt; or &lt;code&gt;16667&lt;/code&gt;</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo2"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="NflV3OddsPreGameOddsLineMovementError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the full-game core odds for a given ScoreID. This means moneyline, spread, and total. Only returns the most recently seen odds, not-including line movement. This endpoint has a longer cache as it is meant for historical data/line movement rather than the most up to the second line.
     /// </remarks>
-    public Task<IReadOnlyList<GameInfo2>> NflV3OddsPreGameOddsLineMovement(Format format,
+    public Task<IReadOnlyList<GameInfo>> NflV3OddsPreGameOddsLineMovement(Format format,
         string scoreid,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -1040,7 +1040,7 @@ public sealed class NflV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<GameInfo2>>(),
+            JsonResponse.Create<IReadOnlyList<GameInfo>>(),
             NflV3OddsPreGameOddsLineMovementErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,

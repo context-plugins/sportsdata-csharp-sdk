@@ -2,17 +2,17 @@ using System.Collections.Generic;
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
-using SportsData.Core;
-using SportsData.Core.Authentication;
-using SportsData.Core.Exceptions;
-using SportsData.Core.Models;
-using SportsData.Core.Request;
-using SportsData.Core.Response;
-using SportsData.Errors;
-using SportsData.Models;
-using SportsData.Models.Enums;
+using SportsDataIo.Core;
+using SportsDataIo.Core.Authentication;
+using SportsDataIo.Core.Exceptions;
+using SportsDataIo.Core.Models;
+using SportsDataIo.Core.Request;
+using SportsDataIo.Core.Response;
+using SportsDataIo.Errors;
+using SportsDataIo.Models;
+using SportsDataIo.Models.Enums;
 
-namespace SportsData.Api;
+namespace SportsDataIo.Api;
 
 public sealed class CbbV3Odds
 {
@@ -34,12 +34,12 @@ public sealed class CbbV3Odds
     /// <param name="date">The date of the game(s). &lt;br&gt;Examples: &lt;code&gt;2018-11-20&lt;/code&gt;, &lt;code&gt;2018-11-23&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo5"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="CbbV3OddsAlternateMarketPreGameOddsByDateError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the non-full-game odds for games on a given date. This means odds such as 1st-half, rather than full game. Only returns the most recently seen odds, not-including line movement.
     /// </remarks>
-    public Task<IReadOnlyList<GameInfo>> CbbV3OddsAlternateMarketPreGameOddsByDate(Format format,
+    public Task<IReadOnlyList<GameInfo5>> CbbV3OddsAlternateMarketPreGameOddsByDate(Format format,
         string date,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -49,7 +49,7 @@ public sealed class CbbV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<GameInfo>>(),
+            JsonResponse.Create<IReadOnlyList<GameInfo5>>(),
             CbbV3OddsAlternateMarketPreGameOddsByDateErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -62,12 +62,12 @@ public sealed class CbbV3Odds
     /// <param name="gameid">The GameID of an CBB game.  GameIDs can be found in the Games API.  Valid entries are &lt;code&gt;17775&lt;/code&gt; or &lt;code&gt;17776&lt;/code&gt;</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo5"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="CbbV3OddsAlternateMarketPreGameOddsLineMovementError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the non-full-game odds for games in a given GameID. This means odds such as 1st-half, rather than full game. Returns the full line movement for the given game. This endpoint has a longer cache as it is meant for historical data/line movement rather than the most up to the second line.
     /// </remarks>
-    public Task<IReadOnlyList<GameInfo>> CbbV3OddsAlternateMarketPreGameOddsLineMovement(Format format,
+    public Task<IReadOnlyList<GameInfo5>> CbbV3OddsAlternateMarketPreGameOddsLineMovement(Format format,
         string gameid,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -77,7 +77,7 @@ public sealed class CbbV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<GameInfo>>(),
+            JsonResponse.Create<IReadOnlyList<GameInfo5>>(),
             CbbV3OddsAlternateMarketPreGameOddsLineMovementErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -90,12 +90,12 @@ public sealed class CbbV3Odds
     /// <param name="date">The date of the game(s). &lt;br&gt;Examples: &lt;code&gt;2018-11-20&lt;/code&gt;, &lt;code&gt;2018-11-23&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingEvent"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingEvent2"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="CbbV3OddsBettingEventsByDateError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// The list of current BettingEvents for the given date, from which Betting Market data can be gathered via the Betting Markets by Event endpoint, for all available Betting Market types (e.g. Player Props, Team Props.)
     /// </remarks>
-    public Task<IReadOnlyList<BettingEvent>> CbbV3OddsBettingEventsByDate(Format format,
+    public Task<IReadOnlyList<BettingEvent2>> CbbV3OddsBettingEventsByDate(Format format,
         string date,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -105,7 +105,7 @@ public sealed class CbbV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingEvent>>(),
+            JsonResponse.Create<IReadOnlyList<BettingEvent2>>(),
             CbbV3OddsBettingEventsByDateErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -118,12 +118,12 @@ public sealed class CbbV3Odds
     /// <param name="season">Year of the season&lt;br&gt;Examples: &lt;code&gt;2020&lt;/code&gt;, &lt;code&gt;2021&lt;/code&gt;, etc.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingEvent"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingEvent2"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="CbbV3OddsBettingEventsBySeasonError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// The list of current BettingEvents for the given season, from which Betting Market data can be gathered via the Betting Markets by Event endpoint, for all available Betting Market types (e.g. Player Props, Team Props.)
     /// </remarks>
-    public Task<IReadOnlyList<BettingEvent>> CbbV3OddsBettingEventsBySeason(Format format,
+    public Task<IReadOnlyList<BettingEvent2>> CbbV3OddsBettingEventsBySeason(Format format,
         string season,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -133,7 +133,7 @@ public sealed class CbbV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingEvent>>(),
+            JsonResponse.Create<IReadOnlyList<BettingEvent2>>(),
             CbbV3OddsBettingEventsBySeasonErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -146,12 +146,12 @@ public sealed class CbbV3Odds
     /// <param name="season">Year of the season&lt;br&gt;Examples: &lt;code&gt;2020&lt;/code&gt;, &lt;code&gt;2021&lt;/code&gt;, etc.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingEvent"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingEvent2"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="CbbV3OddsBettingFuturesBySeasonError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns available Futures markets for the given season. Does not include line movement.
     /// </remarks>
-    public Task<IReadOnlyList<BettingEvent>> CbbV3OddsBettingFuturesBySeason(Format format,
+    public Task<IReadOnlyList<BettingEvent2>> CbbV3OddsBettingFuturesBySeason(Format format,
         string season,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -161,7 +161,7 @@ public sealed class CbbV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingEvent>>(),
+            JsonResponse.Create<IReadOnlyList<BettingEvent2>>(),
             CbbV3OddsBettingFuturesBySeasonErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -175,12 +175,12 @@ public sealed class CbbV3Odds
     /// <param name="sportsbookgroup">The name of the Sportsbook grouping. &lt;br&gt;Examples: &lt;code&gt;G1100&lt;/code&gt;</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingEvent"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingEvent2"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="CbbV3OddsBettingFuturesBySeasonSportsbookGroupError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns available Futures markets for the given season. Does not include line movement. A Sportsbook Group must be specified as a URL parameter.
     /// </remarks>
-    public Task<IReadOnlyList<BettingEvent>> CbbV3OddsBettingFuturesBySeasonSportsbookGroup(Format format,
+    public Task<IReadOnlyList<BettingEvent2>> CbbV3OddsBettingFuturesBySeasonSportsbookGroup(Format format,
         string season,
         string sportsbookgroup,
         RequestOptions? requestOptions = null,
@@ -193,7 +193,7 @@ public sealed class CbbV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingEvent>>(),
+            JsonResponse.Create<IReadOnlyList<BettingEvent2>>(),
             CbbV3OddsBettingFuturesBySeasonSportsbookGroupErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -643,12 +643,12 @@ public sealed class CbbV3Odds
     /// <param name="gameId">The ID of the game for which you want to receive splits for. GameIds are pulled from the Schedules and Games by Date endpoints.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="GameBettingSplit"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="GameBettingSplit1"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="CbbV3OddsBettingSplitsByGameError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// List of Money and Bet Percentage splits for each market and their respective outcome types available in this game. This specific endpoint will return current splits for each available market and no line movement.
     /// </remarks>
-    public Task<GameBettingSplit> CbbV3OddsBettingSplitsByGame(Format format,
+    public Task<GameBettingSplit1> CbbV3OddsBettingSplitsByGame(Format format,
         string gameId,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -658,7 +658,7 @@ public sealed class CbbV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<GameBettingSplit>(),
+            JsonResponse.Create<GameBettingSplit1>(),
             CbbV3OddsBettingSplitsByGameErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -672,12 +672,12 @@ public sealed class CbbV3Odds
     /// <param name="opponent">The abbreviation of the requested opponent. &lt;br&gt;Examples: &lt;code&gt;OU&lt;/code&gt;, &lt;code&gt;UK&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="MatchupTrends"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="MatchupTrends5"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="CbbV3OddsBettingTrendsByMatchupError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns trends data for a given pairing of teams. Will return data even if the teams are not set to play this season. Intended for use on a specific game though it will work for other comparisons if applicable.
     /// </remarks>
-    public Task<MatchupTrends> CbbV3OddsBettingTrendsByMatchup(Format format,
+    public Task<MatchupTrends5> CbbV3OddsBettingTrendsByMatchup(Format format,
         string team,
         string opponent,
         RequestOptions? requestOptions = null,
@@ -690,7 +690,7 @@ public sealed class CbbV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<MatchupTrends>(),
+            JsonResponse.Create<MatchupTrends5>(),
             CbbV3OddsBettingTrendsByMatchupErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -703,12 +703,12 @@ public sealed class CbbV3Odds
     /// <param name="team">The abbreviation of the requested team. &lt;br&gt;Examples: &lt;code&gt;OU&lt;/code&gt;, &lt;code&gt;UK&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="TeamTrends"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="TeamTrends3"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="CbbV3OddsBettingTrendsByTeamError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Describes recent team trends and performance against betting data in recent sets of games
     /// </remarks>
-    public Task<TeamTrends> CbbV3OddsBettingTrendsByTeam(Format format,
+    public Task<TeamTrends3> CbbV3OddsBettingTrendsByTeam(Format format,
         string team,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -718,7 +718,7 @@ public sealed class CbbV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<TeamTrends>(),
+            JsonResponse.Create<TeamTrends3>(),
             CbbV3OddsBettingTrendsByTeamErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -731,12 +731,12 @@ public sealed class CbbV3Odds
     /// <param name="date">The date of the game(s). &lt;br&gt;Examples: &lt;code&gt;2018-11-20&lt;/code&gt;, &lt;code&gt;2018-11-23&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo5"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="CbbV3OddsInGameOddsByDateError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Provides in-play odds data for a given date. This means odds for games which are in-progress. Only serves the most recently seen data &amp; does not include line movement.
     /// </remarks>
-    public Task<IReadOnlyList<GameInfo>> CbbV3OddsInGameOddsByDate(Format format,
+    public Task<IReadOnlyList<GameInfo5>> CbbV3OddsInGameOddsByDate(Format format,
         string date,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -746,7 +746,7 @@ public sealed class CbbV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<GameInfo>>(),
+            JsonResponse.Create<IReadOnlyList<GameInfo5>>(),
             CbbV3OddsInGameOddsByDateErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -760,12 +760,12 @@ public sealed class CbbV3Odds
     /// <param name="sportsbookgroup">The name of the Sportsbook grouping. &lt;br&gt;Examples: &lt;code&gt;G1100&lt;/code&gt;</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo5"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="CbbV3OddsInGameOddsByDateSportsbookGroupError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns in-play game odds (spread, moneyline, total) for games on a given date. Only returns the most recently seen odds, not inclusive of line movement. As this is in-game, it will only return results while the game is in progress. A Sportsbook Group must be specified as a URL parameter.
     /// </remarks>
-    public Task<IReadOnlyList<GameInfo>> CbbV3OddsInGameOddsByDateSportsbookGroup(Format format,
+    public Task<IReadOnlyList<GameInfo5>> CbbV3OddsInGameOddsByDateSportsbookGroup(Format format,
         string date,
         string sportsbookgroup,
         RequestOptions? requestOptions = null,
@@ -778,7 +778,7 @@ public sealed class CbbV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<GameInfo>>(),
+            JsonResponse.Create<IReadOnlyList<GameInfo5>>(),
             CbbV3OddsInGameOddsByDateSportsbookGroupErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -791,12 +791,12 @@ public sealed class CbbV3Odds
     /// <param name="gameid">The GameID of an CBB game.  GameIDs can be found in the Games API.  Valid entries are &lt;code&gt;17775&lt;/code&gt; or &lt;code&gt;17776&lt;/code&gt;</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo5"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="CbbV3OddsInGameOddsLineMovementError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns in-play game odds (spread, moneyline, total) for games on a given date. Returns the full line movement for the given game. This endpoint has a longer cache as it is meant for historical data/line movement rather than the most up to the second line.
     /// </remarks>
-    public Task<IReadOnlyList<GameInfo>> CbbV3OddsInGameOddsLineMovement(Format format,
+    public Task<IReadOnlyList<GameInfo5>> CbbV3OddsInGameOddsLineMovement(Format format,
         string gameid,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -806,7 +806,7 @@ public sealed class CbbV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<GameInfo>>(),
+            JsonResponse.Create<IReadOnlyList<GameInfo5>>(),
             CbbV3OddsInGameOddsLineMovementErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -820,12 +820,12 @@ public sealed class CbbV3Odds
     /// <param name="sportsbookgroup">The name of the Sportsbook grouping. &lt;br&gt;Examples: &lt;code&gt;G1100&lt;/code&gt;</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo5"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="CbbV3OddsInGameOddsLineMovementSportsbookGroupError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns in-play game odds (spread, moneyline, total) for games on a given date. Returns the full line movement for the given game. This endpoint has a longer cache as it is meant for historical data/line movement rather than the most up to the second line. A Sportsbook Group must be specified as a URL parameter.
     /// </remarks>
-    public Task<IReadOnlyList<GameInfo>> CbbV3OddsInGameOddsLineMovementSportsbookGroup(Format format,
+    public Task<IReadOnlyList<GameInfo5>> CbbV3OddsInGameOddsLineMovementSportsbookGroup(Format format,
         string gameid,
         string sportsbookgroup,
         RequestOptions? requestOptions = null,
@@ -838,7 +838,7 @@ public sealed class CbbV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<GameInfo>>(),
+            JsonResponse.Create<IReadOnlyList<GameInfo5>>(),
             CbbV3OddsInGameOddsLineMovementSportsbookGroupErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -852,12 +852,12 @@ public sealed class CbbV3Odds
     /// <param name="sportsbookgroup">The name of the Sportsbook grouping. &lt;br&gt;Examples: &lt;code&gt;G1100&lt;/code&gt;</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfoResult"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfoResult5"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="CbbV3OddsInGameOddsLineMovementWithResultingSportsbookGroupError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns in-play game odds (spread, moneyline, total) for games on a given date. This also includes Resulting: for markets with a ResultType, each line will be graded and it will be determined whether the bet would have won or lost. Returns the full line movement for the given game. This endpoint has a longer cache as it is meant for historical data/line movement rather than the most up to the second line. A Sportsbook Group must be specified as a URL parameter.
     /// </remarks>
-    public Task<IReadOnlyList<GameInfoResult>> CbbV3OddsInGameOddsLineMovementWithResultingSportsbookGroup(Format format,
+    public Task<IReadOnlyList<GameInfoResult5>> CbbV3OddsInGameOddsLineMovementWithResultingSportsbookGroup(Format format,
         string gameid,
         string sportsbookgroup,
         RequestOptions? requestOptions = null,
@@ -870,7 +870,7 @@ public sealed class CbbV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<GameInfoResult>>(),
+            JsonResponse.Create<IReadOnlyList<GameInfoResult5>>(),
             CbbV3OddsInGameOddsLineMovementWithResultingSportsbookGroupErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -884,12 +884,12 @@ public sealed class CbbV3Odds
     /// <param name="sportsbookgroup">The name of the Sportsbook grouping. &lt;br&gt;Examples: &lt;code&gt;G1100&lt;/code&gt;</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo5"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="CbbV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the full-game and non-full-game odds (spread, moneyline, total) for games in a given week and season. Only returns the most recently seen odds, not inclusive of line movement. A Sportsbook Group must be specified as a URL parameter.
     /// </remarks>
-    public Task<IReadOnlyList<GameInfo>> CbbV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroup(Format format,
+    public Task<IReadOnlyList<GameInfo5>> CbbV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroup(Format format,
         string date,
         string sportsbookgroup,
         RequestOptions? requestOptions = null,
@@ -902,7 +902,7 @@ public sealed class CbbV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<GameInfo>>(),
+            JsonResponse.Create<IReadOnlyList<GameInfo5>>(),
             CbbV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -916,12 +916,12 @@ public sealed class CbbV3Odds
     /// <param name="sportsbookgroup">The name of the Sportsbook grouping. &lt;br&gt;Examples: &lt;code&gt;G1100&lt;/code&gt;</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo5"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="CbbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the game odds ( for games on a given date. In this endpoint both full-game and partial-game odds are included. Returns the full line movement for the given game. This endpoint has a longer cache as it is meant for historical data/line movement rather than the most up to the second line. A Sportsbook Group must be specified as a URL parameter.
     /// </remarks>
-    public Task<IReadOnlyList<GameInfo>> CbbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup(Format format,
+    public Task<IReadOnlyList<GameInfo5>> CbbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup(Format format,
         string gameid,
         string sportsbookgroup,
         RequestOptions? requestOptions = null,
@@ -934,7 +934,7 @@ public sealed class CbbV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<GameInfo>>(),
+            JsonResponse.Create<IReadOnlyList<GameInfo5>>(),
             CbbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -948,12 +948,12 @@ public sealed class CbbV3Odds
     /// <param name="sportsbookgroup">The name of the Sportsbook grouping. &lt;br&gt;Examples: &lt;code&gt;G1100&lt;/code&gt;</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfoResult"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfoResult5"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="CbbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the game odds ( for games on a given date. In this endpoint both full-game and partial-game odds are included. This also includes Resulting: for markets with a ResultType, each line will be graded and it will be determined whether the bet would have won or lost. Returns the full line movement for the given game. This endpoint has a longer cache as it is meant for historical data/line movement rather than the most up to the second line. A Sportsbook Group must be specified as a URL parameter.
     /// </remarks>
-    public Task<IReadOnlyList<GameInfoResult>> CbbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroup(Format format,
+    public Task<IReadOnlyList<GameInfoResult5>> CbbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroup(Format format,
         string gameid,
         string sportsbookgroup,
         RequestOptions? requestOptions = null,
@@ -966,7 +966,7 @@ public sealed class CbbV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<GameInfoResult>>(),
+            JsonResponse.Create<IReadOnlyList<GameInfoResult5>>(),
             CbbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -979,12 +979,12 @@ public sealed class CbbV3Odds
     /// <param name="date">The date of the game(s). &lt;br&gt;Examples: &lt;code&gt;2018-11-20&lt;/code&gt;, &lt;code&gt;2018-11-23&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo5"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="CbbV3OddsPreGameOddsByDateError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the full-game core odds for games in a given date. This means moneyline, spread, and total. Only returns the most recently seen odds, not-including line movement.
     /// </remarks>
-    public Task<IReadOnlyList<GameInfo>> CbbV3OddsPreGameOddsByDate(Format format,
+    public Task<IReadOnlyList<GameInfo5>> CbbV3OddsPreGameOddsByDate(Format format,
         string date,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -994,7 +994,7 @@ public sealed class CbbV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<GameInfo>>(),
+            JsonResponse.Create<IReadOnlyList<GameInfo5>>(),
             CbbV3OddsPreGameOddsByDateErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -1007,12 +1007,12 @@ public sealed class CbbV3Odds
     /// <param name="gameid">The GameID of an CBB game.  GameIDs can be found in the Games API.  Valid entries are &lt;code&gt;17775&lt;/code&gt; or &lt;code&gt;17776&lt;/code&gt;</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo5"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="CbbV3OddsPreGameOddsLineMovementError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the full-game core odds for a given GameID. This means moneyline, spread, and total. Only returns the most recently seen odds, not-including line movement. This endpoint has a longer cache as it is meant for historical data/line movement rather than the most up to the second line.
     /// </remarks>
-    public Task<IReadOnlyList<GameInfo>> CbbV3OddsPreGameOddsLineMovement(Format format,
+    public Task<IReadOnlyList<GameInfo5>> CbbV3OddsPreGameOddsLineMovement(Format format,
         string gameid,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -1022,7 +1022,7 @@ public sealed class CbbV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<GameInfo>>(),
+            JsonResponse.Create<IReadOnlyList<GameInfo5>>(),
             CbbV3OddsPreGameOddsLineMovementErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,

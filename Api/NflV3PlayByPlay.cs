@@ -2,17 +2,17 @@ using System.Collections.Generic;
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
-using SportsData.Core;
-using SportsData.Core.Authentication;
-using SportsData.Core.Exceptions;
-using SportsData.Core.Models;
-using SportsData.Core.Request;
-using SportsData.Core.Response;
-using SportsData.Errors;
-using SportsData.Models;
-using SportsData.Models.Enums;
+using SportsDataIo.Core;
+using SportsDataIo.Core.Authentication;
+using SportsDataIo.Core.Exceptions;
+using SportsDataIo.Core.Models;
+using SportsDataIo.Core.Request;
+using SportsDataIo.Core.Response;
+using SportsDataIo.Errors;
+using SportsDataIo.Models;
+using SportsDataIo.Models.Enums;
 
-namespace SportsData.Api;
+namespace SportsDataIo.Api;
 
 public sealed class NflV3PlayByPlay
 {
@@ -36,12 +36,12 @@ public sealed class NflV3PlayByPlay
     /// <param name="hometeam">Abbreviation of the home team. Example: &lt;code&gt;WAS&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="PlayByPlay2"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="PlayByPlay"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="NflV3PbpPlayByPlayByTeamFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Each invididual play, its type and outcome, complete with player and team stats down to the play level, delivered final (after the game ends), called by team.
     /// </remarks>
-    public Task<PlayByPlay2> NflV3PbpPlayByPlayByTeamFinal(Format format,
+    public Task<PlayByPlay> NflV3PbpPlayByPlayByTeamFinal(Format format,
         string season,
         string week,
         string hometeam,
@@ -56,7 +56,7 @@ public sealed class NflV3PlayByPlay
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<PlayByPlay2>(),
+            JsonResponse.Create<PlayByPlay>(),
             NflV3PbpPlayByPlayByTeamFinalErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -71,12 +71,12 @@ public sealed class NflV3PlayByPlay
     /// <param name="hometeam">Abbreviation of the home team. Example: &lt;code&gt;WAS&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="PlayByPlay2"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="PlayByPlay"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="NflV3PbpPlayByPlayByTeamLiveFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Each invididual play, its type and outcome, complete with player and team stats down to the play level, delivered live in real-time, called by team.
     /// </remarks>
-    public Task<PlayByPlay2> NflV3PbpPlayByPlayByTeamLiveFinal(Format format,
+    public Task<PlayByPlay> NflV3PbpPlayByPlayByTeamLiveFinal(Format format,
         string season,
         string week,
         string hometeam,
@@ -91,7 +91,7 @@ public sealed class NflV3PlayByPlay
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<PlayByPlay2>(),
+            JsonResponse.Create<PlayByPlay>(),
             NflV3PbpPlayByPlayByTeamLiveFinalErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -104,12 +104,12 @@ public sealed class NflV3PlayByPlay
     /// <param name="gameid">The GameID of a NFL game.  GameIDs can be found in the Games API.  Valid entries are &lt;code&gt;14620&lt;/code&gt; or &lt;code&gt;16905&lt;/code&gt;</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="PlayByPlay2"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="PlayByPlay"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="NflV3PbpPlayByPlayFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Each invididual play, its type and outcome, complete with player and team stats down to the play level, delivered final (after the game ends), called by team.
     /// </remarks>
-    public Task<PlayByPlay2> NflV3PbpPlayByPlayFinal(Format format,
+    public Task<PlayByPlay> NflV3PbpPlayByPlayFinal(Format format,
         string gameid,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -119,7 +119,7 @@ public sealed class NflV3PlayByPlay
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<PlayByPlay2>(),
+            JsonResponse.Create<PlayByPlay>(),
             NflV3PbpPlayByPlayFinalErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -132,12 +132,12 @@ public sealed class NflV3PlayByPlay
     /// <param name="gameid">The GameID of a NFL game.  GameIDs can be found in the Games API.  Valid entries are &lt;code&gt;14620&lt;/code&gt; or &lt;code&gt;16905&lt;/code&gt;</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="PlayByPlay2"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="PlayByPlay"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="NflV3PbpPlayByPlayLiveFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Each invididual play, its type and outcome, complete with player and team stats down to the play level, delivered live in real-time, called by game.
     /// </remarks>
-    public Task<PlayByPlay2> NflV3PbpPlayByPlayLiveFinal(Format format,
+    public Task<PlayByPlay> NflV3PbpPlayByPlayLiveFinal(Format format,
         string gameid,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -147,7 +147,7 @@ public sealed class NflV3PlayByPlay
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<PlayByPlay2>(),
+            JsonResponse.Create<PlayByPlay>(),
             NflV3PbpPlayByPlayLiveFinalErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -162,12 +162,12 @@ public sealed class NflV3PlayByPlay
     /// <param name="minutes">Only returns player statistics that have changed in the last X minutes.  You specify how many minutes in time to go back.  Valid entries are:&lt;br&gt;           &lt;code&gt;1&lt;/code&gt; or &lt;code&gt;2&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayByPlay2"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayByPlay"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="NflV3PbpPlayByPlayDeltaError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// This method returns all play-by-plays for a given season and week, but only returnsplays that have changed in the last X minutes as specified in your API call. by definition this is a live endpoint, not final.
     /// </remarks>
-    public Task<IReadOnlyList<PlayByPlay2>> NflV3PbpPlayByPlayDelta(Format format,
+    public Task<IReadOnlyList<PlayByPlay>> NflV3PbpPlayByPlayDelta(Format format,
         string season,
         string week,
         string minutes,
@@ -182,7 +182,7 @@ public sealed class NflV3PlayByPlay
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<PlayByPlay2>>(),
+            JsonResponse.Create<IReadOnlyList<PlayByPlay>>(),
             NflV3PbpPlayByPlayDeltaErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -195,12 +195,12 @@ public sealed class NflV3PlayByPlay
     /// <param name="numberofplays">The number of plays to progress in this NFL live game simulation. Example entries are &lt;code&gt;0&lt;/code&gt;, &lt;code&gt;1&lt;/code&gt;, &lt;code&gt;2&lt;/code&gt;, &lt;code&gt;3&lt;/code&gt;, &lt;code&gt;150&lt;/code&gt;, &lt;code&gt;200&lt;/code&gt;, etc.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayByPlay2"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayByPlay"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="NflV3PbpPlayByPlaySimulationError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Gets simulated live play-by-play of NFL games, covering the Conference Championship games on January 21, 2018.
     /// </remarks>
-    public Task<IReadOnlyList<PlayByPlay2>> NflV3PbpPlayByPlaySimulation(Format format,
+    public Task<IReadOnlyList<PlayByPlay>> NflV3PbpPlayByPlaySimulation(Format format,
         string numberofplays,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -210,7 +210,7 @@ public sealed class NflV3PlayByPlay
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<PlayByPlay2>>(),
+            JsonResponse.Create<IReadOnlyList<PlayByPlay>>(),
             NflV3PbpPlayByPlaySimulationErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,

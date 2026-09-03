@@ -1,12 +1,12 @@
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
 public record TeamGameTrends
 {
     /// <summary>
-    /// The range in which the trend shows data for (e.g. Last 5 games; Last 10 games; Last 5 home games; etc.)
+    /// The type of Trend (e.g. Last 5 games, Last 10 games, Last 5 home games, etc.)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Scope")]
@@ -41,77 +41,77 @@ public record TeamGameTrends
     public string? Opponent { get; init; }
 
     /// <summary>
-    /// The total number of wins by the team relating to the scope (conference &amp; non-conference)
+    /// Total number of wins relating to the scope. Examples of scopes include: Last 3 Games, Last 5 Home Games, Last 10 Games as Favorite, etc.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Wins")]
     public int? Wins { get; init; }
 
     /// <summary>
-    /// The total number of losses by the team relating to the scope (conference &amp; non-conference)
+    /// Losses relating to the scope. Examples of scopes include: Last 3 Games, Last 5 Home Games, Last 10 Games as Favorite, etc.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Losses")]
     public int? Losses { get; init; }
 
     /// <summary>
-    /// The total number of ties by the team relating to the scope (conference &amp; non-conference)
+    /// Total ties by the team relating to the scope. Examples of scopes include: Last 3 Games, Last 5 Home Games, Last 10 Games as Favorite, etc.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Ties")]
     public int? Ties { get; init; }
 
     /// <summary>
-    /// How many games the given team has covered the spread in relating to the scope of the search
+    /// Total number of wins against the spread relating to the scope. Examples of scopes include: Last 3 Games, Last 5 Home Games, Last 10 Games as Favorite, etc.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("WinsAgainstTheSpread")]
     public int? WinsAgainstTheSpread { get; init; }
 
     /// <summary>
-    /// The total number of losses against the point spread by the team relating to the scope (conference &amp; non-conference
+    /// Losses against the spread relating to the scope. Examples of scopes include: Last 3 Games, Last 5 Home Games, Last 10 Games as Favorite, etc.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("LossesAgainstTheSpread")]
     public int? LossesAgainstTheSpread { get; init; }
 
     /// <summary>
-    /// The amount of times a given team's final score of their game has pushed the point spread (a push is neither a win nor a loss)
+    /// Pushes against the spread relating to the scope. Examples of scopes include: Last 3 Games, Last 5 Home Games, Last 10 Games as Favorite, etc.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("PushesAgainstTheSpread")]
     public int? PushesAgainstTheSpread { get; init; }
 
     /// <summary>
-    /// The amount of times a given team's final score of their game has gone over the point total (Over/Under) relating to the scope
+    /// Amount of times the total score goes over the total points line (over/under)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Overs")]
     public int? Overs { get; init; }
 
     /// <summary>
-    /// Amount of times the total score goes under the OverUnder
+    /// Amount of times the total score goes under the total points line (over/under)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Unders")]
     public int? Unders { get; init; }
 
     /// <summary>
-    /// The amount of times a given team's final score of their game has pushed the total points line (a push is neither a win nor a loss)
+    /// Amount of times the total score pushes the total point line (over/under)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("OverUnderPushes")]
     public int? OverUnderPushes { get; init; }
 
     /// <summary>
-    /// The average points per game scored by the given team over a certain scope (Last 3 Games, Last 5 Games, Last 10 Games, etc.)
+    /// Average score of team
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("AverageScore")]
     public double? AverageScore { get; init; }
 
     /// <summary>
-    /// The average points per game scored by the opposing teams of a given team over a certain scope (Last 3 Games, Last 5 Games, Last 10 Games, etc.)
+    /// Average score of opponent
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("AverageOpponentScore")]

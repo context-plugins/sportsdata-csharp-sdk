@@ -1,4 +1,4 @@
-namespace SportsData.Core.Models;
+namespace SportsDataIo.Core.Models;
 
 internal readonly record struct TemplateParam(string Key, object? Value)
 {

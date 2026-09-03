@@ -1,37 +1,30 @@
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
 public record DfsSlateGame
 {
     /// <summary>
-    /// The SlateGameID that this SlatePlayer refers to
+    /// Unique ID of a SlateGame (assigned by SportsDataIO).
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("SlateGameID")]
     public int? SlateGameId { get; init; }
 
     /// <summary>
-    /// The SlateID that this SlateGame refers to
+    /// Unique ID of a Slate (assigned by SportsDataIO).
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("SlateID")]
     public int? SlateId { get; init; }
 
     /// <summary>
-    /// The unique ID of the game tied to this SlateGame
+    /// The unique ID of this game tied to this SlateGame
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("GameID")]
     public int? GameId { get; init; }
-
-    /// <summary>
-    /// The details of the Game that this SlateGame refers to
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("Game")]
-    public Game12? Game { get; init; }
 
     /// <summary>
     /// Unique ID of a SlateGame (assigned by the operator)
@@ -46,6 +39,20 @@ public record DfsSlateGame
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("RemovedByOperator")]
     public bool? RemovedByOperator { get; init; }
+
+    /// <summary>
+    /// Unique ID of the Score/Game
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("ScoreID")]
+    public int? ScoreId { get; init; }
+
+    /// <summary>
+    /// The details of the Score/Game that this SlateGame refers to
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Game")]
+    public Schedule1? Game { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

@@ -1,16 +1,23 @@
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
 public record Season4
 {
     /// <summary>
-    /// The MLB season for which these totals apply
+    /// The WNBA season for which these totals apply
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("Season")]
-    public int? Season { get; init; }
+    [JsonPropertyName("Year")]
+    public int? Year { get; init; }
+
+    /// <summary>
+    /// The start date of the preseason
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("PreseasonStartDate")]
+    public string? PreseasonStartDate { get; init; }
 
     /// <summary>
     /// The start date of the regular season
@@ -27,11 +34,11 @@ public record Season4
     public string? PostSeasonStartDate { get; init; }
 
     /// <summary>
-    /// The type of season that this record corresponds to (1=Regular Season, 2=Preseason, 3=Postseason, 4=Offseason, 5=AllStar).
+    /// The type of season that this record corresponds to  (1=Regular Season; 2=Preseason; 3=Postseason; 4=Offseason; 5=AllStar)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("SeasonType")]
-    public string? SeasonType { get; init; }
+    [JsonPropertyName("CurrentSeasonType")]
+    public string? CurrentSeasonType { get; init; }
 
     /// <summary>
     /// The string to pass into subsequent API calls in the season parameter (e.g. 2025REG, 2025POST, etc.).

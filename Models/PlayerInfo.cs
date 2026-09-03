@@ -1,12 +1,12 @@
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
 public record PlayerInfo
 {
     /// <summary>
-    /// The player's unique PlayerID as assigned by SportsDataIO. Note: this ID will stay with the player throughout their entire career
+    /// The unique PlayerID of the player as assigned by SportsDataIO. Note: this ID will stay with the player throughout their entire career
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("PlayerID")]
@@ -20,21 +20,21 @@ public record PlayerInfo
     public string? Name { get; init; }
 
     /// <summary>
-    /// The unique ID of the player's team
+    /// The unique ID of the team that the player is on. Note: If the player is a free agent; this field is NULL
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("TeamID")]
     public int? TeamId { get; init; }
 
     /// <summary>
-    /// The abbreviation [Key] of the player's team
+    /// The abbreviation [Key] of the team that the player is on. Note: If this player is a free agent; this field is NULL
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Team")]
     public string? Team { get; init; }
 
     /// <summary>
-    /// The player's primary position. Possible values: C; PF; PG; SF; SG
+    /// The primary position of the player. Possible Values: C; CB; DB; DE; DL; DT; FB; FS; G; ILB; K; KR; LB; LS; NT; OL; OLB; OT; P; QB; RB; S; SS; T; TE; WR
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Position")]

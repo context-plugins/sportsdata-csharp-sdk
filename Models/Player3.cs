@@ -1,75 +1,19 @@
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
 public record Player3
 {
     /// <summary>
-    /// The player's unique PlayerID as assigned by SportsDataIO. Note: this ID will stay with the player throughout their MLB career
+    /// "The player's unique PlayerID as assigned by SportsDataIO. Note: this ID will stay with the player throughout their entire career"
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("PlayerID")]
     public int? PlayerId { get; init; }
 
     /// <summary>
-    /// Deprecated. Use SportRadarPlayerID instead.
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("SportsDataID")]
-    public string? SportsDataId { get; init; }
-
-    /// <summary>
-    /// Indicates the player's status of being on an Major League Active Roster. Possible values include: Active, 40 Man Active, Non-Roster Invitee, Minors, Inactive, 7 Day Injury List, 10 Day Injury List, 15 Day Injury List, 60 Day Injury List, Restricted List, Paternity List, Bereavement List, Military List
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("Status")]
-    public string? Status { get; init; }
-
-    /// <summary>
-    /// The team's unique TeamID as assigned by SportsDataIO
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("TeamID")]
-    public int? TeamId { get; init; }
-
-    /// <summary>
-    /// The abbreviation [Key] of the team that the player belongs to
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("Team")]
-    public string? Team { get; init; }
-
-    /// <summary>
-    /// The player's jersey number.
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("Jersey")]
-    public int? Jersey { get; init; }
-
-    /// <summary>
-    /// The player's position category. Possible values: DH, IF, OF, P, PH, PR
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("PositionCategory")]
-    public string? PositionCategory { get; init; }
-
-    /// <summary>
-    /// The player's position associated with the given game or season. Possible values: 1B; 2B; 3B; C; CF; DH; IF; LF; OF; P; PH; PR; RF; RP; SP; SS
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("Position")]
-    public string? Position { get; init; }
-
-    /// <summary>
-    /// The player's unique PlayerID for cross reference use with MLB AM
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("MLBAMID")]
-    public int? Mlbamid { get; init; }
-
-    /// <summary>
-    /// The player's first name
+    /// The first name of the player
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("FirstName")]
@@ -83,18 +27,53 @@ public record Player3
     public string? LastName { get; init; }
 
     /// <summary>
-    /// The player's batting hand. Possible values: R, L, S
+    /// The player's current status. Possible values include Active; Inactive; Injured Reserve; Minors; Suspended; Bereavement; Paternity
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("BatHand")]
-    public string? BatHand { get; init; }
+    [JsonPropertyName("Status")]
+    public string? Status { get; init; }
 
     /// <summary>
-    /// The player's throwing hand. Possible values: R, L, S
+    /// The unique ID of the team
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("ThrowHand")]
-    public string? ThrowHand { get; init; }
+    [JsonPropertyName("TeamID")]
+    public int? TeamId { get; init; }
+
+    /// <summary>
+    /// The abbreviation [Key] of the team this player is employed by
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Team")]
+    public string? Team { get; init; }
+
+    /// <summary>
+    /// The player's primary position. Possible values: C, RW, LW, D, or G.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Position")]
+    public string? Position { get; init; }
+
+    /// <summary>
+    /// The player's jersey number
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Jersey")]
+    public int? Jersey { get; init; }
+
+    /// <summary>
+    /// The hand in which the player uses to catch the puck (Right or Left). Note: This field will be null for non-goaltenders
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Catches")]
+    public string? Catches { get; init; }
+
+    /// <summary>
+    /// The hand the player shoots the puck with (right or left)
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Shoots")]
+    public string? Shoots { get; init; }
 
     /// <summary>
     /// The player's height in inches
@@ -104,7 +83,7 @@ public record Player3
     public int? Height { get; init; }
 
     /// <summary>
-    /// The weight of the player in pounds (lbs).
+    /// The player's weight in pounds (lbs).
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Weight")]
@@ -125,84 +104,49 @@ public record Player3
     public string? BirthCity { get; init; }
 
     /// <summary>
-    /// The state in which the player was born. Note: State will be NULL for all countries outside of North America and Australia
+    /// The US state in which the player was born. NOTE: If a player was born outside of North America or Australia, this field will be null
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("BirthState")]
     public string? BirthState { get; init; }
 
     /// <summary>
-    /// The country in which the player was born
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("BirthCountry")]
-    public string? BirthCountry { get; init; }
-
-    /// <summary>
-    /// The high school that the player attended. Note: If the player attended a college, this field will be NULL
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("HighSchool")]
-    public string? HighSchool { get; init; }
-
-    /// <summary>
-    /// The college that the player attended. Note: If player did not attend college this field will contain "None" and a high school will be added if applicable
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("College")]
-    public string? College { get; init; }
-
-    /// <summary>
-    /// The date that this player made his MLB debut.
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("ProDebut")]
-    public string? ProDebut { get; init; }
-
-    /// <summary>
-    /// Field is expected to be NULL
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("Salary")]
-    public int? Salary { get; init; }
-
-    /// <summary>
-    /// Field is expected to be NULL
+    /// This field is deprecated. Photos are no longer available through it. Headshots are now delivered through IMAGN. Please see our Headshots products for further information.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("PhotoUrl")]
     public string? PhotoUrl { get; init; }
 
     /// <summary>
-    /// The player's unique PlayerID for cross reference use with Stats Player
+    /// The player's cross reference PlayerID to the SportRadar API.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("SportRadarPlayerID")]
     public string? SportRadarPlayerId { get; init; }
 
     /// <summary>
-    /// The player's unique PlayerID for cross reference use with Rotoworld.
+    /// The player's cross reference PlayerID to the Rotoworld news feed
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("RotoworldPlayerID")]
     public int? RotoworldPlayerId { get; init; }
 
     /// <summary>
-    /// The player's unique PlayerID for cross reference use with RotoWire.
+    /// The player's cross reference PlayerID to the RotoWire news feed
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("RotoWirePlayerID")]
     public int? RotoWirePlayerId { get; init; }
 
     /// <summary>
-    /// The player's unique PlayerID for cross reference use with FantasyAlarm
+    /// The player's cross reference PlayerID to the FantasyAlarm news feed
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("FantasyAlarmPlayerID")]
     public int? FantasyAlarmPlayerId { get; init; }
 
     /// <summary>
-    /// The player's unique PlayerID for cross reference use with Stats Player.
+    /// The player's cross reference PlayerID to the STATS data feeds
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("StatsPlayerID")]
@@ -216,7 +160,7 @@ public record Player3
     public int? SportsDirectPlayerId { get; init; }
 
     /// <summary>
-    /// The player's unique PlayerID for cross reference use with Xml Team
+    /// The player's cross reference PlayerID to the XML Team data feeds.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("XmlTeamPlayerID")]
@@ -230,14 +174,14 @@ public record Player3
     public string? InjuryStatus { get; init; }
 
     /// <summary>
-    /// Indicates the player's injured body part. (e.g. ankle; knee; elbow; etc.)
+    /// The body part that is injured for the player (Knee; Groin; Calf; Upper-body; etc.)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("InjuryBodyPart")]
     public string? InjuryBodyPart { get; init; }
 
     /// <summary>
-    /// The day that the injury started or first discovered.
+    /// The day that the injury started or was first discovered
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("InjuryStartDate")]
@@ -251,81 +195,81 @@ public record Player3
     public string? InjuryNotes { get; init; }
 
     /// <summary>
-    /// The player's unique PlayerID for cross reference use with FanDuel
+    /// The player's cross reference PlayerID to FanDuel
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("FanDuelPlayerID")]
     public int? FanDuelPlayerId { get; init; }
 
     /// <summary>
-    /// The player's unique PlayerID for cross reference use with DraftKings.
+    /// The player's cross reference PlayerID to DraftKings
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("DraftKingsPlayerID")]
     public int? DraftKingsPlayerId { get; init; }
 
     /// <summary>
-    /// The player's unique PlayerID for cross reference use with Yahoo
+    /// The player's cross reference PlayerID to Yahoo Daily Fantasy Sports Contests.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("YahooPlayerID")]
     public int? YahooPlayerId { get; init; }
 
     /// <summary>
-    /// The unique ID of a player's next upcoming game
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("UpcomingGameID")]
-    public int? UpcomingGameId { get; init; }
-
-    /// <summary>
-    /// The player's name on FanDuel
+    /// The player's full name in FanDuel's daily fantasy sports platform
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("FanDuelName")]
     public string? FanDuelName { get; init; }
 
     /// <summary>
-    /// The player's name on DraftKings
+    /// The player's full name in DraftKings' daily fantasy sports platform
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("DraftKingsName")]
     public string? DraftKingsName { get; init; }
 
     /// <summary>
-    /// The player's name as displayed on/by Yahoo
+    /// The player's full name in Yahoo's daily fantasy sports platform.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("YahooName")]
     public string? YahooName { get; init; }
 
     /// <summary>
-    /// A globally unique ID for this team. This value is guaranteed to be unique across all sports/leagues
+    /// The position of the player in the team's depth chart
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("DepthChartPosition")]
+    public string? DepthChartPosition { get; init; }
+
+    /// <summary>
+    /// The order of the player in the team's depth chart
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("DepthChartOrder")]
+    public int? DepthChartOrder { get; init; }
+
+    /// <summary>
+    /// A globally unique ID for this team. This value is guaranteed to be unique across all sports/leagues.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("GlobalTeamID")]
     public int? GlobalTeamId { get; init; }
 
     /// <summary>
-    /// The player's name on Fantasy Draft
+    /// The player's full name in FantasyDraft's daily fantasy sports platform
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("FantasyDraftName")]
     public string? FantasyDraftName { get; init; }
 
     /// <summary>
-    /// The player's unique PlayerID for cross reference use with Fantasy Draft
+    /// The player's cross reference PlayerID to FantasyDraft
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("FantasyDraftPlayerID")]
     public int? FantasyDraftPlayerId { get; init; }
-
-    /// <summary>
-    /// The player's years of experience
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("Experience")]
-    public string? Experience { get; init; }
 
     /// <summary>
     /// The player's cross reference PlayerID to USA Today headshot data feeds.

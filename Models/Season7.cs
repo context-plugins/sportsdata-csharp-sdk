@@ -1,51 +1,37 @@
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
 public record Season7
 {
     /// <summary>
-    /// The WNBA season for which these totals apply
+    /// The year of the season usable in the API
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("Year")]
-    public int? Year { get; init; }
+    [JsonPropertyName("SeasonID")]
+    public int? SeasonId { get; init; }
 
     /// <summary>
-    /// The start date of the preseason
+    /// The calendar year that the current season is happening
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("PreseasonStartDate")]
-    public string? PreseasonStartDate { get; init; }
+    [JsonPropertyName("Description")]
+    public string? Description { get; init; }
 
     /// <summary>
-    /// The start date of the regular season
+    /// The start date of the season
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("RegularSeasonStartDate")]
-    public string? RegularSeasonStartDate { get; init; }
+    [JsonPropertyName("StartDate")]
+    public string? StartDate { get; init; }
 
     /// <summary>
-    /// The start date of the postseason
+    /// The end date of the season
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("PostSeasonStartDate")]
-    public string? PostSeasonStartDate { get; init; }
-
-    /// <summary>
-    /// The type of season that this record corresponds to  (1=Regular Season; 2=Preseason; 3=Postseason; 4=Offseason; 5=AllStar)
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("CurrentSeasonType")]
-    public string? CurrentSeasonType { get; init; }
-
-    /// <summary>
-    /// The string to pass into subsequent API calls in the season parameter (e.g. 2025REG, 2025POST, etc.).
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("ApiSeason")]
-    public string? ApiSeason { get; init; }
+    [JsonPropertyName("EndDate")]
+    public string? EndDate { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

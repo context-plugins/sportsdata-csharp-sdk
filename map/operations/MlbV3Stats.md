@@ -8,6 +8,7 @@ Accessor: `client.MlbV3Stats` · Source: `Api/MlbV3Stats.cs` · 17 operations
 
 ### MlbV3StatsBatterVsPitcherStats
 
+- **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MlbV3StatsBatterVsPitcherStats(Format format, string hitterid, string pitcherid, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `IReadOnlyList<PlayerSeason3>`
 - **Error**: `SdkException<MlbV3StatsBatterVsPitcherStatsError>` — **Case A (typed)**
@@ -22,90 +23,97 @@ Accessor: `client.MlbV3Stats` · Source: `Api/MlbV3Stats.cs` · 17 operations
 
 ### MlbV3StatsBoxScoreFinal
 
+- **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MlbV3StatsBoxScoreFinal(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default)`
-- **Returns**: `BoxScore2`
+- **Returns**: `BoxScore1`
 - **Error**: `SdkException<MlbV3StatsBoxScoreFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `Format` | `Models/Enums/Format.cs` |
-| `BoxScore2` | `Models/BoxScore2.cs` |
+| `BoxScore1` | `Models/BoxScore1.cs` |
 | `MlbV3StatsBoxScoreFinalError` | `Errors/MlbV3StatsBoxScoreFinalError.cs` |
 | `Unauthorized` | `Models/Unauthorized.cs` |
 
 ### MlbV3StatsBoxScoreLiveFinal
 
+- **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MlbV3StatsBoxScoreLiveFinal(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default)`
-- **Returns**: `BoxScore2`
+- **Returns**: `BoxScore1`
 - **Error**: `SdkException<MlbV3StatsBoxScoreLiveFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `Format` | `Models/Enums/Format.cs` |
-| `BoxScore2` | `Models/BoxScore2.cs` |
+| `BoxScore1` | `Models/BoxScore1.cs` |
 | `MlbV3StatsBoxScoreLiveFinalError` | `Errors/MlbV3StatsBoxScoreLiveFinalError.cs` |
 | `Unauthorized` | `Models/Unauthorized.cs` |
 
 ### MlbV3StatsBoxScoresByDateFinal
 
+- **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MlbV3StatsBoxScoresByDateFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default)`
-- **Returns**: `IReadOnlyList<BoxScore2>`
+- **Returns**: `IReadOnlyList<BoxScore1>`
 - **Error**: `SdkException<MlbV3StatsBoxScoresByDateFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `Format` | `Models/Enums/Format.cs` |
-| `BoxScore2` | `Models/BoxScore2.cs` |
+| `BoxScore1` | `Models/BoxScore1.cs` |
 | `MlbV3StatsBoxScoresByDateFinalError` | `Errors/MlbV3StatsBoxScoresByDateFinalError.cs` |
 | `Unauthorized` | `Models/Unauthorized.cs` |
 
 ### MlbV3StatsBoxScoresByDateLiveFinal
 
+- **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MlbV3StatsBoxScoresByDateLiveFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default)`
-- **Returns**: `IReadOnlyList<BoxScore2>`
+- **Returns**: `IReadOnlyList<BoxScore1>`
 - **Error**: `SdkException<MlbV3StatsBoxScoresByDateLiveFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `Format` | `Models/Enums/Format.cs` |
-| `BoxScore2` | `Models/BoxScore2.cs` |
+| `BoxScore1` | `Models/BoxScore1.cs` |
 | `MlbV3StatsBoxScoresByDateLiveFinalError` | `Errors/MlbV3StatsBoxScoresByDateLiveFinalError.cs` |
 | `Unauthorized` | `Models/Unauthorized.cs` |
 
 ### MlbV3StatsBoxScoresDeltaByDate
 
+- **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MlbV3StatsBoxScoresDeltaByDate(Format format, string date, string minutes, RequestOptions? requestOptions = null, CancellationToken ct = default)`
-- **Returns**: `IReadOnlyList<BoxScore2>`
+- **Returns**: `IReadOnlyList<BoxScore1>`
 - **Error**: `SdkException<MlbV3StatsBoxScoresDeltaByDateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `Format` | `Models/Enums/Format.cs` |
-| `BoxScore2` | `Models/BoxScore2.cs` |
+| `BoxScore1` | `Models/BoxScore1.cs` |
 | `MlbV3StatsBoxScoresDeltaByDateError` | `Errors/MlbV3StatsBoxScoresDeltaByDateError.cs` |
 | `Unauthorized` | `Models/Unauthorized.cs` |
 
 ### MlbV3StatsFantasyPointsByDate
 
+- **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MlbV3StatsFantasyPointsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default)`
-- **Returns**: `IReadOnlyList<FantasyGame>`
+- **Returns**: `IReadOnlyList<FantasyGame2>`
 - **Error**: `SdkException<MlbV3StatsFantasyPointsByDateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `Format` | `Models/Enums/Format.cs` |
-| `FantasyGame` | `Models/FantasyGame.cs` |
+| `FantasyGame2` | `Models/FantasyGame2.cs` |
 | `MlbV3StatsFantasyPointsByDateError` | `Errors/MlbV3StatsFantasyPointsByDateError.cs` |
 | `Unauthorized` | `Models/Unauthorized.cs` |
 
 ### MlbV3StatsPlayerGameLogsBySeason
 
+- **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MlbV3StatsPlayerGameLogsBySeason(Format format, string season, string playerid, string numberofgames, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `IReadOnlyList<PlayerGame2>`
 - **Error**: `SdkException<MlbV3StatsPlayerGameLogsBySeasonError>` — **Case A (typed)**
@@ -120,6 +128,7 @@ Accessor: `client.MlbV3Stats` · Source: `Api/MlbV3Stats.cs` · 17 operations
 
 ### MlbV3StatsPlayerGameStatsByDateFinal
 
+- **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MlbV3StatsPlayerGameStatsByDateFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `IReadOnlyList<PlayerGame2>`
 - **Error**: `SdkException<MlbV3StatsPlayerGameStatsByDateFinalError>` — **Case A (typed)**
@@ -134,6 +143,7 @@ Accessor: `client.MlbV3Stats` · Source: `Api/MlbV3Stats.cs` · 17 operations
 
 ### MlbV3StatsPlayerGameStatsByDateLiveFinal
 
+- **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MlbV3StatsPlayerGameStatsByDateLiveFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `IReadOnlyList<PlayerGame2>`
 - **Error**: `SdkException<MlbV3StatsPlayerGameStatsByDateLiveFinalError>` — **Case A (typed)**
@@ -148,6 +158,7 @@ Accessor: `client.MlbV3Stats` · Source: `Api/MlbV3Stats.cs` · 17 operations
 
 ### MlbV3StatsPlayerSeasonSplitStats
 
+- **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MlbV3StatsPlayerSeasonSplitStats(Format format, string season, Split split, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `IReadOnlyList<PlayerSeason3>`
 - **Error**: `SdkException<MlbV3StatsPlayerSeasonSplitStatsError>` — **Case A (typed)**
@@ -163,6 +174,7 @@ Accessor: `client.MlbV3Stats` · Source: `Api/MlbV3Stats.cs` · 17 operations
 
 ### MlbV3StatsPlayerSeasonStats
 
+- **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MlbV3StatsPlayerSeasonStats(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `IReadOnlyList<PlayerSeason3>`
 - **Error**: `SdkException<MlbV3StatsPlayerSeasonStatsError>` — **Case A (typed)**
@@ -177,6 +189,7 @@ Accessor: `client.MlbV3Stats` · Source: `Api/MlbV3Stats.cs` · 17 operations
 
 ### MlbV3StatsPlayerSeasonStatsByAway
 
+- **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MlbV3StatsPlayerSeasonStatsByAway(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `IReadOnlyList<PlayerSeason3>`
 - **Error**: `SdkException<MlbV3StatsPlayerSeasonStatsByAwayError>` — **Case A (typed)**
@@ -191,6 +204,7 @@ Accessor: `client.MlbV3Stats` · Source: `Api/MlbV3Stats.cs` · 17 operations
 
 ### MlbV3StatsPlayerSeasonStatsByHome
 
+- **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MlbV3StatsPlayerSeasonStatsByHome(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `IReadOnlyList<PlayerSeason3>`
 - **Error**: `SdkException<MlbV3StatsPlayerSeasonStatsByHomeError>` — **Case A (typed)**
@@ -205,6 +219,7 @@ Accessor: `client.MlbV3Stats` · Source: `Api/MlbV3Stats.cs` · 17 operations
 
 ### MlbV3StatsPlayerSeasonStatsByTeam
 
+- **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MlbV3StatsPlayerSeasonStatsByTeam(Format format, string season, string team, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `IReadOnlyList<PlayerSeason3>`
 - **Error**: `SdkException<MlbV3StatsPlayerSeasonStatsByTeamError>` — **Case A (typed)**
@@ -219,6 +234,7 @@ Accessor: `client.MlbV3Stats` · Source: `Api/MlbV3Stats.cs` · 17 operations
 
 ### MlbV3StatsPlayerSeasonStatsSplitByTeam
 
+- **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MlbV3StatsPlayerSeasonStatsSplitByTeam(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `IReadOnlyList<PlayerSeason3>`
 - **Error**: `SdkException<MlbV3StatsPlayerSeasonStatsSplitByTeamError>` — **Case A (typed)**
@@ -233,6 +249,7 @@ Accessor: `client.MlbV3Stats` · Source: `Api/MlbV3Stats.cs` · 17 operations
 
 ### MlbV3StatsTeamHittingVsStartingPitcher
 
+- **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MlbV3StatsTeamHittingVsStartingPitcher(Format format, string gameid, string team, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `IReadOnlyList<PlayerSeason3>`
 - **Error**: `SdkException<MlbV3StatsTeamHittingVsStartingPitcherError>` — **Case A (typed)**

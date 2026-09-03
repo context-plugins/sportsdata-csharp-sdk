@@ -1,13 +1,13 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
 public record BettingEvent4
 {
     /// <summary>
-    /// The unique ID assocated with the betting event
+    /// The unique ID associated with the betting event
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("BettingEventID")]
@@ -21,7 +21,7 @@ public record BettingEvent4
     public string? Name { get; init; }
 
     /// <summary>
-    /// The season of this betting event
+    /// The PGA season of this betting event
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Season")]
@@ -35,7 +35,7 @@ public record BettingEvent4
     public int? BettingEventTypeId { get; init; }
 
     /// <summary>
-    /// Indicates the type of betting event
+    /// Indicates the type of betting event. Note: golf does not have the concept of a future type betting event
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("BettingEventType")]
@@ -49,7 +49,7 @@ public record BettingEvent4
     public string? StartDate { get; init; }
 
     /// <summary>
-    /// The date/time when this betting event was created (in US Eastern Time)
+    /// The timestamp of when this betting event was created
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Created")]
@@ -63,18 +63,18 @@ public record BettingEvent4
     public string? Updated { get; init; }
 
     /// <summary>
-    /// The unique ID of the race tied to this event
+    /// The unique ID of the tournament tied to this event
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("RaceID")]
-    public int? RaceId { get; init; }
+    [JsonPropertyName("TournamentId")]
+    public int? TournamentId { get; init; }
 
     /// <summary>
     /// A list of the possible betting markets within a betting event
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("BettingMarkets")]
-    public IReadOnlyList<BettingMarket3>? BettingMarkets { get; init; }
+    public IReadOnlyList<BettingMarket2>? BettingMarkets { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

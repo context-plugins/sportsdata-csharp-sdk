@@ -1,19 +1,19 @@
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
 public record GameOddOutcome
 {
     /// <summary>
-    /// Unique ID of this odd
+    /// The unique ID of this odd
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("GameOddId")]
     public int? GameOddId { get; init; }
 
     /// <summary>
-    /// The GameOddResultType of an outcome in the form of an integer
+    /// The unique ID of this GameOddResultType
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("GameOddResultTypeId")]
@@ -27,14 +27,14 @@ public record GameOddOutcome
     public string? GameOddResultType { get; init; }
 
     /// <summary>
-    /// The market type of the odd (ex: live; pregame; 1st-half; etc.)
+    /// The market type of the odd (ex. live, pregame, 1st-5th ining, etc)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("OddType")]
     public string? OddType { get; init; }
 
     /// <summary>
-    /// The GameOddResultType of an outcome in the form of a string
+    /// The GameOddOutcomeType of this outcome as a string
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("GameOddType")]
@@ -48,7 +48,7 @@ public record GameOddOutcome
     public double? BetValue { get; init; }
 
     /// <summary>
-    /// The value of the given result from a sportsbook for a game (i.e. If a team won a game by 5 and the spread was -6.5, the actual value would be 5 and the bet value would be -6.5)
+    /// The value of the actual result that occured in game (i.e. If a team won a game by 5 and the spread was -6.5, the actual value would be 5 and the bet value would be -6.5)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("ActualValue")]

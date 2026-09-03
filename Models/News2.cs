@@ -1,7 +1,7 @@
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
 public record News2
 {
@@ -13,42 +13,28 @@ public record News2
     public int? NewsId { get; init; }
 
     /// <summary>
-    /// The player's unique PlayerID as assigned by SportsDataIO. Note: this ID will stay with the player throughout their entire career
+    /// The unique ID of the golfer who relates to this news story
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("PlayerID")]
     public int? PlayerId { get; init; }
 
     /// <summary>
-    /// The unique ID of the team
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("TeamID")]
-    public int? TeamId { get; init; }
-
-    /// <summary>
-    /// The abbreviation [Key] of the team
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("Team")]
-    public string? Team { get; init; }
-
-    /// <summary>
-    /// The title of the news story
+    /// The brief title of the news (typically less than 100 characters)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Title")]
     public string? Title { get; init; }
 
     /// <summary>
-    /// The full body content of the story
+    /// The full body content of this news story
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Content")]
     public string? Content { get; init; }
 
     /// <summary>
-    /// The URL of the full news story
+    /// The url of the full story
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Url")]
@@ -69,18 +55,39 @@ public record News2
     public string? TermsOfUse { get; init; }
 
     /// <summary>
-    /// The timestamp of when the news story was last updated
+    /// The date/time that the content was published
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Updated")]
     public string? Updated { get; init; }
 
     /// <summary>
-    /// A description of how long ago this content was published
+    /// The details of the golfers who competed in this tournament
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("TimeAgo")]
-    public string? TimeAgo { get; init; }
+    [JsonPropertyName("Author")]
+    public string? Author { get; init; }
+
+    /// <summary>
+    /// The category of news this story is under
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Categories")]
+    public string? Categories { get; init; }
+
+    /// <summary>
+    /// The original source of the news item
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("OriginalSource")]
+    public string? OriginalSource { get; init; }
+
+    /// <summary>
+    /// The URL of the original source of the news item
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("OriginalSourceUrl")]
+    public string? OriginalSourceUrl { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

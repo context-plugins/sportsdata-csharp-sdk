@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Net.Http.Headers;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Core.Extensions;
+namespace SportsDataIo.Core.Extensions;
 
 internal static class HttpRequestExtensions
 {

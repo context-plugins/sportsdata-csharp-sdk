@@ -1,27 +1,27 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
 public record StartingLineups1
 {
     /// <summary>
-    /// The unique ID of the game associated with this lineup
+    /// The unique ID of the game tied to the StartingLineups
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("GameID")]
     public int? GameId { get; init; }
 
     /// <summary>
-    /// The NBA season of the game that the lineups is associated with
+    /// The MLB season of the game
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Season")]
     public int? Season { get; init; }
 
     /// <summary>
-    /// The type of season that this record corresponds to (1=Regular Season; 2=Preseason; 3=Postseason; 4=Offseason; 5=AllStar; 6=Exhibition).
+    /// The type of season that this record corresponds to (1=Regular Season; 2=Preseason; 3=Postseason; 4=Offseason; 5=AllStar)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("SeasonType")]
@@ -35,35 +35,35 @@ public record StartingLineups1
     public string? Day { get; init; }
 
     /// <summary>
-    /// Date and Time of Game
+    /// The date and time of the game in US Eastern Time
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("DateTime")]
     public string? DateTime { get; init; }
 
     /// <summary>
-    /// Indicates the game's status. Possible values include: Scheduled; InProgress; Final; F/OT; Suspended; Postponed; Delayed; Canceled; Forfeit; NotNecessary
+    /// Indicates the game's status. Possible values include: Scheduled; InProgress; Final; Suspended; Delayed; Postponed; Canceled; Forfeit; NotNecessary
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Status")]
     public string? Status { get; init; }
 
     /// <summary>
-    /// The unique ID of the home team
+    /// The unique ID of the home team tied to these StartingLineups
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("HomeTeamID")]
     public int? HomeTeamId { get; init; }
 
     /// <summary>
-    /// The abbreviation [Key] of the home team
+    /// The abbreviation [Key] of the Home Team
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("HomeTeam")]
     public string? HomeTeam { get; init; }
 
     /// <summary>
-    /// Unique ID of Away Team
+    /// The unique TeamID of the away team
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("AwayTeamID")]
@@ -77,18 +77,46 @@ public record StartingLineups1
     public string? AwayTeam { get; init; }
 
     /// <summary>
-    /// The lineup (starters and bench players) of the home team in a given game
+    /// Home team starting pitcher. Note: this is a probable pitcher until confirmed field = TRUE.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("HomeLineup")]
-    public IReadOnlyList<Lineup1>? HomeLineup { get; init; }
+    [JsonPropertyName("HomeStartingPitcher")]
+    public Lineup3? HomeStartingPitcher { get; init; }
 
     /// <summary>
-    /// The lineup (starters and bench players) of the away team in a given game
+    /// The batting lineup of the home team
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("AwayLineup")]
-    public IReadOnlyList<Lineup1>? AwayLineup { get; init; }
+    [JsonPropertyName("HomeBattingLineup")]
+    public IReadOnlyList<Lineup1>? HomeBattingLineup { get; init; }
+
+    /// <summary>
+    /// Away team starting pitcher. Note: this is a probable pitcher until confirmed field = TRUE.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("AwayStartingPitcher")]
+    public Lineup2? AwayStartingPitcher { get; init; }
+
+    /// <summary>
+    /// Away team batting lineup for the game
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("AwayBattingLineup")]
+    public IReadOnlyList<Lineup1>? AwayBattingLineup { get; init; }
+
+    /// <summary>
+    /// Indicates whether the home team will use an Opener as the starting pitcher. NOTE: An opener is a pitcher (typically a relief pitcher) that is only scheduled to pitch the first 1-3 innings of the game.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("HomeTeamOpener")]
+    public bool? HomeTeamOpener { get; init; }
+
+    /// <summary>
+    /// Indicates whether the away team will use an Opener as the starting pitcher. NOTE: An opener is a pitcher (typically a relief pitcher) that is only scheduled to pitch the first 1-3 innings of the game.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("AwayTeamOpener")]
+    public bool? AwayTeamOpener { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

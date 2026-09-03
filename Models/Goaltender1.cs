@@ -1,7 +1,7 @@
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
 /// <summary>
 /// The information of the away goaltender (PlayerID, TeamID, Team, First &amp; Last Name, Jersey Number, Confirmed)

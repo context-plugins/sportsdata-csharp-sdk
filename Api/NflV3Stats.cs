@@ -2,17 +2,17 @@ using System.Collections.Generic;
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
-using SportsData.Core;
-using SportsData.Core.Authentication;
-using SportsData.Core.Exceptions;
-using SportsData.Core.Models;
-using SportsData.Core.Request;
-using SportsData.Core.Response;
-using SportsData.Errors;
-using SportsData.Models;
-using SportsData.Models.Enums;
+using SportsDataIo.Core;
+using SportsDataIo.Core.Authentication;
+using SportsDataIo.Core.Exceptions;
+using SportsDataIo.Core.Models;
+using SportsDataIo.Core.Request;
+using SportsDataIo.Core.Response;
+using SportsDataIo.Errors;
+using SportsDataIo.Models;
+using SportsDataIo.Models.Enums;
 
-namespace SportsData.Api;
+namespace SportsDataIo.Api;
 
 public sealed class NflV3Stats
 {
@@ -418,12 +418,12 @@ public sealed class NflV3Stats
     /// <param name="week">Week of the season. Valid values are as follows: Preseason 0 to 4, Regular Season 1 to 17, Postseason 1 to 4.           Example: &lt;code&gt;1&lt;/code&gt;</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="FantasyGame2"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="FantasyGame"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="NflV3StatsFantasyPointsByWeekError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns a simple list of fantasy points and stats for each player for a given week.
     /// </remarks>
-    public Task<IReadOnlyList<FantasyGame2>> NflV3StatsFantasyPointsByWeek(Format format,
+    public Task<IReadOnlyList<FantasyGame>> NflV3StatsFantasyPointsByWeek(Format format,
         string season,
         string week,
         RequestOptions? requestOptions = null,
@@ -436,7 +436,7 @@ public sealed class NflV3Stats
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<FantasyGame2>>(),
+            JsonResponse.Create<IReadOnlyList<FantasyGame>>(),
             NflV3StatsFantasyPointsByWeekErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -546,12 +546,12 @@ public sealed class NflV3Stats
     /// <param name="numberofgames">How many games to return. Example &lt;code&gt;all&lt;/code&gt;, &lt;code&gt;10&lt;/code&gt;, &lt;code&gt;25&lt;/code&gt;</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerGame4"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerGame"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="NflV3StatsPlayerGameLogsBySeasonError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Specify a season, a player, and number of games (either an integer or &lt;code&gt;all&lt;/code&gt;) to see all of their box score logs. Refreshed after their most recent game is complete.
     /// </remarks>
-    public Task<IReadOnlyList<PlayerGame4>> NflV3StatsPlayerGameLogsBySeason(Format format,
+    public Task<IReadOnlyList<PlayerGame>> NflV3StatsPlayerGameLogsBySeason(Format format,
         string season,
         string playerid,
         string numberofgames,
@@ -566,7 +566,7 @@ public sealed class NflV3Stats
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<PlayerGame4>>(),
+            JsonResponse.Create<IReadOnlyList<PlayerGame>>(),
             NflV3StatsPlayerGameLogsBySeasonErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -677,12 +677,12 @@ public sealed class NflV3Stats
     /// <param name="team">Abbreviation of the team. Example: &lt;code&gt;WAS&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerGame4"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerGame"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="NflV3StatsPlayerGameStatsByTeamFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the box score statistical record for all involved players in a given team's game in a given week after the game has concluded.
     /// </remarks>
-    public Task<IReadOnlyList<PlayerGame4>> NflV3StatsPlayerGameStatsByTeamFinal(Format format,
+    public Task<IReadOnlyList<PlayerGame>> NflV3StatsPlayerGameStatsByTeamFinal(Format format,
         string season,
         string week,
         string team,
@@ -697,7 +697,7 @@ public sealed class NflV3Stats
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<PlayerGame4>>(),
+            JsonResponse.Create<IReadOnlyList<PlayerGame>>(),
             NflV3StatsPlayerGameStatsByTeamFinalErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -712,12 +712,12 @@ public sealed class NflV3Stats
     /// <param name="team">Abbreviation of the team. Example: &lt;code&gt;WAS&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerGame4"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerGame"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="NflV3StatsPlayerGameStatsByTeamLiveFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the box score statistical record for all involved players across a given team's game in a given week, updated live as the game takes place.
     /// </remarks>
-    public Task<IReadOnlyList<PlayerGame4>> NflV3StatsPlayerGameStatsByTeamLiveFinal(Format format,
+    public Task<IReadOnlyList<PlayerGame>> NflV3StatsPlayerGameStatsByTeamLiveFinal(Format format,
         string season,
         string week,
         string team,
@@ -732,7 +732,7 @@ public sealed class NflV3Stats
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<PlayerGame4>>(),
+            JsonResponse.Create<IReadOnlyList<PlayerGame>>(),
             NflV3StatsPlayerGameStatsByTeamLiveFinalErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -746,12 +746,12 @@ public sealed class NflV3Stats
     /// <param name="week">Week of the season. Valid values are as follows: Preseason 0 to 4, Regular Season 1 to 17, Postseason 1 to 4.           Example: &lt;code&gt;1&lt;/code&gt;</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerGame4"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerGame"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="NflV3StatsPlayerGameStatsByWeekFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the box score statistical record for all involved players across all teams' games in a given week after the game has concluded.
     /// </remarks>
-    public Task<IReadOnlyList<PlayerGame4>> NflV3StatsPlayerGameStatsByWeekFinal(Format format,
+    public Task<IReadOnlyList<PlayerGame>> NflV3StatsPlayerGameStatsByWeekFinal(Format format,
         string season,
         string week,
         RequestOptions? requestOptions = null,
@@ -764,7 +764,7 @@ public sealed class NflV3Stats
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<PlayerGame4>>(),
+            JsonResponse.Create<IReadOnlyList<PlayerGame>>(),
             NflV3StatsPlayerGameStatsByWeekFinalErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -778,12 +778,12 @@ public sealed class NflV3Stats
     /// <param name="week">Week of the season. Valid values are as follows: Preseason 0 to 4, Regular Season 1 to 17, Postseason 1 to 4.           Example: &lt;code&gt;1&lt;/code&gt;</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerGame4"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerGame"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="NflV3StatsPlayerGameStatsByWeekLiveFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the box score statistical record for all involved players across a given week, updated live as the game takes place.
     /// </remarks>
-    public Task<IReadOnlyList<PlayerGame4>> NflV3StatsPlayerGameStatsByWeekLiveFinal(Format format,
+    public Task<IReadOnlyList<PlayerGame>> NflV3StatsPlayerGameStatsByWeekLiveFinal(Format format,
         string season,
         string week,
         RequestOptions? requestOptions = null,
@@ -796,7 +796,7 @@ public sealed class NflV3Stats
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<PlayerGame4>>(),
+            JsonResponse.Create<IReadOnlyList<PlayerGame>>(),
             NflV3StatsPlayerGameStatsByWeekLiveFinalErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -809,12 +809,12 @@ public sealed class NflV3Stats
     /// <param name="minutes">Only returns player statistics that have changed in the last X minutes.  You specify how many minutes in time to go back.  Valid entries are:           &lt;code&gt;1&lt;/code&gt; or &lt;code&gt;2&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerGame4"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerGame"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="NflV3StatsPlayerGameStatsDeltaError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// This method returns all player game stats, but only returns player stats that have changed in the last X minutes as specified in your API call. By definition this is a live endpoint, not final.
     /// </remarks>
-    public Task<IReadOnlyList<PlayerGame4>> NflV3StatsPlayerGameStatsDelta(Format format,
+    public Task<IReadOnlyList<PlayerGame>> NflV3StatsPlayerGameStatsDelta(Format format,
         string minutes,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -824,7 +824,7 @@ public sealed class NflV3Stats
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<PlayerGame4>>(),
+            JsonResponse.Create<IReadOnlyList<PlayerGame>>(),
             NflV3StatsPlayerGameStatsDeltaErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -839,12 +839,12 @@ public sealed class NflV3Stats
     /// <param name="minutes">Only returns player statistics that have changed in the last X minutes.  You specify how many minutes in time to go back.  Valid entries are:&lt;br&gt;           &lt;code&gt;1&lt;/code&gt; or &lt;code&gt;2&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerGame4"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerGame"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="NflV3StatsPlayerGameStatsDeltaByWeekError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// This method returns all player scores for a given season and week, but only returns player stats that have changed in the last X minutes as specified in your API call. Ideal for live applications.
     /// </remarks>
-    public Task<IReadOnlyList<PlayerGame4>> NflV3StatsPlayerGameStatsDeltaByWeek(Format format,
+    public Task<IReadOnlyList<PlayerGame>> NflV3StatsPlayerGameStatsDeltaByWeek(Format format,
         string season,
         string week,
         string minutes,
@@ -859,7 +859,7 @@ public sealed class NflV3Stats
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<PlayerGame4>>(),
+            JsonResponse.Create<IReadOnlyList<PlayerGame>>(),
             NflV3StatsPlayerGameStatsDeltaByWeekErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -956,12 +956,12 @@ public sealed class NflV3Stats
     /// <param name="season">Year of the season and the season type. If no season type is provided, then the default is regular season.           &lt;br&gt;Examples: &lt;code&gt;2015REG&lt;/code&gt;, &lt;code&gt;2015PRE&lt;/code&gt;, &lt;code&gt;2015POST&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerSeason5"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerSeason"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="NflV3StatsPlayerSeasonStatsError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns all season-long stats (i.e. the season total, not each individual game record) for all players for a given season.
     /// </remarks>
-    public Task<IReadOnlyList<PlayerSeason5>> NflV3StatsPlayerSeasonStats(Format format,
+    public Task<IReadOnlyList<PlayerSeason>> NflV3StatsPlayerSeasonStats(Format format,
         string season,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -971,7 +971,7 @@ public sealed class NflV3Stats
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<PlayerSeason5>>(),
+            JsonResponse.Create<IReadOnlyList<PlayerSeason>>(),
             NflV3StatsPlayerSeasonStatsErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -985,12 +985,12 @@ public sealed class NflV3Stats
     /// <param name="team">Abbreviation of the team. Example: &lt;code&gt;WAS&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerSeason5"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerSeason"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="NflV3StatsPlayerSeasonStatsByTeamError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns all season-long stats (i.e. the season total, not each individual game record) for a given team's players in a given season.
     /// </remarks>
-    public Task<IReadOnlyList<PlayerSeason5>> NflV3StatsPlayerSeasonStatsByTeam(Format format,
+    public Task<IReadOnlyList<PlayerSeason>> NflV3StatsPlayerSeasonStatsByTeam(Format format,
         string season,
         string team,
         RequestOptions? requestOptions = null,
@@ -1003,7 +1003,7 @@ public sealed class NflV3Stats
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<PlayerSeason5>>(),
+            JsonResponse.Create<IReadOnlyList<PlayerSeason>>(),
             NflV3StatsPlayerSeasonStatsByTeamErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -1073,12 +1073,12 @@ public sealed class NflV3Stats
     /// <param name="week">Week of the season. Valid values are as follows: Preseason 0 to 4, Regular Season 1 to 17, Postseason 1 to 4.           Example: &lt;code&gt;1&lt;/code&gt;</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamGame4"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamGame"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="NflV3StatsTeamGameStatsByGameFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the box score statistical record team-wide (aggregated from all players) for a given team's game in a given week after the game has concluded.
     /// </remarks>
-    public Task<IReadOnlyList<TeamGame4>> NflV3StatsTeamGameStatsByGameFinal(Format format,
+    public Task<IReadOnlyList<TeamGame>> NflV3StatsTeamGameStatsByGameFinal(Format format,
         string season,
         string week,
         RequestOptions? requestOptions = null,
@@ -1091,7 +1091,7 @@ public sealed class NflV3Stats
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<TeamGame4>>(),
+            JsonResponse.Create<IReadOnlyList<TeamGame>>(),
             NflV3StatsTeamGameStatsByGameFinalErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,

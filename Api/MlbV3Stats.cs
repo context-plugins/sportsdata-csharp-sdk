@@ -2,17 +2,17 @@ using System.Collections.Generic;
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
-using SportsData.Core;
-using SportsData.Core.Authentication;
-using SportsData.Core.Exceptions;
-using SportsData.Core.Models;
-using SportsData.Core.Request;
-using SportsData.Core.Response;
-using SportsData.Errors;
-using SportsData.Models;
-using SportsData.Models.Enums;
+using SportsDataIo.Core;
+using SportsDataIo.Core.Authentication;
+using SportsDataIo.Core.Exceptions;
+using SportsDataIo.Core.Models;
+using SportsDataIo.Core.Request;
+using SportsDataIo.Core.Response;
+using SportsDataIo.Errors;
+using SportsDataIo.Models;
+using SportsDataIo.Models.Enums;
 
-namespace SportsData.Api;
+namespace SportsDataIo.Api;
 
 public sealed class MlbV3Stats
 {
@@ -66,12 +66,12 @@ public sealed class MlbV3Stats
     /// <param name="gameid">The GameID of an MLB game.  GameIDs can be found in the Games API.  Valid entries are &lt;code&gt;14620&lt;/code&gt; or &lt;code&gt;16905&lt;/code&gt;</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="BoxScore2"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="BoxScore1"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="MlbV3StatsBoxScoreFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full statistical information for a specified game, down to the team and player stat level, delivered after the game is complete.
     /// </remarks>
-    public Task<BoxScore2> MlbV3StatsBoxScoreFinal(Format format,
+    public Task<BoxScore1> MlbV3StatsBoxScoreFinal(Format format,
         string gameid,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -81,7 +81,7 @@ public sealed class MlbV3Stats
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<BoxScore2>(),
+            JsonResponse.Create<BoxScore1>(),
             MlbV3StatsBoxScoreFinalErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -94,12 +94,12 @@ public sealed class MlbV3Stats
     /// <param name="gameid">The GameID of an MLB game.  GameIDs can be found in the Games API.  Valid entries are &lt;code&gt;14620&lt;/code&gt; or &lt;code&gt;16905&lt;/code&gt;</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="BoxScore2"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="BoxScore1"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="MlbV3StatsBoxScoreLiveFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full statistical information for a specified game, down to the team and player stat level, delivered live during the game, called per individual game.
     /// </remarks>
-    public Task<BoxScore2> MlbV3StatsBoxScoreLiveFinal(Format format,
+    public Task<BoxScore1> MlbV3StatsBoxScoreLiveFinal(Format format,
         string gameid,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -109,7 +109,7 @@ public sealed class MlbV3Stats
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<BoxScore2>(),
+            JsonResponse.Create<BoxScore1>(),
             MlbV3StatsBoxScoreLiveFinalErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -122,12 +122,12 @@ public sealed class MlbV3Stats
     /// <param name="date">The date of the game(s). &lt;br&gt;Examples: &lt;code&gt;2017-JUL-31&lt;/code&gt;, &lt;code&gt;2017-SEP-01&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BoxScore2"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BoxScore1"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="MlbV3StatsBoxScoresByDateFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full statistical information for a specified date for each game that took place, down to the team and player stat level, delivered after the game is complete.
     /// </remarks>
-    public Task<IReadOnlyList<BoxScore2>> MlbV3StatsBoxScoresByDateFinal(Format format,
+    public Task<IReadOnlyList<BoxScore1>> MlbV3StatsBoxScoresByDateFinal(Format format,
         string date,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -137,7 +137,7 @@ public sealed class MlbV3Stats
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BoxScore2>>(),
+            JsonResponse.Create<IReadOnlyList<BoxScore1>>(),
             MlbV3StatsBoxScoresByDateFinalErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -150,12 +150,12 @@ public sealed class MlbV3Stats
     /// <param name="date">The date of the game(s). &lt;br&gt;Examples: &lt;code&gt;2017-JUL-31&lt;/code&gt;, &lt;code&gt;2017-SEP-01&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BoxScore2"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BoxScore1"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="MlbV3StatsBoxScoresByDateLiveFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full statistical information for a specified game, down to the team and player stat level, delivered live during the game, called for all games on a given date.
     /// </remarks>
-    public Task<IReadOnlyList<BoxScore2>> MlbV3StatsBoxScoresByDateLiveFinal(Format format,
+    public Task<IReadOnlyList<BoxScore1>> MlbV3StatsBoxScoresByDateLiveFinal(Format format,
         string date,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -165,7 +165,7 @@ public sealed class MlbV3Stats
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BoxScore2>>(),
+            JsonResponse.Create<IReadOnlyList<BoxScore1>>(),
             MlbV3StatsBoxScoresByDateLiveFinalErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -179,12 +179,12 @@ public sealed class MlbV3Stats
     /// <param name="minutes">Only returns player statistics that have changed in the last X minutes.  You specify how many minutes in time to go back. Valid entries are: &lt;code&gt;1&lt;/code&gt;, &lt;code&gt;2&lt;/code&gt; ... &lt;code&gt;all&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BoxScore2"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BoxScore1"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="MlbV3StatsBoxScoresDeltaByDateError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// This method returns all box scores for a given date, but only returns player stats that have changed in the last X minutes as specified in your API call. By definition this is a live endpoint, not final.
     /// </remarks>
-    public Task<IReadOnlyList<BoxScore2>> MlbV3StatsBoxScoresDeltaByDate(Format format,
+    public Task<IReadOnlyList<BoxScore1>> MlbV3StatsBoxScoresDeltaByDate(Format format,
         string date,
         string minutes,
         RequestOptions? requestOptions = null,
@@ -197,7 +197,7 @@ public sealed class MlbV3Stats
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BoxScore2>>(),
+            JsonResponse.Create<IReadOnlyList<BoxScore1>>(),
             MlbV3StatsBoxScoresDeltaByDateErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -210,12 +210,12 @@ public sealed class MlbV3Stats
     /// <param name="date">The date of the game(s). &lt;br&gt;Examples: &lt;code&gt;2017-JUL-31&lt;/code&gt;, &lt;code&gt;2017-SEP-01&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="FantasyGame"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="FantasyGame2"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="MlbV3StatsFantasyPointsByDateError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns a simple list of fantasy points and stats for each player for a given date.
     /// </remarks>
-    public Task<IReadOnlyList<FantasyGame>> MlbV3StatsFantasyPointsByDate(Format format,
+    public Task<IReadOnlyList<FantasyGame2>> MlbV3StatsFantasyPointsByDate(Format format,
         string date,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -225,7 +225,7 @@ public sealed class MlbV3Stats
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<FantasyGame>>(),
+            JsonResponse.Create<IReadOnlyList<FantasyGame2>>(),
             MlbV3StatsFantasyPointsByDateErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,

@@ -1,24 +1,38 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
 public record TeamDepthChart
 {
     /// <summary>
-    /// List of Depth Chart Records for Team
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("DepthCharts")]
-    public IReadOnlyList<DepthChart>? DepthCharts { get; init; }
-
-    /// <summary>
-    /// The team's unique TeamID as assigned by SportsDataIO
+    /// Unique ID of Team
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("TeamID")]
     public int? TeamId { get; init; }
+
+    /// <summary>
+    /// List of Offensive Depth Charts for Team
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Offense")]
+    public IReadOnlyList<DepthChart>? Offense { get; init; }
+
+    /// <summary>
+    /// List of Defensive Depth Charts for Team
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Defense")]
+    public IReadOnlyList<DepthChart>? Defense { get; init; }
+
+    /// <summary>
+    /// List of Special Teams Depth Charts for Team
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("SpecialTeams")]
+    public IReadOnlyList<DepthChart>? SpecialTeams { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

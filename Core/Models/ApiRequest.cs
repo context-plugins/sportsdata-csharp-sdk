@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using System.Net.Http;
-using SportsData.Core.Authentication;
-using SportsData.Core.Request;
+using SportsDataIo.Core.Authentication;
+using SportsDataIo.Core.Request;
 
-namespace SportsData.Core.Models;
+namespace SportsDataIo.Core.Models;
 
 internal sealed class ApiRequest
 {

@@ -1,24 +1,31 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
 public record BettingEvent3
 {
     /// <summary>
-    /// The unique ID associated with the betting event
+    /// The unique ID assocated with the betting event
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("BettingEventId")]
+    [JsonPropertyName("BettingEventID")]
     public int? BettingEventId { get; init; }
 
     /// <summary>
-    /// The name of the betting event
+    /// The name of this betting event
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Name")]
     public string? Name { get; init; }
+
+    /// <summary>
+    /// The soccer regular season for which these totals apply
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Season")]
+    public int? Season { get; init; }
 
     /// <summary>
     /// The ID associated with the type of betting event
@@ -28,46 +35,151 @@ public record BettingEvent3
     public int? BettingEventTypeId { get; init; }
 
     /// <summary>
-    /// Indicates the type of betting event
+    /// Indicates the type of betting event - Game or Future
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("BettingEventType")]
     public string? BettingEventType { get; init; }
 
     /// <summary>
-    /// The start date of this betting event
+    /// The last day for betting on this event
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("StartDate")]
     public string? StartDate { get; init; }
 
     /// <summary>
-    /// The timestamp of when the betting event was created
+    /// The created date of this betting event (in US Eastern Time)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Created")]
     public string? Created { get; init; }
 
     /// <summary>
-    /// The last updated date of this betting event (in US Eastern Time)
+    /// The timestamp of when the betting event record was last updated (US Eastern Time)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Updated")]
     public string? Updated { get; init; }
 
     /// <summary>
-    /// The unique ID of the fight related to the betting event
+    /// The unique ID of the game
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("FightId")]
-    public int? FightId { get; init; }
+    [JsonPropertyName("GameID")]
+    public int? GameId { get; init; }
 
     /// <summary>
-    /// A list of possible betting markets found within the betting event
+    /// A globally unique ID for this game tied to this event
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("GlobalGameID")]
+    public int? GlobalGameId { get; init; }
+
+    /// <summary>
+    /// The status of the game tied to this event
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("GameStatus")]
+    public string? GameStatus { get; init; }
+
+    /// <summary>
+    /// The quarter of the game tied to this event
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Quarter")]
+    public string? Quarter { get; init; }
+
+    /// <summary>
+    /// The abbreviation [Key] of the away team tied to this event
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("AwayTeam")]
+    public string? AwayTeam { get; init; }
+
+    /// <summary>
+    /// The abbreviation [Key] of the home team tied to this event
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("HomeTeam")]
+    public string? HomeTeam { get; init; }
+
+    /// <summary>
+    /// The unique ID of the away team tied to this event
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("AwayTeamID")]
+    public int? AwayTeamId { get; init; }
+
+    /// <summary>
+    /// The unique ID of the home team tied to this event
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("HomeTeamID")]
+    public int? HomeTeamId { get; init; }
+
+    /// <summary>
+    /// A globally unique ID for the away team tied to this event
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("GlobalAwayTeamID")]
+    public int? GlobalAwayTeamId { get; init; }
+
+    /// <summary>
+    /// A globally unique ID for the home team tied to this event
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("GlobalHomeTeamID")]
+    public int? GlobalHomeTeamId { get; init; }
+
+    /// <summary>
+    /// The away team score of the game tied to this event (updated after game ends to allow for resolving bets)
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("AwayTeamScore")]
+    public int? AwayTeamScore { get; init; }
+
+    /// <summary>
+    /// The home team score of the game tied to this event (updated after game ends to allow for resolving bets)
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("HomeTeamScore")]
+    public int? HomeTeamScore { get; init; }
+
+    /// <summary>
+    /// The total combined score of both teams in the game (updated after game ends to allow for resolving bets)
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("TotalScore")]
+    public int? TotalScore { get; init; }
+
+    /// <summary>
+    /// The away team rotation number of the game tied to this event
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("AwayRotationNumber")]
+    public int? AwayRotationNumber { get; init; }
+
+    /// <summary>
+    /// The home team rotation number of the game tied to this event
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("HomeRotationNumber")]
+    public int? HomeRotationNumber { get; init; }
+
+    /// <summary>
+    /// The list of betting markets for this event
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("BettingMarkets")]
-    public IReadOnlyList<BettingMarket2>? BettingMarkets { get; init; }
+    public IReadOnlyList<BettingMarket1>? BettingMarkets { get; init; }
+
+    /// <summary>
+    /// The Id of the competition related to this betting event
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("CompetitionId")]
+    public int? CompetitionId { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

@@ -1,26 +1,26 @@
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
 public record DepthChart
 {
     /// <summary>
-    /// The unique ID of the Depth Chard record
+    /// Unique ID of Depth Chart Record
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("DepthChartID")]
     public int? DepthChartId { get; init; }
 
     /// <summary>
-    /// The team's unique TeamID as assigned by SportsDataIO
+    /// Unique ID of Team
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("TeamID")]
     public int? TeamId { get; init; }
 
     /// <summary>
-    /// The player's unique PlayerID as assigned by SportsDataIO. Note: this ID will stay with the player throughout their MLB career
+    /// Unique ID of Player
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("PlayerID")]
@@ -34,28 +34,28 @@ public record DepthChart
     public string? Name { get; init; }
 
     /// <summary>
-    /// The player's position category. Possible values: DH; IF; OF; P; PH; PR
+    /// The category of the player's depth chart position (OFF; DEF; ST)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("PositionCategory")]
     public string? PositionCategory { get; init; }
 
     /// <summary>
-    /// Player's position in the depth chart. Note: a player can be listed in multiple positions of the depth chart
+    /// The player's depth chart position
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Position")]
     public string? Position { get; init; }
 
     /// <summary>
-    /// The Depth Chart order of the player and where they are placed in the depth chart
+    /// The order this player is at his position (1 = Starter; 2 = Backup; 3 = 3rd String; 4 = 4th String; 5 = 5th String)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("DepthOrder")]
     public int? DepthOrder { get; init; }
 
     /// <summary>
-    /// The date and time of the last update made to this depth chart (in US Eastern Time)
+    /// Date and time last updated (in US Eastern Time)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Updated")]

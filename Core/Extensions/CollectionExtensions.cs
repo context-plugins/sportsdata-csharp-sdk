@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace SportsData.Core.Extensions;
+namespace SportsDataIo.Core.Extensions;
 
 internal static class CollectionExtensions
 {

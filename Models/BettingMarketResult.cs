@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
 public record BettingMarketResult
 {
@@ -14,14 +14,14 @@ public record BettingMarketResult
     public int? BettingMarketId { get; init; }
 
     /// <summary>
-    /// ID that distinguishes the different types of Market Types
+    /// The unique ID associated with the market type of the betting market
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("BettingMarketTypeID")]
     public int? BettingMarketTypeId { get; init; }
 
     /// <summary>
-    /// The name of the market type (e.g. Player Prop, Team Prop, Game Prop, etc.)
+    /// The name of the market type within a market (e.g. Player Prop, Team Prop, Game Prop, etc.)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("BettingMarketType")]
@@ -42,49 +42,49 @@ public record BettingMarketResult
     public string? BettingBetType { get; init; }
 
     /// <summary>
-    /// The BettingPeriodTypeID of this market
+    /// The BettingPeriodTypeID of this type of market which we can result
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("BettingPeriodTypeID")]
     public int? BettingPeriodTypeId { get; init; }
 
     /// <summary>
-    /// The BettingPeriodType of this market (e.g. Full Game; 1st Half; 2nd Quarter; Regular Season)
+    /// The BettingPeriodType of this market (e.g. Full Game; 1st Period; Overtime; Regular Season)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("BettingPeriodType")]
     public string? BettingPeriodType { get; init; }
 
     /// <summary>
-    /// The generic name of this market
+    /// The name of the betting market
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Name")]
     public string? Name { get; init; }
 
     /// <summary>
-    /// The unique ID of the team (if applicable)
+    /// The team's unique TeamID as assigned by SportsDataIO tied this market (if applicable)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("TeamID")]
     public int? TeamId { get; init; }
 
     /// <summary>
-    /// The abbreviation [Key] of the team tied to this market (if applicable)
+    /// The abbreviation [Key]  of the team tied to this market (if applicable)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("TeamKey")]
     public string? TeamKey { get; init; }
 
     /// <summary>
-    /// The player's unique PlayerID as assigned by SportsDataIO (if applicable). Note: this ID will stay with the player throughout their collegiate career
+    /// The unique PlayerID of the player as assigned by SportsDataIO tied to this betting market result. Note: this ID will stay with the player throughout their entire career
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("PlayerID")]
     public int? PlayerId { get; init; }
 
     /// <summary>
-    /// The full name of the player associated with this market (if applicable)
+    /// The full name of the player associated with this market
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("PlayerName")]
@@ -98,7 +98,7 @@ public record BettingMarketResult
     public IReadOnlyList<BettingOutcomeResult>? BettingOutcomeResults { get; init; }
 
     /// <summary>
-    /// Indicates whether resulting is supported for this kind of BettingMarket
+    /// Indicates whether resulting is supported for this kind of BettingMarket  (true/false)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("IsMarketResultingSupported")]

@@ -1,8 +1,11 @@
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
+/// <summary>
+/// The stadium details of where this game was played, The active home stadium of the team
+/// </summary>
 public record Stadium1
 {
     /// <summary>
@@ -27,11 +30,11 @@ public record Stadium1
     public string? Name { get; init; }
 
     /// <summary>
-    /// Indicates whether this stadium is a dome
+    /// The address where the stadium is located
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("Dome")]
-    public bool? Dome { get; init; }
+    [JsonPropertyName("Address")]
+    public string? Address { get; init; }
 
     /// <summary>
     /// The city where the stadium is located
@@ -41,21 +44,42 @@ public record Stadium1
     public string? City { get; init; }
 
     /// <summary>
-    /// The US state where the stadium is located  Note: if stadium is outside United States; this value is NULL
+    /// The US state in which the stadium is located. Note: If the stadium is outside of the US, this value is NULL
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("State")]
     public string? State { get; init; }
 
     /// <summary>
-    /// The geographic latitude coordinate of this venue
+    /// The zip code of the stadium
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Zip")]
+    public string? Zip { get; init; }
+
+    /// <summary>
+    /// The 2-digit country code where the stadium is located
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Country")]
+    public string? Country { get; init; }
+
+    /// <summary>
+    /// The estimated seating capacity of the stadium
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Capacity")]
+    public int? Capacity { get; init; }
+
+    /// <summary>
+    /// The geographic latitude coordinate of this venue.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("GeoLat")]
     public double? GeoLat { get; init; }
 
     /// <summary>
-    /// The geographic longitude coordinate of this venue
+    /// The geographic longitude coordinate of this venue.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("GeoLong")]

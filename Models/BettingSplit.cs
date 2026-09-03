@@ -1,7 +1,7 @@
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
 public record BettingSplit
 {
@@ -20,14 +20,14 @@ public record BettingSplit
     public int? BettingMarketId { get; init; }
 
     /// <summary>
-    /// The BettingOutcomeTypeID of this outcome
+    /// The unique ID associated with this BettingOutcomeType
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("BettingOutcomeTypeID")]
     public int? BettingOutcomeTypeId { get; init; }
 
     /// <summary>
-    /// The name of betting outcome type (e.g. Home; Away; Under; Over)
+    /// The name of BettingOutcomeType (e.g. Home; Away; Under; Over)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("BettingOutcomeType")]
@@ -41,21 +41,21 @@ public record BettingSplit
     public int? BetPercentage { get; init; }
 
     /// <summary>
-    /// Percentage of money bet on this outcome
+    /// The percentage of the money placed in wagers on this market taken by this type of bet
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("MoneyPercentage")]
     public int? MoneyPercentage { get; init; }
 
     /// <summary>
-    /// The date and time when this betting split was created (in US Eastern Time)
+    /// The date and time this betting split was created in US Eastern Time
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Created")]
     public string? Created { get; init; }
 
     /// <summary>
-    /// Timestamp of when a specific betting split was last updated (in US Eastern Time)
+    /// The date and time this set of values was last seen
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("LastSeen")]

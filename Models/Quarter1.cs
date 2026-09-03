@@ -1,23 +1,23 @@
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
 public record Quarter1
 {
     /// <summary>
-    /// The unique ID of the quarter
+    /// Unique identifier for each Quarter.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("QuarterID")]
     public int? QuarterId { get; init; }
 
     /// <summary>
-    /// The unique ID of the score this quarter belongs to
+    /// The unique ID of the game associated with this quarter
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("ScoreID")]
-    public int? ScoreId { get; init; }
+    [JsonPropertyName("GameID")]
+    public int? GameId { get; init; }
 
     /// <summary>
     /// The Number (Order) of the Quarter in the scope of the Game.
@@ -34,39 +34,18 @@ public record Quarter1
     public string? Name { get; init; }
 
     /// <summary>
-    /// The long description of the quarter
+    /// The total points scored by the away team in the given period only
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("Description")]
-    public string? Description { get; init; }
+    [JsonPropertyName("AwayScore")]
+    public int? AwayScore { get; init; }
 
     /// <summary>
-    /// The total points scored by the away team in this Quarter.
+    /// The total points scored by the home team in the given period only
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("AwayTeamScore")]
-    public int? AwayTeamScore { get; init; }
-
-    /// <summary>
-    /// The total points scored by the home team in this Quarter.
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("HomeTeamScore")]
-    public int? HomeTeamScore { get; init; }
-
-    /// <summary>
-    /// The database generated timestamp of when this Quarter was last updated (in US Eastern time)
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("Updated")]
-    public string? Updated { get; init; }
-
-    /// <summary>
-    /// The database generated timestamp of when this Quarter was first created (in US Eastern Time)
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("Created")]
-    public string? Created { get; init; }
+    [JsonPropertyName("HomeScore")]
+    public int? HomeScore { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

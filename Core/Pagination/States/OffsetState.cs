@@ -1,7 +1,7 @@
 using System;
 using System.Net.Http.Headers;
 
-namespace SportsData.Core.Pagination.States;
+namespace SportsDataIo.Core.Pagination.States;
 
 internal sealed record OffsetState<TResponse> : IPageState<TResponse, OffsetState<TResponse>>
 {

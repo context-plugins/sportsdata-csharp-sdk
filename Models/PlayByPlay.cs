@@ -1,20 +1,27 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
 public record PlayByPlay
 {
     /// <summary>
-    /// The details of the game associated with this play-by-play
+    /// The score object and other game details of the given game
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("Game")]
-    public Game51? Game { get; init; }
+    [JsonPropertyName("Score")]
+    public Score4? Score { get; init; }
 
     /// <summary>
-    /// The details of the plays associated with this play-by-play
+    /// The details of the quarters (including overtime periods) for the given game
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Quarters")]
+    public IReadOnlyList<Quarter>? Quarters { get; init; }
+
+    /// <summary>
+    /// The list of plays for the given game
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Plays")]

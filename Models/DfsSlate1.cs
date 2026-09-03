@@ -1,20 +1,20 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
 public record DfsSlate1
 {
     /// <summary>
-    /// The SlateID that this SlateGame refers to
+    /// The unique ID of the slate as assigned by SportsDataIO
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("SlateID")]
     public int? SlateId { get; init; }
 
     /// <summary>
-    /// The name of the operator who is running contests for this slate Possible values: FanDuel; DraftKings; Yahoo; FantasyDraft; etc.
+    /// The name of the operator who is running contests for this slate. Possible values: FanDuel; DraftKings; Yahoo; FantasyDraft; etc.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Operator")]
@@ -35,14 +35,14 @@ public record DfsSlate1
     public string? OperatorName { get; init; }
 
     /// <summary>
-    /// The day (in EST/EDT) that the slate begins (assigned by the operator)
+    /// The day (in UTC) that the slate begins (assigned by the operator).
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("OperatorDay")]
     public string? OperatorDay { get; init; }
 
     /// <summary>
-    /// The date/time (in EST/EDT) that the slate begins (assigned by the operator).
+    /// The date/time (in UTC) that the slate begins (assigned by the operator).
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("OperatorStartTime")]
@@ -56,7 +56,7 @@ public record DfsSlate1
     public int? NumberOfGames { get; init; }
 
     /// <summary>
-    /// Whether or not this slate uses games that take place on different days (true/false)
+    /// Whether this slate uses games that take place on different days
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("IsMultiDaySlate")]
@@ -70,7 +70,7 @@ public record DfsSlate1
     public bool? RemovedByOperator { get; init; }
 
     /// <summary>
-    /// The game type of the slate. Note: Will often be null as most operators only have one game type
+    /// The game type of the slate. Will often be null as most operators only have one game type.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("OperatorGameType")]
@@ -81,7 +81,7 @@ public record DfsSlate1
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("DfsSlateGames")]
-    public IReadOnlyList<DfsSlateGame>? DfsSlateGames { get; init; }
+    public IReadOnlyList<DfsSlateGame1>? DfsSlateGames { get; init; }
 
     /// <summary>
     /// The players that are included in this slate
@@ -103,6 +103,13 @@ public record DfsSlate1
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("SalaryCap")]
     public int? SalaryCap { get; init; }
+
+    /// <summary>
+    /// The Id of the competition related to this slate (Premier League, Champions League, etc.)
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("CompetitionId")]
+    public int? CompetitionId { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

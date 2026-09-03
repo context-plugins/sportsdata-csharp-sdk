@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Core;
+namespace SportsDataIo.Core;
 
 internal sealed class HeadersFactory
 {

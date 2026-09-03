@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace SportsData.Core.Webhooks.Signing;
+namespace SportsDataIo.Core.Webhooks.Signing;
 
 internal abstract record SignatureHeaderFormat
 {

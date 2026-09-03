@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
 public record BettingEntityMetadataCollection
 {
@@ -21,7 +21,7 @@ public record BettingEntityMetadataCollection
     public IReadOnlyList<BettingEntityMetadata>? BettingMarketTypes { get; init; }
 
     /// <summary>
-    /// A list of the possible BettingPeriodTypes (e.g. Full Game, Regulation Time, 1st Half)
+    /// A list of the possible BettingPeriodTypes (e.g. Full Game; Regulation ; 1st Quarter)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("BettingPeriodTypes")]
@@ -42,18 +42,18 @@ public record BettingEntityMetadataCollection
     public IReadOnlyList<BettingEntityMetadata>? BettingOutcomeTypes { get; init; }
 
     /// <summary>
-    /// A list of the possible BettingResultTypes (e.g. Win; Loss; Push; Not Resulted; Incomplete)
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("BettingResultTypes")]
-    public IReadOnlyList<BettingEntityMetadata>? BettingResultTypes { get; init; }
-
-    /// <summary>
-    /// A list of the combinations of BettingMarketTypeID, BettingBetTypeID, and BettingPeriodTypeID that will be resulted
+    /// A list of the combinations of MarketType, BetType, &amp; PeriodType which we willl provide automated resulting for
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("ResultedMarketMetaData")]
     public IReadOnlyList<BettingResultingMetadata>? ResultedMarketMetaData { get; init; }
+
+    /// <summary>
+    /// The string identifier of the BettingResultType of this outcome (e.g. Won; Lost; Push; Not Resulted; Incomplete)
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("BettingResultTypes")]
+    public IReadOnlyList<BettingEntityMetadata>? BettingResultTypes { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

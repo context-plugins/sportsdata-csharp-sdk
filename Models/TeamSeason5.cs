@@ -1,7 +1,7 @@
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
 public record TeamSeason5
 {
@@ -20,21 +20,21 @@ public record TeamSeason5
     public int? TeamId { get; init; }
 
     /// <summary>
-    /// The type of season that this record corresponds to (1=Regular Season; 2=Preseason; 3=Postseason; 5=AllStar; 6=Exhibition)
+    /// The type of season that this record corresponds to (1=Regular Season; 2=Preseason; 3=Postseason; 4=Offseason; 5=AllStar)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("SeasonType")]
     public int? SeasonType { get; init; }
 
     /// <summary>
-    /// The NHL regular season for which these totals apply
+    /// The season that the team is participating in. Note: season is a single year that the majority of the season occurs in
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Season")]
     public int? Season { get; init; }
 
     /// <summary>
-    /// The team's full name (ex. Minnesota Wild; New York Islanders)
+    /// The team's full name
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Name")]
@@ -48,32 +48,32 @@ public record TeamSeason5
     public string? Team { get; init; }
 
     /// <summary>
-    /// Total number of wins by the team in the season
+    /// The total number of wins by the team (conference &amp; non-conference)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Wins")]
     public int? Wins { get; init; }
 
     /// <summary>
-    /// Total losses for the team in the season
+    /// The total number of losses by the team (conference &amp; non-conference)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Losses")]
     public int? Losses { get; init; }
 
     /// <summary>
-    /// Total overtime losses by the team in the season
+    /// The total number of conference wins by the team
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("OvertimeLosses")]
-    public int? OvertimeLosses { get; init; }
+    [JsonPropertyName("ConferenceWins")]
+    public int? ConferenceWins { get; init; }
 
     /// <summary>
-    /// Indicates which position is included in opponent stats that are aggregated together
+    /// The total number of conference losses by the team
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("OpponentPosition")]
-    public string? OpponentPosition { get; init; }
+    [JsonPropertyName("ConferenceLosses")]
+    public int? ConferenceLosses { get; init; }
 
     /// <summary>
     /// A globally unique ID for this team. This value is guaranteed to be unique across all sports/leagues
@@ -83,11 +83,11 @@ public record TeamSeason5
     public int? GlobalTeamId { get; init; }
 
     /// <summary>
-    /// The aggregated season stats for this team's opponents
+    /// Total number of estimated team possessions by the team in the season
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("OpponentStat")]
-    public OpponentSeason21? OpponentStat { get; init; }
+    [JsonPropertyName("Possessions")]
+    public double? Possessions { get; init; }
 
     /// <summary>
     /// The timestamp of when the record was last updated (US Eastern Time).
@@ -111,14 +111,252 @@ public record TeamSeason5
     public double? FantasyPoints { get; init; }
 
     /// <summary>
-    /// Total FanDuel daily fantasy points scored
+    /// Total number of minutes played
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Minutes")]
+    public int? Minutes { get; init; }
+
+    /// <summary>
+    /// Total number of field goals made
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("FieldGoalsMade")]
+    public int? FieldGoalsMade { get; init; }
+
+    /// <summary>
+    /// Total number of field goals attempted
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("FieldGoalsAttempted")]
+    public int? FieldGoalsAttempted { get; init; }
+
+    /// <summary>
+    /// Total field goal percentage
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("FieldGoalsPercentage")]
+    public double? FieldGoalsPercentage { get; init; }
+
+    /// <summary>
+    /// Total effective field goals percentage
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("EffectiveFieldGoalsPercentage")]
+    public double? EffectiveFieldGoalsPercentage { get; init; }
+
+    /// <summary>
+    /// Total two pointers made
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("TwoPointersMade")]
+    public int? TwoPointersMade { get; init; }
+
+    /// <summary>
+    /// Total two pointers attempted
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("TwoPointersAttempted")]
+    public int? TwoPointersAttempted { get; init; }
+
+    /// <summary>
+    /// Total two pointers percentage
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("TwoPointersPercentage")]
+    public double? TwoPointersPercentage { get; init; }
+
+    /// <summary>
+    /// Total three pointers made
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("ThreePointersMade")]
+    public int? ThreePointersMade { get; init; }
+
+    /// <summary>
+    /// Total three pointers attempted
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("ThreePointersAttempted")]
+    public int? ThreePointersAttempted { get; init; }
+
+    /// <summary>
+    /// Total three pointers percentage
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("ThreePointersPercentage")]
+    public double? ThreePointersPercentage { get; init; }
+
+    /// <summary>
+    /// Total free throws made
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("FreeThrowsMade")]
+    public int? FreeThrowsMade { get; init; }
+
+    /// <summary>
+    /// Total free throws attempted
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("FreeThrowsAttempted")]
+    public int? FreeThrowsAttempted { get; init; }
+
+    /// <summary>
+    /// Total free throws percentage
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("FreeThrowsPercentage")]
+    public double? FreeThrowsPercentage { get; init; }
+
+    /// <summary>
+    /// Total offensive rebounds
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("OffensiveRebounds")]
+    public int? OffensiveRebounds { get; init; }
+
+    /// <summary>
+    /// Total defensive rebounds
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("DefensiveRebounds")]
+    public int? DefensiveRebounds { get; init; }
+
+    /// <summary>
+    /// Total rebounds
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Rebounds")]
+    public int? Rebounds { get; init; }
+
+    /// <summary>
+    /// Total offensive rebounds percentage
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("OffensiveReboundsPercentage")]
+    public double? OffensiveReboundsPercentage { get; init; }
+
+    /// <summary>
+    /// Total defensive rebounds percentage
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("DefensiveReboundsPercentage")]
+    public double? DefensiveReboundsPercentage { get; init; }
+
+    /// <summary>
+    /// The player/team total rebounds percentage
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("TotalReboundsPercentage")]
+    public double? TotalReboundsPercentage { get; init; }
+
+    /// <summary>
+    /// Total assists
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Assists")]
+    public int? Assists { get; init; }
+
+    /// <summary>
+    /// Total steals
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Steals")]
+    public int? Steals { get; init; }
+
+    /// <summary>
+    /// Total blocked shots
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("BlockedShots")]
+    public int? BlockedShots { get; init; }
+
+    /// <summary>
+    /// Total turnovers
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Turnovers")]
+    public int? Turnovers { get; init; }
+
+    /// <summary>
+    /// Total personal fouls
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("PersonalFouls")]
+    public int? PersonalFouls { get; init; }
+
+    /// <summary>
+    /// Total points
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Points")]
+    public int? Points { get; init; }
+
+    /// <summary>
+    /// The player's true shooting attempts as defined here: http://www.basketball-reference.com/about/glossary.html
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("TrueShootingAttempts")]
+    public double? TrueShootingAttempts { get; init; }
+
+    /// <summary>
+    /// The player's true shooting percentage as defined here: http://www.basketball-reference.com/about/glossary.html
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("TrueShootingPercentage")]
+    public double? TrueShootingPercentage { get; init; }
+
+    /// <summary>
+    /// The player's linear weight efficiency rating as defined here: http://bleacherreport.com/articles/113144-cracking-the-code-how-to-calculate-hollingers-per-without-all-the-mess
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("PlayerEfficiencyRating")]
+    public double? PlayerEfficiencyRating { get; init; }
+
+    /// <summary>
+    /// The player's assist percentage as defined here: http://www.basketball-reference.com/about/glossary.html
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("AssistsPercentage")]
+    public double? AssistsPercentage { get; init; }
+
+    /// <summary>
+    /// The player's steal percentage as defined here: http://www.basketball-reference.com/about/glossary.html
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("StealsPercentage")]
+    public double? StealsPercentage { get; init; }
+
+    /// <summary>
+    /// The player's block percentage as defined here: http://www.basketball-reference.com/about/glossary.html
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("BlocksPercentage")]
+    public double? BlocksPercentage { get; init; }
+
+    /// <summary>
+    /// The player's turnover percentage as defined here: http://www.basketball-reference.com/about/glossary.html
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("TurnOversPercentage")]
+    public double? TurnOversPercentage { get; init; }
+
+    /// <summary>
+    /// The player's usage rate percentage as defined here: http://www.basketball-reference.com/about/glossary.html
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("UsageRatePercentage")]
+    public double? UsageRatePercentage { get; init; }
+
+    /// <summary>
+    /// Total Fan Duel daily fantasy points scored
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("FantasyPointsFanDuel")]
     public double? FantasyPointsFanDuel { get; init; }
 
     /// <summary>
-    /// Total DraftKings daily fantasy points scored
+    /// Total Draft Kings daily fantasy points scored
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("FantasyPointsDraftKings")]
@@ -130,237 +368,6 @@ public record TeamSeason5
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("FantasyPointsYahoo")]
     public double? FantasyPointsYahoo { get; init; }
-
-    /// <summary>
-    /// Total number of minutes played
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("Minutes")]
-    public int? Minutes { get; init; }
-
-    /// <summary>
-    /// Total number of seconds played
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("Seconds")]
-    public int? Seconds { get; init; }
-
-    /// <summary>
-    /// Total number of goals scored
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("Goals")]
-    public double? Goals { get; init; }
-
-    /// <summary>
-    /// Total number of assists
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("Assists")]
-    public double? Assists { get; init; }
-
-    /// <summary>
-    /// Total number of shots on goal
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("ShotsOnGoal")]
-    public double? ShotsOnGoal { get; init; }
-
-    /// <summary>
-    /// Total number of power play goals
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("PowerPlayGoals")]
-    public double? PowerPlayGoals { get; init; }
-
-    /// <summary>
-    /// Total number of short handed goals
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("ShortHandedGoals")]
-    public double? ShortHandedGoals { get; init; }
-
-    /// <summary>
-    /// Total number of empty net goals
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("EmptyNetGoals")]
-    public double? EmptyNetGoals { get; init; }
-
-    /// <summary>
-    /// Total number of power play assists
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("PowerPlayAssists")]
-    public double? PowerPlayAssists { get; init; }
-
-    /// <summary>
-    /// Total number of short handed assists
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("ShortHandedAssists")]
-    public double? ShortHandedAssists { get; init; }
-
-    /// <summary>
-    /// Total number of hat tricks
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("HatTricks")]
-    public double? HatTricks { get; init; }
-
-    /// <summary>
-    /// Total number of shootout goals
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("ShootoutGoals")]
-    public double? ShootoutGoals { get; init; }
-
-    /// <summary>
-    /// Total plus minus
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("PlusMinus")]
-    public double? PlusMinus { get; init; }
-
-    /// <summary>
-    /// Total pentalty minutes
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("PenaltyMinutes")]
-    public double? PenaltyMinutes { get; init; }
-
-    /// <summary>
-    /// Total blocked shots
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("Blocks")]
-    public double? Blocks { get; init; }
-
-    /// <summary>
-    /// Total hits
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("Hits")]
-    public double? Hits { get; init; }
-
-    /// <summary>
-    /// Total takeaways
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("Takeaways")]
-    public double? Takeaways { get; init; }
-
-    /// <summary>
-    /// Total giveaways
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("Giveaways")]
-    public double? Giveaways { get; init; }
-
-    /// <summary>
-    /// Total faceoffs won
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("FaceoffsWon")]
-    public double? FaceoffsWon { get; init; }
-
-    /// <summary>
-    /// Total faceoffs lost
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("FaceoffsLost")]
-    public double? FaceoffsLost { get; init; }
-
-    /// <summary>
-    /// Total shifts
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("Shifts")]
-    public double? Shifts { get; init; }
-
-    /// <summary>
-    /// Total goaltending minutes
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("GoaltendingMinutes")]
-    public int? GoaltendingMinutes { get; init; }
-
-    /// <summary>
-    /// Total goaltending seconds
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("GoaltendingSeconds")]
-    public int? GoaltendingSeconds { get; init; }
-
-    /// <summary>
-    /// Total goaltending shots against
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("GoaltendingShotsAgainst")]
-    public double? GoaltendingShotsAgainst { get; init; }
-
-    /// <summary>
-    /// Total goaltending goals against
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("GoaltendingGoalsAgainst")]
-    public double? GoaltendingGoalsAgainst { get; init; }
-
-    /// <summary>
-    /// Total goaltending saves
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("GoaltendingSaves")]
-    public double? GoaltendingSaves { get; init; }
-
-    /// <summary>
-    /// Total goaltending wins
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("GoaltendingWins")]
-    public double? GoaltendingWins { get; init; }
-
-    /// <summary>
-    /// Total goaltendings losses
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("GoaltendingLosses")]
-    public double? GoaltendingLosses { get; init; }
-
-    /// <summary>
-    /// Total goaltendings shutouts
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("GoaltendingShutouts")]
-    public double? GoaltendingShutouts { get; init; }
-
-    /// <summary>
-    /// Total games started
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("Started")]
-    public int? Started { get; init; }
-
-    /// <summary>
-    /// Total bench pentalty minutes
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("BenchPenaltyMinutes")]
-    public double? BenchPenaltyMinutes { get; init; }
-
-    /// <summary>
-    /// Total goaltending overtime losses
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("GoaltendingOvertimeLosses")]
-    public double? GoaltendingOvertimeLosses { get; init; }
-
-    /// <summary>
-    /// Total FantasyDraft daily fantasy points scored
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("FantasyPointsFantasyDraft")]
-    public double? FantasyPointsFantasyDraft { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

@@ -4,9 +4,9 @@ using System.Linq;
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
-using SportsData.Core.Exceptions;
+using SportsDataIo.Core.Exceptions;
 
-namespace SportsData.Core.Authentication;
+namespace SportsDataIo.Core.Authentication;
 
 /// <summary>
 /// Represents multiple alternative schemes (OR logic).

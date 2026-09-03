@@ -1,7 +1,7 @@
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
 public record ScoreBasic2
 {
@@ -213,7 +213,7 @@ public record ScoreBasic2
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("SeriesInfo")]
-    public Series2? SeriesInfo { get; init; }
+    public Series? SeriesInfo { get; init; }
 
     /// <summary>
     /// The GameID of the originally scheduled, postponed game, that this game was rescheduled from. This only pertains to games that are scheduled as "make up" games.

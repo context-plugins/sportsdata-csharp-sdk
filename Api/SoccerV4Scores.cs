@@ -2,17 +2,17 @@ using System.Collections.Generic;
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
-using SportsData.Core;
-using SportsData.Core.Authentication;
-using SportsData.Core.Exceptions;
-using SportsData.Core.Models;
-using SportsData.Core.Request;
-using SportsData.Core.Response;
-using SportsData.Errors;
-using SportsData.Models;
-using SportsData.Models.Enums;
+using SportsDataIo.Core;
+using SportsDataIo.Core.Authentication;
+using SportsDataIo.Core.Exceptions;
+using SportsDataIo.Core.Models;
+using SportsDataIo.Core.Request;
+using SportsDataIo.Core.Response;
+using SportsDataIo.Errors;
+using SportsDataIo.Models;
+using SportsDataIo.Models.Enums;
 
-namespace SportsData.Api;
+namespace SportsDataIo.Api;
 
 public sealed class SoccerV4Scores
 {
@@ -115,12 +115,12 @@ public sealed class SoccerV4Scores
     /// <param name="date">The date of the game(s). &lt;br&gt;Examples: &lt;code&gt;2017-02-27&lt;/code&gt;, &lt;code&gt;2017-09-01&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Game9"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Game17"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="SoccerV4ScoresGamesByDateFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full scores and gameday info, as well as half and full-time score, delivered post-game.
     /// </remarks>
-    public Task<IReadOnlyList<Game9>> SoccerV4ScoresGamesByDateFinal(Format format,
+    public Task<IReadOnlyList<Game17>> SoccerV4ScoresGamesByDateFinal(Format format,
         string competition,
         string date,
         RequestOptions? requestOptions = null,
@@ -133,7 +133,7 @@ public sealed class SoccerV4Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Game9>>(),
+            JsonResponse.Create<IReadOnlyList<Game17>>(),
             SoccerV4ScoresGamesByDateFinalErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -147,12 +147,12 @@ public sealed class SoccerV4Scores
     /// <param name="date">The date of the game(s). &lt;br&gt;Examples: &lt;code&gt;2017-02-27&lt;/code&gt;, &lt;code&gt;2017-09-01&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Game9"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Game17"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="SoccerV4ScoresGamesByDateLiveFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full scores and gameday info delivered live and post-game. Live data includes half and score info. Gameday info includes weather, TV channel etc
     /// </remarks>
-    public Task<IReadOnlyList<Game9>> SoccerV4ScoresGamesByDateLiveFinal(Format format,
+    public Task<IReadOnlyList<Game17>> SoccerV4ScoresGamesByDateLiveFinal(Format format,
         string competition,
         string date,
         RequestOptions? requestOptions = null,
@@ -165,7 +165,7 @@ public sealed class SoccerV4Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Game9>>(),
+            JsonResponse.Create<IReadOnlyList<Game17>>(),
             SoccerV4ScoresGamesByDateLiveFinalErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -179,12 +179,12 @@ public sealed class SoccerV4Scores
     /// <param name="date">The date of the game(s). &lt;br&gt;Examples: &lt;code&gt;2017-02-27&lt;/code&gt;, &lt;code&gt;2017-09-01&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ScoreBasic6"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ScoreBasic7"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="SoccerV4ScoresGamesBasicByDateFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// The most top-line full-time information, ideal for basic applications, called by competition and date, delivered post-game.
     /// </remarks>
-    public Task<IReadOnlyList<ScoreBasic6>> SoccerV4ScoresGamesBasicByDateFinal(Format format,
+    public Task<IReadOnlyList<ScoreBasic7>> SoccerV4ScoresGamesBasicByDateFinal(Format format,
         string competition,
         string date,
         RequestOptions? requestOptions = null,
@@ -197,7 +197,7 @@ public sealed class SoccerV4Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<ScoreBasic6>>(),
+            JsonResponse.Create<IReadOnlyList<ScoreBasic7>>(),
             SoccerV4ScoresGamesBasicByDateFinalErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -211,12 +211,12 @@ public sealed class SoccerV4Scores
     /// <param name="date">The date of the game(s). &lt;br&gt;Examples: &lt;code&gt;2017-02-27&lt;/code&gt;, &lt;code&gt;2017-09-01&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ScoreBasic6"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ScoreBasic7"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="SoccerV4ScoresGamesBasicByDateLiveFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full scores and gameday info delivered live and post-game, called by date and competition.
     /// </remarks>
-    public Task<IReadOnlyList<ScoreBasic6>> SoccerV4ScoresGamesBasicByDateLiveFinal(Format format,
+    public Task<IReadOnlyList<ScoreBasic7>> SoccerV4ScoresGamesBasicByDateLiveFinal(Format format,
         string competition,
         string date,
         RequestOptions? requestOptions = null,
@@ -229,7 +229,7 @@ public sealed class SoccerV4Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<ScoreBasic6>>(),
+            JsonResponse.Create<IReadOnlyList<ScoreBasic7>>(),
             SoccerV4ScoresGamesBasicByDateLiveFinalErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -425,12 +425,12 @@ public sealed class SoccerV4Scores
     /// <param name="season">Year of the season&lt;br&gt;Examples: &lt;code&gt;2020&lt;/code&gt;, &lt;code&gt;2021&lt;/code&gt;, etc.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Round1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Round"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="SoccerV4ScoresSchedulesError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Home and away teams, date and time, season type and week etc. are included. Also includes gameday information. This includes full stadium information (capacity, lat/long, surface etc.), top-line betting information (spread, moneyline, total), weather conditions, and broadcast information.
     /// </remarks>
-    public Task<IReadOnlyList<Round1>> SoccerV4ScoresSchedules(Format format,
+    public Task<IReadOnlyList<Round>> SoccerV4ScoresSchedules(Format format,
         string competition,
         string season,
         RequestOptions? requestOptions = null,
@@ -443,7 +443,7 @@ public sealed class SoccerV4Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Round1>>(),
+            JsonResponse.Create<IReadOnlyList<Round>>(),
             SoccerV4ScoresSchedulesErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -489,12 +489,12 @@ public sealed class SoccerV4Scores
     /// <param name="season">Year of the season&lt;br&gt;Examples: &lt;code&gt;2020&lt;/code&gt;, &lt;code&gt;2021&lt;/code&gt;, etc.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Round1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Round"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="SoccerV4ScoresStandingsError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Includes regular season standings in a given league or tournament and season.
     /// </remarks>
-    public Task<IReadOnlyList<Round1>> SoccerV4ScoresStandings(Format format,
+    public Task<IReadOnlyList<Round>> SoccerV4ScoresStandings(Format format,
         string competition,
         string season,
         RequestOptions? requestOptions = null,
@@ -507,7 +507,7 @@ public sealed class SoccerV4Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Round1>>(),
+            JsonResponse.Create<IReadOnlyList<Round>>(),
             SoccerV4ScoresStandingsErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -521,12 +521,12 @@ public sealed class SoccerV4Scores
     /// <param name="date">The date of the game(s). &lt;br&gt;Examples: &lt;code&gt;2017-02-27&lt;/code&gt;, &lt;code&gt;2017-09-01&lt;/code&gt;.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamGame6"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamGame7"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="SoccerV4ScoresTeamGameStatsByDateLiveFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the box score statistical record team-wide (aggregated from all players) for all games on a given date within a competition, both live and post-game.
     /// </remarks>
-    public Task<IReadOnlyList<TeamGame6>> SoccerV4ScoresTeamGameStatsByDateLiveFinal(Format format,
+    public Task<IReadOnlyList<TeamGame7>> SoccerV4ScoresTeamGameStatsByDateLiveFinal(Format format,
         string competition,
         string date,
         RequestOptions? requestOptions = null,
@@ -539,7 +539,7 @@ public sealed class SoccerV4Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<TeamGame6>>(),
+            JsonResponse.Create<IReadOnlyList<TeamGame7>>(),
             SoccerV4ScoresTeamGameStatsByDateLiveFinalErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -552,12 +552,12 @@ public sealed class SoccerV4Scores
     /// <param name="competition">An indication of a soccer competition/league. This value can be the CompetitionId or the Competition Key. Possible values include: &lt;code&gt;EPL&lt;/code&gt;, &lt;code&gt;1&lt;/code&gt;, &lt;code&gt;MLS&lt;/code&gt;, &lt;code&gt;8&lt;/code&gt;, etc.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Team7"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Team8"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="SoccerV4ScoresTeamProfilesByCompetitionError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full team information: team name and city, conference and division, and colors. Also contains basic fantasy info such as IDs as well as full stadium data. This endpoint returns the teams ever associated with a competition; use Team Profiles - by Season for just the current ones.
     /// </remarks>
-    public Task<IReadOnlyList<Team7>> SoccerV4ScoresTeamProfilesByCompetition(Format format,
+    public Task<IReadOnlyList<Team8>> SoccerV4ScoresTeamProfilesByCompetition(Format format,
         string competition,
         RequestOptions? requestOptions = null,
         CancellationToken ct = default) =>
@@ -567,7 +567,7 @@ public sealed class SoccerV4Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Team7>>(),
+            JsonResponse.Create<IReadOnlyList<Team8>>(),
             SoccerV4ScoresTeamProfilesByCompetitionErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,
@@ -613,12 +613,12 @@ public sealed class SoccerV4Scores
     /// <param name="season">Year of the season&lt;br&gt;Examples: &lt;code&gt;2020&lt;/code&gt;, &lt;code&gt;2021&lt;/code&gt;, etc.</param>
     /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
     /// <param name="ct">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Round1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Round"/> instance.</returns>
     /// <exception cref="SdkException{TResult}"> of <see cref="SoccerV4ScoresTeamSeasonStatsError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns all season-long stats (i.e. the season total, not each individual game record) for all teams (aggregated from all players) for a given season.
     /// </remarks>
-    public Task<IReadOnlyList<Round1>> SoccerV4ScoresTeamSeasonStats(Format format,
+    public Task<IReadOnlyList<Round>> SoccerV4ScoresTeamSeasonStats(Format format,
         string competition,
         string season,
         RequestOptions? requestOptions = null,
@@ -631,7 +631,7 @@ public sealed class SoccerV4Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Round1>>(),
+            JsonResponse.Create<IReadOnlyList<Round>>(),
             SoccerV4ScoresTeamSeasonStatsErrorResponse.Instance,
             [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
             requestOptions,

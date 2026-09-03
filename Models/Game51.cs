@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
-using SportsData.Core.Models;
+using SportsDataIo.Core.Models;
 
-namespace SportsData.Models;
+namespace SportsDataIo.Models;
 
 /// <summary>
 /// The details of the game associated with this play-by-play
@@ -546,7 +546,7 @@ public record Game51
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("SeriesInfo")]
-    public Series2? SeriesInfo { get; init; }
+    public Series? SeriesInfo { get; init; }
 
     /// <summary>
     /// The date and time of the game in UTC

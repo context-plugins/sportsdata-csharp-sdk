@@ -1,4 +1,4 @@
-namespace SportsData.Core.Validation;
+namespace SportsDataIo.Core.Validation;
 
 public enum FormatKind
 {
