@@ -2,172 +2,194 @@
 
 # SoccerV4Stats — operations
 
-Accessor: `client.SoccerV4Stats` · Source: `Api/SoccerV4Stats.cs` · 11 operations
+Accessor: `client.SoccerV4Stats` · Source: `src/SportsDataIo/Api/SoccerV4Stats.cs` · 11 operations
 
 **Type sources**: the file declaring each type an operation names (`RawError` excluded — see sdk-map.md).
 
 ### SoccerV4StatsBoxScoreFinal
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `SoccerV4StatsBoxScoreFinal(Format format, string competition, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `SoccerV4StatsBoxScoreFinal(SoccerV4StatsBoxScoreFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Competition`, `Gameid`
 - **Returns**: `IReadOnlyList<BoxScore6>`
-- **Error**: `SdkException<SoccerV4StatsBoxScoreFinalError>` — **Case A (typed)**
+- **Error**: `ApiException<SoccerV4StatsBoxScoreFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `BoxScore6` | `Models/BoxScore6.cs` |
-| `SoccerV4StatsBoxScoreFinalError` | `Errors/SoccerV4StatsBoxScoreFinalError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `SoccerV4StatsBoxScoreFinalRequest` | `src/SportsDataIo/Requests/SoccerV4Stats/SoccerV4StatsBoxScoreFinalRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `BoxScore6` | `src/SportsDataIo/Models/BoxScore6.cs` |
+| `SoccerV4StatsBoxScoreFinalError` | `src/SportsDataIo/Errors/SoccerV4StatsBoxScoreFinalError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### SoccerV4StatsBoxScoreLiveFinal
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `SoccerV4StatsBoxScoreLiveFinal(Format format, string competition, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `SoccerV4StatsBoxScoreLiveFinal(SoccerV4StatsBoxScoreLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Competition`, `Gameid`
 - **Returns**: `IReadOnlyList<BoxScore6>`
-- **Error**: `SdkException<SoccerV4StatsBoxScoreLiveFinalError>` — **Case A (typed)**
+- **Error**: `ApiException<SoccerV4StatsBoxScoreLiveFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `BoxScore6` | `Models/BoxScore6.cs` |
-| `SoccerV4StatsBoxScoreLiveFinalError` | `Errors/SoccerV4StatsBoxScoreLiveFinalError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `SoccerV4StatsBoxScoreLiveFinalRequest` | `src/SportsDataIo/Requests/SoccerV4Stats/SoccerV4StatsBoxScoreLiveFinalRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `BoxScore6` | `src/SportsDataIo/Models/BoxScore6.cs` |
+| `SoccerV4StatsBoxScoreLiveFinalError` | `src/SportsDataIo/Errors/SoccerV4StatsBoxScoreLiveFinalError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### SoccerV4StatsBoxScoresByDateFinal
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `SoccerV4StatsBoxScoresByDateFinal(Format format, string competition, string date, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `SoccerV4StatsBoxScoresByDateFinal(SoccerV4StatsBoxScoresByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Competition`, `Date`
 - **Returns**: `IReadOnlyList<BoxScore6>`
-- **Error**: `SdkException<SoccerV4StatsBoxScoresByDateFinalError>` — **Case A (typed)**
+- **Error**: `ApiException<SoccerV4StatsBoxScoresByDateFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `BoxScore6` | `Models/BoxScore6.cs` |
-| `SoccerV4StatsBoxScoresByDateFinalError` | `Errors/SoccerV4StatsBoxScoresByDateFinalError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `SoccerV4StatsBoxScoresByDateFinalRequest` | `src/SportsDataIo/Requests/SoccerV4Stats/SoccerV4StatsBoxScoresByDateFinalRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `BoxScore6` | `src/SportsDataIo/Models/BoxScore6.cs` |
+| `SoccerV4StatsBoxScoresByDateFinalError` | `src/SportsDataIo/Errors/SoccerV4StatsBoxScoresByDateFinalError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### SoccerV4StatsBoxScoresByDateLiveFinal
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `SoccerV4StatsBoxScoresByDateLiveFinal(Format format, string competition, string date, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `SoccerV4StatsBoxScoresByDateLiveFinal(SoccerV4StatsBoxScoresByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Competition`, `Date`
 - **Returns**: `IReadOnlyList<BoxScore6>`
-- **Error**: `SdkException<SoccerV4StatsBoxScoresByDateLiveFinalError>` — **Case A (typed)**
+- **Error**: `ApiException<SoccerV4StatsBoxScoresByDateLiveFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `BoxScore6` | `Models/BoxScore6.cs` |
-| `SoccerV4StatsBoxScoresByDateLiveFinalError` | `Errors/SoccerV4StatsBoxScoresByDateLiveFinalError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `SoccerV4StatsBoxScoresByDateLiveFinalRequest` | `src/SportsDataIo/Requests/SoccerV4Stats/SoccerV4StatsBoxScoresByDateLiveFinalRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `BoxScore6` | `src/SportsDataIo/Models/BoxScore6.cs` |
+| `SoccerV4StatsBoxScoresByDateLiveFinalError` | `src/SportsDataIo/Errors/SoccerV4StatsBoxScoresByDateLiveFinalError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### SoccerV4StatsBoxScoresDeltaByDate
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `SoccerV4StatsBoxScoresDeltaByDate(Format format, string competition, string date, string minutes, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `SoccerV4StatsBoxScoresDeltaByDate(SoccerV4StatsBoxScoresDeltaByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Competition`, `Date`, `Minutes`
 - **Returns**: `IReadOnlyList<BoxScore6>`
-- **Error**: `SdkException<SoccerV4StatsBoxScoresDeltaByDateError>` — **Case A (typed)**
+- **Error**: `ApiException<SoccerV4StatsBoxScoresDeltaByDateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `BoxScore6` | `Models/BoxScore6.cs` |
-| `SoccerV4StatsBoxScoresDeltaByDateError` | `Errors/SoccerV4StatsBoxScoresDeltaByDateError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `SoccerV4StatsBoxScoresDeltaByDateRequest` | `src/SportsDataIo/Requests/SoccerV4Stats/SoccerV4StatsBoxScoresDeltaByDateRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `BoxScore6` | `src/SportsDataIo/Models/BoxScore6.cs` |
+| `SoccerV4StatsBoxScoresDeltaByDateError` | `src/SportsDataIo/Errors/SoccerV4StatsBoxScoresDeltaByDateError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### SoccerV4StatsFantasyPointsByDate
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `SoccerV4StatsFantasyPointsByDate(Format format, string competition, string date, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `SoccerV4StatsFantasyPointsByDate(SoccerV4StatsFantasyPointsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Competition`, `Date`
 - **Returns**: `IReadOnlyList<FantasyGame4>`
-- **Error**: `SdkException<SoccerV4StatsFantasyPointsByDateError>` — **Case A (typed)**
+- **Error**: `ApiException<SoccerV4StatsFantasyPointsByDateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `FantasyGame4` | `Models/FantasyGame4.cs` |
-| `SoccerV4StatsFantasyPointsByDateError` | `Errors/SoccerV4StatsFantasyPointsByDateError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `SoccerV4StatsFantasyPointsByDateRequest` | `src/SportsDataIo/Requests/SoccerV4Stats/SoccerV4StatsFantasyPointsByDateRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `FantasyGame4` | `src/SportsDataIo/Models/FantasyGame4.cs` |
+| `SoccerV4StatsFantasyPointsByDateError` | `src/SportsDataIo/Errors/SoccerV4StatsFantasyPointsByDateError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### SoccerV4StatsLineupsByDate
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `SoccerV4StatsLineupsByDate(Format format, string competition, string date, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `SoccerV4StatsLineupsByDate(SoccerV4StatsLineupsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Competition`, `Date`
 - **Returns**: `IReadOnlyList<PlayerGameBasic>`
-- **Error**: `SdkException<SoccerV4StatsLineupsByDateError>` — **Case A (typed)**
+- **Error**: `ApiException<SoccerV4StatsLineupsByDateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `PlayerGameBasic` | `Models/PlayerGameBasic.cs` |
-| `SoccerV4StatsLineupsByDateError` | `Errors/SoccerV4StatsLineupsByDateError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `SoccerV4StatsLineupsByDateRequest` | `src/SportsDataIo/Requests/SoccerV4Stats/SoccerV4StatsLineupsByDateRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `PlayerGameBasic` | `src/SportsDataIo/Models/PlayerGameBasic.cs` |
+| `SoccerV4StatsLineupsByDateError` | `src/SportsDataIo/Errors/SoccerV4StatsLineupsByDateError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### SoccerV4StatsPlayerGameStatsByDateFinal
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `SoccerV4StatsPlayerGameStatsByDateFinal(Format format, string competition, string date, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `SoccerV4StatsPlayerGameStatsByDateFinal(SoccerV4StatsPlayerGameStatsByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Competition`, `Date`
 - **Returns**: `IReadOnlyList<PlayerGame7>`
-- **Error**: `SdkException<SoccerV4StatsPlayerGameStatsByDateFinalError>` — **Case A (typed)**
+- **Error**: `ApiException<SoccerV4StatsPlayerGameStatsByDateFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `PlayerGame7` | `Models/PlayerGame7.cs` |
-| `SoccerV4StatsPlayerGameStatsByDateFinalError` | `Errors/SoccerV4StatsPlayerGameStatsByDateFinalError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `SoccerV4StatsPlayerGameStatsByDateFinalRequest` | `src/SportsDataIo/Requests/SoccerV4Stats/SoccerV4StatsPlayerGameStatsByDateFinalRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `PlayerGame7` | `src/SportsDataIo/Models/PlayerGame7.cs` |
+| `SoccerV4StatsPlayerGameStatsByDateFinalError` | `src/SportsDataIo/Errors/SoccerV4StatsPlayerGameStatsByDateFinalError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### SoccerV4StatsPlayerGameStatsByDateLiveFinal
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `SoccerV4StatsPlayerGameStatsByDateLiveFinal(Format format, string competition, string date, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `SoccerV4StatsPlayerGameStatsByDateLiveFinal(SoccerV4StatsPlayerGameStatsByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Competition`, `Date`
 - **Returns**: `IReadOnlyList<PlayerGame7>`
-- **Error**: `SdkException<SoccerV4StatsPlayerGameStatsByDateLiveFinalError>` — **Case A (typed)**
+- **Error**: `ApiException<SoccerV4StatsPlayerGameStatsByDateLiveFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `PlayerGame7` | `Models/PlayerGame7.cs` |
-| `SoccerV4StatsPlayerGameStatsByDateLiveFinalError` | `Errors/SoccerV4StatsPlayerGameStatsByDateLiveFinalError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `SoccerV4StatsPlayerGameStatsByDateLiveFinalRequest` | `src/SportsDataIo/Requests/SoccerV4Stats/SoccerV4StatsPlayerGameStatsByDateLiveFinalRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `PlayerGame7` | `src/SportsDataIo/Models/PlayerGame7.cs` |
+| `SoccerV4StatsPlayerGameStatsByDateLiveFinalError` | `src/SportsDataIo/Errors/SoccerV4StatsPlayerGameStatsByDateLiveFinalError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### SoccerV4StatsPlayerSeasonStats
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `SoccerV4StatsPlayerSeasonStats(Format format, string competition, string season, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `SoccerV4StatsPlayerSeasonStats(SoccerV4StatsPlayerSeasonStatsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Competition`, `Season`
 - **Returns**: `IReadOnlyList<Round>`
-- **Error**: `SdkException<SoccerV4StatsPlayerSeasonStatsError>` — **Case A (typed)**
+- **Error**: `ApiException<SoccerV4StatsPlayerSeasonStatsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `Round` | `Models/Round.cs` |
-| `SoccerV4StatsPlayerSeasonStatsError` | `Errors/SoccerV4StatsPlayerSeasonStatsError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `SoccerV4StatsPlayerSeasonStatsRequest` | `src/SportsDataIo/Requests/SoccerV4Stats/SoccerV4StatsPlayerSeasonStatsRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `Round` | `src/SportsDataIo/Models/Round.cs` |
+| `SoccerV4StatsPlayerSeasonStatsError` | `src/SportsDataIo/Errors/SoccerV4StatsPlayerSeasonStatsError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### SoccerV4StatsTeamGameStatsByDateFinal
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `SoccerV4StatsTeamGameStatsByDateFinal(Format format, string competition, string date, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `SoccerV4StatsTeamGameStatsByDateFinal(SoccerV4StatsTeamGameStatsByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Competition`, `Date`
 - **Returns**: `IReadOnlyList<TeamGame7>`
-- **Error**: `SdkException<SoccerV4StatsTeamGameStatsByDateFinalError>` — **Case A (typed)**
+- **Error**: `ApiException<SoccerV4StatsTeamGameStatsByDateFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `TeamGame7` | `Models/TeamGame7.cs` |
-| `SoccerV4StatsTeamGameStatsByDateFinalError` | `Errors/SoccerV4StatsTeamGameStatsByDateFinalError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `SoccerV4StatsTeamGameStatsByDateFinalRequest` | `src/SportsDataIo/Requests/SoccerV4Stats/SoccerV4StatsTeamGameStatsByDateFinalRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `TeamGame7` | `src/SportsDataIo/Models/TeamGame7.cs` |
+| `SoccerV4StatsTeamGameStatsByDateFinalError` | `src/SportsDataIo/Errors/SoccerV4StatsTeamGameStatsByDateFinalError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 

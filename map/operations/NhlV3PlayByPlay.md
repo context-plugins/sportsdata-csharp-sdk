@@ -2,52 +2,58 @@
 
 # NhlV3PlayByPlay — operations
 
-Accessor: `client.NhlV3PlayByPlay` · Source: `Api/NhlV3PlayByPlay.cs` · 3 operations
+Accessor: `client.NhlV3PlayByPlay` · Source: `src/SportsDataIo/Api/NhlV3PlayByPlay.cs` · 3 operations
 
 **Type sources**: the file declaring each type an operation names (`RawError` excluded — see sdk-map.md).
 
 ### NhlV3PbpPlayByPlayDelta
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `NhlV3PbpPlayByPlayDelta(Format format, string date, string minutes, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `NhlV3PbpPlayByPlayDelta(NhlV3PbpPlayByPlayDeltaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Date`, `Minutes`
 - **Returns**: `IReadOnlyList<PlayByPlay3>`
-- **Error**: `SdkException<NhlV3PbpPlayByPlayDeltaError>` — **Case A (typed)**
+- **Error**: `ApiException<NhlV3PbpPlayByPlayDeltaError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `PlayByPlay3` | `Models/PlayByPlay3.cs` |
-| `NhlV3PbpPlayByPlayDeltaError` | `Errors/NhlV3PbpPlayByPlayDeltaError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `NhlV3PbpPlayByPlayDeltaRequest` | `src/SportsDataIo/Requests/NhlV3PlayByPlay/NhlV3PbpPlayByPlayDeltaRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `PlayByPlay3` | `src/SportsDataIo/Models/PlayByPlay3.cs` |
+| `NhlV3PbpPlayByPlayDeltaError` | `src/SportsDataIo/Errors/NhlV3PbpPlayByPlayDeltaError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### NhlV3PbpPlayByPlayFinal
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `NhlV3PbpPlayByPlayFinal(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `NhlV3PbpPlayByPlayFinal(NhlV3PbpPlayByPlayFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Gameid`
 - **Returns**: `PlayByPlay3`
-- **Error**: `SdkException<NhlV3PbpPlayByPlayFinalError>` — **Case A (typed)**
+- **Error**: `ApiException<NhlV3PbpPlayByPlayFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `PlayByPlay3` | `Models/PlayByPlay3.cs` |
-| `NhlV3PbpPlayByPlayFinalError` | `Errors/NhlV3PbpPlayByPlayFinalError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `NhlV3PbpPlayByPlayFinalRequest` | `src/SportsDataIo/Requests/NhlV3PlayByPlay/NhlV3PbpPlayByPlayFinalRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `PlayByPlay3` | `src/SportsDataIo/Models/PlayByPlay3.cs` |
+| `NhlV3PbpPlayByPlayFinalError` | `src/SportsDataIo/Errors/NhlV3PbpPlayByPlayFinalError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### NhlV3PbpPlayByPlayLiveFinal
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `NhlV3PbpPlayByPlayLiveFinal(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `NhlV3PbpPlayByPlayLiveFinal(NhlV3PbpPlayByPlayLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Gameid`
 - **Returns**: `PlayByPlay3`
-- **Error**: `SdkException<NhlV3PbpPlayByPlayLiveFinalError>` — **Case A (typed)**
+- **Error**: `ApiException<NhlV3PbpPlayByPlayLiveFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `PlayByPlay3` | `Models/PlayByPlay3.cs` |
-| `NhlV3PbpPlayByPlayLiveFinalError` | `Errors/NhlV3PbpPlayByPlayLiveFinalError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `NhlV3PbpPlayByPlayLiveFinalRequest` | `src/SportsDataIo/Requests/NhlV3PlayByPlay/NhlV3PbpPlayByPlayLiveFinalRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `PlayByPlay3` | `src/SportsDataIo/Models/PlayByPlay3.cs` |
+| `NhlV3PbpPlayByPlayLiveFinalError` | `src/SportsDataIo/Errors/NhlV3PbpPlayByPlayLiveFinalError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 

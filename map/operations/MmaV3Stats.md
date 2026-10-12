@@ -2,67 +2,75 @@
 
 # MmaV3Stats — operations
 
-Accessor: `client.MmaV3Stats` · Source: `Api/MmaV3Stats.cs` · 4 operations
+Accessor: `client.MmaV3Stats` · Source: `src/SportsDataIo/Api/MmaV3Stats.cs` · 4 operations
 
 **Type sources**: the file declaring each type an operation names (`RawError` excluded — see sdk-map.md).
 
 ### MmaV3StatsFightBasicFinal
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `MmaV3StatsFightBasicFinal(Format format, string fightid, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `MmaV3StatsFightBasicFinal(MmaV3StatsFightBasicFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Fightid`
 - **Returns**: `FightBasic`
-- **Error**: `SdkException<MmaV3StatsFightBasicFinalError>` — **Case A (typed)**
+- **Error**: `ApiException<MmaV3StatsFightBasicFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `FightBasic` | `Models/FightBasic.cs` |
-| `MmaV3StatsFightBasicFinalError` | `Errors/MmaV3StatsFightBasicFinalError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `MmaV3StatsFightBasicFinalRequest` | `src/SportsDataIo/Requests/MmaV3Stats/MmaV3StatsFightBasicFinalRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `FightBasic` | `src/SportsDataIo/Models/FightBasic.cs` |
+| `MmaV3StatsFightBasicFinalError` | `src/SportsDataIo/Errors/MmaV3StatsFightBasicFinalError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### MmaV3StatsFightBasicLiveFinal
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `MmaV3StatsFightBasicLiveFinal(Format format, string fightid, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `MmaV3StatsFightBasicLiveFinal(MmaV3StatsFightBasicLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Fightid`
 - **Returns**: `FightBasic`
-- **Error**: `SdkException<MmaV3StatsFightBasicLiveFinalError>` — **Case A (typed)**
+- **Error**: `ApiException<MmaV3StatsFightBasicLiveFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `FightBasic` | `Models/FightBasic.cs` |
-| `MmaV3StatsFightBasicLiveFinalError` | `Errors/MmaV3StatsFightBasicLiveFinalError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `MmaV3StatsFightBasicLiveFinalRequest` | `src/SportsDataIo/Requests/MmaV3Stats/MmaV3StatsFightBasicLiveFinalRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `FightBasic` | `src/SportsDataIo/Models/FightBasic.cs` |
+| `MmaV3StatsFightBasicLiveFinalError` | `src/SportsDataIo/Errors/MmaV3StatsFightBasicLiveFinalError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### MmaV3StatsFightFinal
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `MmaV3StatsFightFinal(Format format, string fightid, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `MmaV3StatsFightFinal(MmaV3StatsFightFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Fightid`
 - **Returns**: `FightDetail`
-- **Error**: `SdkException<MmaV3StatsFightFinalError>` — **Case A (typed)**
+- **Error**: `ApiException<MmaV3StatsFightFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `FightDetail` | `Models/FightDetail.cs` |
-| `MmaV3StatsFightFinalError` | `Errors/MmaV3StatsFightFinalError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `MmaV3StatsFightFinalRequest` | `src/SportsDataIo/Requests/MmaV3Stats/MmaV3StatsFightFinalRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `FightDetail` | `src/SportsDataIo/Models/FightDetail.cs` |
+| `MmaV3StatsFightFinalError` | `src/SportsDataIo/Errors/MmaV3StatsFightFinalError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### MmaV3StatsFightLiveFinal
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `MmaV3StatsFightLiveFinal(Format format, string fightid, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `MmaV3StatsFightLiveFinal(MmaV3StatsFightLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Fightid`
 - **Returns**: `FightDetail`
-- **Error**: `SdkException<MmaV3StatsFightLiveFinalError>` — **Case A (typed)**
+- **Error**: `ApiException<MmaV3StatsFightLiveFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `FightDetail` | `Models/FightDetail.cs` |
-| `MmaV3StatsFightLiveFinalError` | `Errors/MmaV3StatsFightLiveFinalError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `MmaV3StatsFightLiveFinalRequest` | `src/SportsDataIo/Requests/MmaV3Stats/MmaV3StatsFightLiveFinalRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `FightDetail` | `src/SportsDataIo/Models/FightDetail.cs` |
+| `MmaV3StatsFightLiveFinalError` | `src/SportsDataIo/Errors/MmaV3StatsFightLiveFinalError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 

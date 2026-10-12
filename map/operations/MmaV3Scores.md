@@ -2,97 +2,106 @@
 
 # MmaV3Scores — operations
 
-Accessor: `client.MmaV3Scores` · Source: `Api/MmaV3Scores.cs` · 6 operations
+Accessor: `client.MmaV3Scores` · Source: `src/SportsDataIo/Api/MmaV3Scores.cs` · 6 operations
 
 **Type sources**: the file declaring each type an operation names (`RawError` excluded — see sdk-map.md).
 
 ### MmaV3ScoresEvent
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `MmaV3ScoresEvent(Format format, string eventid, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `MmaV3ScoresEvent(MmaV3ScoresEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Eventid`
 - **Returns**: `EventDetail`
-- **Error**: `SdkException<MmaV3ScoresEventError>` — **Case A (typed)**
+- **Error**: `ApiException<MmaV3ScoresEventError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `EventDetail` | `Models/EventDetail.cs` |
-| `MmaV3ScoresEventError` | `Errors/MmaV3ScoresEventError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `MmaV3ScoresEventRequest` | `src/SportsDataIo/Requests/MmaV3Scores/MmaV3ScoresEventRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `EventDetail` | `src/SportsDataIo/Models/EventDetail.cs` |
+| `MmaV3ScoresEventError` | `src/SportsDataIo/Errors/MmaV3ScoresEventError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### MmaV3ScoresFighterProfileByFighter
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `MmaV3ScoresFighterProfileByFighter(Format format, string fighterid, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `MmaV3ScoresFighterProfileByFighter(MmaV3ScoresFighterProfileByFighterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Fighterid`
 - **Returns**: `Fighter`
-- **Error**: `SdkException<MmaV3ScoresFighterProfileByFighterError>` — **Case A (typed)**
+- **Error**: `ApiException<MmaV3ScoresFighterProfileByFighterError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `Fighter` | `Models/Fighter.cs` |
-| `MmaV3ScoresFighterProfileByFighterError` | `Errors/MmaV3ScoresFighterProfileByFighterError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `MmaV3ScoresFighterProfileByFighterRequest` | `src/SportsDataIo/Requests/MmaV3Scores/MmaV3ScoresFighterProfileByFighterRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `Fighter` | `src/SportsDataIo/Models/Fighter.cs` |
+| `MmaV3ScoresFighterProfileByFighterError` | `src/SportsDataIo/Errors/MmaV3ScoresFighterProfileByFighterError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### MmaV3ScoresFighterProfilesAll
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `MmaV3ScoresFighterProfilesAll(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `MmaV3ScoresFighterProfilesAll(MmaV3ScoresFighterProfilesAllRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<Fighter>`
-- **Error**: `SdkException<MmaV3ScoresFighterProfilesAllError>` — **Case A (typed)**
+- **Error**: `ApiException<MmaV3ScoresFighterProfilesAllError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `Fighter` | `Models/Fighter.cs` |
-| `MmaV3ScoresFighterProfilesAllError` | `Errors/MmaV3ScoresFighterProfilesAllError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `MmaV3ScoresFighterProfilesAllRequest` | `src/SportsDataIo/Requests/MmaV3Scores/MmaV3ScoresFighterProfilesAllRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `Fighter` | `src/SportsDataIo/Models/Fighter.cs` |
+| `MmaV3ScoresFighterProfilesAllError` | `src/SportsDataIo/Errors/MmaV3ScoresFighterProfilesAllError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### MmaV3ScoresFighterProfilesBasicAll
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `MmaV3ScoresFighterProfilesBasicAll(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `MmaV3ScoresFighterProfilesBasicAll(MmaV3ScoresFighterProfilesBasicAllRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<FighterBasic>`
-- **Error**: `SdkException<MmaV3ScoresFighterProfilesBasicAllError>` — **Case A (typed)**
+- **Error**: `ApiException<MmaV3ScoresFighterProfilesBasicAllError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `FighterBasic` | `Models/FighterBasic.cs` |
-| `MmaV3ScoresFighterProfilesBasicAllError` | `Errors/MmaV3ScoresFighterProfilesBasicAllError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `MmaV3ScoresFighterProfilesBasicAllRequest` | `src/SportsDataIo/Requests/MmaV3Scores/MmaV3ScoresFighterProfilesBasicAllRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `FighterBasic` | `src/SportsDataIo/Models/FighterBasic.cs` |
+| `MmaV3ScoresFighterProfilesBasicAllError` | `src/SportsDataIo/Errors/MmaV3ScoresFighterProfilesBasicAllError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### MmaV3ScoresLeagues
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `MmaV3ScoresLeagues(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `MmaV3ScoresLeagues(MmaV3ScoresLeaguesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<League>`
-- **Error**: `SdkException<MmaV3ScoresLeaguesError>` — **Case A (typed)**
+- **Error**: `ApiException<MmaV3ScoresLeaguesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `League` | `Models/League.cs` |
-| `MmaV3ScoresLeaguesError` | `Errors/MmaV3ScoresLeaguesError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `MmaV3ScoresLeaguesRequest` | `src/SportsDataIo/Requests/MmaV3Scores/MmaV3ScoresLeaguesRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `League` | `src/SportsDataIo/Models/League.cs` |
+| `MmaV3ScoresLeaguesError` | `src/SportsDataIo/Errors/MmaV3ScoresLeaguesError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### MmaV3ScoresSchedules
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `MmaV3ScoresSchedules(Format format, string league, string season, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `MmaV3ScoresSchedules(MmaV3ScoresSchedulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `League`, `Season`
 - **Returns**: `IReadOnlyList<Event>`
-- **Error**: `SdkException<MmaV3ScoresSchedulesError>` — **Case A (typed)**
+- **Error**: `ApiException<MmaV3ScoresSchedulesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `Event` | `Models/Event.cs` |
-| `MmaV3ScoresSchedulesError` | `Errors/MmaV3ScoresSchedulesError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `MmaV3ScoresSchedulesRequest` | `src/SportsDataIo/Requests/MmaV3Scores/MmaV3ScoresSchedulesRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `Event` | `src/SportsDataIo/Models/Event.cs` |
+| `MmaV3ScoresSchedulesError` | `src/SportsDataIo/Errors/MmaV3ScoresSchedulesError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 

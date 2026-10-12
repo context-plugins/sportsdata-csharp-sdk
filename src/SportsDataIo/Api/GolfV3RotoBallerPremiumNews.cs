@@ -1,0 +1,83 @@
+using System.Collections.Generic;
+using System.Net.Http;
+using System.Threading;
+using System.Threading.Tasks;
+using SportsDataIo.Core;
+using SportsDataIo.Core.Authentication;
+using SportsDataIo.Core.Exceptions;
+using SportsDataIo.Core.Models;
+using SportsDataIo.Core.Request;
+using SportsDataIo.Core.Response;
+using SportsDataIo.Errors;
+using SportsDataIo.Models;
+using SportsDataIo.Requests.GolfV3RotoBallerPremiumNews;
+
+namespace SportsDataIo.Api;
+
+public sealed class GolfV3RotoBallerPremiumNews
+{
+    private readonly RawClient _rawClient;
+    private readonly Server _server;
+    private readonly AuthSchemes _auth;
+
+    internal GolfV3RotoBallerPremiumNews(RawClient rawClient, Server server, AuthSchemes auth)
+    {
+        _rawClient = rawClient;
+        _server = server;
+        _auth = auth;
+    }
+
+    /// <summary>
+    /// Premium News
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="News2"/> instance.</returns>
+    /// <exception cref="ApiException{TError}"> of <see cref="GolfV3NewsRotoballerPremiumNewsError"/> when the server returns an error response.</exception>
+    /// <remarks>
+    /// RotoBaller's Premium News feed, with the latest updated stories in greater detail.
+    /// </remarks>
+    public Task<IReadOnlyList<News2>> GolfV3NewsRotoballerPremiumNews(GolfV3NewsRotoballerPremiumNewsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.Execute(
+            _server.Default("/v3/golf/news-rotoballer/{format}/RotoBallerPremiumNews"),
+            [new TemplateParam("format", request.Format)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyList<News2>>(),
+            GolfV3NewsRotoballerPremiumNewsError.Response,
+            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Premium News - by Date
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="News2"/> instance.</returns>
+    /// <exception cref="ApiException{TError}"> of <see cref="GolfV3NewsRotoballerPremiumNewsByDateError"/> when the server returns an error response.</exception>
+    /// <remarks>
+    /// RotoBaller's Premium News feed, with the latest updated stories in greater detail called by date.
+    /// </remarks>
+    public Task<IReadOnlyList<News2>> GolfV3NewsRotoballerPremiumNewsByDate(GolfV3NewsRotoballerPremiumNewsByDateRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.Execute(
+            _server.Default("/v3/golf/news-rotoballer/{format}/RotoBallerPremiumNewsByDate/{date}"),
+            [new TemplateParam("format", request.Format), new TemplateParam("date", request.Date)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyList<News2>>(),
+            GolfV3NewsRotoballerPremiumNewsByDateError.Response,
+            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            requestOptions,
+            cancellationToken);
+}

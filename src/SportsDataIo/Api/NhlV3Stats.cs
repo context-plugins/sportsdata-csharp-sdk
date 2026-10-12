@@ -1,0 +1,420 @@
+using System.Collections.Generic;
+using System.Net.Http;
+using System.Threading;
+using System.Threading.Tasks;
+using SportsDataIo.Core;
+using SportsDataIo.Core.Authentication;
+using SportsDataIo.Core.Exceptions;
+using SportsDataIo.Core.Models;
+using SportsDataIo.Core.Request;
+using SportsDataIo.Core.Response;
+using SportsDataIo.Errors;
+using SportsDataIo.Models;
+using SportsDataIo.Requests.NhlV3Stats;
+
+namespace SportsDataIo.Api;
+
+public sealed class NhlV3Stats
+{
+    private readonly RawClient _rawClient;
+    private readonly Server _server;
+    private readonly AuthSchemes _auth;
+
+    internal NhlV3Stats(RawClient rawClient, Server server, AuthSchemes auth)
+    {
+        _rawClient = rawClient;
+        _server = server;
+        _auth = auth;
+    }
+
+    /// <summary>
+    /// Box Score [Final]
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="BoxScore2"/> instance.</returns>
+    /// <exception cref="ApiException{TError}"> of <see cref="NhlV3StatsBoxScoreFinalError"/> when the server returns an error response.</exception>
+    /// <remarks>
+    /// Full statistical information for a specified game, down to the team and player stat level, delivered after the game is complete.
+    /// </remarks>
+    public Task<BoxScore2> NhlV3StatsBoxScoreFinal(NhlV3StatsBoxScoreFinalRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.Execute(
+            _server.Default("/v3/nhl/stats/{format}/BoxScoreFinal/{gameid}"),
+            [new TemplateParam("format", request.Format), new TemplateParam("gameid", request.Gameid)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<BoxScore2>(),
+            NhlV3StatsBoxScoreFinalError.Response,
+            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Box Score [Live &amp; Final]
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="BoxScore2"/> instance.</returns>
+    /// <exception cref="ApiException{TError}"> of <see cref="NhlV3StatsBoxScoreLiveFinalError"/> when the server returns an error response.</exception>
+    /// <remarks>
+    /// Full statistical information for a specified game, down to the team and player stat level, delivered live during the game, called per individual game.
+    /// </remarks>
+    public Task<BoxScore2> NhlV3StatsBoxScoreLiveFinal(NhlV3StatsBoxScoreLiveFinalRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.Execute(
+            _server.Default("/v3/nhl/stats/{format}/BoxScore/{gameid}"),
+            [new TemplateParam("format", request.Format), new TemplateParam("gameid", request.Gameid)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<BoxScore2>(),
+            NhlV3StatsBoxScoreLiveFinalError.Response,
+            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Box Scores - by Date [Final]
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BoxScore2"/> instance.</returns>
+    /// <exception cref="ApiException{TError}"> of <see cref="NhlV3StatsBoxScoresByDateFinalError"/> when the server returns an error response.</exception>
+    /// <remarks>
+    /// Full statistical information for a specified date for each game that took place, down to the team and player stat level, delivered after the game is complete.
+    /// </remarks>
+    public Task<IReadOnlyList<BoxScore2>> NhlV3StatsBoxScoresByDateFinal(NhlV3StatsBoxScoresByDateFinalRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.Execute(
+            _server.Default("/v3/nhl/stats/{format}/BoxScoresFinal/{date}"),
+            [new TemplateParam("format", request.Format), new TemplateParam("date", request.Date)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyList<BoxScore2>>(),
+            NhlV3StatsBoxScoresByDateFinalError.Response,
+            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Box Scores - by Date [Live &amp; Final]
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BoxScore2"/> instance.</returns>
+    /// <exception cref="ApiException{TError}"> of <see cref="NhlV3StatsBoxScoresByDateLiveFinalError"/> when the server returns an error response.</exception>
+    /// <remarks>
+    /// Full statistical information for a specified game, down to the team and player stat level, delivered live during the games, called for all games on a given date.
+    /// </remarks>
+    public Task<IReadOnlyList<BoxScore2>> NhlV3StatsBoxScoresByDateLiveFinal(NhlV3StatsBoxScoresByDateLiveFinalRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.Execute(
+            _server.Default("/v3/nhl/stats/{format}/BoxScores/{date}"),
+            [new TemplateParam("format", request.Format), new TemplateParam("date", request.Date)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyList<BoxScore2>>(),
+            NhlV3StatsBoxScoresByDateLiveFinalError.Response,
+            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Box Scores Delta - by Date
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BoxScore2"/> instance.</returns>
+    /// <exception cref="ApiException{TError}"> of <see cref="NhlV3StatsBoxScoresDeltaByDateError"/> when the server returns an error response.</exception>
+    /// <remarks>
+    /// This method returns all box scores for a given date, but only returns player stats that have changed in the last X minutes as specified in your API call. By definition this is a live endpoint, not final.
+    /// </remarks>
+    public Task<IReadOnlyList<BoxScore2>> NhlV3StatsBoxScoresDeltaByDate(NhlV3StatsBoxScoresDeltaByDateRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.Execute(
+            _server.Default("/v3/nhl/stats/{format}/BoxScoresDelta/{date}/{minutes}"),
+            [
+                new TemplateParam("format", request.Format),
+                new TemplateParam("date", request.Date),
+                new TemplateParam("minutes", request.Minutes),
+            ],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyList<BoxScore2>>(),
+            NhlV3StatsBoxScoresDeltaByDateError.Response,
+            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Fantasy Points - by Date
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="FantasyGame3"/> instance.</returns>
+    /// <exception cref="ApiException{TError}"> of <see cref="NhlV3StatsFantasyPointsByDateError"/> when the server returns an error response.</exception>
+    /// <remarks>
+    /// Simple fantasy points awarded to each player who took part in a game on a given date.
+    /// </remarks>
+    public Task<IReadOnlyList<FantasyGame3>> NhlV3StatsFantasyPointsByDate(NhlV3StatsFantasyPointsByDateRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.Execute(
+            _server.Default("/v3/nhl/stats/{format}/FantasyGameStatsByDate/{date}"),
+            [new TemplateParam("format", request.Format), new TemplateParam("date", request.Date)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyList<FantasyGame3>>(),
+            NhlV3StatsFantasyPointsByDateError.Response,
+            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Line Combinations - by Season
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamLine"/> instance.</returns>
+    /// <exception cref="ApiException{TError}"> of <see cref="NhlV3StatsLineCombinationsBySeasonError"/> when the server returns an error response.</exception>
+    /// <remarks>
+    /// The line combinations - groups of skaters that play together - ordered and given by season.
+    /// </remarks>
+    public Task<IReadOnlyList<TeamLine>> NhlV3StatsLineCombinationsBySeason(NhlV3StatsLineCombinationsBySeasonRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.Execute(
+            _server.Default("/v3/nhl/stats/{format}/LinesBySeason/{season}"),
+            [new TemplateParam("format", request.Format), new TemplateParam("season", request.Season)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyList<TeamLine>>(),
+            NhlV3StatsLineCombinationsBySeasonError.Response,
+            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Player Game Logs - by Season
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerGame3"/> instance.</returns>
+    /// <exception cref="ApiException{TError}"> of <see cref="NhlV3StatsPlayerGameLogsBySeasonError"/> when the server returns an error response.</exception>
+    /// <remarks>
+    /// Specify a season, a player, and number of games (either an integer or &lt;code&gt;all&lt;/code&gt;) to see all of their box score logs. Refreshed after their most recent game is complete.
+    /// </remarks>
+    public Task<IReadOnlyList<PlayerGame3>> NhlV3StatsPlayerGameLogsBySeason(NhlV3StatsPlayerGameLogsBySeasonRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.Execute(
+            _server.Default("/v3/nhl/stats/{format}/PlayerGameStatsBySeason/{season}/{playerid}/{numberofgames}"),
+            [
+                new TemplateParam("format", request.Format),
+                new TemplateParam("season", request.Season),
+                new TemplateParam("playerid", request.Playerid),
+                new TemplateParam("numberofgames", request.Numberofgames),
+            ],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyList<PlayerGame3>>(),
+            NhlV3StatsPlayerGameLogsBySeasonError.Response,
+            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Player Game Stats - by Date [Final]
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerGame3"/> instance.</returns>
+    /// <exception cref="ApiException{TError}"> of <see cref="NhlV3StatsPlayerGameStatsByDateFinalError"/> when the server returns an error response.</exception>
+    /// <remarks>
+    /// Returns the box score statistical record for all involved players across all teams' games on a given date after each game has concluded.
+    /// </remarks>
+    public Task<IReadOnlyList<PlayerGame3>> NhlV3StatsPlayerGameStatsByDateFinal(NhlV3StatsPlayerGameStatsByDateFinalRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.Execute(
+            _server.Default("/v3/nhl/stats/{format}/PlayerGameStatsByDateFinal/{date}"),
+            [new TemplateParam("format", request.Format), new TemplateParam("date", request.Date)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyList<PlayerGame3>>(),
+            NhlV3StatsPlayerGameStatsByDateFinalError.Response,
+            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Player Game Stats - by Date [Live &amp; Final]
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerGame3"/> instance.</returns>
+    /// <exception cref="ApiException{TError}"> of <see cref="NhlV3StatsPlayerGameStatsByDateLiveFinalError"/> when the server returns an error response.</exception>
+    /// <remarks>
+    /// Returns the box score statistical record for all involved players across a given date, updated live as the game takes place.
+    /// </remarks>
+    public Task<IReadOnlyList<PlayerGame3>> NhlV3StatsPlayerGameStatsByDateLiveFinal(NhlV3StatsPlayerGameStatsByDateLiveFinalRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.Execute(
+            _server.Default("/v3/nhl/stats/{format}/PlayerGameStatsByDate/{date}"),
+            [new TemplateParam("format", request.Format), new TemplateParam("date", request.Date)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyList<PlayerGame3>>(),
+            NhlV3StatsPlayerGameStatsByDateLiveFinalError.Response,
+            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Player Season Stats
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerSeason4"/> instance.</returns>
+    /// <exception cref="ApiException{TError}"> of <see cref="NhlV3StatsPlayerSeasonStatsError"/> when the server returns an error response.</exception>
+    /// <remarks>
+    /// Returns all season-long stats (i.e. the season total, not each individual game record) for all players for a given season.
+    /// </remarks>
+    public Task<IReadOnlyList<PlayerSeason4>> NhlV3StatsPlayerSeasonStats(NhlV3StatsPlayerSeasonStatsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.Execute(
+            _server.Default("/v3/nhl/stats/{format}/PlayerSeasonStats/{season}"),
+            [new TemplateParam("format", request.Format), new TemplateParam("season", request.Season)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyList<PlayerSeason4>>(),
+            NhlV3StatsPlayerSeasonStatsError.Response,
+            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Player Season Stats - by Team
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerSeason4"/> instance.</returns>
+    /// <exception cref="ApiException{TError}"> of <see cref="NhlV3StatsPlayerSeasonStatsByTeamError"/> when the server returns an error response.</exception>
+    /// <remarks>
+    /// Returns all season-long stats (i.e. the season total, not each individual game record) for a given team's players in a given season.
+    /// </remarks>
+    public Task<IReadOnlyList<PlayerSeason4>> NhlV3StatsPlayerSeasonStatsByTeam(NhlV3StatsPlayerSeasonStatsByTeamRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.Execute(
+            _server.Default("/v3/nhl/stats/{format}/PlayerSeasonStatsByTeam/{season}/{team}"),
+            [
+                new TemplateParam("format", request.Format),
+                new TemplateParam("season", request.Season),
+                new TemplateParam("team", request.Team),
+            ],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyList<PlayerSeason4>>(),
+            NhlV3StatsPlayerSeasonStatsByTeamError.Response,
+            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Team Game Stats - by Date [Final]
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamGame3"/> instance.</returns>
+    /// <exception cref="ApiException{TError}"> of <see cref="NhlV3StatsTeamGameStatsByDateFinalError"/> when the server returns an error response.</exception>
+    /// <remarks>
+    /// Returns the box score statistical record team-wide (aggregated from all players) for a given team's game in a given week after the game has concluded.
+    /// </remarks>
+    public Task<IReadOnlyList<TeamGame3>> NhlV3StatsTeamGameStatsByDateFinal(NhlV3StatsTeamGameStatsByDateFinalRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.Execute(
+            _server.Default("/v3/nhl/stats/{format}/TeamGameStatsByDateFinal/{date}"),
+            [new TemplateParam("format", request.Format), new TemplateParam("date", request.Date)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyList<TeamGame3>>(),
+            NhlV3StatsTeamGameStatsByDateFinalError.Response,
+            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Team Stats Allowed - by Position
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamSeason3"/> instance.</returns>
+    /// <exception cref="ApiException{TError}"> of <see cref="NhlV3StatsTeamStatsAllowedByPositionError"/> when the server returns an error response.</exception>
+    /// <remarks>
+    /// Aggregated season stats allowed by each team against a given position (e.g. C, LW.)
+    /// </remarks>
+    public Task<IReadOnlyList<TeamSeason3>> NhlV3StatsTeamStatsAllowedByPosition(NhlV3StatsTeamStatsAllowedByPositionRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.Execute(
+            _server.Default("/v3/nhl/stats/{format}/TeamStatsAllowedByPosition/{season}"),
+            [new TemplateParam("format", request.Format), new TemplateParam("season", request.Season)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyList<TeamSeason3>>(),
+            NhlV3StatsTeamStatsAllowedByPositionError.Response,
+            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            requestOptions,
+            cancellationToken);
+}

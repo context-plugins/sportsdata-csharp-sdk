@@ -2,52 +2,57 @@
 
 # NflV3RotoBallerPremiumNews — operations
 
-Accessor: `client.NflV3RotoBallerPremiumNews` · Source: `Api/NflV3RotoBallerPremiumNews.cs` · 3 operations
+Accessor: `client.NflV3RotoBallerPremiumNews` · Source: `src/SportsDataIo/Api/NflV3RotoBallerPremiumNews.cs` · 3 operations
 
 **Type sources**: the file declaring each type an operation names (`RawError` excluded — see sdk-map.md).
 
 ### NflV3NewsRotoballerPremiumNews
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `NflV3NewsRotoballerPremiumNews(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `NflV3NewsRotoballerPremiumNews(NflV3NewsRotoballerPremiumNewsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<News>`
-- **Error**: `SdkException<NflV3NewsRotoballerPremiumNewsError>` — **Case A (typed)**
+- **Error**: `ApiException<NflV3NewsRotoballerPremiumNewsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `News` | `Models/News.cs` |
-| `NflV3NewsRotoballerPremiumNewsError` | `Errors/NflV3NewsRotoballerPremiumNewsError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `NflV3NewsRotoballerPremiumNewsRequest` | `src/SportsDataIo/Requests/NflV3RotoBallerPremiumNews/NflV3NewsRotoballerPremiumNewsRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `News` | `src/SportsDataIo/Models/News.cs` |
+| `NflV3NewsRotoballerPremiumNewsError` | `src/SportsDataIo/Errors/NflV3NewsRotoballerPremiumNewsError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### NflV3NewsRotoballerPremiumNewsByDate
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `NflV3NewsRotoballerPremiumNewsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `NflV3NewsRotoballerPremiumNewsByDate(NflV3NewsRotoballerPremiumNewsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Date`
 - **Returns**: `IReadOnlyList<News>`
-- **Error**: `SdkException<NflV3NewsRotoballerPremiumNewsByDateError>` — **Case A (typed)**
+- **Error**: `ApiException<NflV3NewsRotoballerPremiumNewsByDateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `News` | `Models/News.cs` |
-| `NflV3NewsRotoballerPremiumNewsByDateError` | `Errors/NflV3NewsRotoballerPremiumNewsByDateError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `NflV3NewsRotoballerPremiumNewsByDateRequest` | `src/SportsDataIo/Requests/NflV3RotoBallerPremiumNews/NflV3NewsRotoballerPremiumNewsByDateRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `News` | `src/SportsDataIo/Models/News.cs` |
+| `NflV3NewsRotoballerPremiumNewsByDateError` | `src/SportsDataIo/Errors/NflV3NewsRotoballerPremiumNewsByDateError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### NflV3NewsRotoballerPremiumNewsByTeam
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `NflV3NewsRotoballerPremiumNewsByTeam(Format format, string team, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `NflV3NewsRotoballerPremiumNewsByTeam(NflV3NewsRotoballerPremiumNewsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Team`
 - **Returns**: `IReadOnlyList<News>`
-- **Error**: `SdkException<NflV3NewsRotoballerPremiumNewsByTeamError>` — **Case A (typed)**
+- **Error**: `ApiException<NflV3NewsRotoballerPremiumNewsByTeamError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `News` | `Models/News.cs` |
-| `NflV3NewsRotoballerPremiumNewsByTeamError` | `Errors/NflV3NewsRotoballerPremiumNewsByTeamError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `NflV3NewsRotoballerPremiumNewsByTeamRequest` | `src/SportsDataIo/Requests/NflV3RotoBallerPremiumNews/NflV3NewsRotoballerPremiumNewsByTeamRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `News` | `src/SportsDataIo/Models/News.cs` |
+| `NflV3NewsRotoballerPremiumNewsByTeamError` | `src/SportsDataIo/Errors/NflV3NewsRotoballerPremiumNewsByTeamError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 

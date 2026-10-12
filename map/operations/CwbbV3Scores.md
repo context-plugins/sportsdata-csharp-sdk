@@ -2,126 +2,138 @@
 
 # CwbbV3Scores — operations
 
-Accessor: `client.CwbbV3Scores` · Source: `Api/CwbbV3Scores.cs` · 8 operations
+Accessor: `client.CwbbV3Scores` · Source: `src/SportsDataIo/Api/CwbbV3Scores.cs` · 8 operations
 
 **Type sources**: the file declaring each type an operation names (`RawError` excluded — see sdk-map.md).
 
 ### CwbbV3ScoresAreAnyGamesInProgress
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `CwbbV3ScoresAreAnyGamesInProgress(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `CwbbV3ScoresAreAnyGamesInProgress(CwbbV3ScoresAreAnyGamesInProgressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `bool`
-- **Error**: `SdkException<CwbbV3ScoresAreAnyGamesInProgressError>` — **Case A (typed)**
+- **Error**: `ApiException<CwbbV3ScoresAreAnyGamesInProgressError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `CwbbV3ScoresAreAnyGamesInProgressError` | `Errors/CwbbV3ScoresAreAnyGamesInProgressError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `CwbbV3ScoresAreAnyGamesInProgressRequest` | `src/SportsDataIo/Requests/CwbbV3Scores/CwbbV3ScoresAreAnyGamesInProgressRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `CwbbV3ScoresAreAnyGamesInProgressError` | `src/SportsDataIo/Errors/CwbbV3ScoresAreAnyGamesInProgressError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### CwbbV3ScoresGamesByDateFinal
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `CwbbV3ScoresGamesByDateFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `CwbbV3ScoresGamesByDateFinal(CwbbV3ScoresGamesByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Date`
 - **Returns**: `IReadOnlyList<Game16>`
-- **Error**: `SdkException<CwbbV3ScoresGamesByDateFinalError>` — **Case A (typed)**
+- **Error**: `ApiException<CwbbV3ScoresGamesByDateFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `Game16` | `Models/Game16.cs` |
-| `CwbbV3ScoresGamesByDateFinalError` | `Errors/CwbbV3ScoresGamesByDateFinalError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `CwbbV3ScoresGamesByDateFinalRequest` | `src/SportsDataIo/Requests/CwbbV3Scores/CwbbV3ScoresGamesByDateFinalRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `Game16` | `src/SportsDataIo/Models/Game16.cs` |
+| `CwbbV3ScoresGamesByDateFinalError` | `src/SportsDataIo/Errors/CwbbV3ScoresGamesByDateFinalError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### CwbbV3ScoresGamesByDateLiveFinal
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `CwbbV3ScoresGamesByDateLiveFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `CwbbV3ScoresGamesByDateLiveFinal(CwbbV3ScoresGamesByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Date`
 - **Returns**: `IReadOnlyList<Game16>`
-- **Error**: `SdkException<CwbbV3ScoresGamesByDateLiveFinalError>` — **Case A (typed)**
+- **Error**: `ApiException<CwbbV3ScoresGamesByDateLiveFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `Game16` | `Models/Game16.cs` |
-| `CwbbV3ScoresGamesByDateLiveFinalError` | `Errors/CwbbV3ScoresGamesByDateLiveFinalError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `CwbbV3ScoresGamesByDateLiveFinalRequest` | `src/SportsDataIo/Requests/CwbbV3Scores/CwbbV3ScoresGamesByDateLiveFinalRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `Game16` | `src/SportsDataIo/Models/Game16.cs` |
+| `CwbbV3ScoresGamesByDateLiveFinalError` | `src/SportsDataIo/Errors/CwbbV3ScoresGamesByDateLiveFinalError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### CwbbV3ScoresLeagueHierarchy
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `CwbbV3ScoresLeagueHierarchy(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `CwbbV3ScoresLeagueHierarchy(CwbbV3ScoresLeagueHierarchyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<Conference2>`
-- **Error**: `SdkException<CwbbV3ScoresLeagueHierarchyError>` — **Case A (typed)**
+- **Error**: `ApiException<CwbbV3ScoresLeagueHierarchyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `Conference2` | `Models/Conference2.cs` |
-| `CwbbV3ScoresLeagueHierarchyError` | `Errors/CwbbV3ScoresLeagueHierarchyError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `CwbbV3ScoresLeagueHierarchyRequest` | `src/SportsDataIo/Requests/CwbbV3Scores/CwbbV3ScoresLeagueHierarchyRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `Conference2` | `src/SportsDataIo/Models/Conference2.cs` |
+| `CwbbV3ScoresLeagueHierarchyError` | `src/SportsDataIo/Errors/CwbbV3ScoresLeagueHierarchyError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### CwbbV3ScoresSchedules
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `CwbbV3ScoresSchedules(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `CwbbV3ScoresSchedules(CwbbV3ScoresSchedulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Season`
 - **Returns**: `IReadOnlyList<Game16>`
-- **Error**: `SdkException<CwbbV3ScoresSchedulesError>` — **Case A (typed)**
+- **Error**: `ApiException<CwbbV3ScoresSchedulesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `Game16` | `Models/Game16.cs` |
-| `CwbbV3ScoresSchedulesError` | `Errors/CwbbV3ScoresSchedulesError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `CwbbV3ScoresSchedulesRequest` | `src/SportsDataIo/Requests/CwbbV3Scores/CwbbV3ScoresSchedulesRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `Game16` | `src/SportsDataIo/Models/Game16.cs` |
+| `CwbbV3ScoresSchedulesError` | `src/SportsDataIo/Errors/CwbbV3ScoresSchedulesError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### CwbbV3ScoresSchedulesBasic
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `CwbbV3ScoresSchedulesBasic(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `CwbbV3ScoresSchedulesBasic(CwbbV3ScoresSchedulesBasicRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Season`
 - **Returns**: `IReadOnlyList<ScheduleBasic6>`
-- **Error**: `SdkException<CwbbV3ScoresSchedulesBasicError>` — **Case A (typed)**
+- **Error**: `ApiException<CwbbV3ScoresSchedulesBasicError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `ScheduleBasic6` | `Models/ScheduleBasic6.cs` |
-| `CwbbV3ScoresSchedulesBasicError` | `Errors/CwbbV3ScoresSchedulesBasicError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `CwbbV3ScoresSchedulesBasicRequest` | `src/SportsDataIo/Requests/CwbbV3Scores/CwbbV3ScoresSchedulesBasicRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `ScheduleBasic6` | `src/SportsDataIo/Models/ScheduleBasic6.cs` |
+| `CwbbV3ScoresSchedulesBasicError` | `src/SportsDataIo/Errors/CwbbV3ScoresSchedulesBasicError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### CwbbV3ScoresSeasonCurrent
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `CwbbV3ScoresSeasonCurrent(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `CwbbV3ScoresSeasonCurrent(CwbbV3ScoresSeasonCurrentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `Season5`
-- **Error**: `SdkException<CwbbV3ScoresSeasonCurrentError>` — **Case A (typed)**
+- **Error**: `ApiException<CwbbV3ScoresSeasonCurrentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `Season5` | `Models/Season5.cs` |
-| `CwbbV3ScoresSeasonCurrentError` | `Errors/CwbbV3ScoresSeasonCurrentError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `CwbbV3ScoresSeasonCurrentRequest` | `src/SportsDataIo/Requests/CwbbV3Scores/CwbbV3ScoresSeasonCurrentRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `Season5` | `src/SportsDataIo/Models/Season5.cs` |
+| `CwbbV3ScoresSeasonCurrentError` | `src/SportsDataIo/Errors/CwbbV3ScoresSeasonCurrentError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### CwbbV3ScoresTeamProfilesAll
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `CwbbV3ScoresTeamProfilesAll(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `CwbbV3ScoresTeamProfilesAll(CwbbV3ScoresTeamProfilesAllRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<Team7>`
-- **Error**: `SdkException<CwbbV3ScoresTeamProfilesAllError>` — **Case A (typed)**
+- **Error**: `ApiException<CwbbV3ScoresTeamProfilesAllError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `Team7` | `Models/Team7.cs` |
-| `CwbbV3ScoresTeamProfilesAllError` | `Errors/CwbbV3ScoresTeamProfilesAllError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `CwbbV3ScoresTeamProfilesAllRequest` | `src/SportsDataIo/Requests/CwbbV3Scores/CwbbV3ScoresTeamProfilesAllRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `Team7` | `src/SportsDataIo/Models/Team7.cs` |
+| `CwbbV3ScoresTeamProfilesAllError` | `src/SportsDataIo/Errors/CwbbV3ScoresTeamProfilesAllError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 

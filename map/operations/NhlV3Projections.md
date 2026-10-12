@@ -2,67 +2,74 @@
 
 # NhlV3Projections — operations
 
-Accessor: `client.NhlV3Projections` · Source: `Api/NhlV3Projections.cs` · 4 operations
+Accessor: `client.NhlV3Projections` · Source: `src/SportsDataIo/Api/NhlV3Projections.cs` · 4 operations
 
 **Type sources**: the file declaring each type an operation names (`RawError` excluded — see sdk-map.md).
 
 ### NhlV3ProjectionsDfsSlatesByDate
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `NhlV3ProjectionsDfsSlatesByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `NhlV3ProjectionsDfsSlatesByDate(NhlV3ProjectionsDfsSlatesByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Date`
 - **Returns**: `IReadOnlyList<DfsSlate>`
-- **Error**: `SdkException<NhlV3ProjectionsDfsSlatesByDateError>` — **Case A (typed)**
+- **Error**: `ApiException<NhlV3ProjectionsDfsSlatesByDateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `DfsSlate` | `Models/DfsSlate.cs` |
-| `NhlV3ProjectionsDfsSlatesByDateError` | `Errors/NhlV3ProjectionsDfsSlatesByDateError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `NhlV3ProjectionsDfsSlatesByDateRequest` | `src/SportsDataIo/Requests/NhlV3Projections/NhlV3ProjectionsDfsSlatesByDateRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `DfsSlate` | `src/SportsDataIo/Models/DfsSlate.cs` |
+| `NhlV3ProjectionsDfsSlatesByDateError` | `src/SportsDataIo/Errors/NhlV3ProjectionsDfsSlatesByDateError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### NhlV3ProjectionsPlayerDetailsByInjured
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `NhlV3ProjectionsPlayerDetailsByInjured(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `NhlV3ProjectionsPlayerDetailsByInjured(NhlV3ProjectionsPlayerDetailsByInjuredRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<Player3>`
-- **Error**: `SdkException<NhlV3ProjectionsPlayerDetailsByInjuredError>` — **Case A (typed)**
+- **Error**: `ApiException<NhlV3ProjectionsPlayerDetailsByInjuredError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `Player3` | `Models/Player3.cs` |
-| `NhlV3ProjectionsPlayerDetailsByInjuredError` | `Errors/NhlV3ProjectionsPlayerDetailsByInjuredError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `NhlV3ProjectionsPlayerDetailsByInjuredRequest` | `src/SportsDataIo/Requests/NhlV3Projections/NhlV3ProjectionsPlayerDetailsByInjuredRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `Player3` | `src/SportsDataIo/Models/Player3.cs` |
+| `NhlV3ProjectionsPlayerDetailsByInjuredError` | `src/SportsDataIo/Errors/NhlV3ProjectionsPlayerDetailsByInjuredError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### NhlV3ProjectionsProjectedPlayerGameStatsByDate
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `NhlV3ProjectionsProjectedPlayerGameStatsByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `NhlV3ProjectionsProjectedPlayerGameStatsByDate(NhlV3ProjectionsProjectedPlayerGameStatsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Date`
 - **Returns**: `IReadOnlyList<PlayerGameProjection3>`
-- **Error**: `SdkException<NhlV3ProjectionsProjectedPlayerGameStatsByDateError>` — **Case A (typed)**
+- **Error**: `ApiException<NhlV3ProjectionsProjectedPlayerGameStatsByDateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `PlayerGameProjection3` | `Models/PlayerGameProjection3.cs` |
-| `NhlV3ProjectionsProjectedPlayerGameStatsByDateError` | `Errors/NhlV3ProjectionsProjectedPlayerGameStatsByDateError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `NhlV3ProjectionsProjectedPlayerGameStatsByDateRequest` | `src/SportsDataIo/Requests/NhlV3Projections/NhlV3ProjectionsProjectedPlayerGameStatsByDateRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `PlayerGameProjection3` | `src/SportsDataIo/Models/PlayerGameProjection3.cs` |
+| `NhlV3ProjectionsProjectedPlayerGameStatsByDateError` | `src/SportsDataIo/Errors/NhlV3ProjectionsProjectedPlayerGameStatsByDateError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### NhlV3ProjectionsStartingGoaltendersByDate
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `NhlV3ProjectionsStartingGoaltendersByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `NhlV3ProjectionsStartingGoaltendersByDate(NhlV3ProjectionsStartingGoaltendersByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Date`
 - **Returns**: `IReadOnlyList<StartingGoaltenders>`
-- **Error**: `SdkException<NhlV3ProjectionsStartingGoaltendersByDateError>` — **Case A (typed)**
+- **Error**: `ApiException<NhlV3ProjectionsStartingGoaltendersByDateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `StartingGoaltenders` | `Models/StartingGoaltenders.cs` |
-| `NhlV3ProjectionsStartingGoaltendersByDateError` | `Errors/NhlV3ProjectionsStartingGoaltendersByDateError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `NhlV3ProjectionsStartingGoaltendersByDateRequest` | `src/SportsDataIo/Requests/NhlV3Projections/NhlV3ProjectionsStartingGoaltendersByDateRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `StartingGoaltenders` | `src/SportsDataIo/Models/StartingGoaltenders.cs` |
+| `NhlV3ProjectionsStartingGoaltendersByDateError` | `src/SportsDataIo/Errors/NhlV3ProjectionsStartingGoaltendersByDateError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 

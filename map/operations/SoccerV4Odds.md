@@ -2,427 +2,481 @@
 
 # SoccerV4Odds — operations
 
-Accessor: `client.SoccerV4Odds` · Source: `Api/SoccerV4Odds.cs` · 28 operations
+Accessor: `client.SoccerV4Odds` · Source: `src/SportsDataIo/Api/SoccerV4Odds.cs` · 28 operations
 
 **Type sources**: the file declaring each type an operation names (`RawError` excluded — see sdk-map.md).
 
 ### SoccerV4OddsBettingEventsByDate
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `SoccerV4OddsBettingEventsByDate(Format format, string competition, string date, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `SoccerV4OddsBettingEventsByDate(SoccerV4OddsBettingEventsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Competition`, `Date`
 - **Returns**: `IReadOnlyList<BettingEvent3>`
-- **Error**: `SdkException<SoccerV4OddsBettingEventsByDateError>` — **Case A (typed)**
+- **Error**: `ApiException<SoccerV4OddsBettingEventsByDateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `BettingEvent3` | `Models/BettingEvent3.cs` |
-| `SoccerV4OddsBettingEventsByDateError` | `Errors/SoccerV4OddsBettingEventsByDateError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `SoccerV4OddsBettingEventsByDateRequest` | `src/SportsDataIo/Requests/SoccerV4Odds/SoccerV4OddsBettingEventsByDateRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `BettingEvent3` | `src/SportsDataIo/Models/BettingEvent3.cs` |
+| `SoccerV4OddsBettingEventsByDateError` | `src/SportsDataIo/Errors/SoccerV4OddsBettingEventsByDateError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### SoccerV4OddsBettingEventsBySeason
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `SoccerV4OddsBettingEventsBySeason(Format format, string competition, string season, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `SoccerV4OddsBettingEventsBySeason(SoccerV4OddsBettingEventsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Competition`, `Season`
 - **Returns**: `IReadOnlyList<BettingEvent3>`
-- **Error**: `SdkException<SoccerV4OddsBettingEventsBySeasonError>` — **Case A (typed)**
+- **Error**: `ApiException<SoccerV4OddsBettingEventsBySeasonError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `BettingEvent3` | `Models/BettingEvent3.cs` |
-| `SoccerV4OddsBettingEventsBySeasonError` | `Errors/SoccerV4OddsBettingEventsBySeasonError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `SoccerV4OddsBettingEventsBySeasonRequest` | `src/SportsDataIo/Requests/SoccerV4Odds/SoccerV4OddsBettingEventsBySeasonRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `BettingEvent3` | `src/SportsDataIo/Models/BettingEvent3.cs` |
+| `SoccerV4OddsBettingEventsBySeasonError` | `src/SportsDataIo/Errors/SoccerV4OddsBettingEventsBySeasonError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### SoccerV4OddsBettingFuturesBySeason
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `SoccerV4OddsBettingFuturesBySeason(Format format, string competition, string season, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `SoccerV4OddsBettingFuturesBySeason(SoccerV4OddsBettingFuturesBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Competition`, `Season`
 - **Returns**: `IReadOnlyList<BettingEvent3>`
-- **Error**: `SdkException<SoccerV4OddsBettingFuturesBySeasonError>` — **Case A (typed)**
+- **Error**: `ApiException<SoccerV4OddsBettingFuturesBySeasonError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `BettingEvent3` | `Models/BettingEvent3.cs` |
-| `SoccerV4OddsBettingFuturesBySeasonError` | `Errors/SoccerV4OddsBettingFuturesBySeasonError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `SoccerV4OddsBettingFuturesBySeasonRequest` | `src/SportsDataIo/Requests/SoccerV4Odds/SoccerV4OddsBettingFuturesBySeasonRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `BettingEvent3` | `src/SportsDataIo/Models/BettingEvent3.cs` |
+| `SoccerV4OddsBettingFuturesBySeasonError` | `src/SportsDataIo/Errors/SoccerV4OddsBettingFuturesBySeasonError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### SoccerV4OddsBettingFuturesBySeasonSportsbookGroup
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `SoccerV4OddsBettingFuturesBySeasonSportsbookGroup(Format format, string competition, string season, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `SoccerV4OddsBettingFuturesBySeasonSportsbookGroup(SoccerV4OddsBettingFuturesBySeasonSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Competition`, `Season`, `Sportsbookgroup`
 - **Returns**: `IReadOnlyList<BettingEvent3>`
-- **Error**: `SdkException<SoccerV4OddsBettingFuturesBySeasonSportsbookGroupError>` — **Case A (typed)**
+- **Error**: `ApiException<SoccerV4OddsBettingFuturesBySeasonSportsbookGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `BettingEvent3` | `Models/BettingEvent3.cs` |
-| `SoccerV4OddsBettingFuturesBySeasonSportsbookGroupError` | `Errors/SoccerV4OddsBettingFuturesBySeasonSportsbookGroupError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `SoccerV4OddsBettingFuturesBySeasonSportsbookGroupRequest` | `src/SportsDataIo/Requests/SoccerV4Odds/SoccerV4OddsBettingFuturesBySeasonSportsbookGroupRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `BettingEvent3` | `src/SportsDataIo/Models/BettingEvent3.cs` |
+| `SoccerV4OddsBettingFuturesBySeasonSportsbookGroupError` | `src/SportsDataIo/Errors/SoccerV4OddsBettingFuturesBySeasonSportsbookGroupError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### SoccerV4OddsBettingMarket
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `SoccerV4OddsBettingMarket(Format format, string competition, string marketId, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `SoccerV4OddsBettingMarket(SoccerV4OddsBettingMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Competition`, `MarketId`
 - **Returns**: `BettingMarket1`
-- **Error**: `SdkException<SoccerV4OddsBettingMarketError>` — **Case A (typed)**
+- **Error**: `ApiException<SoccerV4OddsBettingMarketError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `BettingMarket1` | `Models/BettingMarket1.cs` |
-| `SoccerV4OddsBettingMarketError` | `Errors/SoccerV4OddsBettingMarketError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `SoccerV4OddsBettingMarketRequest` | `src/SportsDataIo/Requests/SoccerV4Odds/SoccerV4OddsBettingMarketRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `BettingMarket1` | `src/SportsDataIo/Models/BettingMarket1.cs` |
+| `SoccerV4OddsBettingMarketError` | `src/SportsDataIo/Errors/SoccerV4OddsBettingMarketError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### SoccerV4OddsBettingMarketSportsbookGroup
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `SoccerV4OddsBettingMarketSportsbookGroup(Format format, string competition, string marketId, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `SoccerV4OddsBettingMarketSportsbookGroup(SoccerV4OddsBettingMarketSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Competition`, `MarketId`, `Sportsbookgroup`
 - **Returns**: `BettingMarket1`
-- **Error**: `SdkException<SoccerV4OddsBettingMarketSportsbookGroupError>` — **Case A (typed)**
+- **Error**: `ApiException<SoccerV4OddsBettingMarketSportsbookGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `BettingMarket1` | `Models/BettingMarket1.cs` |
-| `SoccerV4OddsBettingMarketSportsbookGroupError` | `Errors/SoccerV4OddsBettingMarketSportsbookGroupError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `SoccerV4OddsBettingMarketSportsbookGroupRequest` | `src/SportsDataIo/Requests/SoccerV4Odds/SoccerV4OddsBettingMarketSportsbookGroupRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `BettingMarket1` | `src/SportsDataIo/Models/BettingMarket1.cs` |
+| `SoccerV4OddsBettingMarketSportsbookGroupError` | `src/SportsDataIo/Errors/SoccerV4OddsBettingMarketSportsbookGroupError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### SoccerV4OddsBettingMarketsByEvent
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `SoccerV4OddsBettingMarketsByEvent(Format format, string competition, string eventId, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `SoccerV4OddsBettingMarketsByEvent(SoccerV4OddsBettingMarketsByEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Competition`, `EventId`
 - **Returns**: `IReadOnlyList<BettingMarket1>`
-- **Error**: `SdkException<SoccerV4OddsBettingMarketsByEventError>` — **Case A (typed)**
+- **Error**: `ApiException<SoccerV4OddsBettingMarketsByEventError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `BettingMarket1` | `Models/BettingMarket1.cs` |
-| `SoccerV4OddsBettingMarketsByEventError` | `Errors/SoccerV4OddsBettingMarketsByEventError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `SoccerV4OddsBettingMarketsByEventRequest` | `src/SportsDataIo/Requests/SoccerV4Odds/SoccerV4OddsBettingMarketsByEventRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `BettingMarket1` | `src/SportsDataIo/Models/BettingMarket1.cs` |
+| `SoccerV4OddsBettingMarketsByEventError` | `src/SportsDataIo/Errors/SoccerV4OddsBettingMarketsByEventError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### SoccerV4OddsBettingMarketsByEventSportsbookGroup
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `SoccerV4OddsBettingMarketsByEventSportsbookGroup(Format format, string competition, string eventId, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `SoccerV4OddsBettingMarketsByEventSportsbookGroup(SoccerV4OddsBettingMarketsByEventSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Competition`, `EventId`, `Sportsbookgroup`
 - **Returns**: `IReadOnlyList<BettingMarket1>`
-- **Error**: `SdkException<SoccerV4OddsBettingMarketsByEventSportsbookGroupError>` — **Case A (typed)**
+- **Error**: `ApiException<SoccerV4OddsBettingMarketsByEventSportsbookGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `BettingMarket1` | `Models/BettingMarket1.cs` |
-| `SoccerV4OddsBettingMarketsByEventSportsbookGroupError` | `Errors/SoccerV4OddsBettingMarketsByEventSportsbookGroupError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `SoccerV4OddsBettingMarketsByEventSportsbookGroupRequest` | `src/SportsDataIo/Requests/SoccerV4Odds/SoccerV4OddsBettingMarketsByEventSportsbookGroupRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `BettingMarket1` | `src/SportsDataIo/Models/BettingMarket1.cs` |
+| `SoccerV4OddsBettingMarketsByEventSportsbookGroupError` | `src/SportsDataIo/Errors/SoccerV4OddsBettingMarketsByEventSportsbookGroupError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### SoccerV4OddsBettingMarketsByGame
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `SoccerV4OddsBettingMarketsByGame(Format format, string competition, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `SoccerV4OddsBettingMarketsByGame(SoccerV4OddsBettingMarketsByGameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Competition`, `Gameid`
 - **Returns**: `IReadOnlyList<BettingMarket1>`
-- **Error**: `SdkException<SoccerV4OddsBettingMarketsByGameError>` — **Case A (typed)**
+- **Error**: `ApiException<SoccerV4OddsBettingMarketsByGameError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `BettingMarket1` | `Models/BettingMarket1.cs` |
-| `SoccerV4OddsBettingMarketsByGameError` | `Errors/SoccerV4OddsBettingMarketsByGameError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `SoccerV4OddsBettingMarketsByGameRequest` | `src/SportsDataIo/Requests/SoccerV4Odds/SoccerV4OddsBettingMarketsByGameRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `BettingMarket1` | `src/SportsDataIo/Models/BettingMarket1.cs` |
+| `SoccerV4OddsBettingMarketsByGameError` | `src/SportsDataIo/Errors/SoccerV4OddsBettingMarketsByGameError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### SoccerV4OddsBettingMarketsByGameSportsbookGroup
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `SoccerV4OddsBettingMarketsByGameSportsbookGroup(Format format, string competition, string gameid, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `SoccerV4OddsBettingMarketsByGameSportsbookGroup(SoccerV4OddsBettingMarketsByGameSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Competition`, `Gameid`, `Sportsbookgroup`
 - **Returns**: `IReadOnlyList<BettingMarket1>`
-- **Error**: `SdkException<SoccerV4OddsBettingMarketsByGameSportsbookGroupError>` — **Case A (typed)**
+- **Error**: `ApiException<SoccerV4OddsBettingMarketsByGameSportsbookGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `BettingMarket1` | `Models/BettingMarket1.cs` |
-| `SoccerV4OddsBettingMarketsByGameSportsbookGroupError` | `Errors/SoccerV4OddsBettingMarketsByGameSportsbookGroupError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `SoccerV4OddsBettingMarketsByGameSportsbookGroupRequest` | `src/SportsDataIo/Requests/SoccerV4Odds/SoccerV4OddsBettingMarketsByGameSportsbookGroupRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `BettingMarket1` | `src/SportsDataIo/Models/BettingMarket1.cs` |
+| `SoccerV4OddsBettingMarketsByGameSportsbookGroupError` | `src/SportsDataIo/Errors/SoccerV4OddsBettingMarketsByGameSportsbookGroupError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### SoccerV4OddsBettingMarketsByMarketType
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `SoccerV4OddsBettingMarketsByMarketType(Format format, string competition, string eventId, string marketTypeId, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `SoccerV4OddsBettingMarketsByMarketType(SoccerV4OddsBettingMarketsByMarketTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Competition`, `EventId`, `MarketTypeId`
 - **Returns**: `IReadOnlyList<BettingMarket1>`
-- **Error**: `SdkException<SoccerV4OddsBettingMarketsByMarketTypeError>` — **Case A (typed)**
+- **Error**: `ApiException<SoccerV4OddsBettingMarketsByMarketTypeError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `BettingMarket1` | `Models/BettingMarket1.cs` |
-| `SoccerV4OddsBettingMarketsByMarketTypeError` | `Errors/SoccerV4OddsBettingMarketsByMarketTypeError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `SoccerV4OddsBettingMarketsByMarketTypeRequest` | `src/SportsDataIo/Requests/SoccerV4Odds/SoccerV4OddsBettingMarketsByMarketTypeRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `BettingMarket1` | `src/SportsDataIo/Models/BettingMarket1.cs` |
+| `SoccerV4OddsBettingMarketsByMarketTypeError` | `src/SportsDataIo/Errors/SoccerV4OddsBettingMarketsByMarketTypeError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### SoccerV4OddsBettingMarketsByMarketTypeSportsbookGroup
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `SoccerV4OddsBettingMarketsByMarketTypeSportsbookGroup(Format format, string competition, string eventId, string marketTypeId, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `SoccerV4OddsBettingMarketsByMarketTypeSportsbookGroup(SoccerV4OddsBettingMarketsByMarketTypeSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Competition`, `EventId`, `MarketTypeId`, `Sportsbookgroup`
 - **Returns**: `IReadOnlyList<BettingMarket1>`
-- **Error**: `SdkException<SoccerV4OddsBettingMarketsByMarketTypeSportsbookGroupError>` — **Case A (typed)**
+- **Error**: `ApiException<SoccerV4OddsBettingMarketsByMarketTypeSportsbookGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `BettingMarket1` | `Models/BettingMarket1.cs` |
-| `SoccerV4OddsBettingMarketsByMarketTypeSportsbookGroupError` | `Errors/SoccerV4OddsBettingMarketsByMarketTypeSportsbookGroupError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `SoccerV4OddsBettingMarketsByMarketTypeSportsbookGroupRequest` | `src/SportsDataIo/Requests/SoccerV4Odds/SoccerV4OddsBettingMarketsByMarketTypeSportsbookGroupRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `BettingMarket1` | `src/SportsDataIo/Models/BettingMarket1.cs` |
+| `SoccerV4OddsBettingMarketsByMarketTypeSportsbookGroupError` | `src/SportsDataIo/Errors/SoccerV4OddsBettingMarketsByMarketTypeSportsbookGroupError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### SoccerV4OddsBettingMetadata
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `SoccerV4OddsBettingMetadata(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `SoccerV4OddsBettingMetadata(SoccerV4OddsBettingMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `BettingEntityMetadataCollection1`
-- **Error**: `SdkException<SoccerV4OddsBettingMetadataError>` — **Case A (typed)**
+- **Error**: `ApiException<SoccerV4OddsBettingMetadataError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `BettingEntityMetadataCollection1` | `Models/BettingEntityMetadataCollection1.cs` |
-| `SoccerV4OddsBettingMetadataError` | `Errors/SoccerV4OddsBettingMetadataError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `SoccerV4OddsBettingMetadataRequest` | `src/SportsDataIo/Requests/SoccerV4Odds/SoccerV4OddsBettingMetadataRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `BettingEntityMetadataCollection1` | `src/SportsDataIo/Models/BettingEntityMetadataCollection1.cs` |
+| `SoccerV4OddsBettingMetadataError` | `src/SportsDataIo/Errors/SoccerV4OddsBettingMetadataError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### SoccerV4OddsBettingPlayerPropsByGame
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `SoccerV4OddsBettingPlayerPropsByGame(Format format, string competition, string gameId, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `SoccerV4OddsBettingPlayerPropsByGame(SoccerV4OddsBettingPlayerPropsByGameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Competition`, `GameId`
 - **Returns**: `IReadOnlyList<BettingMarket1>`
-- **Error**: `SdkException<SoccerV4OddsBettingPlayerPropsByGameError>` — **Case A (typed)**
+- **Error**: `ApiException<SoccerV4OddsBettingPlayerPropsByGameError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `BettingMarket1` | `Models/BettingMarket1.cs` |
-| `SoccerV4OddsBettingPlayerPropsByGameError` | `Errors/SoccerV4OddsBettingPlayerPropsByGameError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `SoccerV4OddsBettingPlayerPropsByGameRequest` | `src/SportsDataIo/Requests/SoccerV4Odds/SoccerV4OddsBettingPlayerPropsByGameRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `BettingMarket1` | `src/SportsDataIo/Models/BettingMarket1.cs` |
+| `SoccerV4OddsBettingPlayerPropsByGameError` | `src/SportsDataIo/Errors/SoccerV4OddsBettingPlayerPropsByGameError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### SoccerV4OddsBettingPlayerPropsByGameSportsbookGroup
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `SoccerV4OddsBettingPlayerPropsByGameSportsbookGroup(Format format, string competition, string gameId, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `SoccerV4OddsBettingPlayerPropsByGameSportsbookGroup(SoccerV4OddsBettingPlayerPropsByGameSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Competition`, `GameId`, `Sportsbookgroup`
 - **Returns**: `IReadOnlyList<BettingMarket1>`
-- **Error**: `SdkException<SoccerV4OddsBettingPlayerPropsByGameSportsbookGroupError>` — **Case A (typed)**
+- **Error**: `ApiException<SoccerV4OddsBettingPlayerPropsByGameSportsbookGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `BettingMarket1` | `Models/BettingMarket1.cs` |
-| `SoccerV4OddsBettingPlayerPropsByGameSportsbookGroupError` | `Errors/SoccerV4OddsBettingPlayerPropsByGameSportsbookGroupError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `SoccerV4OddsBettingPlayerPropsByGameSportsbookGroupRequest` | `src/SportsDataIo/Requests/SoccerV4Odds/SoccerV4OddsBettingPlayerPropsByGameSportsbookGroupRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `BettingMarket1` | `src/SportsDataIo/Models/BettingMarket1.cs` |
+| `SoccerV4OddsBettingPlayerPropsByGameSportsbookGroupError` | `src/SportsDataIo/Errors/SoccerV4OddsBettingPlayerPropsByGameSportsbookGroupError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### SoccerV4OddsInGameOddsByDate
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `SoccerV4OddsInGameOddsByDate(Format format, string competition, string date, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `SoccerV4OddsInGameOddsByDate(SoccerV4OddsInGameOddsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Competition`, `Date`
 - **Returns**: `IReadOnlyList<GameInfo7>`
-- **Error**: `SdkException<SoccerV4OddsInGameOddsByDateError>` — **Case A (typed)**
+- **Error**: `ApiException<SoccerV4OddsInGameOddsByDateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `GameInfo7` | `Models/GameInfo7.cs` |
-| `SoccerV4OddsInGameOddsByDateError` | `Errors/SoccerV4OddsInGameOddsByDateError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `SoccerV4OddsInGameOddsByDateRequest` | `src/SportsDataIo/Requests/SoccerV4Odds/SoccerV4OddsInGameOddsByDateRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `GameInfo7` | `src/SportsDataIo/Models/GameInfo7.cs` |
+| `SoccerV4OddsInGameOddsByDateError` | `src/SportsDataIo/Errors/SoccerV4OddsInGameOddsByDateError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### SoccerV4OddsInGameOddsByDateSportsbookGroup
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `SoccerV4OddsInGameOddsByDateSportsbookGroup(Format format, string competition, string date, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `SoccerV4OddsInGameOddsByDateSportsbookGroup(SoccerV4OddsInGameOddsByDateSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Competition`, `Date`, `Sportsbookgroup`
 - **Returns**: `IReadOnlyList<GameInfo7>`
-- **Error**: `SdkException<SoccerV4OddsInGameOddsByDateSportsbookGroupError>` — **Case A (typed)**
+- **Error**: `ApiException<SoccerV4OddsInGameOddsByDateSportsbookGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `GameInfo7` | `Models/GameInfo7.cs` |
-| `SoccerV4OddsInGameOddsByDateSportsbookGroupError` | `Errors/SoccerV4OddsInGameOddsByDateSportsbookGroupError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `SoccerV4OddsInGameOddsByDateSportsbookGroupRequest` | `src/SportsDataIo/Requests/SoccerV4Odds/SoccerV4OddsInGameOddsByDateSportsbookGroupRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `GameInfo7` | `src/SportsDataIo/Models/GameInfo7.cs` |
+| `SoccerV4OddsInGameOddsByDateSportsbookGroupError` | `src/SportsDataIo/Errors/SoccerV4OddsInGameOddsByDateSportsbookGroupError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### SoccerV4OddsInGameOddsLineMovement
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `SoccerV4OddsInGameOddsLineMovement(Format format, string competition, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `SoccerV4OddsInGameOddsLineMovement(SoccerV4OddsInGameOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Competition`, `Gameid`
 - **Returns**: `IReadOnlyList<GameInfo7>`
-- **Error**: `SdkException<SoccerV4OddsInGameOddsLineMovementError>` — **Case A (typed)**
+- **Error**: `ApiException<SoccerV4OddsInGameOddsLineMovementError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `GameInfo7` | `Models/GameInfo7.cs` |
-| `SoccerV4OddsInGameOddsLineMovementError` | `Errors/SoccerV4OddsInGameOddsLineMovementError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `SoccerV4OddsInGameOddsLineMovementRequest` | `src/SportsDataIo/Requests/SoccerV4Odds/SoccerV4OddsInGameOddsLineMovementRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `GameInfo7` | `src/SportsDataIo/Models/GameInfo7.cs` |
+| `SoccerV4OddsInGameOddsLineMovementError` | `src/SportsDataIo/Errors/SoccerV4OddsInGameOddsLineMovementError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### SoccerV4OddsInGameOddsLineMovementSportsbookGroup
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `SoccerV4OddsInGameOddsLineMovementSportsbookGroup(Format format, string competition, string gameid, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `SoccerV4OddsInGameOddsLineMovementSportsbookGroup(SoccerV4OddsInGameOddsLineMovementSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Competition`, `Gameid`, `Sportsbookgroup`
 - **Returns**: `IReadOnlyList<GameInfo7>`
-- **Error**: `SdkException<SoccerV4OddsInGameOddsLineMovementSportsbookGroupError>` — **Case A (typed)**
+- **Error**: `ApiException<SoccerV4OddsInGameOddsLineMovementSportsbookGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `GameInfo7` | `Models/GameInfo7.cs` |
-| `SoccerV4OddsInGameOddsLineMovementSportsbookGroupError` | `Errors/SoccerV4OddsInGameOddsLineMovementSportsbookGroupError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `SoccerV4OddsInGameOddsLineMovementSportsbookGroupRequest` | `src/SportsDataIo/Requests/SoccerV4Odds/SoccerV4OddsInGameOddsLineMovementSportsbookGroupRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `GameInfo7` | `src/SportsDataIo/Models/GameInfo7.cs` |
+| `SoccerV4OddsInGameOddsLineMovementSportsbookGroupError` | `src/SportsDataIo/Errors/SoccerV4OddsInGameOddsLineMovementSportsbookGroupError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### SoccerV4OddsInGameOddsLineMovementWithResultingSportsbookGroup
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `SoccerV4OddsInGameOddsLineMovementWithResultingSportsbookGroup(Format format, string competition, string gameid, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `SoccerV4OddsInGameOddsLineMovementWithResultingSportsbookGroup(SoccerV4OddsInGameOddsLineMovementWithResultingSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Competition`, `Gameid`, `Sportsbookgroup`
 - **Returns**: `IReadOnlyList<GameInfoResult6>`
-- **Error**: `SdkException<SoccerV4OddsInGameOddsLineMovementWithResultingSportsbookGroupError>` — **Case A (typed)**
+- **Error**: `ApiException<SoccerV4OddsInGameOddsLineMovementWithResultingSportsbookGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `GameInfoResult6` | `Models/GameInfoResult6.cs` |
-| `SoccerV4OddsInGameOddsLineMovementWithResultingSportsbookGroupError` | `Errors/SoccerV4OddsInGameOddsLineMovementWithResultingSportsbookGroupError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `SoccerV4OddsInGameOddsLineMovementWithResultingSportsbookGroupRequest` | `src/SportsDataIo/Requests/SoccerV4Odds/SoccerV4OddsInGameOddsLineMovementWithResultingSportsbookGroupRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `GameInfoResult6` | `src/SportsDataIo/Models/GameInfoResult6.cs` |
+| `SoccerV4OddsInGameOddsLineMovementWithResultingSportsbookGroupError` | `src/SportsDataIo/Errors/SoccerV4OddsInGameOddsLineMovementWithResultingSportsbookGroupError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### SoccerV4OddsPeriodGameOddsByDate
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `SoccerV4OddsPeriodGameOddsByDate(Format format, string competition, string date, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `SoccerV4OddsPeriodGameOddsByDate(SoccerV4OddsPeriodGameOddsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Competition`, `Date`
 - **Returns**: `IReadOnlyList<GameInfo7>`
-- **Error**: `SdkException<SoccerV4OddsPeriodGameOddsByDateError>` — **Case A (typed)**
+- **Error**: `ApiException<SoccerV4OddsPeriodGameOddsByDateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `GameInfo7` | `Models/GameInfo7.cs` |
-| `SoccerV4OddsPeriodGameOddsByDateError` | `Errors/SoccerV4OddsPeriodGameOddsByDateError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `SoccerV4OddsPeriodGameOddsByDateRequest` | `src/SportsDataIo/Requests/SoccerV4Odds/SoccerV4OddsPeriodGameOddsByDateRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `GameInfo7` | `src/SportsDataIo/Models/GameInfo7.cs` |
+| `SoccerV4OddsPeriodGameOddsByDateError` | `src/SportsDataIo/Errors/SoccerV4OddsPeriodGameOddsByDateError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### SoccerV4OddsPeriodGameOddsLineMovement
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `SoccerV4OddsPeriodGameOddsLineMovement(Format format, string competition, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `SoccerV4OddsPeriodGameOddsLineMovement(SoccerV4OddsPeriodGameOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Competition`, `Gameid`
 - **Returns**: `IReadOnlyList<GameInfo7>`
-- **Error**: `SdkException<SoccerV4OddsPeriodGameOddsLineMovementError>` — **Case A (typed)**
+- **Error**: `ApiException<SoccerV4OddsPeriodGameOddsLineMovementError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `GameInfo7` | `Models/GameInfo7.cs` |
-| `SoccerV4OddsPeriodGameOddsLineMovementError` | `Errors/SoccerV4OddsPeriodGameOddsLineMovementError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `SoccerV4OddsPeriodGameOddsLineMovementRequest` | `src/SportsDataIo/Requests/SoccerV4Odds/SoccerV4OddsPeriodGameOddsLineMovementRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `GameInfo7` | `src/SportsDataIo/Models/GameInfo7.cs` |
+| `SoccerV4OddsPeriodGameOddsLineMovementError` | `src/SportsDataIo/Errors/SoccerV4OddsPeriodGameOddsLineMovementError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### SoccerV4OddsPreGameAndPeriodGameOddsByDateSportsbookGroup
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `SoccerV4OddsPreGameAndPeriodGameOddsByDateSportsbookGroup(Format format, string competition, string date, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `SoccerV4OddsPreGameAndPeriodGameOddsByDateSportsbookGroup(SoccerV4OddsPreGameAndPeriodGameOddsByDateSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Competition`, `Date`, `Sportsbookgroup`
 - **Returns**: `IReadOnlyList<GameInfo7>`
-- **Error**: `SdkException<SoccerV4OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError>` — **Case A (typed)**
+- **Error**: `ApiException<SoccerV4OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `GameInfo7` | `Models/GameInfo7.cs` |
-| `SoccerV4OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError` | `Errors/SoccerV4OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `SoccerV4OddsPreGameAndPeriodGameOddsByDateSportsbookGroupRequest` | `src/SportsDataIo/Requests/SoccerV4Odds/SoccerV4OddsPreGameAndPeriodGameOddsByDateSportsbookGroupRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `GameInfo7` | `src/SportsDataIo/Models/GameInfo7.cs` |
+| `SoccerV4OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError` | `src/SportsDataIo/Errors/SoccerV4OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### SoccerV4OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `SoccerV4OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup(Format format, string competition, string gameid, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `SoccerV4OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup(SoccerV4OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Competition`, `Gameid`, `Sportsbookgroup`
 - **Returns**: `IReadOnlyList<GameInfo7>`
-- **Error**: `SdkException<SoccerV4OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError>` — **Case A (typed)**
+- **Error**: `ApiException<SoccerV4OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `GameInfo7` | `Models/GameInfo7.cs` |
-| `SoccerV4OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError` | `Errors/SoccerV4OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `SoccerV4OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupRequest` | `src/SportsDataIo/Requests/SoccerV4Odds/SoccerV4OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `GameInfo7` | `src/SportsDataIo/Models/GameInfo7.cs` |
+| `SoccerV4OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError` | `src/SportsDataIo/Errors/SoccerV4OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### SoccerV4OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroup
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `SoccerV4OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroup(Format format, string competition, string gameid, string sportsbookgroup, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `SoccerV4OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroup(SoccerV4OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Competition`, `Gameid`, `Sportsbookgroup`
 - **Returns**: `IReadOnlyList<GameInfoResult6>`
-- **Error**: `SdkException<SoccerV4OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError>` — **Case A (typed)**
+- **Error**: `ApiException<SoccerV4OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `GameInfoResult6` | `Models/GameInfoResult6.cs` |
-| `SoccerV4OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError` | `Errors/SoccerV4OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `SoccerV4OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupRequest` | `src/SportsDataIo/Requests/SoccerV4Odds/SoccerV4OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `GameInfoResult6` | `src/SportsDataIo/Models/GameInfoResult6.cs` |
+| `SoccerV4OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError` | `src/SportsDataIo/Errors/SoccerV4OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### SoccerV4OddsPreGameOddsByDate
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `SoccerV4OddsPreGameOddsByDate(Format format, string competition, string date, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `SoccerV4OddsPreGameOddsByDate(SoccerV4OddsPreGameOddsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Competition`, `Date`
 - **Returns**: `IReadOnlyList<GameInfo7>`
-- **Error**: `SdkException<SoccerV4OddsPreGameOddsByDateError>` — **Case A (typed)**
+- **Error**: `ApiException<SoccerV4OddsPreGameOddsByDateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `GameInfo7` | `Models/GameInfo7.cs` |
-| `SoccerV4OddsPreGameOddsByDateError` | `Errors/SoccerV4OddsPreGameOddsByDateError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `SoccerV4OddsPreGameOddsByDateRequest` | `src/SportsDataIo/Requests/SoccerV4Odds/SoccerV4OddsPreGameOddsByDateRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `GameInfo7` | `src/SportsDataIo/Models/GameInfo7.cs` |
+| `SoccerV4OddsPreGameOddsByDateError` | `src/SportsDataIo/Errors/SoccerV4OddsPreGameOddsByDateError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### SoccerV4OddsPreGameOddsLineMovement
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `SoccerV4OddsPreGameOddsLineMovement(Format format, string competition, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `SoccerV4OddsPreGameOddsLineMovement(SoccerV4OddsPreGameOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Competition`, `Gameid`
 - **Returns**: `IReadOnlyList<GameInfo7>`
-- **Error**: `SdkException<SoccerV4OddsPreGameOddsLineMovementError>` — **Case A (typed)**
+- **Error**: `ApiException<SoccerV4OddsPreGameOddsLineMovementError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `GameInfo7` | `Models/GameInfo7.cs` |
-| `SoccerV4OddsPreGameOddsLineMovementError` | `Errors/SoccerV4OddsPreGameOddsLineMovementError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `SoccerV4OddsPreGameOddsLineMovementRequest` | `src/SportsDataIo/Requests/SoccerV4Odds/SoccerV4OddsPreGameOddsLineMovementRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `GameInfo7` | `src/SportsDataIo/Models/GameInfo7.cs` |
+| `SoccerV4OddsPreGameOddsLineMovementError` | `src/SportsDataIo/Errors/SoccerV4OddsPreGameOddsLineMovementError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### SoccerV4OddsSportsbooksByActive
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `SoccerV4OddsSportsbooksByActive(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `SoccerV4OddsSportsbooksByActive(SoccerV4OddsSportsbooksByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<Sportsbook>`
-- **Error**: `SdkException<SoccerV4OddsSportsbooksByActiveError>` — **Case A (typed)**
+- **Error**: `ApiException<SoccerV4OddsSportsbooksByActiveError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `Sportsbook` | `Models/Sportsbook.cs` |
-| `SoccerV4OddsSportsbooksByActiveError` | `Errors/SoccerV4OddsSportsbooksByActiveError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `SoccerV4OddsSportsbooksByActiveRequest` | `src/SportsDataIo/Requests/SoccerV4Odds/SoccerV4OddsSportsbooksByActiveRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `Sportsbook` | `src/SportsDataIo/Models/Sportsbook.cs` |
+| `SoccerV4OddsSportsbooksByActiveError` | `src/SportsDataIo/Errors/SoccerV4OddsSportsbooksByActiveError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 

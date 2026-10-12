@@ -2,202 +2,226 @@
 
 # NflV3Projections — operations
 
-Accessor: `client.NflV3Projections` · Source: `Api/NflV3Projections.cs` · 13 operations
+Accessor: `client.NflV3Projections` · Source: `src/SportsDataIo/Api/NflV3Projections.cs` · 13 operations
 
 **Type sources**: the file declaring each type an operation names (`RawError` excluded — see sdk-map.md).
 
 ### NflV3ProjectionsDfsSlateOwnershipProjectionsBySlate
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `NflV3ProjectionsDfsSlateOwnershipProjectionsBySlate(Format format, string slateId, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `NflV3ProjectionsDfsSlateOwnershipProjectionsBySlate(NflV3ProjectionsDfsSlateOwnershipProjectionsBySlateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `SlateId`
 - **Returns**: `DfsSlateWithOwnershipProjection`
-- **Error**: `SdkException<NflV3ProjectionsDfsSlateOwnershipProjectionsBySlateError>` — **Case A (typed)**
+- **Error**: `ApiException<NflV3ProjectionsDfsSlateOwnershipProjectionsBySlateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `DfsSlateWithOwnershipProjection` | `Models/DfsSlateWithOwnershipProjection.cs` |
-| `NflV3ProjectionsDfsSlateOwnershipProjectionsBySlateError` | `Errors/NflV3ProjectionsDfsSlateOwnershipProjectionsBySlateError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `NflV3ProjectionsDfsSlateOwnershipProjectionsBySlateRequest` | `src/SportsDataIo/Requests/NflV3Projections/NflV3ProjectionsDfsSlateOwnershipProjectionsBySlateRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `DfsSlateWithOwnershipProjection` | `src/SportsDataIo/Models/DfsSlateWithOwnershipProjection.cs` |
+| `NflV3ProjectionsDfsSlateOwnershipProjectionsBySlateError` | `src/SportsDataIo/Errors/NflV3ProjectionsDfsSlateOwnershipProjectionsBySlateError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### NflV3ProjectionsDfsSlateOwnershipProjectionsUpcoming
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `NflV3ProjectionsDfsSlateOwnershipProjectionsUpcoming(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `NflV3ProjectionsDfsSlateOwnershipProjectionsUpcoming(NflV3ProjectionsDfsSlateOwnershipProjectionsUpcomingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<DfsSlateWithOwnershipProjection>`
-- **Error**: `SdkException<NflV3ProjectionsDfsSlateOwnershipProjectionsUpcomingError>` — **Case A (typed)**
+- **Error**: `ApiException<NflV3ProjectionsDfsSlateOwnershipProjectionsUpcomingError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `DfsSlateWithOwnershipProjection` | `Models/DfsSlateWithOwnershipProjection.cs` |
-| `NflV3ProjectionsDfsSlateOwnershipProjectionsUpcomingError` | `Errors/NflV3ProjectionsDfsSlateOwnershipProjectionsUpcomingError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `NflV3ProjectionsDfsSlateOwnershipProjectionsUpcomingRequest` | `src/SportsDataIo/Requests/NflV3Projections/NflV3ProjectionsDfsSlateOwnershipProjectionsUpcomingRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `DfsSlateWithOwnershipProjection` | `src/SportsDataIo/Models/DfsSlateWithOwnershipProjection.cs` |
+| `NflV3ProjectionsDfsSlateOwnershipProjectionsUpcomingError` | `src/SportsDataIo/Errors/NflV3ProjectionsDfsSlateOwnershipProjectionsUpcomingError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### NflV3ProjectionsDfsSlatesByDate
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `NflV3ProjectionsDfsSlatesByDate(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `NflV3ProjectionsDfsSlatesByDate(NflV3ProjectionsDfsSlatesByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Date`
 - **Returns**: `IReadOnlyList<DfsSlate>`
-- **Error**: `SdkException<NflV3ProjectionsDfsSlatesByDateError>` — **Case A (typed)**
+- **Error**: `ApiException<NflV3ProjectionsDfsSlatesByDateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `DfsSlate` | `Models/DfsSlate.cs` |
-| `NflV3ProjectionsDfsSlatesByDateError` | `Errors/NflV3ProjectionsDfsSlatesByDateError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `NflV3ProjectionsDfsSlatesByDateRequest` | `src/SportsDataIo/Requests/NflV3Projections/NflV3ProjectionsDfsSlatesByDateRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `DfsSlate` | `src/SportsDataIo/Models/DfsSlate.cs` |
+| `NflV3ProjectionsDfsSlatesByDateError` | `src/SportsDataIo/Errors/NflV3ProjectionsDfsSlatesByDateError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### NflV3ProjectionsDfsSlatesByWeek
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `NflV3ProjectionsDfsSlatesByWeek(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `NflV3ProjectionsDfsSlatesByWeek(NflV3ProjectionsDfsSlatesByWeekRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Season`, `Week`
 - **Returns**: `IReadOnlyList<DfsSlate>`
-- **Error**: `SdkException<NflV3ProjectionsDfsSlatesByWeekError>` — **Case A (typed)**
+- **Error**: `ApiException<NflV3ProjectionsDfsSlatesByWeekError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `DfsSlate` | `Models/DfsSlate.cs` |
-| `NflV3ProjectionsDfsSlatesByWeekError` | `Errors/NflV3ProjectionsDfsSlatesByWeekError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `NflV3ProjectionsDfsSlatesByWeekRequest` | `src/SportsDataIo/Requests/NflV3Projections/NflV3ProjectionsDfsSlatesByWeekRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `DfsSlate` | `src/SportsDataIo/Models/DfsSlate.cs` |
+| `NflV3ProjectionsDfsSlatesByWeekError` | `src/SportsDataIo/Errors/NflV3ProjectionsDfsSlatesByWeekError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### NflV3ProjectionsIdpProjectedPlayerGameStatsByTeam
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `NflV3ProjectionsIdpProjectedPlayerGameStatsByTeam(Format format, string season, string week, string team, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `NflV3ProjectionsIdpProjectedPlayerGameStatsByTeam(NflV3ProjectionsIdpProjectedPlayerGameStatsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Season`, `Week`, `Team`
 - **Returns**: `IReadOnlyList<PlayerGameProjection>`
-- **Error**: `SdkException<NflV3ProjectionsIdpProjectedPlayerGameStatsByTeamError>` — **Case A (typed)**
+- **Error**: `ApiException<NflV3ProjectionsIdpProjectedPlayerGameStatsByTeamError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `PlayerGameProjection` | `Models/PlayerGameProjection.cs` |
-| `NflV3ProjectionsIdpProjectedPlayerGameStatsByTeamError` | `Errors/NflV3ProjectionsIdpProjectedPlayerGameStatsByTeamError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `NflV3ProjectionsIdpProjectedPlayerGameStatsByTeamRequest` | `src/SportsDataIo/Requests/NflV3Projections/NflV3ProjectionsIdpProjectedPlayerGameStatsByTeamRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `PlayerGameProjection` | `src/SportsDataIo/Models/PlayerGameProjection.cs` |
+| `NflV3ProjectionsIdpProjectedPlayerGameStatsByTeamError` | `src/SportsDataIo/Errors/NflV3ProjectionsIdpProjectedPlayerGameStatsByTeamError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### NflV3ProjectionsIdpProjectedPlayerGameStatsByWeek
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `NflV3ProjectionsIdpProjectedPlayerGameStatsByWeek(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `NflV3ProjectionsIdpProjectedPlayerGameStatsByWeek(NflV3ProjectionsIdpProjectedPlayerGameStatsByWeekRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Season`, `Week`
 - **Returns**: `IReadOnlyList<PlayerGameProjection>`
-- **Error**: `SdkException<NflV3ProjectionsIdpProjectedPlayerGameStatsByWeekError>` — **Case A (typed)**
+- **Error**: `ApiException<NflV3ProjectionsIdpProjectedPlayerGameStatsByWeekError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `PlayerGameProjection` | `Models/PlayerGameProjection.cs` |
-| `NflV3ProjectionsIdpProjectedPlayerGameStatsByWeekError` | `Errors/NflV3ProjectionsIdpProjectedPlayerGameStatsByWeekError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `NflV3ProjectionsIdpProjectedPlayerGameStatsByWeekRequest` | `src/SportsDataIo/Requests/NflV3Projections/NflV3ProjectionsIdpProjectedPlayerGameStatsByWeekRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `PlayerGameProjection` | `src/SportsDataIo/Models/PlayerGameProjection.cs` |
+| `NflV3ProjectionsIdpProjectedPlayerGameStatsByWeekError` | `src/SportsDataIo/Errors/NflV3ProjectionsIdpProjectedPlayerGameStatsByWeekError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### NflV3ProjectionsPlayerDetailsByInjured
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `NflV3ProjectionsPlayerDetailsByInjured(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `NflV3ProjectionsPlayerDetailsByInjured(NflV3ProjectionsPlayerDetailsByInjuredRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<Player>`
-- **Error**: `SdkException<NflV3ProjectionsPlayerDetailsByInjuredError>` — **Case A (typed)**
+- **Error**: `ApiException<NflV3ProjectionsPlayerDetailsByInjuredError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `Player` | `Models/Player.cs` |
-| `NflV3ProjectionsPlayerDetailsByInjuredError` | `Errors/NflV3ProjectionsPlayerDetailsByInjuredError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `NflV3ProjectionsPlayerDetailsByInjuredRequest` | `src/SportsDataIo/Requests/NflV3Projections/NflV3ProjectionsPlayerDetailsByInjuredRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `Player` | `src/SportsDataIo/Models/Player.cs` |
+| `NflV3ProjectionsPlayerDetailsByInjuredError` | `src/SportsDataIo/Errors/NflV3ProjectionsPlayerDetailsByInjuredError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### NflV3ProjectionsProjectedFantasyDefenseGameStatsWithDfsSalaries
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `NflV3ProjectionsProjectedFantasyDefenseGameStatsWithDfsSalaries(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `NflV3ProjectionsProjectedFantasyDefenseGameStatsWithDfsSalaries(NflV3ProjectionsProjectedFantasyDefenseGameStatsWithDfsSalariesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Season`, `Week`
 - **Returns**: `IReadOnlyList<FantasyDefenseGameProjection>`
-- **Error**: `SdkException<NflV3ProjectionsProjectedFantasyDefenseGameStatsWithDfsSalariesError>` — **Case A (typed)**
+- **Error**: `ApiException<NflV3ProjectionsProjectedFantasyDefenseGameStatsWithDfsSalariesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `FantasyDefenseGameProjection` | `Models/FantasyDefenseGameProjection.cs` |
-| `NflV3ProjectionsProjectedFantasyDefenseGameStatsWithDfsSalariesError` | `Errors/NflV3ProjectionsProjectedFantasyDefenseGameStatsWithDfsSalariesError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `NflV3ProjectionsProjectedFantasyDefenseGameStatsWithDfsSalariesRequest` | `src/SportsDataIo/Requests/NflV3Projections/NflV3ProjectionsProjectedFantasyDefenseGameStatsWithDfsSalariesRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `FantasyDefenseGameProjection` | `src/SportsDataIo/Models/FantasyDefenseGameProjection.cs` |
+| `NflV3ProjectionsProjectedFantasyDefenseGameStatsWithDfsSalariesError` | `src/SportsDataIo/Errors/NflV3ProjectionsProjectedFantasyDefenseGameStatsWithDfsSalariesError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### NflV3ProjectionsProjectedFantasyDefenseSeasonStatsWithAdp
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `NflV3ProjectionsProjectedFantasyDefenseSeasonStatsWithAdp(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `NflV3ProjectionsProjectedFantasyDefenseSeasonStatsWithAdp(NflV3ProjectionsProjectedFantasyDefenseSeasonStatsWithAdpRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Season`
 - **Returns**: `IReadOnlyList<FantasyDefenseSeasonProjection>`
-- **Error**: `SdkException<NflV3ProjectionsProjectedFantasyDefenseSeasonStatsWithAdpError>` — **Case A (typed)**
+- **Error**: `ApiException<NflV3ProjectionsProjectedFantasyDefenseSeasonStatsWithAdpError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `FantasyDefenseSeasonProjection` | `Models/FantasyDefenseSeasonProjection.cs` |
-| `NflV3ProjectionsProjectedFantasyDefenseSeasonStatsWithAdpError` | `Errors/NflV3ProjectionsProjectedFantasyDefenseSeasonStatsWithAdpError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `NflV3ProjectionsProjectedFantasyDefenseSeasonStatsWithAdpRequest` | `src/SportsDataIo/Requests/NflV3Projections/NflV3ProjectionsProjectedFantasyDefenseSeasonStatsWithAdpRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `FantasyDefenseSeasonProjection` | `src/SportsDataIo/Models/FantasyDefenseSeasonProjection.cs` |
+| `NflV3ProjectionsProjectedFantasyDefenseSeasonStatsWithAdpError` | `src/SportsDataIo/Errors/NflV3ProjectionsProjectedFantasyDefenseSeasonStatsWithAdpError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### NflV3ProjectionsProjectedPlayerGameStatsByTeam
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `NflV3ProjectionsProjectedPlayerGameStatsByTeam(Format format, string season, string week, string team, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `NflV3ProjectionsProjectedPlayerGameStatsByTeam(NflV3ProjectionsProjectedPlayerGameStatsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Season`, `Week`, `Team`
 - **Returns**: `IReadOnlyList<PlayerGameProjection>`
-- **Error**: `SdkException<NflV3ProjectionsProjectedPlayerGameStatsByTeamError>` — **Case A (typed)**
+- **Error**: `ApiException<NflV3ProjectionsProjectedPlayerGameStatsByTeamError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `PlayerGameProjection` | `Models/PlayerGameProjection.cs` |
-| `NflV3ProjectionsProjectedPlayerGameStatsByTeamError` | `Errors/NflV3ProjectionsProjectedPlayerGameStatsByTeamError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `NflV3ProjectionsProjectedPlayerGameStatsByTeamRequest` | `src/SportsDataIo/Requests/NflV3Projections/NflV3ProjectionsProjectedPlayerGameStatsByTeamRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `PlayerGameProjection` | `src/SportsDataIo/Models/PlayerGameProjection.cs` |
+| `NflV3ProjectionsProjectedPlayerGameStatsByTeamError` | `src/SportsDataIo/Errors/NflV3ProjectionsProjectedPlayerGameStatsByTeamError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### NflV3ProjectionsProjectedPlayerGameStatsByWeek
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `NflV3ProjectionsProjectedPlayerGameStatsByWeek(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `NflV3ProjectionsProjectedPlayerGameStatsByWeek(NflV3ProjectionsProjectedPlayerGameStatsByWeekRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Season`, `Week`
 - **Returns**: `IReadOnlyList<PlayerGameProjection>`
-- **Error**: `SdkException<NflV3ProjectionsProjectedPlayerGameStatsByWeekError>` — **Case A (typed)**
+- **Error**: `ApiException<NflV3ProjectionsProjectedPlayerGameStatsByWeekError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `PlayerGameProjection` | `Models/PlayerGameProjection.cs` |
-| `NflV3ProjectionsProjectedPlayerGameStatsByWeekError` | `Errors/NflV3ProjectionsProjectedPlayerGameStatsByWeekError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `NflV3ProjectionsProjectedPlayerGameStatsByWeekRequest` | `src/SportsDataIo/Requests/NflV3Projections/NflV3ProjectionsProjectedPlayerGameStatsByWeekRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `PlayerGameProjection` | `src/SportsDataIo/Models/PlayerGameProjection.cs` |
+| `NflV3ProjectionsProjectedPlayerGameStatsByWeekError` | `src/SportsDataIo/Errors/NflV3ProjectionsProjectedPlayerGameStatsByWeekError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### NflV3ProjectionsProjectedPlayerSeasonStatsWithAdp
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `NflV3ProjectionsProjectedPlayerSeasonStatsWithAdp(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `NflV3ProjectionsProjectedPlayerSeasonStatsWithAdp(NflV3ProjectionsProjectedPlayerSeasonStatsWithAdpRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Season`
 - **Returns**: `IReadOnlyList<PlayerSeasonProjection>`
-- **Error**: `SdkException<NflV3ProjectionsProjectedPlayerSeasonStatsWithAdpError>` — **Case A (typed)**
+- **Error**: `ApiException<NflV3ProjectionsProjectedPlayerSeasonStatsWithAdpError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `PlayerSeasonProjection` | `Models/PlayerSeasonProjection.cs` |
-| `NflV3ProjectionsProjectedPlayerSeasonStatsWithAdpError` | `Errors/NflV3ProjectionsProjectedPlayerSeasonStatsWithAdpError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `NflV3ProjectionsProjectedPlayerSeasonStatsWithAdpRequest` | `src/SportsDataIo/Requests/NflV3Projections/NflV3ProjectionsProjectedPlayerSeasonStatsWithAdpRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `PlayerSeasonProjection` | `src/SportsDataIo/Models/PlayerSeasonProjection.cs` |
+| `NflV3ProjectionsProjectedPlayerSeasonStatsWithAdpError` | `src/SportsDataIo/Errors/NflV3ProjectionsProjectedPlayerSeasonStatsWithAdpError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### NflV3ProjectionsProjectedPlayerSeasonStatsWithAdpByTeam
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `NflV3ProjectionsProjectedPlayerSeasonStatsWithAdpByTeam(Format format, string season, string team, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `NflV3ProjectionsProjectedPlayerSeasonStatsWithAdpByTeam(NflV3ProjectionsProjectedPlayerSeasonStatsWithAdpByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Season`, `Team`
 - **Returns**: `IReadOnlyList<PlayerSeasonProjection>`
-- **Error**: `SdkException<NflV3ProjectionsProjectedPlayerSeasonStatsWithAdpByTeamError>` — **Case A (typed)**
+- **Error**: `ApiException<NflV3ProjectionsProjectedPlayerSeasonStatsWithAdpByTeamError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `PlayerSeasonProjection` | `Models/PlayerSeasonProjection.cs` |
-| `NflV3ProjectionsProjectedPlayerSeasonStatsWithAdpByTeamError` | `Errors/NflV3ProjectionsProjectedPlayerSeasonStatsWithAdpByTeamError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `NflV3ProjectionsProjectedPlayerSeasonStatsWithAdpByTeamRequest` | `src/SportsDataIo/Requests/NflV3Projections/NflV3ProjectionsProjectedPlayerSeasonStatsWithAdpByTeamRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `PlayerSeasonProjection` | `src/SportsDataIo/Models/PlayerSeasonProjection.cs` |
+| `NflV3ProjectionsProjectedPlayerSeasonStatsWithAdpByTeamError` | `src/SportsDataIo/Errors/NflV3ProjectionsProjectedPlayerSeasonStatsWithAdpByTeamError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 

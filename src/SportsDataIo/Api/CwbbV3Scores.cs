@@ -1,0 +1,245 @@
+using System.Collections.Generic;
+using System.Net.Http;
+using System.Threading;
+using System.Threading.Tasks;
+using SportsDataIo.Core;
+using SportsDataIo.Core.Authentication;
+using SportsDataIo.Core.Exceptions;
+using SportsDataIo.Core.Models;
+using SportsDataIo.Core.Request;
+using SportsDataIo.Core.Response;
+using SportsDataIo.Errors;
+using SportsDataIo.Models;
+using SportsDataIo.Requests.CwbbV3Scores;
+
+namespace SportsDataIo.Api;
+
+public sealed class CwbbV3Scores
+{
+    private readonly RawClient _rawClient;
+    private readonly Server _server;
+    private readonly AuthSchemes _auth;
+
+    internal CwbbV3Scores(RawClient rawClient, Server server, AuthSchemes auth)
+    {
+        _rawClient = rawClient;
+        _server = server;
+        _auth = auth;
+    }
+
+    /// <summary>
+    /// Are Any Games In Progress
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="bool"/> instance.</returns>
+    /// <exception cref="ApiException{TError}"> of <see cref="CwbbV3ScoresAreAnyGamesInProgressError"/> when the server returns an error response.</exception>
+    /// <remarks>
+    /// Are Any Games In Progress
+    /// </remarks>
+    public Task<bool> CwbbV3ScoresAreAnyGamesInProgress(CwbbV3ScoresAreAnyGamesInProgressRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.Execute(
+            _server.Default("/v3/cwbb/scores/{format}/AreAnyGamesInProgress"),
+            [new TemplateParam("format", request.Format)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<bool>(),
+            CwbbV3ScoresAreAnyGamesInProgressError.Response,
+            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Games - by Date [Final]
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Game16"/> instance.</returns>
+    /// <exception cref="ApiException{TError}"> of <see cref="CwbbV3ScoresGamesByDateFinalError"/> when the server returns an error response.</exception>
+    /// <remarks>
+    /// Full scores and gameday info, including weather, referee, infotainment odds, as well as all of the quarter scores and full-time score, delivered as the game ends.
+    /// </remarks>
+    public Task<IReadOnlyList<Game16>> CwbbV3ScoresGamesByDateFinal(CwbbV3ScoresGamesByDateFinalRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.Execute(
+            _server.Default("/v3/cwbb/scores/{format}/GamesByDateFinal/{date}"),
+            [new TemplateParam("format", request.Format), new TemplateParam("date", request.Date)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyList<Game16>>(),
+            CwbbV3ScoresGamesByDateFinalError.Response,
+            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Games - by Date [Live &amp; Final]
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Game16"/> instance.</returns>
+    /// <exception cref="ApiException{TError}"> of <see cref="CwbbV3ScoresGamesByDateLiveFinalError"/> when the server returns an error response.</exception>
+    /// <remarks>
+    /// Full scores and gameday info delivered live and post-game. Live data includes half and score info. Gameday info includes weather, TV channel etc
+    /// </remarks>
+    public Task<IReadOnlyList<Game16>> CwbbV3ScoresGamesByDateLiveFinal(CwbbV3ScoresGamesByDateLiveFinalRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.Execute(
+            _server.Default("/v3/cwbb/scores/{format}/GamesByDate/{date}"),
+            [new TemplateParam("format", request.Format), new TemplateParam("date", request.Date)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyList<Game16>>(),
+            CwbbV3ScoresGamesByDateLiveFinalError.Response,
+            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// League Hierarchy
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Conference2"/> instance.</returns>
+    /// <exception cref="ApiException{TError}"> of <see cref="CwbbV3ScoresLeagueHierarchyError"/> when the server returns an error response.</exception>
+    /// <remarks>
+    /// The list of all conferences and their teams, with standings data.
+    /// </remarks>
+    public Task<IReadOnlyList<Conference2>> CwbbV3ScoresLeagueHierarchy(CwbbV3ScoresLeagueHierarchyRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.Execute(
+            _server.Default("/v3/cwbb/scores/{format}/LeagueHierarchy"),
+            [new TemplateParam("format", request.Format)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyList<Conference2>>(),
+            CwbbV3ScoresLeagueHierarchyError.Response,
+            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Schedules
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Game16"/> instance.</returns>
+    /// <exception cref="ApiException{TError}"> of <see cref="CwbbV3ScoresSchedulesError"/> when the server returns an error response.</exception>
+    /// <remarks>
+    /// Home and away teams, date and time, season type etc. are included. Also includes gameday information. This includes full stadium information, top-line betting information (spread, moneyline, total), weather conditions, and broadcast information.
+    /// </remarks>
+    public Task<IReadOnlyList<Game16>> CwbbV3ScoresSchedules(CwbbV3ScoresSchedulesRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.Execute(
+            _server.Default("/v3/cwbb/scores/{format}/Games/{season}"),
+            [new TemplateParam("format", request.Format), new TemplateParam("season", request.Season)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyList<Game16>>(),
+            CwbbV3ScoresSchedulesError.Response,
+            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Schedules (Basic)
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ScheduleBasic6"/> instance.</returns>
+    /// <exception cref="ApiException{TError}"> of <see cref="CwbbV3ScoresSchedulesBasicError"/> when the server returns an error response.</exception>
+    /// <remarks>
+    /// A lightweight schedule endpoint without gameday information. Home and away teams, the date and time of the game, and season type, week etc. are included. Ideal for the most basic information required to build a schedule.
+    /// </remarks>
+    public Task<IReadOnlyList<ScheduleBasic6>> CwbbV3ScoresSchedulesBasic(CwbbV3ScoresSchedulesBasicRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.Execute(
+            _server.Default("/v3/cwbb/scores/{format}/SchedulesBasic/{season}"),
+            [new TemplateParam("format", request.Format), new TemplateParam("season", request.Season)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyList<ScheduleBasic6>>(),
+            CwbbV3ScoresSchedulesBasicError.Response,
+            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Season Current
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="Season5"/> instance.</returns>
+    /// <exception cref="ApiException{TError}"> of <see cref="CwbbV3ScoresSeasonCurrentError"/> when the server returns an error response.</exception>
+    /// <remarks>
+    /// Season Current
+    /// </remarks>
+    public Task<Season5> CwbbV3ScoresSeasonCurrent(CwbbV3ScoresSeasonCurrentRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.Execute(
+            _server.Default("/v3/cwbb/scores/{format}/CurrentSeason"),
+            [new TemplateParam("format", request.Format)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<Season5>(),
+            CwbbV3ScoresSeasonCurrentError.Response,
+            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Team Profiles - All
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Team7"/> instance.</returns>
+    /// <exception cref="ApiException{TError}"> of <see cref="CwbbV3ScoresTeamProfilesAllError"/> when the server returns an error response.</exception>
+    /// <remarks>
+    /// Full team information: school, team name and city, conference and division, and colors.
+    /// </remarks>
+    public Task<IReadOnlyList<Team7>> CwbbV3ScoresTeamProfilesAll(CwbbV3ScoresTeamProfilesAllRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.Execute(
+            _server.Default("/v3/cwbb/scores/{format}/Teams"),
+            [new TemplateParam("format", request.Format)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyList<Team7>>(),
+            CwbbV3ScoresTeamProfilesAllError.Response,
+            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            requestOptions,
+            cancellationToken);
+}

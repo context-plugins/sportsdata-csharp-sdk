@@ -2,22 +2,23 @@
 
 # NflV3Headshots — operations
 
-Accessor: `client.NflV3Headshots` · Source: `Api/NflV3Headshots.cs` · 1 operation
+Accessor: `client.NflV3Headshots` · Source: `src/SportsDataIo/Api/NflV3Headshots.cs` · 1 operation
 
 **Type sources**: the file declaring each type an operation names (`RawError` excluded — see sdk-map.md).
 
 ### NflV3HeadshotsHeadshots
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `NflV3HeadshotsHeadshots(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `NflV3HeadshotsHeadshots(NflV3HeadshotsHeadshotsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<Headshot>`
-- **Error**: `SdkException<NflV3HeadshotsHeadshotsError>` — **Case A (typed)**
+- **Error**: `ApiException<NflV3HeadshotsHeadshotsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `Headshot` | `Models/Headshot.cs` |
-| `NflV3HeadshotsHeadshotsError` | `Errors/NflV3HeadshotsHeadshotsError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `NflV3HeadshotsHeadshotsRequest` | `src/SportsDataIo/Requests/NflV3Headshots/NflV3HeadshotsHeadshotsRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `Headshot` | `src/SportsDataIo/Models/Headshot.cs` |
+| `NflV3HeadshotsHeadshotsError` | `src/SportsDataIo/Errors/NflV3HeadshotsHeadshotsError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 

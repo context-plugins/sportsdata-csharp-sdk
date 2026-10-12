@@ -2,518 +2,586 @@
 
 # NflV3Stats — operations
 
-Accessor: `client.NflV3Stats` · Source: `Api/NflV3Stats.cs` · 34 operations
+Accessor: `client.NflV3Stats` · Source: `src/SportsDataIo/Api/NflV3Stats.cs` · 34 operations
 
 **Type sources**: the file declaring each type an operation names (`RawError` excluded — see sdk-map.md).
 
 ### NflV3StatsBoxScoreByTeamFinal
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `NflV3StatsBoxScoreByTeamFinal(Format format, string season, string week, string hometeam, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `NflV3StatsBoxScoreByTeamFinal(NflV3StatsBoxScoreByTeamFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Season`, `Week`, `Hometeam`
 - **Returns**: `BoxScoreV3`
-- **Error**: `SdkException<NflV3StatsBoxScoreByTeamFinalError>` — **Case A (typed)**
+- **Error**: `ApiException<NflV3StatsBoxScoreByTeamFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `BoxScoreV3` | `Models/BoxScoreV3.cs` |
-| `NflV3StatsBoxScoreByTeamFinalError` | `Errors/NflV3StatsBoxScoreByTeamFinalError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `NflV3StatsBoxScoreByTeamFinalRequest` | `src/SportsDataIo/Requests/NflV3Stats/NflV3StatsBoxScoreByTeamFinalRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `BoxScoreV3` | `src/SportsDataIo/Models/BoxScoreV3.cs` |
+| `NflV3StatsBoxScoreByTeamFinalError` | `src/SportsDataIo/Errors/NflV3StatsBoxScoreByTeamFinalError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### NflV3StatsBoxScoreByTeamLiveFinal
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `NflV3StatsBoxScoreByTeamLiveFinal(Format format, string season, string week, string hometeam, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `NflV3StatsBoxScoreByTeamLiveFinal(NflV3StatsBoxScoreByTeamLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Season`, `Week`, `Hometeam`
 - **Returns**: `BoxScoreV3`
-- **Error**: `SdkException<NflV3StatsBoxScoreByTeamLiveFinalError>` — **Case A (typed)**
+- **Error**: `ApiException<NflV3StatsBoxScoreByTeamLiveFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `BoxScoreV3` | `Models/BoxScoreV3.cs` |
-| `NflV3StatsBoxScoreByTeamLiveFinalError` | `Errors/NflV3StatsBoxScoreByTeamLiveFinalError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `NflV3StatsBoxScoreByTeamLiveFinalRequest` | `src/SportsDataIo/Requests/NflV3Stats/NflV3StatsBoxScoreByTeamLiveFinalRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `BoxScoreV3` | `src/SportsDataIo/Models/BoxScoreV3.cs` |
+| `NflV3StatsBoxScoreByTeamLiveFinalError` | `src/SportsDataIo/Errors/NflV3StatsBoxScoreByTeamLiveFinalError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### NflV3StatsBoxScoreFinal
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `NflV3StatsBoxScoreFinal(Format format, string scoreid, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `NflV3StatsBoxScoreFinal(NflV3StatsBoxScoreFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Scoreid`
 - **Returns**: `BoxScoreV3`
-- **Error**: `SdkException<NflV3StatsBoxScoreFinalError>` — **Case A (typed)**
+- **Error**: `ApiException<NflV3StatsBoxScoreFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `BoxScoreV3` | `Models/BoxScoreV3.cs` |
-| `NflV3StatsBoxScoreFinalError` | `Errors/NflV3StatsBoxScoreFinalError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `NflV3StatsBoxScoreFinalRequest` | `src/SportsDataIo/Requests/NflV3Stats/NflV3StatsBoxScoreFinalRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `BoxScoreV3` | `src/SportsDataIo/Models/BoxScoreV3.cs` |
+| `NflV3StatsBoxScoreFinalError` | `src/SportsDataIo/Errors/NflV3StatsBoxScoreFinalError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### NflV3StatsBoxScoreLiveFinal
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `NflV3StatsBoxScoreLiveFinal(Format format, string scoreid, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `NflV3StatsBoxScoreLiveFinal(NflV3StatsBoxScoreLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Scoreid`
 - **Returns**: `BoxScoreV3`
-- **Error**: `SdkException<NflV3StatsBoxScoreLiveFinalError>` — **Case A (typed)**
+- **Error**: `ApiException<NflV3StatsBoxScoreLiveFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `BoxScoreV3` | `Models/BoxScoreV3.cs` |
-| `NflV3StatsBoxScoreLiveFinalError` | `Errors/NflV3StatsBoxScoreLiveFinalError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `NflV3StatsBoxScoreLiveFinalRequest` | `src/SportsDataIo/Requests/NflV3Stats/NflV3StatsBoxScoreLiveFinalRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `BoxScoreV3` | `src/SportsDataIo/Models/BoxScoreV3.cs` |
+| `NflV3StatsBoxScoreLiveFinalError` | `src/SportsDataIo/Errors/NflV3StatsBoxScoreLiveFinalError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### NflV3StatsBoxScoresByWeekFinal
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `NflV3StatsBoxScoresByWeekFinal(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `NflV3StatsBoxScoresByWeekFinal(NflV3StatsBoxScoresByWeekFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Season`, `Week`
 - **Returns**: `IReadOnlyList<BoxScoreV3>`
-- **Error**: `SdkException<NflV3StatsBoxScoresByWeekFinalError>` — **Case A (typed)**
+- **Error**: `ApiException<NflV3StatsBoxScoresByWeekFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `BoxScoreV3` | `Models/BoxScoreV3.cs` |
-| `NflV3StatsBoxScoresByWeekFinalError` | `Errors/NflV3StatsBoxScoresByWeekFinalError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `NflV3StatsBoxScoresByWeekFinalRequest` | `src/SportsDataIo/Requests/NflV3Stats/NflV3StatsBoxScoresByWeekFinalRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `BoxScoreV3` | `src/SportsDataIo/Models/BoxScoreV3.cs` |
+| `NflV3StatsBoxScoresByWeekFinalError` | `src/SportsDataIo/Errors/NflV3StatsBoxScoresByWeekFinalError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### NflV3StatsBoxScoresDeltaByWeek
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `NflV3StatsBoxScoresDeltaByWeek(Format format, string season, string week, Playerstoinclude playerstoinclude, string minutes, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `NflV3StatsBoxScoresDeltaByWeek(NflV3StatsBoxScoresDeltaByWeekRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Season`, `Week`, `Minutes`
 - **Returns**: `IReadOnlyList<BoxScoreV3>`
-- **Error**: `SdkException<NflV3StatsBoxScoresDeltaByWeekError>` — **Case A (typed)**
+- **Error**: `ApiException<NflV3StatsBoxScoresDeltaByWeekError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `Playerstoinclude` | `Models/Enums/Playerstoinclude.cs` |
-| `BoxScoreV3` | `Models/BoxScoreV3.cs` |
-| `NflV3StatsBoxScoresDeltaByWeekError` | `Errors/NflV3StatsBoxScoresDeltaByWeekError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `NflV3StatsBoxScoresDeltaByWeekRequest` | `src/SportsDataIo/Requests/NflV3Stats/NflV3StatsBoxScoresDeltaByWeekRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `Playerstoinclude` | `src/SportsDataIo/Models/Enums/Playerstoinclude.cs` |
+| `BoxScoreV3` | `src/SportsDataIo/Models/BoxScoreV3.cs` |
+| `NflV3StatsBoxScoresDeltaByWeekError` | `src/SportsDataIo/Errors/NflV3StatsBoxScoresDeltaByWeekError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### NflV3StatsBoxScoresSimulation
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `NflV3StatsBoxScoresSimulation(Format format, string numberofplays, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `NflV3StatsBoxScoresSimulation(NflV3StatsBoxScoresSimulationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Numberofplays`
 - **Returns**: `IReadOnlyList<BoxScoreV3>`
-- **Error**: `SdkException<NflV3StatsBoxScoresSimulationError>` — **Case A (typed)**
+- **Error**: `ApiException<NflV3StatsBoxScoresSimulationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `BoxScoreV3` | `Models/BoxScoreV3.cs` |
-| `NflV3StatsBoxScoresSimulationError` | `Errors/NflV3StatsBoxScoresSimulationError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `NflV3StatsBoxScoresSimulationRequest` | `src/SportsDataIo/Requests/NflV3Stats/NflV3StatsBoxScoresSimulationRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `BoxScoreV3` | `src/SportsDataIo/Models/BoxScoreV3.cs` |
+| `NflV3StatsBoxScoresSimulationError` | `src/SportsDataIo/Errors/NflV3StatsBoxScoresSimulationError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### NflV3StatsFantasyDefenseGameStatsAll
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `NflV3StatsFantasyDefenseGameStatsAll(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `NflV3StatsFantasyDefenseGameStatsAll(NflV3StatsFantasyDefenseGameStatsAllRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Season`, `Week`
 - **Returns**: `IReadOnlyList<FantasyDefenseGame>`
-- **Error**: `SdkException<NflV3StatsFantasyDefenseGameStatsAllError>` — **Case A (typed)**
+- **Error**: `ApiException<NflV3StatsFantasyDefenseGameStatsAllError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `FantasyDefenseGame` | `Models/FantasyDefenseGame.cs` |
-| `NflV3StatsFantasyDefenseGameStatsAllError` | `Errors/NflV3StatsFantasyDefenseGameStatsAllError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `NflV3StatsFantasyDefenseGameStatsAllRequest` | `src/SportsDataIo/Requests/NflV3Stats/NflV3StatsFantasyDefenseGameStatsAllRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `FantasyDefenseGame` | `src/SportsDataIo/Models/FantasyDefenseGame.cs` |
+| `NflV3StatsFantasyDefenseGameStatsAllError` | `src/SportsDataIo/Errors/NflV3StatsFantasyDefenseGameStatsAllError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### NflV3StatsFantasyDefenseGameStatsByTeam
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `NflV3StatsFantasyDefenseGameStatsByTeam(Format format, string season, string week, string team, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `NflV3StatsFantasyDefenseGameStatsByTeam(NflV3StatsFantasyDefenseGameStatsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Season`, `Week`, `Team`
 - **Returns**: `FantasyDefenseGame`
-- **Error**: `SdkException<NflV3StatsFantasyDefenseGameStatsByTeamError>` — **Case A (typed)**
+- **Error**: `ApiException<NflV3StatsFantasyDefenseGameStatsByTeamError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `FantasyDefenseGame` | `Models/FantasyDefenseGame.cs` |
-| `NflV3StatsFantasyDefenseGameStatsByTeamError` | `Errors/NflV3StatsFantasyDefenseGameStatsByTeamError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `NflV3StatsFantasyDefenseGameStatsByTeamRequest` | `src/SportsDataIo/Requests/NflV3Stats/NflV3StatsFantasyDefenseGameStatsByTeamRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `FantasyDefenseGame` | `src/SportsDataIo/Models/FantasyDefenseGame.cs` |
+| `NflV3StatsFantasyDefenseGameStatsByTeamError` | `src/SportsDataIo/Errors/NflV3StatsFantasyDefenseGameStatsByTeamError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### NflV3StatsFantasyDefenseSeasonStatsAll
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `NflV3StatsFantasyDefenseSeasonStatsAll(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `NflV3StatsFantasyDefenseSeasonStatsAll(NflV3StatsFantasyDefenseSeasonStatsAllRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Season`
 - **Returns**: `IReadOnlyList<FantasyDefenseSeason>`
-- **Error**: `SdkException<NflV3StatsFantasyDefenseSeasonStatsAllError>` — **Case A (typed)**
+- **Error**: `ApiException<NflV3StatsFantasyDefenseSeasonStatsAllError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `FantasyDefenseSeason` | `Models/FantasyDefenseSeason.cs` |
-| `NflV3StatsFantasyDefenseSeasonStatsAllError` | `Errors/NflV3StatsFantasyDefenseSeasonStatsAllError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `NflV3StatsFantasyDefenseSeasonStatsAllRequest` | `src/SportsDataIo/Requests/NflV3Stats/NflV3StatsFantasyDefenseSeasonStatsAllRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `FantasyDefenseSeason` | `src/SportsDataIo/Models/FantasyDefenseSeason.cs` |
+| `NflV3StatsFantasyDefenseSeasonStatsAllError` | `src/SportsDataIo/Errors/NflV3StatsFantasyDefenseSeasonStatsAllError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### NflV3StatsFantasyDefenseSeasonStatsByTeam
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `NflV3StatsFantasyDefenseSeasonStatsByTeam(Format format, string season, string team, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `NflV3StatsFantasyDefenseSeasonStatsByTeam(NflV3StatsFantasyDefenseSeasonStatsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Season`, `Team`
 - **Returns**: `FantasyDefenseSeason`
-- **Error**: `SdkException<NflV3StatsFantasyDefenseSeasonStatsByTeamError>` — **Case A (typed)**
+- **Error**: `ApiException<NflV3StatsFantasyDefenseSeasonStatsByTeamError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `FantasyDefenseSeason` | `Models/FantasyDefenseSeason.cs` |
-| `NflV3StatsFantasyDefenseSeasonStatsByTeamError` | `Errors/NflV3StatsFantasyDefenseSeasonStatsByTeamError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `NflV3StatsFantasyDefenseSeasonStatsByTeamRequest` | `src/SportsDataIo/Requests/NflV3Stats/NflV3StatsFantasyDefenseSeasonStatsByTeamRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `FantasyDefenseSeason` | `src/SportsDataIo/Models/FantasyDefenseSeason.cs` |
+| `NflV3StatsFantasyDefenseSeasonStatsByTeamError` | `src/SportsDataIo/Errors/NflV3StatsFantasyDefenseSeasonStatsByTeamError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### NflV3StatsFantasyPlayerOwnershipPercentagesSeasonLongByWeek
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `NflV3StatsFantasyPlayerOwnershipPercentagesSeasonLongByWeek(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `NflV3StatsFantasyPlayerOwnershipPercentagesSeasonLongByWeek(NflV3StatsFantasyPlayerOwnershipPercentagesSeasonLongByWeekRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Season`, `Week`
 - **Returns**: `IReadOnlyList<PlayerOwnership>`
-- **Error**: `SdkException<NflV3StatsFantasyPlayerOwnershipPercentagesSeasonLongByWeekError>` — **Case A (typed)**
+- **Error**: `ApiException<NflV3StatsFantasyPlayerOwnershipPercentagesSeasonLongByWeekError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `PlayerOwnership` | `Models/PlayerOwnership.cs` |
-| `NflV3StatsFantasyPlayerOwnershipPercentagesSeasonLongByWeekError` | `Errors/NflV3StatsFantasyPlayerOwnershipPercentagesSeasonLongByWeekError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `NflV3StatsFantasyPlayerOwnershipPercentagesSeasonLongByWeekRequest` | `src/SportsDataIo/Requests/NflV3Stats/NflV3StatsFantasyPlayerOwnershipPercentagesSeasonLongByWeekRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `PlayerOwnership` | `src/SportsDataIo/Models/PlayerOwnership.cs` |
+| `NflV3StatsFantasyPlayerOwnershipPercentagesSeasonLongByWeekError` | `src/SportsDataIo/Errors/NflV3StatsFantasyPlayerOwnershipPercentagesSeasonLongByWeekError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### NflV3StatsFantasyPointsByWeek
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `NflV3StatsFantasyPointsByWeek(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `NflV3StatsFantasyPointsByWeek(NflV3StatsFantasyPointsByWeekRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Season`, `Week`
 - **Returns**: `IReadOnlyList<FantasyGame>`
-- **Error**: `SdkException<NflV3StatsFantasyPointsByWeekError>` — **Case A (typed)**
+- **Error**: `ApiException<NflV3StatsFantasyPointsByWeekError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `FantasyGame` | `Models/FantasyGame.cs` |
-| `NflV3StatsFantasyPointsByWeekError` | `Errors/NflV3StatsFantasyPointsByWeekError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `NflV3StatsFantasyPointsByWeekRequest` | `src/SportsDataIo/Requests/NflV3Stats/NflV3StatsFantasyPointsByWeekRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `FantasyGame` | `src/SportsDataIo/Models/FantasyGame.cs` |
+| `NflV3StatsFantasyPointsByWeekError` | `src/SportsDataIo/Errors/NflV3StatsFantasyPointsByWeekError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### NflV3StatsGamesBySeasonFinal
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `NflV3StatsGamesBySeasonFinal(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `NflV3StatsGamesBySeasonFinal(NflV3StatsGamesBySeasonFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Season`
 - **Returns**: `IReadOnlyList<Score>`
-- **Error**: `SdkException<NflV3StatsGamesBySeasonFinalError>` — **Case A (typed)**
+- **Error**: `ApiException<NflV3StatsGamesBySeasonFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `Score` | `Models/Score.cs` |
-| `NflV3StatsGamesBySeasonFinalError` | `Errors/NflV3StatsGamesBySeasonFinalError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `NflV3StatsGamesBySeasonFinalRequest` | `src/SportsDataIo/Requests/NflV3Stats/NflV3StatsGamesBySeasonFinalRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `Score` | `src/SportsDataIo/Models/Score.cs` |
+| `NflV3StatsGamesBySeasonFinalError` | `src/SportsDataIo/Errors/NflV3StatsGamesBySeasonFinalError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### NflV3StatsInjuriesAll
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `NflV3StatsInjuriesAll(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `NflV3StatsInjuriesAll(NflV3StatsInjuriesAllRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Season`, `Week`
 - **Returns**: `IReadOnlyList<Injury>`
-- **Error**: `SdkException<NflV3StatsInjuriesAllError>` — **Case A (typed)**
+- **Error**: `ApiException<NflV3StatsInjuriesAllError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `Injury` | `Models/Injury.cs` |
-| `NflV3StatsInjuriesAllError` | `Errors/NflV3StatsInjuriesAllError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `NflV3StatsInjuriesAllRequest` | `src/SportsDataIo/Requests/NflV3Stats/NflV3StatsInjuriesAllRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `Injury` | `src/SportsDataIo/Models/Injury.cs` |
+| `NflV3StatsInjuriesAllError` | `src/SportsDataIo/Errors/NflV3StatsInjuriesAllError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### NflV3StatsInjuriesByTeam
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `NflV3StatsInjuriesByTeam(Format format, string season, string week, string team, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `NflV3StatsInjuriesByTeam(NflV3StatsInjuriesByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Season`, `Week`, `Team`
 - **Returns**: `IReadOnlyList<Injury>`
-- **Error**: `SdkException<NflV3StatsInjuriesByTeamError>` — **Case A (typed)**
+- **Error**: `ApiException<NflV3StatsInjuriesByTeamError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `Injury` | `Models/Injury.cs` |
-| `NflV3StatsInjuriesByTeamError` | `Errors/NflV3StatsInjuriesByTeamError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `NflV3StatsInjuriesByTeamRequest` | `src/SportsDataIo/Requests/NflV3Stats/NflV3StatsInjuriesByTeamRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `Injury` | `src/SportsDataIo/Models/Injury.cs` |
+| `NflV3StatsInjuriesByTeamError` | `src/SportsDataIo/Errors/NflV3StatsInjuriesByTeamError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### NflV3StatsPlayerGameLogsBySeason
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `NflV3StatsPlayerGameLogsBySeason(Format format, string season, string playerid, string numberofgames, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `NflV3StatsPlayerGameLogsBySeason(NflV3StatsPlayerGameLogsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Season`, `Playerid`, `Numberofgames`
 - **Returns**: `IReadOnlyList<PlayerGame>`
-- **Error**: `SdkException<NflV3StatsPlayerGameLogsBySeasonError>` — **Case A (typed)**
+- **Error**: `ApiException<NflV3StatsPlayerGameLogsBySeasonError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `PlayerGame` | `Models/PlayerGame.cs` |
-| `NflV3StatsPlayerGameLogsBySeasonError` | `Errors/NflV3StatsPlayerGameLogsBySeasonError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `NflV3StatsPlayerGameLogsBySeasonRequest` | `src/SportsDataIo/Requests/NflV3Stats/NflV3StatsPlayerGameLogsBySeasonRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `PlayerGame` | `src/SportsDataIo/Models/PlayerGame.cs` |
+| `NflV3StatsPlayerGameLogsBySeasonError` | `src/SportsDataIo/Errors/NflV3StatsPlayerGameLogsBySeasonError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### NflV3StatsPlayerGameRedZoneStats
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `NflV3StatsPlayerGameRedZoneStats(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `NflV3StatsPlayerGameRedZoneStats(NflV3StatsPlayerGameRedZoneStatsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Season`, `Week`
 - **Returns**: `IReadOnlyList<PlayerGameRedZone>`
-- **Error**: `SdkException<NflV3StatsPlayerGameRedZoneStatsError>` — **Case A (typed)**
+- **Error**: `ApiException<NflV3StatsPlayerGameRedZoneStatsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `PlayerGameRedZone` | `Models/PlayerGameRedZone.cs` |
-| `NflV3StatsPlayerGameRedZoneStatsError` | `Errors/NflV3StatsPlayerGameRedZoneStatsError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `NflV3StatsPlayerGameRedZoneStatsRequest` | `src/SportsDataIo/Requests/NflV3Stats/NflV3StatsPlayerGameRedZoneStatsRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `PlayerGameRedZone` | `src/SportsDataIo/Models/PlayerGameRedZone.cs` |
+| `NflV3StatsPlayerGameRedZoneStatsError` | `src/SportsDataIo/Errors/NflV3StatsPlayerGameRedZoneStatsError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### NflV3StatsPlayerGameRedZoneStatsInsideFive
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `NflV3StatsPlayerGameRedZoneStatsInsideFive(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `NflV3StatsPlayerGameRedZoneStatsInsideFive(NflV3StatsPlayerGameRedZoneStatsInsideFiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Season`, `Week`
 - **Returns**: `IReadOnlyList<PlayerGameRedZone>`
-- **Error**: `SdkException<NflV3StatsPlayerGameRedZoneStatsInsideFiveError>` — **Case A (typed)**
+- **Error**: `ApiException<NflV3StatsPlayerGameRedZoneStatsInsideFiveError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `PlayerGameRedZone` | `Models/PlayerGameRedZone.cs` |
-| `NflV3StatsPlayerGameRedZoneStatsInsideFiveError` | `Errors/NflV3StatsPlayerGameRedZoneStatsInsideFiveError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `NflV3StatsPlayerGameRedZoneStatsInsideFiveRequest` | `src/SportsDataIo/Requests/NflV3Stats/NflV3StatsPlayerGameRedZoneStatsInsideFiveRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `PlayerGameRedZone` | `src/SportsDataIo/Models/PlayerGameRedZone.cs` |
+| `NflV3StatsPlayerGameRedZoneStatsInsideFiveError` | `src/SportsDataIo/Errors/NflV3StatsPlayerGameRedZoneStatsInsideFiveError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### NflV3StatsPlayerGameRedZoneStatsInsideTen
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `NflV3StatsPlayerGameRedZoneStatsInsideTen(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `NflV3StatsPlayerGameRedZoneStatsInsideTen(NflV3StatsPlayerGameRedZoneStatsInsideTenRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Season`, `Week`
 - **Returns**: `IReadOnlyList<PlayerGameRedZone>`
-- **Error**: `SdkException<NflV3StatsPlayerGameRedZoneStatsInsideTenError>` — **Case A (typed)**
+- **Error**: `ApiException<NflV3StatsPlayerGameRedZoneStatsInsideTenError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `PlayerGameRedZone` | `Models/PlayerGameRedZone.cs` |
-| `NflV3StatsPlayerGameRedZoneStatsInsideTenError` | `Errors/NflV3StatsPlayerGameRedZoneStatsInsideTenError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `NflV3StatsPlayerGameRedZoneStatsInsideTenRequest` | `src/SportsDataIo/Requests/NflV3Stats/NflV3StatsPlayerGameRedZoneStatsInsideTenRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `PlayerGameRedZone` | `src/SportsDataIo/Models/PlayerGameRedZone.cs` |
+| `NflV3StatsPlayerGameRedZoneStatsInsideTenError` | `src/SportsDataIo/Errors/NflV3StatsPlayerGameRedZoneStatsInsideTenError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### NflV3StatsPlayerGameStatsByTeamFinal
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `NflV3StatsPlayerGameStatsByTeamFinal(Format format, string season, string week, string team, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `NflV3StatsPlayerGameStatsByTeamFinal(NflV3StatsPlayerGameStatsByTeamFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Season`, `Week`, `Team`
 - **Returns**: `IReadOnlyList<PlayerGame>`
-- **Error**: `SdkException<NflV3StatsPlayerGameStatsByTeamFinalError>` — **Case A (typed)**
+- **Error**: `ApiException<NflV3StatsPlayerGameStatsByTeamFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `PlayerGame` | `Models/PlayerGame.cs` |
-| `NflV3StatsPlayerGameStatsByTeamFinalError` | `Errors/NflV3StatsPlayerGameStatsByTeamFinalError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `NflV3StatsPlayerGameStatsByTeamFinalRequest` | `src/SportsDataIo/Requests/NflV3Stats/NflV3StatsPlayerGameStatsByTeamFinalRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `PlayerGame` | `src/SportsDataIo/Models/PlayerGame.cs` |
+| `NflV3StatsPlayerGameStatsByTeamFinalError` | `src/SportsDataIo/Errors/NflV3StatsPlayerGameStatsByTeamFinalError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### NflV3StatsPlayerGameStatsByTeamLiveFinal
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `NflV3StatsPlayerGameStatsByTeamLiveFinal(Format format, string season, string week, string team, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `NflV3StatsPlayerGameStatsByTeamLiveFinal(NflV3StatsPlayerGameStatsByTeamLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Season`, `Week`, `Team`
 - **Returns**: `IReadOnlyList<PlayerGame>`
-- **Error**: `SdkException<NflV3StatsPlayerGameStatsByTeamLiveFinalError>` — **Case A (typed)**
+- **Error**: `ApiException<NflV3StatsPlayerGameStatsByTeamLiveFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `PlayerGame` | `Models/PlayerGame.cs` |
-| `NflV3StatsPlayerGameStatsByTeamLiveFinalError` | `Errors/NflV3StatsPlayerGameStatsByTeamLiveFinalError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `NflV3StatsPlayerGameStatsByTeamLiveFinalRequest` | `src/SportsDataIo/Requests/NflV3Stats/NflV3StatsPlayerGameStatsByTeamLiveFinalRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `PlayerGame` | `src/SportsDataIo/Models/PlayerGame.cs` |
+| `NflV3StatsPlayerGameStatsByTeamLiveFinalError` | `src/SportsDataIo/Errors/NflV3StatsPlayerGameStatsByTeamLiveFinalError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### NflV3StatsPlayerGameStatsByWeekFinal
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `NflV3StatsPlayerGameStatsByWeekFinal(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `NflV3StatsPlayerGameStatsByWeekFinal(NflV3StatsPlayerGameStatsByWeekFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Season`, `Week`
 - **Returns**: `IReadOnlyList<PlayerGame>`
-- **Error**: `SdkException<NflV3StatsPlayerGameStatsByWeekFinalError>` — **Case A (typed)**
+- **Error**: `ApiException<NflV3StatsPlayerGameStatsByWeekFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `PlayerGame` | `Models/PlayerGame.cs` |
-| `NflV3StatsPlayerGameStatsByWeekFinalError` | `Errors/NflV3StatsPlayerGameStatsByWeekFinalError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `NflV3StatsPlayerGameStatsByWeekFinalRequest` | `src/SportsDataIo/Requests/NflV3Stats/NflV3StatsPlayerGameStatsByWeekFinalRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `PlayerGame` | `src/SportsDataIo/Models/PlayerGame.cs` |
+| `NflV3StatsPlayerGameStatsByWeekFinalError` | `src/SportsDataIo/Errors/NflV3StatsPlayerGameStatsByWeekFinalError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### NflV3StatsPlayerGameStatsByWeekLiveFinal
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `NflV3StatsPlayerGameStatsByWeekLiveFinal(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `NflV3StatsPlayerGameStatsByWeekLiveFinal(NflV3StatsPlayerGameStatsByWeekLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Season`, `Week`
 - **Returns**: `IReadOnlyList<PlayerGame>`
-- **Error**: `SdkException<NflV3StatsPlayerGameStatsByWeekLiveFinalError>` — **Case A (typed)**
+- **Error**: `ApiException<NflV3StatsPlayerGameStatsByWeekLiveFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `PlayerGame` | `Models/PlayerGame.cs` |
-| `NflV3StatsPlayerGameStatsByWeekLiveFinalError` | `Errors/NflV3StatsPlayerGameStatsByWeekLiveFinalError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `NflV3StatsPlayerGameStatsByWeekLiveFinalRequest` | `src/SportsDataIo/Requests/NflV3Stats/NflV3StatsPlayerGameStatsByWeekLiveFinalRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `PlayerGame` | `src/SportsDataIo/Models/PlayerGame.cs` |
+| `NflV3StatsPlayerGameStatsByWeekLiveFinalError` | `src/SportsDataIo/Errors/NflV3StatsPlayerGameStatsByWeekLiveFinalError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### NflV3StatsPlayerGameStatsDelta
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `NflV3StatsPlayerGameStatsDelta(Format format, string minutes, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `NflV3StatsPlayerGameStatsDelta(NflV3StatsPlayerGameStatsDeltaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Minutes`
 - **Returns**: `IReadOnlyList<PlayerGame>`
-- **Error**: `SdkException<NflV3StatsPlayerGameStatsDeltaError>` — **Case A (typed)**
+- **Error**: `ApiException<NflV3StatsPlayerGameStatsDeltaError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `PlayerGame` | `Models/PlayerGame.cs` |
-| `NflV3StatsPlayerGameStatsDeltaError` | `Errors/NflV3StatsPlayerGameStatsDeltaError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `NflV3StatsPlayerGameStatsDeltaRequest` | `src/SportsDataIo/Requests/NflV3Stats/NflV3StatsPlayerGameStatsDeltaRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `PlayerGame` | `src/SportsDataIo/Models/PlayerGame.cs` |
+| `NflV3StatsPlayerGameStatsDeltaError` | `src/SportsDataIo/Errors/NflV3StatsPlayerGameStatsDeltaError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### NflV3StatsPlayerGameStatsDeltaByWeek
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `NflV3StatsPlayerGameStatsDeltaByWeek(Format format, string season, string week, string minutes, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `NflV3StatsPlayerGameStatsDeltaByWeek(NflV3StatsPlayerGameStatsDeltaByWeekRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Season`, `Week`, `Minutes`
 - **Returns**: `IReadOnlyList<PlayerGame>`
-- **Error**: `SdkException<NflV3StatsPlayerGameStatsDeltaByWeekError>` — **Case A (typed)**
+- **Error**: `ApiException<NflV3StatsPlayerGameStatsDeltaByWeekError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `PlayerGame` | `Models/PlayerGame.cs` |
-| `NflV3StatsPlayerGameStatsDeltaByWeekError` | `Errors/NflV3StatsPlayerGameStatsDeltaByWeekError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `NflV3StatsPlayerGameStatsDeltaByWeekRequest` | `src/SportsDataIo/Requests/NflV3Stats/NflV3StatsPlayerGameStatsDeltaByWeekRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `PlayerGame` | `src/SportsDataIo/Models/PlayerGame.cs` |
+| `NflV3StatsPlayerGameStatsDeltaByWeekError` | `src/SportsDataIo/Errors/NflV3StatsPlayerGameStatsDeltaByWeekError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### NflV3StatsPlayerSeasonRedZoneStats
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `NflV3StatsPlayerSeasonRedZoneStats(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `NflV3StatsPlayerSeasonRedZoneStats(NflV3StatsPlayerSeasonRedZoneStatsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Season`
 - **Returns**: `IReadOnlyList<PlayerSeasonRedZone>`
-- **Error**: `SdkException<NflV3StatsPlayerSeasonRedZoneStatsError>` — **Case A (typed)**
+- **Error**: `ApiException<NflV3StatsPlayerSeasonRedZoneStatsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `PlayerSeasonRedZone` | `Models/PlayerSeasonRedZone.cs` |
-| `NflV3StatsPlayerSeasonRedZoneStatsError` | `Errors/NflV3StatsPlayerSeasonRedZoneStatsError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `NflV3StatsPlayerSeasonRedZoneStatsRequest` | `src/SportsDataIo/Requests/NflV3Stats/NflV3StatsPlayerSeasonRedZoneStatsRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `PlayerSeasonRedZone` | `src/SportsDataIo/Models/PlayerSeasonRedZone.cs` |
+| `NflV3StatsPlayerSeasonRedZoneStatsError` | `src/SportsDataIo/Errors/NflV3StatsPlayerSeasonRedZoneStatsError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### NflV3StatsPlayerSeasonRedZoneStatsInsideFive
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `NflV3StatsPlayerSeasonRedZoneStatsInsideFive(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `NflV3StatsPlayerSeasonRedZoneStatsInsideFive(NflV3StatsPlayerSeasonRedZoneStatsInsideFiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Season`
 - **Returns**: `IReadOnlyList<PlayerSeasonRedZone>`
-- **Error**: `SdkException<NflV3StatsPlayerSeasonRedZoneStatsInsideFiveError>` — **Case A (typed)**
+- **Error**: `ApiException<NflV3StatsPlayerSeasonRedZoneStatsInsideFiveError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `PlayerSeasonRedZone` | `Models/PlayerSeasonRedZone.cs` |
-| `NflV3StatsPlayerSeasonRedZoneStatsInsideFiveError` | `Errors/NflV3StatsPlayerSeasonRedZoneStatsInsideFiveError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `NflV3StatsPlayerSeasonRedZoneStatsInsideFiveRequest` | `src/SportsDataIo/Requests/NflV3Stats/NflV3StatsPlayerSeasonRedZoneStatsInsideFiveRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `PlayerSeasonRedZone` | `src/SportsDataIo/Models/PlayerSeasonRedZone.cs` |
+| `NflV3StatsPlayerSeasonRedZoneStatsInsideFiveError` | `src/SportsDataIo/Errors/NflV3StatsPlayerSeasonRedZoneStatsInsideFiveError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### NflV3StatsPlayerSeasonRedZoneStatsInsideTen
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `NflV3StatsPlayerSeasonRedZoneStatsInsideTen(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `NflV3StatsPlayerSeasonRedZoneStatsInsideTen(NflV3StatsPlayerSeasonRedZoneStatsInsideTenRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Season`
 - **Returns**: `IReadOnlyList<PlayerSeasonRedZone>`
-- **Error**: `SdkException<NflV3StatsPlayerSeasonRedZoneStatsInsideTenError>` — **Case A (typed)**
+- **Error**: `ApiException<NflV3StatsPlayerSeasonRedZoneStatsInsideTenError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `PlayerSeasonRedZone` | `Models/PlayerSeasonRedZone.cs` |
-| `NflV3StatsPlayerSeasonRedZoneStatsInsideTenError` | `Errors/NflV3StatsPlayerSeasonRedZoneStatsInsideTenError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `NflV3StatsPlayerSeasonRedZoneStatsInsideTenRequest` | `src/SportsDataIo/Requests/NflV3Stats/NflV3StatsPlayerSeasonRedZoneStatsInsideTenRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `PlayerSeasonRedZone` | `src/SportsDataIo/Models/PlayerSeasonRedZone.cs` |
+| `NflV3StatsPlayerSeasonRedZoneStatsInsideTenError` | `src/SportsDataIo/Errors/NflV3StatsPlayerSeasonRedZoneStatsInsideTenError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### NflV3StatsPlayerSeasonStats
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `NflV3StatsPlayerSeasonStats(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `NflV3StatsPlayerSeasonStats(NflV3StatsPlayerSeasonStatsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Season`
 - **Returns**: `IReadOnlyList<PlayerSeason>`
-- **Error**: `SdkException<NflV3StatsPlayerSeasonStatsError>` — **Case A (typed)**
+- **Error**: `ApiException<NflV3StatsPlayerSeasonStatsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `PlayerSeason` | `Models/PlayerSeason.cs` |
-| `NflV3StatsPlayerSeasonStatsError` | `Errors/NflV3StatsPlayerSeasonStatsError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `NflV3StatsPlayerSeasonStatsRequest` | `src/SportsDataIo/Requests/NflV3Stats/NflV3StatsPlayerSeasonStatsRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `PlayerSeason` | `src/SportsDataIo/Models/PlayerSeason.cs` |
+| `NflV3StatsPlayerSeasonStatsError` | `src/SportsDataIo/Errors/NflV3StatsPlayerSeasonStatsError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### NflV3StatsPlayerSeasonStatsByTeam
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `NflV3StatsPlayerSeasonStatsByTeam(Format format, string season, string team, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `NflV3StatsPlayerSeasonStatsByTeam(NflV3StatsPlayerSeasonStatsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Season`, `Team`
 - **Returns**: `IReadOnlyList<PlayerSeason>`
-- **Error**: `SdkException<NflV3StatsPlayerSeasonStatsByTeamError>` — **Case A (typed)**
+- **Error**: `ApiException<NflV3StatsPlayerSeasonStatsByTeamError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `PlayerSeason` | `Models/PlayerSeason.cs` |
-| `NflV3StatsPlayerSeasonStatsByTeamError` | `Errors/NflV3StatsPlayerSeasonStatsByTeamError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `NflV3StatsPlayerSeasonStatsByTeamRequest` | `src/SportsDataIo/Requests/NflV3Stats/NflV3StatsPlayerSeasonStatsByTeamRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `PlayerSeason` | `src/SportsDataIo/Models/PlayerSeason.cs` |
+| `NflV3StatsPlayerSeasonStatsByTeamError` | `src/SportsDataIo/Errors/NflV3StatsPlayerSeasonStatsByTeamError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### NflV3StatsPlayerSeasonThirdDownStats
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `NflV3StatsPlayerSeasonThirdDownStats(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `NflV3StatsPlayerSeasonThirdDownStats(NflV3StatsPlayerSeasonThirdDownStatsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Season`
 - **Returns**: `IReadOnlyList<PlayerSeasonThirdDown>`
-- **Error**: `SdkException<NflV3StatsPlayerSeasonThirdDownStatsError>` — **Case A (typed)**
+- **Error**: `ApiException<NflV3StatsPlayerSeasonThirdDownStatsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `PlayerSeasonThirdDown` | `Models/PlayerSeasonThirdDown.cs` |
-| `NflV3StatsPlayerSeasonThirdDownStatsError` | `Errors/NflV3StatsPlayerSeasonThirdDownStatsError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `NflV3StatsPlayerSeasonThirdDownStatsRequest` | `src/SportsDataIo/Requests/NflV3Stats/NflV3StatsPlayerSeasonThirdDownStatsRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `PlayerSeasonThirdDown` | `src/SportsDataIo/Models/PlayerSeasonThirdDown.cs` |
+| `NflV3StatsPlayerSeasonThirdDownStatsError` | `src/SportsDataIo/Errors/NflV3StatsPlayerSeasonThirdDownStatsError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### NflV3StatsProBowlers
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `NflV3StatsProBowlers(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `NflV3StatsProBowlers(NflV3StatsProBowlersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Season`
 - **Returns**: `IReadOnlyList<PlayerInfo>`
-- **Error**: `SdkException<NflV3StatsProBowlersError>` — **Case A (typed)**
+- **Error**: `ApiException<NflV3StatsProBowlersError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `PlayerInfo` | `Models/PlayerInfo.cs` |
-| `NflV3StatsProBowlersError` | `Errors/NflV3StatsProBowlersError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `NflV3StatsProBowlersRequest` | `src/SportsDataIo/Requests/NflV3Stats/NflV3StatsProBowlersRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `PlayerInfo` | `src/SportsDataIo/Models/PlayerInfo.cs` |
+| `NflV3StatsProBowlersError` | `src/SportsDataIo/Errors/NflV3StatsProBowlersError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### NflV3StatsTeamGameStatsByGameFinal
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `NflV3StatsTeamGameStatsByGameFinal(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `NflV3StatsTeamGameStatsByGameFinal(NflV3StatsTeamGameStatsByGameFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Season`, `Week`
 - **Returns**: `IReadOnlyList<TeamGame>`
-- **Error**: `SdkException<NflV3StatsTeamGameStatsByGameFinalError>` — **Case A (typed)**
+- **Error**: `ApiException<NflV3StatsTeamGameStatsByGameFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `TeamGame` | `Models/TeamGame.cs` |
-| `NflV3StatsTeamGameStatsByGameFinalError` | `Errors/NflV3StatsTeamGameStatsByGameFinalError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `NflV3StatsTeamGameStatsByGameFinalRequest` | `src/SportsDataIo/Requests/NflV3Stats/NflV3StatsTeamGameStatsByGameFinalRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `TeamGame` | `src/SportsDataIo/Models/TeamGame.cs` |
+| `NflV3StatsTeamGameStatsByGameFinalError` | `src/SportsDataIo/Errors/NflV3StatsTeamGameStatsByGameFinalError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 

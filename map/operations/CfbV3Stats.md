@@ -2,202 +2,228 @@
 
 # CfbV3Stats — operations
 
-Accessor: `client.CfbV3Stats` · Source: `Api/CfbV3Stats.cs` · 13 operations
+Accessor: `client.CfbV3Stats` · Source: `src/SportsDataIo/Api/CfbV3Stats.cs` · 13 operations
 
 **Type sources**: the file declaring each type an operation names (`RawError` excluded — see sdk-map.md).
 
 ### CfbV3StatsBoxScoreFinal
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `CfbV3StatsBoxScoreFinal(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `CfbV3StatsBoxScoreFinal(CfbV3StatsBoxScoreFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Gameid`
 - **Returns**: `IReadOnlyList<BoxScore3>`
-- **Error**: `SdkException<CfbV3StatsBoxScoreFinalError>` — **Case A (typed)**
+- **Error**: `ApiException<CfbV3StatsBoxScoreFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `BoxScore3` | `Models/BoxScore3.cs` |
-| `CfbV3StatsBoxScoreFinalError` | `Errors/CfbV3StatsBoxScoreFinalError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `CfbV3StatsBoxScoreFinalRequest` | `src/SportsDataIo/Requests/CfbV3Stats/CfbV3StatsBoxScoreFinalRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `BoxScore3` | `src/SportsDataIo/Models/BoxScore3.cs` |
+| `CfbV3StatsBoxScoreFinalError` | `src/SportsDataIo/Errors/CfbV3StatsBoxScoreFinalError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### CfbV3StatsBoxScoreLiveFinal
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `CfbV3StatsBoxScoreLiveFinal(Format format, string gameid, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `CfbV3StatsBoxScoreLiveFinal(CfbV3StatsBoxScoreLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Gameid`
 - **Returns**: `IReadOnlyList<BoxScore3>`
-- **Error**: `SdkException<CfbV3StatsBoxScoreLiveFinalError>` — **Case A (typed)**
+- **Error**: `ApiException<CfbV3StatsBoxScoreLiveFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `BoxScore3` | `Models/BoxScore3.cs` |
-| `CfbV3StatsBoxScoreLiveFinalError` | `Errors/CfbV3StatsBoxScoreLiveFinalError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `CfbV3StatsBoxScoreLiveFinalRequest` | `src/SportsDataIo/Requests/CfbV3Stats/CfbV3StatsBoxScoreLiveFinalRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `BoxScore3` | `src/SportsDataIo/Models/BoxScore3.cs` |
+| `CfbV3StatsBoxScoreLiveFinalError` | `src/SportsDataIo/Errors/CfbV3StatsBoxScoreLiveFinalError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### CfbV3StatsBoxScoresByDateFinal
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `CfbV3StatsBoxScoresByDateFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `CfbV3StatsBoxScoresByDateFinal(CfbV3StatsBoxScoresByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Date`
 - **Returns**: `IReadOnlyList<BoxScore3>`
-- **Error**: `SdkException<CfbV3StatsBoxScoresByDateFinalError>` — **Case A (typed)**
+- **Error**: `ApiException<CfbV3StatsBoxScoresByDateFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `BoxScore3` | `Models/BoxScore3.cs` |
-| `CfbV3StatsBoxScoresByDateFinalError` | `Errors/CfbV3StatsBoxScoresByDateFinalError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `CfbV3StatsBoxScoresByDateFinalRequest` | `src/SportsDataIo/Requests/CfbV3Stats/CfbV3StatsBoxScoresByDateFinalRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `BoxScore3` | `src/SportsDataIo/Models/BoxScore3.cs` |
+| `CfbV3StatsBoxScoresByDateFinalError` | `src/SportsDataIo/Errors/CfbV3StatsBoxScoresByDateFinalError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### CfbV3StatsBoxScoresByDateLiveFinal
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `CfbV3StatsBoxScoresByDateLiveFinal(Format format, string date, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `CfbV3StatsBoxScoresByDateLiveFinal(CfbV3StatsBoxScoresByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Date`
 - **Returns**: `IReadOnlyList<BoxScore3>`
-- **Error**: `SdkException<CfbV3StatsBoxScoresByDateLiveFinalError>` — **Case A (typed)**
+- **Error**: `ApiException<CfbV3StatsBoxScoresByDateLiveFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `BoxScore3` | `Models/BoxScore3.cs` |
-| `CfbV3StatsBoxScoresByDateLiveFinalError` | `Errors/CfbV3StatsBoxScoresByDateLiveFinalError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `CfbV3StatsBoxScoresByDateLiveFinalRequest` | `src/SportsDataIo/Requests/CfbV3Stats/CfbV3StatsBoxScoresByDateLiveFinalRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `BoxScore3` | `src/SportsDataIo/Models/BoxScore3.cs` |
+| `CfbV3StatsBoxScoresByDateLiveFinalError` | `src/SportsDataIo/Errors/CfbV3StatsBoxScoresByDateLiveFinalError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### CfbV3StatsBoxScoresByWeekFinal
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `CfbV3StatsBoxScoresByWeekFinal(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `CfbV3StatsBoxScoresByWeekFinal(CfbV3StatsBoxScoresByWeekFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Season`, `Week`
 - **Returns**: `IReadOnlyList<BoxScore3>`
-- **Error**: `SdkException<CfbV3StatsBoxScoresByWeekFinalError>` — **Case A (typed)**
+- **Error**: `ApiException<CfbV3StatsBoxScoresByWeekFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `BoxScore3` | `Models/BoxScore3.cs` |
-| `CfbV3StatsBoxScoresByWeekFinalError` | `Errors/CfbV3StatsBoxScoresByWeekFinalError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `CfbV3StatsBoxScoresByWeekFinalRequest` | `src/SportsDataIo/Requests/CfbV3Stats/CfbV3StatsBoxScoresByWeekFinalRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `BoxScore3` | `src/SportsDataIo/Models/BoxScore3.cs` |
+| `CfbV3StatsBoxScoresByWeekFinalError` | `src/SportsDataIo/Errors/CfbV3StatsBoxScoresByWeekFinalError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### CfbV3StatsBoxScoresByWeekLiveFinal
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `CfbV3StatsBoxScoresByWeekLiveFinal(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `CfbV3StatsBoxScoresByWeekLiveFinal(CfbV3StatsBoxScoresByWeekLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Season`, `Week`
 - **Returns**: `IReadOnlyList<BoxScore3>`
-- **Error**: `SdkException<CfbV3StatsBoxScoresByWeekLiveFinalError>` — **Case A (typed)**
+- **Error**: `ApiException<CfbV3StatsBoxScoresByWeekLiveFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `BoxScore3` | `Models/BoxScore3.cs` |
-| `CfbV3StatsBoxScoresByWeekLiveFinalError` | `Errors/CfbV3StatsBoxScoresByWeekLiveFinalError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `CfbV3StatsBoxScoresByWeekLiveFinalRequest` | `src/SportsDataIo/Requests/CfbV3Stats/CfbV3StatsBoxScoresByWeekLiveFinalRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `BoxScore3` | `src/SportsDataIo/Models/BoxScore3.cs` |
+| `CfbV3StatsBoxScoresByWeekLiveFinalError` | `src/SportsDataIo/Errors/CfbV3StatsBoxScoresByWeekLiveFinalError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### CfbV3StatsBoxScoresDeltaByWeek
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `CfbV3StatsBoxScoresDeltaByWeek(Format format, string season, string week, string minutes, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `CfbV3StatsBoxScoresDeltaByWeek(CfbV3StatsBoxScoresDeltaByWeekRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Season`, `Week`, `Minutes`
 - **Returns**: `IReadOnlyList<BoxScore3>`
-- **Error**: `SdkException<CfbV3StatsBoxScoresDeltaByWeekError>` — **Case A (typed)**
+- **Error**: `ApiException<CfbV3StatsBoxScoresDeltaByWeekError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `BoxScore3` | `Models/BoxScore3.cs` |
-| `CfbV3StatsBoxScoresDeltaByWeekError` | `Errors/CfbV3StatsBoxScoresDeltaByWeekError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `CfbV3StatsBoxScoresDeltaByWeekRequest` | `src/SportsDataIo/Requests/CfbV3Stats/CfbV3StatsBoxScoresDeltaByWeekRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `BoxScore3` | `src/SportsDataIo/Models/BoxScore3.cs` |
+| `CfbV3StatsBoxScoresDeltaByWeekError` | `src/SportsDataIo/Errors/CfbV3StatsBoxScoresDeltaByWeekError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### CfbV3StatsPlayerGameLogsBySeason
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `CfbV3StatsPlayerGameLogsBySeason(Format format, string season, string playerid, string numberofgames, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `CfbV3StatsPlayerGameLogsBySeason(CfbV3StatsPlayerGameLogsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Season`, `Playerid`, `Numberofgames`
 - **Returns**: `IReadOnlyList<PlayerGame4>`
-- **Error**: `SdkException<CfbV3StatsPlayerGameLogsBySeasonError>` — **Case A (typed)**
+- **Error**: `ApiException<CfbV3StatsPlayerGameLogsBySeasonError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `PlayerGame4` | `Models/PlayerGame4.cs` |
-| `CfbV3StatsPlayerGameLogsBySeasonError` | `Errors/CfbV3StatsPlayerGameLogsBySeasonError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `CfbV3StatsPlayerGameLogsBySeasonRequest` | `src/SportsDataIo/Requests/CfbV3Stats/CfbV3StatsPlayerGameLogsBySeasonRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `PlayerGame4` | `src/SportsDataIo/Models/PlayerGame4.cs` |
+| `CfbV3StatsPlayerGameLogsBySeasonError` | `src/SportsDataIo/Errors/CfbV3StatsPlayerGameLogsBySeasonError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### CfbV3StatsPlayerGameStatsByWeekFinal
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `CfbV3StatsPlayerGameStatsByWeekFinal(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `CfbV3StatsPlayerGameStatsByWeekFinal(CfbV3StatsPlayerGameStatsByWeekFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Season`, `Week`
 - **Returns**: `IReadOnlyList<PlayerGame4>`
-- **Error**: `SdkException<CfbV3StatsPlayerGameStatsByWeekFinalError>` — **Case A (typed)**
+- **Error**: `ApiException<CfbV3StatsPlayerGameStatsByWeekFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `PlayerGame4` | `Models/PlayerGame4.cs` |
-| `CfbV3StatsPlayerGameStatsByWeekFinalError` | `Errors/CfbV3StatsPlayerGameStatsByWeekFinalError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `CfbV3StatsPlayerGameStatsByWeekFinalRequest` | `src/SportsDataIo/Requests/CfbV3Stats/CfbV3StatsPlayerGameStatsByWeekFinalRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `PlayerGame4` | `src/SportsDataIo/Models/PlayerGame4.cs` |
+| `CfbV3StatsPlayerGameStatsByWeekFinalError` | `src/SportsDataIo/Errors/CfbV3StatsPlayerGameStatsByWeekFinalError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### CfbV3StatsPlayerGameStatsByWeekLiveFinal
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `CfbV3StatsPlayerGameStatsByWeekLiveFinal(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `CfbV3StatsPlayerGameStatsByWeekLiveFinal(CfbV3StatsPlayerGameStatsByWeekLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Season`, `Week`
 - **Returns**: `IReadOnlyList<PlayerGame4>`
-- **Error**: `SdkException<CfbV3StatsPlayerGameStatsByWeekLiveFinalError>` — **Case A (typed)**
+- **Error**: `ApiException<CfbV3StatsPlayerGameStatsByWeekLiveFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `PlayerGame4` | `Models/PlayerGame4.cs` |
-| `CfbV3StatsPlayerGameStatsByWeekLiveFinalError` | `Errors/CfbV3StatsPlayerGameStatsByWeekLiveFinalError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `CfbV3StatsPlayerGameStatsByWeekLiveFinalRequest` | `src/SportsDataIo/Requests/CfbV3Stats/CfbV3StatsPlayerGameStatsByWeekLiveFinalRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `PlayerGame4` | `src/SportsDataIo/Models/PlayerGame4.cs` |
+| `CfbV3StatsPlayerGameStatsByWeekLiveFinalError` | `src/SportsDataIo/Errors/CfbV3StatsPlayerGameStatsByWeekLiveFinalError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### CfbV3StatsPlayerSeasonStats
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `CfbV3StatsPlayerSeasonStats(Format format, string season, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `CfbV3StatsPlayerSeasonStats(CfbV3StatsPlayerSeasonStatsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Season`
 - **Returns**: `IReadOnlyList<PlayerSeason5>`
-- **Error**: `SdkException<CfbV3StatsPlayerSeasonStatsError>` — **Case A (typed)**
+- **Error**: `ApiException<CfbV3StatsPlayerSeasonStatsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `PlayerSeason5` | `Models/PlayerSeason5.cs` |
-| `CfbV3StatsPlayerSeasonStatsError` | `Errors/CfbV3StatsPlayerSeasonStatsError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `CfbV3StatsPlayerSeasonStatsRequest` | `src/SportsDataIo/Requests/CfbV3Stats/CfbV3StatsPlayerSeasonStatsRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `PlayerSeason5` | `src/SportsDataIo/Models/PlayerSeason5.cs` |
+| `CfbV3StatsPlayerSeasonStatsError` | `src/SportsDataIo/Errors/CfbV3StatsPlayerSeasonStatsError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### CfbV3StatsPlayerSeasonStatsByTeam
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `CfbV3StatsPlayerSeasonStatsByTeam(Format format, string season, string team, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `CfbV3StatsPlayerSeasonStatsByTeam(CfbV3StatsPlayerSeasonStatsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Season`, `Team`
 - **Returns**: `IReadOnlyList<PlayerSeason5>`
-- **Error**: `SdkException<CfbV3StatsPlayerSeasonStatsByTeamError>` — **Case A (typed)**
+- **Error**: `ApiException<CfbV3StatsPlayerSeasonStatsByTeamError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `PlayerSeason5` | `Models/PlayerSeason5.cs` |
-| `CfbV3StatsPlayerSeasonStatsByTeamError` | `Errors/CfbV3StatsPlayerSeasonStatsByTeamError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `CfbV3StatsPlayerSeasonStatsByTeamRequest` | `src/SportsDataIo/Requests/CfbV3Stats/CfbV3StatsPlayerSeasonStatsByTeamRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `PlayerSeason5` | `src/SportsDataIo/Models/PlayerSeason5.cs` |
+| `CfbV3StatsPlayerSeasonStatsByTeamError` | `src/SportsDataIo/Errors/CfbV3StatsPlayerSeasonStatsByTeamError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### CfbV3StatsTeamGameStatsByWeekFinal
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `CfbV3StatsTeamGameStatsByWeekFinal(Format format, string season, string week, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `CfbV3StatsTeamGameStatsByWeekFinal(CfbV3StatsTeamGameStatsByWeekFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Season`, `Week`
 - **Returns**: `IReadOnlyList<TeamGame4>`
-- **Error**: `SdkException<CfbV3StatsTeamGameStatsByWeekFinalError>` — **Case A (typed)**
+- **Error**: `ApiException<CfbV3StatsTeamGameStatsByWeekFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `TeamGame4` | `Models/TeamGame4.cs` |
-| `CfbV3StatsTeamGameStatsByWeekFinalError` | `Errors/CfbV3StatsTeamGameStatsByWeekFinalError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `CfbV3StatsTeamGameStatsByWeekFinalRequest` | `src/SportsDataIo/Requests/CfbV3Stats/CfbV3StatsTeamGameStatsByWeekFinalRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `TeamGame4` | `src/SportsDataIo/Models/TeamGame4.cs` |
+| `CfbV3StatsTeamGameStatsByWeekFinalError` | `src/SportsDataIo/Errors/CfbV3StatsTeamGameStatsByWeekFinalError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 

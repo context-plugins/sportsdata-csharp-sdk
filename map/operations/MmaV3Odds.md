@@ -2,166 +2,180 @@
 
 # MmaV3Odds — operations
 
-Accessor: `client.MmaV3Odds` · Source: `Api/MmaV3Odds.cs` · 10 operations
+Accessor: `client.MmaV3Odds` · Source: `src/SportsDataIo/Api/MmaV3Odds.cs` · 10 operations
 
 **Type sources**: the file declaring each type an operation names (`RawError` excluded — see sdk-map.md).
 
 ### MmaV3OddsBettingEventsByEvent
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `MmaV3OddsBettingEventsByEvent(Format format, string eventId, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `MmaV3OddsBettingEventsByEvent(MmaV3OddsBettingEventsByEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `EventId`
 - **Returns**: `IReadOnlyList<BettingEvent6>`
-- **Error**: `SdkException<MmaV3OddsBettingEventsByEventError>` — **Case A (typed)**
+- **Error**: `ApiException<MmaV3OddsBettingEventsByEventError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `BettingEvent6` | `Models/BettingEvent6.cs` |
-| `MmaV3OddsBettingEventsByEventError` | `Errors/MmaV3OddsBettingEventsByEventError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `MmaV3OddsBettingEventsByEventRequest` | `src/SportsDataIo/Requests/MmaV3Odds/MmaV3OddsBettingEventsByEventRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `BettingEvent6` | `src/SportsDataIo/Models/BettingEvent6.cs` |
+| `MmaV3OddsBettingEventsByEventError` | `src/SportsDataIo/Errors/MmaV3OddsBettingEventsByEventError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### MmaV3OddsBettingEventsUpcoming
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `MmaV3OddsBettingEventsUpcoming(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `MmaV3OddsBettingEventsUpcoming(MmaV3OddsBettingEventsUpcomingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<BettingEvent6>`
-- **Error**: `SdkException<MmaV3OddsBettingEventsUpcomingError>` — **Case A (typed)**
+- **Error**: `ApiException<MmaV3OddsBettingEventsUpcomingError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `BettingEvent6` | `Models/BettingEvent6.cs` |
-| `MmaV3OddsBettingEventsUpcomingError` | `Errors/MmaV3OddsBettingEventsUpcomingError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `MmaV3OddsBettingEventsUpcomingRequest` | `src/SportsDataIo/Requests/MmaV3Odds/MmaV3OddsBettingEventsUpcomingRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `BettingEvent6` | `src/SportsDataIo/Models/BettingEvent6.cs` |
+| `MmaV3OddsBettingEventsUpcomingError` | `src/SportsDataIo/Errors/MmaV3OddsBettingEventsUpcomingError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### MmaV3OddsBettingFighterPropsByEvent
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `MmaV3OddsBettingFighterPropsByEvent(Format format, string eventId, Include? include, RequestOptions? requestOptions = null, CancellationToken ct = default)`
-  - `include` — nullable, no default → **must pass explicitly**
-- **Query params (wire ← C#)**: `include` ← `include`
+- **Signature**: `MmaV3OddsBettingFighterPropsByEvent(MmaV3OddsBettingFighterPropsByEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `EventId`
+- **Query params (wire ← C#)**: `include` ← `Include`
 - **Returns**: `IReadOnlyList<BettingMarket4>`
-- **Error**: `SdkException<MmaV3OddsBettingFighterPropsByEventError>` — **Case A (typed)**
+- **Error**: `ApiException<MmaV3OddsBettingFighterPropsByEventError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `Include` | `Models/Enums/Include.cs` |
-| `BettingMarket4` | `Models/BettingMarket4.cs` |
-| `MmaV3OddsBettingFighterPropsByEventError` | `Errors/MmaV3OddsBettingFighterPropsByEventError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `MmaV3OddsBettingFighterPropsByEventRequest` | `src/SportsDataIo/Requests/MmaV3Odds/MmaV3OddsBettingFighterPropsByEventRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `Include` | `src/SportsDataIo/Models/Enums/Include.cs` |
+| `BettingMarket4` | `src/SportsDataIo/Models/BettingMarket4.cs` |
+| `MmaV3OddsBettingFighterPropsByEventError` | `src/SportsDataIo/Errors/MmaV3OddsBettingFighterPropsByEventError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### MmaV3OddsBettingMarket
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `MmaV3OddsBettingMarket(Format format, string marketId, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `MmaV3OddsBettingMarket(MmaV3OddsBettingMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `MarketId`
 - **Returns**: `BettingMarket4`
-- **Error**: `SdkException<MmaV3OddsBettingMarketError>` — **Case A (typed)**
+- **Error**: `ApiException<MmaV3OddsBettingMarketError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `BettingMarket4` | `Models/BettingMarket4.cs` |
-| `MmaV3OddsBettingMarketError` | `Errors/MmaV3OddsBettingMarketError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `MmaV3OddsBettingMarketRequest` | `src/SportsDataIo/Requests/MmaV3Odds/MmaV3OddsBettingMarketRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `BettingMarket4` | `src/SportsDataIo/Models/BettingMarket4.cs` |
+| `MmaV3OddsBettingMarketError` | `src/SportsDataIo/Errors/MmaV3OddsBettingMarketError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### MmaV3OddsBettingMarketsByEvent
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `MmaV3OddsBettingMarketsByEvent(Format format, string bettingEventId, Include? include, RequestOptions? requestOptions = null, CancellationToken ct = default)`
-  - `include` — nullable, no default → **must pass explicitly**
-- **Query params (wire ← C#)**: `include` ← `include`
+- **Signature**: `MmaV3OddsBettingMarketsByEvent(MmaV3OddsBettingMarketsByEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `BettingEventId`
+- **Query params (wire ← C#)**: `include` ← `Include`
 - **Returns**: `IReadOnlyList<BettingMarket4>`
-- **Error**: `SdkException<MmaV3OddsBettingMarketsByEventError>` — **Case A (typed)**
+- **Error**: `ApiException<MmaV3OddsBettingMarketsByEventError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `Include` | `Models/Enums/Include.cs` |
-| `BettingMarket4` | `Models/BettingMarket4.cs` |
-| `MmaV3OddsBettingMarketsByEventError` | `Errors/MmaV3OddsBettingMarketsByEventError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `MmaV3OddsBettingMarketsByEventRequest` | `src/SportsDataIo/Requests/MmaV3Odds/MmaV3OddsBettingMarketsByEventRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `Include` | `src/SportsDataIo/Models/Enums/Include.cs` |
+| `BettingMarket4` | `src/SportsDataIo/Models/BettingMarket4.cs` |
+| `MmaV3OddsBettingMarketsByEventError` | `src/SportsDataIo/Errors/MmaV3OddsBettingMarketsByEventError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### MmaV3OddsBettingMarketsByMarketType
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `MmaV3OddsBettingMarketsByMarketType(Format format, string eventId, string marketTypeId, Include? include, RequestOptions? requestOptions = null, CancellationToken ct = default)`
-  - `include` — nullable, no default → **must pass explicitly**
-- **Query params (wire ← C#)**: `include` ← `include`
+- **Signature**: `MmaV3OddsBettingMarketsByMarketType(MmaV3OddsBettingMarketsByMarketTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `EventId`, `MarketTypeId`
+- **Query params (wire ← C#)**: `include` ← `Include`
 - **Returns**: `IReadOnlyList<BettingMarket4>`
-- **Error**: `SdkException<MmaV3OddsBettingMarketsByMarketTypeError>` — **Case A (typed)**
+- **Error**: `ApiException<MmaV3OddsBettingMarketsByMarketTypeError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `Include` | `Models/Enums/Include.cs` |
-| `BettingMarket4` | `Models/BettingMarket4.cs` |
-| `MmaV3OddsBettingMarketsByMarketTypeError` | `Errors/MmaV3OddsBettingMarketsByMarketTypeError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `MmaV3OddsBettingMarketsByMarketTypeRequest` | `src/SportsDataIo/Requests/MmaV3Odds/MmaV3OddsBettingMarketsByMarketTypeRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `Include` | `src/SportsDataIo/Models/Enums/Include.cs` |
+| `BettingMarket4` | `src/SportsDataIo/Models/BettingMarket4.cs` |
+| `MmaV3OddsBettingMarketsByMarketTypeError` | `src/SportsDataIo/Errors/MmaV3OddsBettingMarketsByMarketTypeError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### MmaV3OddsBettingMetadata
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `MmaV3OddsBettingMetadata(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `MmaV3OddsBettingMetadata(MmaV3OddsBettingMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `BettingEntityMetadataCollection4`
-- **Error**: `SdkException<MmaV3OddsBettingMetadataError>` — **Case A (typed)**
+- **Error**: `ApiException<MmaV3OddsBettingMetadataError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `BettingEntityMetadataCollection4` | `Models/BettingEntityMetadataCollection4.cs` |
-| `MmaV3OddsBettingMetadataError` | `Errors/MmaV3OddsBettingMetadataError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `MmaV3OddsBettingMetadataRequest` | `src/SportsDataIo/Requests/MmaV3Odds/MmaV3OddsBettingMetadataRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `BettingEntityMetadataCollection4` | `src/SportsDataIo/Models/BettingEntityMetadataCollection4.cs` |
+| `MmaV3OddsBettingMetadataError` | `src/SportsDataIo/Errors/MmaV3OddsBettingMetadataError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### MmaV3OddsEventFightOdds
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `MmaV3OddsEventFightOdds(Format format, string eventid, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `MmaV3OddsEventFightOdds(MmaV3OddsEventFightOddsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Eventid`
 - **Returns**: `EventOdds`
-- **Error**: `SdkException<MmaV3OddsEventFightOddsError>` — **Case A (typed)**
+- **Error**: `ApiException<MmaV3OddsEventFightOddsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `EventOdds` | `Models/EventOdds.cs` |
-| `MmaV3OddsEventFightOddsError` | `Errors/MmaV3OddsEventFightOddsError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `MmaV3OddsEventFightOddsRequest` | `src/SportsDataIo/Requests/MmaV3Odds/MmaV3OddsEventFightOddsRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `EventOdds` | `src/SportsDataIo/Models/EventOdds.cs` |
+| `MmaV3OddsEventFightOddsError` | `src/SportsDataIo/Errors/MmaV3OddsEventFightOddsError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### MmaV3OddsEventFightOddsLineMovement
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `MmaV3OddsEventFightOddsLineMovement(Format format, string eventid, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `MmaV3OddsEventFightOddsLineMovement(MmaV3OddsEventFightOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Eventid`
 - **Returns**: `EventOdds`
-- **Error**: `SdkException<MmaV3OddsEventFightOddsLineMovementError>` — **Case A (typed)**
+- **Error**: `ApiException<MmaV3OddsEventFightOddsLineMovementError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `EventOdds` | `Models/EventOdds.cs` |
-| `MmaV3OddsEventFightOddsLineMovementError` | `Errors/MmaV3OddsEventFightOddsLineMovementError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `MmaV3OddsEventFightOddsLineMovementRequest` | `src/SportsDataIo/Requests/MmaV3Odds/MmaV3OddsEventFightOddsLineMovementRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `EventOdds` | `src/SportsDataIo/Models/EventOdds.cs` |
+| `MmaV3OddsEventFightOddsLineMovementError` | `src/SportsDataIo/Errors/MmaV3OddsEventFightOddsLineMovementError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
 ### MmaV3OddsSportsbooksByActive
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
-- **Signature**: `MmaV3OddsSportsbooksByActive(Format format, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `MmaV3OddsSportsbooksByActive(MmaV3OddsSportsbooksByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<Sportsbook>`
-- **Error**: `SdkException<MmaV3OddsSportsbooksByActiveError>` — **Case A (typed)**
+- **Error**: `ApiException<MmaV3OddsSportsbooksByActiveError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Format` | `Models/Enums/Format.cs` |
-| `Sportsbook` | `Models/Sportsbook.cs` |
-| `MmaV3OddsSportsbooksByActiveError` | `Errors/MmaV3OddsSportsbooksByActiveError.cs` |
-| `Unauthorized` | `Models/Unauthorized.cs` |
+| `MmaV3OddsSportsbooksByActiveRequest` | `src/SportsDataIo/Requests/MmaV3Odds/MmaV3OddsSportsbooksByActiveRequest.cs` |
+| `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
+| `Sportsbook` | `src/SportsDataIo/Models/Sportsbook.cs` |
+| `MmaV3OddsSportsbooksByActiveError` | `src/SportsDataIo/Errors/MmaV3OddsSportsbooksByActiveError.cs` |
+| `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
