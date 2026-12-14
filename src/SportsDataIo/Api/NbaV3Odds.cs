@@ -31,14 +31,14 @@ public sealed class NbaV3Odds
     /// Betting Events - by Date
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingEvent1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingEventNbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NbaV3OddsBettingEventsByDateError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// The list of current BettingEvents for the given date. Events in this include market information but no outcomes will be included here. Intended to allow both visibility to Events in order to match up Events -&gt; Games via the included GameID (where applicable) as well as provide a list of MarketIDs which are included in the given event.
     /// </remarks>
-    public Task<IReadOnlyList<BettingEvent1>> NbaV3OddsBettingEventsByDate(NbaV3OddsBettingEventsByDateRequest request,
+    public Task<IReadOnlyList<BettingEventNbaApi>> NbaV3OddsBettingEventsByDate(NbaV3OddsBettingEventsByDateRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -48,9 +48,9 @@ public sealed class NbaV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingEvent1>>(),
+            JsonResponse.Create<IReadOnlyList<BettingEventNbaApi>>(),
             NbaV3OddsBettingEventsByDateError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -58,14 +58,14 @@ public sealed class NbaV3Odds
     /// Betting Events - by Season
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingEvent1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingEventNbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NbaV3OddsBettingEventsBySeasonError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the full list of BetttingEvents for the given season. Intended for those who need to tie BettingEventIDs to GameIDs.
     /// </remarks>
-    public Task<IReadOnlyList<BettingEvent1>> NbaV3OddsBettingEventsBySeason(NbaV3OddsBettingEventsBySeasonRequest request,
+    public Task<IReadOnlyList<BettingEventNbaApi>> NbaV3OddsBettingEventsBySeason(NbaV3OddsBettingEventsBySeasonRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -75,9 +75,9 @@ public sealed class NbaV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingEvent1>>(),
+            JsonResponse.Create<IReadOnlyList<BettingEventNbaApi>>(),
             NbaV3OddsBettingEventsBySeasonError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -85,14 +85,14 @@ public sealed class NbaV3Odds
     /// Betting Futures - by Season
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingEvent1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingEventNbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NbaV3OddsBettingFuturesBySeasonError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns available Futures outcomes for the given season. Does not include line movement.
     /// </remarks>
-    public Task<IReadOnlyList<BettingEvent1>> NbaV3OddsBettingFuturesBySeason(NbaV3OddsBettingFuturesBySeasonRequest request,
+    public Task<IReadOnlyList<BettingEventNbaApi>> NbaV3OddsBettingFuturesBySeason(NbaV3OddsBettingFuturesBySeasonRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -102,9 +102,9 @@ public sealed class NbaV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingEvent1>>(),
+            JsonResponse.Create<IReadOnlyList<BettingEventNbaApi>>(),
             NbaV3OddsBettingFuturesBySeasonError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -112,14 +112,14 @@ public sealed class NbaV3Odds
     /// Betting Futures - by Season [Sportsbook Group]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingEvent1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingEventNbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NbaV3OddsBettingFuturesBySeasonSportsbookGroupError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns available Futures markets for the given season. Does not include line movement. A Sportsbook Group must be specified as a URL parameter.
     /// </remarks>
-    public Task<IReadOnlyList<BettingEvent1>> NbaV3OddsBettingFuturesBySeasonSportsbookGroup(NbaV3OddsBettingFuturesBySeasonSportsbookGroupRequest request,
+    public Task<IReadOnlyList<BettingEventNbaApi>> NbaV3OddsBettingFuturesBySeasonSportsbookGroup(NbaV3OddsBettingFuturesBySeasonSportsbookGroupRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -133,9 +133,9 @@ public sealed class NbaV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingEvent1>>(),
+            JsonResponse.Create<IReadOnlyList<BettingEventNbaApi>>(),
             NbaV3OddsBettingFuturesBySeasonSportsbookGroupError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -143,14 +143,14 @@ public sealed class NbaV3Odds
     /// Betting Market
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="BettingMarket"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="BettingMarketNbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NbaV3OddsBettingMarketError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns full line movement for a given BettingMarket. Due to the sheer size of the output and the level of detail, it is intended for historical data purposes and not for the most up-to-the-second lines.
     /// </remarks>
-    public Task<BettingMarket> NbaV3OddsBettingMarket(NbaV3OddsBettingMarketRequest request,
+    public Task<BettingMarketNbaApi> NbaV3OddsBettingMarket(NbaV3OddsBettingMarketRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -160,9 +160,9 @@ public sealed class NbaV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<BettingMarket>(),
+            JsonResponse.Create<BettingMarketNbaApi>(),
             NbaV3OddsBettingMarketError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -170,14 +170,14 @@ public sealed class NbaV3Odds
     /// Betting Market [Sportsbook Group]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="BettingMarket"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="BettingMarketNbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NbaV3OddsBettingMarketSportsbookGroupError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns full line movement for a given BettingMarket. Due to the sheer size of the output and the level of detail, it is intended for historical data purposes and not for the most up-to-the-second lines. A Sportsbook Group must be specified as a URL parameter.
     /// </remarks>
-    public Task<BettingMarket> NbaV3OddsBettingMarketSportsbookGroup(NbaV3OddsBettingMarketSportsbookGroupRequest request,
+    public Task<BettingMarketNbaApi> NbaV3OddsBettingMarketSportsbookGroup(NbaV3OddsBettingMarketSportsbookGroupRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -191,9 +191,9 @@ public sealed class NbaV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<BettingMarket>(),
+            JsonResponse.Create<BettingMarketNbaApi>(),
             NbaV3OddsBettingMarketSportsbookGroupError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -201,14 +201,14 @@ public sealed class NbaV3Odds
     /// Betting Markets - by Event
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarket"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarketNbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NbaV3OddsBettingMarketsByEventError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the markets of all available types (e.g. Player Props, Team Props) and available outcomes for a given BettingEventID.
     /// </remarks>
-    public Task<IReadOnlyList<BettingMarket>> NbaV3OddsBettingMarketsByEvent(NbaV3OddsBettingMarketsByEventRequest request,
+    public Task<IReadOnlyList<BettingMarketNbaApi>> NbaV3OddsBettingMarketsByEvent(NbaV3OddsBettingMarketsByEventRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -218,9 +218,9 @@ public sealed class NbaV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingMarket>>(),
+            JsonResponse.Create<IReadOnlyList<BettingMarketNbaApi>>(),
             NbaV3OddsBettingMarketsByEventError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -228,14 +228,14 @@ public sealed class NbaV3Odds
     /// Betting Markets - by Event [Sportsbook Group]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarket"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarketNbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NbaV3OddsBettingMarketsByEventSportsbookGroupError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the markets and available outcomes for a given BettingEventID.
     /// </remarks>
-    public Task<IReadOnlyList<BettingMarket>> NbaV3OddsBettingMarketsByEventSportsbookGroup(NbaV3OddsBettingMarketsByEventSportsbookGroupRequest request,
+    public Task<IReadOnlyList<BettingMarketNbaApi>> NbaV3OddsBettingMarketsByEventSportsbookGroup(NbaV3OddsBettingMarketsByEventSportsbookGroupRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -249,9 +249,9 @@ public sealed class NbaV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingMarket>>(),
+            JsonResponse.Create<IReadOnlyList<BettingMarketNbaApi>>(),
             NbaV3OddsBettingMarketsByEventSportsbookGroupError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -259,14 +259,14 @@ public sealed class NbaV3Odds
     /// Betting Markets - by Game
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarket"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarketNbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NbaV3OddsBettingMarketsByGameError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the markets of all available types (e.g. Player Props, Team Props) and available outcomes for a given GameID.
     /// </remarks>
-    public Task<IReadOnlyList<BettingMarket>> NbaV3OddsBettingMarketsByGame(NbaV3OddsBettingMarketsByGameRequest request,
+    public Task<IReadOnlyList<BettingMarketNbaApi>> NbaV3OddsBettingMarketsByGame(NbaV3OddsBettingMarketsByGameRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -276,9 +276,9 @@ public sealed class NbaV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingMarket>>(),
+            JsonResponse.Create<IReadOnlyList<BettingMarketNbaApi>>(),
             NbaV3OddsBettingMarketsByGameError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -286,14 +286,14 @@ public sealed class NbaV3Odds
     /// Betting Markets - by Game [Sportsbook Group]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarket"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarketNbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NbaV3OddsBettingMarketsByGameSportsbookGroupError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the markets of all available types (e.g. Player Props, Team Props) and available outcomes for a given GameID. A Sportsbook Group must be specified as a URL parameter.
     /// </remarks>
-    public Task<IReadOnlyList<BettingMarket>> NbaV3OddsBettingMarketsByGameSportsbookGroup(NbaV3OddsBettingMarketsByGameSportsbookGroupRequest request,
+    public Task<IReadOnlyList<BettingMarketNbaApi>> NbaV3OddsBettingMarketsByGameSportsbookGroup(NbaV3OddsBettingMarketsByGameSportsbookGroupRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -307,9 +307,9 @@ public sealed class NbaV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingMarket>>(),
+            JsonResponse.Create<IReadOnlyList<BettingMarketNbaApi>>(),
             NbaV3OddsBettingMarketsByGameSportsbookGroupError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -317,14 +317,14 @@ public sealed class NbaV3Odds
     /// Betting Markets - by Market Type
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarket"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarketNbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NbaV3OddsBettingMarketsByMarketTypeError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns Markets and available outcomes for a given event and market type requested. A lighter call than by BettingEventID as it only includes markets tagged with the specific MarketType, a full list of which is available for each sport in its Betting Metadata endpoint.
     /// </remarks>
-    public Task<IReadOnlyList<BettingMarket>> NbaV3OddsBettingMarketsByMarketType(NbaV3OddsBettingMarketsByMarketTypeRequest request,
+    public Task<IReadOnlyList<BettingMarketNbaApi>> NbaV3OddsBettingMarketsByMarketType(NbaV3OddsBettingMarketsByMarketTypeRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -338,9 +338,9 @@ public sealed class NbaV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingMarket>>(),
+            JsonResponse.Create<IReadOnlyList<BettingMarketNbaApi>>(),
             NbaV3OddsBettingMarketsByMarketTypeError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -348,14 +348,14 @@ public sealed class NbaV3Odds
     /// Betting Markets - by Market Type [Sportsbook Group]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarket"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarketNbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NbaV3OddsBettingMarketsByMarketTypeSportsbookGroupError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns Markets and available outcomes for a given event and market type requested. A lighter call than by BettingEventID as it only includes markets tagged with the specific MarketType, a full list of which is available for each sport in its Betting Metadata endpoint. A Sportsbook Group must be specified as a URL parameter.
     /// </remarks>
-    public Task<IReadOnlyList<BettingMarket>> NbaV3OddsBettingMarketsByMarketTypeSportsbookGroup(NbaV3OddsBettingMarketsByMarketTypeSportsbookGroupRequest request,
+    public Task<IReadOnlyList<BettingMarketNbaApi>> NbaV3OddsBettingMarketsByMarketTypeSportsbookGroup(NbaV3OddsBettingMarketsByMarketTypeSportsbookGroupRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -371,9 +371,9 @@ public sealed class NbaV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingMarket>>(),
+            JsonResponse.Create<IReadOnlyList<BettingMarketNbaApi>>(),
             NbaV3OddsBettingMarketsByMarketTypeSportsbookGroupError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -381,14 +381,14 @@ public sealed class NbaV3Odds
     /// Betting Metadata
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="BettingEntityMetadataCollection"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="BettingEntityMetadataCollectionNbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NbaV3OddsBettingMetadataError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the list of MarketTypes, BetTypes, PeriodTypes, OutcomeTypes, and ResultTypes to map the IDs to descriptive names. Also includes a list of the MarketType, BetType &amp; PeriodType combinations which we will have resulting for.
     /// </remarks>
-    public Task<BettingEntityMetadataCollection> NbaV3OddsBettingMetadata(NbaV3OddsBettingMetadataRequest request,
+    public Task<BettingEntityMetadataCollectionNbaApi> NbaV3OddsBettingMetadata(NbaV3OddsBettingMetadataRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -398,9 +398,9 @@ public sealed class NbaV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<BettingEntityMetadataCollection>(),
+            JsonResponse.Create<BettingEntityMetadataCollectionNbaApi>(),
             NbaV3OddsBettingMetadataError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -408,14 +408,14 @@ public sealed class NbaV3Odds
     /// Betting Player Props - by Game
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarket"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarketNbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NbaV3OddsBettingPlayerPropsByGameError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// This works in the same way as Betting Markets by Market Type but is prefiltered to the Player Props type only. Ideal if your application will only ever require Player Props, but if you also want Team Props etc. it is recommended to use the by Market Type endpoint.
     /// </remarks>
-    public Task<IReadOnlyList<BettingMarket>> NbaV3OddsBettingPlayerPropsByGame(NbaV3OddsBettingPlayerPropsByGameRequest request,
+    public Task<IReadOnlyList<BettingMarketNbaApi>> NbaV3OddsBettingPlayerPropsByGame(NbaV3OddsBettingPlayerPropsByGameRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -425,9 +425,9 @@ public sealed class NbaV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingMarket>>(),
+            JsonResponse.Create<IReadOnlyList<BettingMarketNbaApi>>(),
             NbaV3OddsBettingPlayerPropsByGameError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -435,14 +435,14 @@ public sealed class NbaV3Odds
     /// Betting Player Props - by Game [Sportsbook Group]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarket"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarketNbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NbaV3OddsBettingPlayerPropsByGameSportsbookGroupError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// This works in the same way as Betting Markets by Market Type but is prefiltered to the Player Props type only. Ideal if your application will only ever require Player Props, but if you also want Team Props etc. it is recommended to use the by Market Type endpoint. A Sportsbook Group must be specified as a URL parameter.
     /// </remarks>
-    public Task<IReadOnlyList<BettingMarket>> NbaV3OddsBettingPlayerPropsByGameSportsbookGroup(NbaV3OddsBettingPlayerPropsByGameSportsbookGroupRequest request,
+    public Task<IReadOnlyList<BettingMarketNbaApi>> NbaV3OddsBettingPlayerPropsByGameSportsbookGroup(NbaV3OddsBettingPlayerPropsByGameSportsbookGroupRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -456,9 +456,9 @@ public sealed class NbaV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingMarket>>(),
+            JsonResponse.Create<IReadOnlyList<BettingMarketNbaApi>>(),
             NbaV3OddsBettingPlayerPropsByGameSportsbookGroupError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -466,14 +466,14 @@ public sealed class NbaV3Odds
     /// Betting Results - by Market
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="BettingMarketResult"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="BettingMarketResultNbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NbaV3OddsBettingResultsByMarketError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Provide a market ID that supports resulting (i.e. has a ResultType) and this endpoint will return a result: for markets with a ResultType, each line will be graded and it will be determined whether the bet would have won or lost.
     /// </remarks>
-    public Task<BettingMarketResult> NbaV3OddsBettingResultsByMarket(NbaV3OddsBettingResultsByMarketRequest request,
+    public Task<BettingMarketResultNbaApi> NbaV3OddsBettingResultsByMarket(NbaV3OddsBettingResultsByMarketRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -483,9 +483,9 @@ public sealed class NbaV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<BettingMarketResult>(),
+            JsonResponse.Create<BettingMarketResultNbaApi>(),
             NbaV3OddsBettingResultsByMarketError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -493,14 +493,14 @@ public sealed class NbaV3Odds
     /// Betting Results - by Market [Sportsbook Group]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="BettingMarketResult"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="BettingMarketResultNbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NbaV3OddsBettingResultsByMarketSportsbookGroupError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Provide a market ID that supports resulting (i.e. has a ResultType) and this endpoint will return a result: for markets with a ResultType, each line will be graded and it will be determined whether the bet would have won or lost. A Sportsbook Group must be specified as a URL parameter.
     /// </remarks>
-    public Task<BettingMarketResult> NbaV3OddsBettingResultsByMarketSportsbookGroup(NbaV3OddsBettingResultsByMarketSportsbookGroupRequest request,
+    public Task<BettingMarketResultNbaApi> NbaV3OddsBettingResultsByMarketSportsbookGroup(NbaV3OddsBettingResultsByMarketSportsbookGroupRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -514,9 +514,9 @@ public sealed class NbaV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<BettingMarketResult>(),
+            JsonResponse.Create<BettingMarketResultNbaApi>(),
             NbaV3OddsBettingResultsByMarketSportsbookGroupError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -524,14 +524,14 @@ public sealed class NbaV3Odds
     /// Betting Splits - by Betting Market
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="BettingMarketSplit"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="BettingMarketSplitNbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NbaV3OddsBettingSplitsByBettingMarketError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// List of Money and Bet Percentage splits for each outcome type available in this market. This specific endpoint will return the movement from this market as well as the most recent.
     /// </remarks>
-    public Task<BettingMarketSplit> NbaV3OddsBettingSplitsByBettingMarket(NbaV3OddsBettingSplitsByBettingMarketRequest request,
+    public Task<BettingMarketSplitNbaApi> NbaV3OddsBettingSplitsByBettingMarket(NbaV3OddsBettingSplitsByBettingMarketRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -541,9 +541,9 @@ public sealed class NbaV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<BettingMarketSplit>(),
+            JsonResponse.Create<BettingMarketSplitNbaApi>(),
             NbaV3OddsBettingSplitsByBettingMarketError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -551,14 +551,14 @@ public sealed class NbaV3Odds
     /// Betting Splits - by Game
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="GameBettingSplit1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="GameBettingSplitNbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NbaV3OddsBettingSplitsByGameError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// List of Money and Bet Percentage splits for each market and their respective outcome types available in this game. This specific endpoint will return current splits for each available market and no line movement.
     /// </remarks>
-    public Task<GameBettingSplit1> NbaV3OddsBettingSplitsByGame(NbaV3OddsBettingSplitsByGameRequest request,
+    public Task<GameBettingSplitNbaApi> NbaV3OddsBettingSplitsByGame(NbaV3OddsBettingSplitsByGameRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -568,9 +568,9 @@ public sealed class NbaV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<GameBettingSplit1>(),
+            JsonResponse.Create<GameBettingSplitNbaApi>(),
             NbaV3OddsBettingSplitsByGameError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -578,14 +578,14 @@ public sealed class NbaV3Odds
     /// Betting Trends - by Matchup
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="MatchupTrends1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="MatchupTrendsNbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NbaV3OddsBettingTrendsByMatchupError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns trends data for a given pairing of teams. Will return data even if the teams are not set to play this season. Intended for use on a specific game, though it will work for other comparisons if applicable.
     /// </remarks>
-    public Task<MatchupTrends1> NbaV3OddsBettingTrendsByMatchup(NbaV3OddsBettingTrendsByMatchupRequest request,
+    public Task<MatchupTrendsNbaApi> NbaV3OddsBettingTrendsByMatchup(NbaV3OddsBettingTrendsByMatchupRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -599,9 +599,9 @@ public sealed class NbaV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<MatchupTrends1>(),
+            JsonResponse.Create<MatchupTrendsNbaApi>(),
             NbaV3OddsBettingTrendsByMatchupError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -609,14 +609,14 @@ public sealed class NbaV3Odds
     /// Betting Trends - by Team
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="TeamTrends1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="TeamTrendsNbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NbaV3OddsBettingTrendsByTeamError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Describes recent team trends and performance against betting data in recent sets of games.
     /// </remarks>
-    public Task<TeamTrends1> NbaV3OddsBettingTrendsByTeam(NbaV3OddsBettingTrendsByTeamRequest request,
+    public Task<TeamTrendsNbaApi> NbaV3OddsBettingTrendsByTeam(NbaV3OddsBettingTrendsByTeamRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -626,9 +626,9 @@ public sealed class NbaV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<TeamTrends1>(),
+            JsonResponse.Create<TeamTrendsNbaApi>(),
             NbaV3OddsBettingTrendsByTeamError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -636,14 +636,14 @@ public sealed class NbaV3Odds
     /// In-Game Odds - by Date
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfoNbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NbaV3OddsInGameOddsByDateError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns in-play game odds (spread, moneyline, total) for games on a given date. Only returns the most recently seen odds, not inclusive of line movement. As this is in-game, it will only return results while the game is in progress.
     /// </remarks>
-    public Task<IReadOnlyList<GameInfo1>> NbaV3OddsInGameOddsByDate(NbaV3OddsInGameOddsByDateRequest request,
+    public Task<IReadOnlyList<GameInfoNbaApi>> NbaV3OddsInGameOddsByDate(NbaV3OddsInGameOddsByDateRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -653,9 +653,9 @@ public sealed class NbaV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<GameInfo1>>(),
+            JsonResponse.Create<IReadOnlyList<GameInfoNbaApi>>(),
             NbaV3OddsInGameOddsByDateError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -663,14 +663,14 @@ public sealed class NbaV3Odds
     /// In-Game Odds - by Date [Sportsbook Group]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfoNbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NbaV3OddsInGameOddsByDateSportsbookGroupError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns in-play game odds (spread, moneyline, total) for games on a given date. Only returns the most recently seen odds, not inclusive of line movement. As this is in-game, it will only return results while the game is in progress. A Sportsbook Group must be specified as a URL parameter.
     /// </remarks>
-    public Task<IReadOnlyList<GameInfo1>> NbaV3OddsInGameOddsByDateSportsbookGroup(NbaV3OddsInGameOddsByDateSportsbookGroupRequest request,
+    public Task<IReadOnlyList<GameInfoNbaApi>> NbaV3OddsInGameOddsByDateSportsbookGroup(NbaV3OddsInGameOddsByDateSportsbookGroupRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -684,9 +684,9 @@ public sealed class NbaV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<GameInfo1>>(),
+            JsonResponse.Create<IReadOnlyList<GameInfoNbaApi>>(),
             NbaV3OddsInGameOddsByDateSportsbookGroupError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -694,14 +694,14 @@ public sealed class NbaV3Odds
     /// In-Game Odds Line Movement
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfoNbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NbaV3OddsInGameOddsLineMovementError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns in-play game odds (spread, moneyline, total) for games on a given date. Returns the full line movement for the given game. This endpoint has a longer cache as it is meant for historical data/line movement rather than the most up to the second line.
     /// </remarks>
-    public Task<IReadOnlyList<GameInfo1>> NbaV3OddsInGameOddsLineMovement(NbaV3OddsInGameOddsLineMovementRequest request,
+    public Task<IReadOnlyList<GameInfoNbaApi>> NbaV3OddsInGameOddsLineMovement(NbaV3OddsInGameOddsLineMovementRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -711,9 +711,9 @@ public sealed class NbaV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<GameInfo1>>(),
+            JsonResponse.Create<IReadOnlyList<GameInfoNbaApi>>(),
             NbaV3OddsInGameOddsLineMovementError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -721,14 +721,14 @@ public sealed class NbaV3Odds
     /// In-Game Odds Line Movement [Sportsbook Group]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfoNbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NbaV3OddsInGameOddsLineMovementSportsbookGroupError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns in-play game odds (spread, moneyline, total) for games on a given date. Returns the full line movement for the given game. This endpoint has a longer cache as it is meant for historical data/line movement rather than the most up to the second line. A Sportsbook Group must be specified as a URL parameter.
     /// </remarks>
-    public Task<IReadOnlyList<GameInfo1>> NbaV3OddsInGameOddsLineMovementSportsbookGroup(NbaV3OddsInGameOddsLineMovementSportsbookGroupRequest request,
+    public Task<IReadOnlyList<GameInfoNbaApi>> NbaV3OddsInGameOddsLineMovementSportsbookGroup(NbaV3OddsInGameOddsLineMovementSportsbookGroupRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -742,9 +742,9 @@ public sealed class NbaV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<GameInfo1>>(),
+            JsonResponse.Create<IReadOnlyList<GameInfoNbaApi>>(),
             NbaV3OddsInGameOddsLineMovementSportsbookGroupError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -752,14 +752,14 @@ public sealed class NbaV3Odds
     /// In-Game Odds Line Movement with Resulting [Sportsbook Group]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfoResult1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfoResultNbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NbaV3OddsInGameOddsLineMovementWithResultingSportsbookGroupError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns in-play game odds (spread, moneyline, total) for games on a given date. This also includes Resulting: for markets with a ResultType, each line will be graded and it will be determined whether the bet would have won or lost. Returns the full line movement for the given game. This endpoint has a longer cache as it is meant for historical data/line movement rather than the most up to the second line. A Sportsbook Group must be specified as a URL parameter.
     /// </remarks>
-    public Task<IReadOnlyList<GameInfoResult1>> NbaV3OddsInGameOddsLineMovementWithResultingSportsbookGroup(NbaV3OddsInGameOddsLineMovementWithResultingSportsbookGroupRequest request,
+    public Task<IReadOnlyList<GameInfoResultNbaApi>> NbaV3OddsInGameOddsLineMovementWithResultingSportsbookGroup(NbaV3OddsInGameOddsLineMovementWithResultingSportsbookGroupRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -773,9 +773,9 @@ public sealed class NbaV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<GameInfoResult1>>(),
+            JsonResponse.Create<IReadOnlyList<GameInfoResultNbaApi>>(),
             NbaV3OddsInGameOddsLineMovementWithResultingSportsbookGroupError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -783,14 +783,14 @@ public sealed class NbaV3Odds
     /// Period Game Odds - by Date
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfoNbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NbaV3OddsPeriodGameOddsByDateError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the non-full-game odds (spread, moneyline, total) for games on a given date. Non-full-game means 1st-half or 1st-quarter, for example, rather than full game. Only returns the most recently seen odds, not inclusive of line movement.
     /// </remarks>
-    public Task<IReadOnlyList<GameInfo1>> NbaV3OddsPeriodGameOddsByDate(NbaV3OddsPeriodGameOddsByDateRequest request,
+    public Task<IReadOnlyList<GameInfoNbaApi>> NbaV3OddsPeriodGameOddsByDate(NbaV3OddsPeriodGameOddsByDateRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -800,9 +800,9 @@ public sealed class NbaV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<GameInfo1>>(),
+            JsonResponse.Create<IReadOnlyList<GameInfoNbaApi>>(),
             NbaV3OddsPeriodGameOddsByDateError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -810,14 +810,14 @@ public sealed class NbaV3Odds
     /// Period Game Odds Line Movement
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfoNbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NbaV3OddsPeriodGameOddsLineMovementError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the non-full-game odds (spread, moneyline, total) for games on a given date. Non-full-game means 1st-half or 1st-quarter, for example, rather than full game. Returns the full line movement for the given game. This endpoint has a longer cache as it is meant for historical data/line movement rather than the most up to the second line.
     /// </remarks>
-    public Task<IReadOnlyList<GameInfo1>> NbaV3OddsPeriodGameOddsLineMovement(NbaV3OddsPeriodGameOddsLineMovementRequest request,
+    public Task<IReadOnlyList<GameInfoNbaApi>> NbaV3OddsPeriodGameOddsLineMovement(NbaV3OddsPeriodGameOddsLineMovementRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -827,9 +827,9 @@ public sealed class NbaV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<GameInfo1>>(),
+            JsonResponse.Create<IReadOnlyList<GameInfoNbaApi>>(),
             NbaV3OddsPeriodGameOddsLineMovementError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -837,14 +837,14 @@ public sealed class NbaV3Odds
     /// Pre-Game and Period Game Odds - by Date [Sportsbook Group]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfoNbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NbaV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the full-game and non-full-game odds (spread, moneyline, total) for games in a given week and season. Only returns the most recently seen odds, not inclusive of line movement. A Sportsbook Group must be specified as a URL parameter.
     /// </remarks>
-    public Task<IReadOnlyList<GameInfo1>> NbaV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroup(NbaV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupRequest request,
+    public Task<IReadOnlyList<GameInfoNbaApi>> NbaV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroup(NbaV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -858,9 +858,9 @@ public sealed class NbaV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<GameInfo1>>(),
+            JsonResponse.Create<IReadOnlyList<GameInfoNbaApi>>(),
             NbaV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -868,14 +868,14 @@ public sealed class NbaV3Odds
     /// Pre-Game and Period Game Odds Line Movement [Sportsbook Group]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfoNbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NbaV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the game odds ( for games on a given date. In this endpoint both full-game and partial-game odds are included. Returns the full line movement for the given game. This endpoint has a longer cache as it is meant for historical data/line movement rather than the most up to the second line. A Sportsbook Group must be specified as a URL parameter.
     /// </remarks>
-    public Task<IReadOnlyList<GameInfo1>> NbaV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup(NbaV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupRequest request,
+    public Task<IReadOnlyList<GameInfoNbaApi>> NbaV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup(NbaV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -889,9 +889,9 @@ public sealed class NbaV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<GameInfo1>>(),
+            JsonResponse.Create<IReadOnlyList<GameInfoNbaApi>>(),
             NbaV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -899,14 +899,14 @@ public sealed class NbaV3Odds
     /// Pre-Game and Period Game Odds Line Movement with Resulting [Sportsbook Group]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfoResult1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfoResultNbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NbaV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the game odds ( for games on a given date. In this endpoint both full-game and partial-game odds are included. This also includes Resulting: for markets with a ResultType, each line will be graded and it will be determined whether the bet would have won or lost. Returns the full line movement for the given game. This endpoint has a longer cache as it is meant for historical data/line movement rather than the most up to the second line. A Sportsbook Group must be specified as a URL parameter.
     /// </remarks>
-    public Task<IReadOnlyList<GameInfoResult1>> NbaV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroup(NbaV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupRequest request,
+    public Task<IReadOnlyList<GameInfoResultNbaApi>> NbaV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroup(NbaV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -920,9 +920,9 @@ public sealed class NbaV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<GameInfoResult1>>(),
+            JsonResponse.Create<IReadOnlyList<GameInfoResultNbaApi>>(),
             NbaV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -930,14 +930,14 @@ public sealed class NbaV3Odds
     /// Pre-Game Odds - by Date
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfoNbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NbaV3OddsPreGameOddsByDateError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns full game odds (spread, moneyline, total) for games on a given date. Only returns the most recently seen odds, not inclusive of line movement.
     /// </remarks>
-    public Task<IReadOnlyList<GameInfo1>> NbaV3OddsPreGameOddsByDate(NbaV3OddsPreGameOddsByDateRequest request,
+    public Task<IReadOnlyList<GameInfoNbaApi>> NbaV3OddsPreGameOddsByDate(NbaV3OddsPreGameOddsByDateRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -947,9 +947,9 @@ public sealed class NbaV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<GameInfo1>>(),
+            JsonResponse.Create<IReadOnlyList<GameInfoNbaApi>>(),
             NbaV3OddsPreGameOddsByDateError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -957,14 +957,14 @@ public sealed class NbaV3Odds
     /// Pre-Game Odds Line Movement
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfoNbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NbaV3OddsPreGameOddsLineMovementError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the non-full-game odds (spread, moneyline, total) for games on a given date. Non-full-game means 1st-half or 1st-quarter, for example, rather than full game. Returns the full line movement for the given game. This endpoint has a longer cache as it is meant for historical data/line movement rather than the most up to the second line.
     /// </remarks>
-    public Task<IReadOnlyList<GameInfo1>> NbaV3OddsPreGameOddsLineMovement(NbaV3OddsPreGameOddsLineMovementRequest request,
+    public Task<IReadOnlyList<GameInfoNbaApi>> NbaV3OddsPreGameOddsLineMovement(NbaV3OddsPreGameOddsLineMovementRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -974,9 +974,9 @@ public sealed class NbaV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<GameInfo1>>(),
+            JsonResponse.Create<IReadOnlyList<GameInfoNbaApi>>(),
             NbaV3OddsPreGameOddsLineMovementError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -984,14 +984,14 @@ public sealed class NbaV3Odds
     /// Sportsbooks - by Active
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Sportsbook"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="SportsbookNbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NbaV3OddsSportsbooksByActiveError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// A list of all available sportsbooks with their associated unique IDs.
     /// </remarks>
-    public Task<IReadOnlyList<Sportsbook>> NbaV3OddsSportsbooksByActive(NbaV3OddsSportsbooksByActiveRequest request,
+    public Task<IReadOnlyList<SportsbookNbaApi>> NbaV3OddsSportsbooksByActive(NbaV3OddsSportsbooksByActiveRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -1001,9 +1001,9 @@ public sealed class NbaV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Sportsbook>>(),
+            JsonResponse.Create<IReadOnlyList<SportsbookNbaApi>>(),
             NbaV3OddsSportsbooksByActiveError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 }

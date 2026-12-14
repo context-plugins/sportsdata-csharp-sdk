@@ -12,7 +12,7 @@ Accessor: `client.SoccerV4Scores` · Source: `src/SportsDataIo/Api/SoccerV4Score
 - **Signature**: `SoccerV4ScoresAreasCountries(SoccerV4ScoresAreasCountriesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<Area>`
 - **Error**: `ApiException<SoccerV4ScoresAreasCountriesError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -28,7 +28,7 @@ Accessor: `client.SoccerV4Scores` · Source: `src/SportsDataIo/Api/SoccerV4Score
 - **Signature**: `SoccerV4ScoresCompetitionsLeagues(SoccerV4ScoresCompetitionsLeaguesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<Competition>`
 - **Error**: `ApiException<SoccerV4ScoresCompetitionsLeaguesError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -43,15 +43,15 @@ Accessor: `client.SoccerV4Scores` · Source: `src/SportsDataIo/Api/SoccerV4Score
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `SoccerV4ScoresGamesBasicByDateFinal(SoccerV4ScoresGamesBasicByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Competition`, `Date`
-- **Returns**: `IReadOnlyList<ScoreBasic7>`
+- **Returns**: `IReadOnlyList<ScoreBasicSoccerApi>`
 - **Error**: `ApiException<SoccerV4ScoresGamesBasicByDateFinalError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `SoccerV4ScoresGamesBasicByDateFinalRequest` | `src/SportsDataIo/Requests/SoccerV4Scores/SoccerV4ScoresGamesBasicByDateFinalRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `ScoreBasic7` | `src/SportsDataIo/Models/ScoreBasic7.cs` |
+| `ScoreBasicSoccerApi` | `src/SportsDataIo/Models/ScoreBasicSoccerApi.cs` |
 | `SoccerV4ScoresGamesBasicByDateFinalError` | `src/SportsDataIo/Errors/SoccerV4ScoresGamesBasicByDateFinalError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -60,15 +60,15 @@ Accessor: `client.SoccerV4Scores` · Source: `src/SportsDataIo/Api/SoccerV4Score
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `SoccerV4ScoresGamesBasicByDateLiveFinal(SoccerV4ScoresGamesBasicByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Competition`, `Date`
-- **Returns**: `IReadOnlyList<ScoreBasic7>`
+- **Returns**: `IReadOnlyList<ScoreBasicSoccerApi>`
 - **Error**: `ApiException<SoccerV4ScoresGamesBasicByDateLiveFinalError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `SoccerV4ScoresGamesBasicByDateLiveFinalRequest` | `src/SportsDataIo/Requests/SoccerV4Scores/SoccerV4ScoresGamesBasicByDateLiveFinalRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `ScoreBasic7` | `src/SportsDataIo/Models/ScoreBasic7.cs` |
+| `ScoreBasicSoccerApi` | `src/SportsDataIo/Models/ScoreBasicSoccerApi.cs` |
 | `SoccerV4ScoresGamesBasicByDateLiveFinalError` | `src/SportsDataIo/Errors/SoccerV4ScoresGamesBasicByDateLiveFinalError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -79,7 +79,7 @@ Accessor: `client.SoccerV4Scores` · Source: `src/SportsDataIo/Api/SoccerV4Score
   - required: `Competition`
 - **Returns**: `CompetitionDetail`
 - **Error**: `ApiException<SoccerV4ScoresGamesByCompetitionLiveFinalError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -94,15 +94,15 @@ Accessor: `client.SoccerV4Scores` · Source: `src/SportsDataIo/Api/SoccerV4Score
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `SoccerV4ScoresGamesByDateFinal(SoccerV4ScoresGamesByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Competition`, `Date`
-- **Returns**: `IReadOnlyList<Game17>`
+- **Returns**: `IReadOnlyList<GameSoccerApi>`
 - **Error**: `ApiException<SoccerV4ScoresGamesByDateFinalError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `SoccerV4ScoresGamesByDateFinalRequest` | `src/SportsDataIo/Requests/SoccerV4Scores/SoccerV4ScoresGamesByDateFinalRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `Game17` | `src/SportsDataIo/Models/Game17.cs` |
+| `GameSoccerApi` | `src/SportsDataIo/Models/GameSoccerApi.cs` |
 | `SoccerV4ScoresGamesByDateFinalError` | `src/SportsDataIo/Errors/SoccerV4ScoresGamesByDateFinalError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -111,15 +111,15 @@ Accessor: `client.SoccerV4Scores` · Source: `src/SportsDataIo/Api/SoccerV4Score
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `SoccerV4ScoresGamesByDateLiveFinal(SoccerV4ScoresGamesByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Competition`, `Date`
-- **Returns**: `IReadOnlyList<Game17>`
+- **Returns**: `IReadOnlyList<GameSoccerApi>`
 - **Error**: `ApiException<SoccerV4ScoresGamesByDateLiveFinalError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `SoccerV4ScoresGamesByDateLiveFinalRequest` | `src/SportsDataIo/Requests/SoccerV4Scores/SoccerV4ScoresGamesByDateLiveFinalRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `Game17` | `src/SportsDataIo/Models/Game17.cs` |
+| `GameSoccerApi` | `src/SportsDataIo/Models/GameSoccerApi.cs` |
 | `SoccerV4ScoresGamesByDateLiveFinalError` | `src/SportsDataIo/Errors/SoccerV4ScoresGamesByDateLiveFinalError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -130,7 +130,7 @@ Accessor: `client.SoccerV4Scores` · Source: `src/SportsDataIo/Api/SoccerV4Score
   - required: `Competition`
 - **Returns**: `IReadOnlyList<Membership>`
 - **Error**: `ApiException<SoccerV4ScoresMembershipsByActiveError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -146,7 +146,7 @@ Accessor: `client.SoccerV4Scores` · Source: `src/SportsDataIo/Api/SoccerV4Score
 - **Signature**: `SoccerV4ScoresMembershipsByCanceled(SoccerV4ScoresMembershipsByCanceledRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CanceledMembership`
 - **Error**: `ApiException<SoccerV4ScoresMembershipsByCanceledError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -163,7 +163,7 @@ Accessor: `client.SoccerV4Scores` · Source: `src/SportsDataIo/Api/SoccerV4Score
   - required: `Competition`, `Days`
 - **Returns**: `IReadOnlyList<Membership>`
 - **Error**: `ApiException<SoccerV4ScoresMembershipsByRecentlyChangedError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -180,7 +180,7 @@ Accessor: `client.SoccerV4Scores` · Source: `src/SportsDataIo/Api/SoccerV4Score
   - required: `Competition`, `Teamid`
 - **Returns**: `IReadOnlyList<Membership>`
 - **Error**: `ApiException<SoccerV4ScoresMembershipsHistoricalByTeamError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -195,15 +195,15 @@ Accessor: `client.SoccerV4Scores` · Source: `src/SportsDataIo/Api/SoccerV4Score
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `SoccerV4ScoresPlayerDetailsByTeam(SoccerV4ScoresPlayerDetailsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Competition`, `Teamid`
-- **Returns**: `IReadOnlyList<Player7>`
+- **Returns**: `IReadOnlyList<PlayerSoccerApi>`
 - **Error**: `ApiException<SoccerV4ScoresPlayerDetailsByTeamError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `SoccerV4ScoresPlayerDetailsByTeamRequest` | `src/SportsDataIo/Requests/SoccerV4Scores/SoccerV4ScoresPlayerDetailsByTeamRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `Player7` | `src/SportsDataIo/Models/Player7.cs` |
+| `PlayerSoccerApi` | `src/SportsDataIo/Models/PlayerSoccerApi.cs` |
 | `SoccerV4ScoresPlayerDetailsByTeamError` | `src/SportsDataIo/Errors/SoccerV4ScoresPlayerDetailsByTeamError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -212,15 +212,15 @@ Accessor: `client.SoccerV4Scores` · Source: `src/SportsDataIo/Api/SoccerV4Score
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `SoccerV4ScoresPlayerProfilesByTeam(SoccerV4ScoresPlayerProfilesByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Competition`, `Teamid`
-- **Returns**: `IReadOnlyList<PlayerBasic6>`
+- **Returns**: `IReadOnlyList<PlayerBasicSoccerApi>`
 - **Error**: `ApiException<SoccerV4ScoresPlayerProfilesByTeamError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `SoccerV4ScoresPlayerProfilesByTeamRequest` | `src/SportsDataIo/Requests/SoccerV4Scores/SoccerV4ScoresPlayerProfilesByTeamRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `PlayerBasic6` | `src/SportsDataIo/Models/PlayerBasic6.cs` |
+| `PlayerBasicSoccerApi` | `src/SportsDataIo/Models/PlayerBasicSoccerApi.cs` |
 | `SoccerV4ScoresPlayerProfilesByTeamError` | `src/SportsDataIo/Errors/SoccerV4ScoresPlayerProfilesByTeamError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -231,7 +231,7 @@ Accessor: `client.SoccerV4Scores` · Source: `src/SportsDataIo/Api/SoccerV4Score
   - required: `Competition`, `Season`
 - **Returns**: `IReadOnlyList<Round>`
 - **Error**: `ApiException<SoccerV4ScoresSchedulesError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -246,15 +246,15 @@ Accessor: `client.SoccerV4Scores` · Source: `src/SportsDataIo/Api/SoccerV4Score
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `SoccerV4ScoresSchedulesBasic(SoccerV4ScoresSchedulesBasicRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Competition`, `Season`
-- **Returns**: `IReadOnlyList<ScheduleBasic7>`
+- **Returns**: `IReadOnlyList<ScheduleBasicSoccerApi>`
 - **Error**: `ApiException<SoccerV4ScoresSchedulesBasicError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `SoccerV4ScoresSchedulesBasicRequest` | `src/SportsDataIo/Requests/SoccerV4Scores/SoccerV4ScoresSchedulesBasicRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `ScheduleBasic7` | `src/SportsDataIo/Models/ScheduleBasic7.cs` |
+| `ScheduleBasicSoccerApi` | `src/SportsDataIo/Models/ScheduleBasicSoccerApi.cs` |
 | `SoccerV4ScoresSchedulesBasicError` | `src/SportsDataIo/Errors/SoccerV4ScoresSchedulesBasicError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -265,7 +265,7 @@ Accessor: `client.SoccerV4Scores` · Source: `src/SportsDataIo/Api/SoccerV4Score
   - required: `Competition`, `Season`
 - **Returns**: `IReadOnlyList<Round>`
 - **Error**: `ApiException<SoccerV4ScoresStandingsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -280,15 +280,15 @@ Accessor: `client.SoccerV4Scores` · Source: `src/SportsDataIo/Api/SoccerV4Score
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `SoccerV4ScoresTeamGameStatsByDateLiveFinal(SoccerV4ScoresTeamGameStatsByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Competition`, `Date`
-- **Returns**: `IReadOnlyList<TeamGame7>`
+- **Returns**: `IReadOnlyList<TeamGameSoccerApi>`
 - **Error**: `ApiException<SoccerV4ScoresTeamGameStatsByDateLiveFinalError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `SoccerV4ScoresTeamGameStatsByDateLiveFinalRequest` | `src/SportsDataIo/Requests/SoccerV4Scores/SoccerV4ScoresTeamGameStatsByDateLiveFinalRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `TeamGame7` | `src/SportsDataIo/Models/TeamGame7.cs` |
+| `TeamGameSoccerApi` | `src/SportsDataIo/Models/TeamGameSoccerApi.cs` |
 | `SoccerV4ScoresTeamGameStatsByDateLiveFinalError` | `src/SportsDataIo/Errors/SoccerV4ScoresTeamGameStatsByDateLiveFinalError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -297,15 +297,15 @@ Accessor: `client.SoccerV4Scores` · Source: `src/SportsDataIo/Api/SoccerV4Score
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `SoccerV4ScoresTeamProfilesByCompetition(SoccerV4ScoresTeamProfilesByCompetitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Competition`
-- **Returns**: `IReadOnlyList<Team8>`
+- **Returns**: `IReadOnlyList<TeamSoccerApi>`
 - **Error**: `ApiException<SoccerV4ScoresTeamProfilesByCompetitionError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `SoccerV4ScoresTeamProfilesByCompetitionRequest` | `src/SportsDataIo/Requests/SoccerV4Scores/SoccerV4ScoresTeamProfilesByCompetitionRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `Team8` | `src/SportsDataIo/Models/Team8.cs` |
+| `TeamSoccerApi` | `src/SportsDataIo/Models/TeamSoccerApi.cs` |
 | `SoccerV4ScoresTeamProfilesByCompetitionError` | `src/SportsDataIo/Errors/SoccerV4ScoresTeamProfilesByCompetitionError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -316,7 +316,7 @@ Accessor: `client.SoccerV4Scores` · Source: `src/SportsDataIo/Api/SoccerV4Score
   - required: `Competition`, `Seasonid`
 - **Returns**: `IReadOnlyList<SeasonTeam>`
 - **Error**: `ApiException<SoccerV4ScoresTeamProfilesBySeasonError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -333,7 +333,7 @@ Accessor: `client.SoccerV4Scores` · Source: `src/SportsDataIo/Api/SoccerV4Score
   - required: `Competition`, `Season`
 - **Returns**: `IReadOnlyList<Round>`
 - **Error**: `ApiException<SoccerV4ScoresTeamSeasonStatsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -349,7 +349,7 @@ Accessor: `client.SoccerV4Scores` · Source: `src/SportsDataIo/Api/SoccerV4Score
 - **Signature**: `SoccerV4ScoresVenues(SoccerV4ScoresVenuesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<Venue>`
 - **Error**: `ApiException<SoccerV4ScoresVenuesError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |

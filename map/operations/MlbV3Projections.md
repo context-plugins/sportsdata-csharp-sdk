@@ -10,15 +10,15 @@ Accessor: `client.MlbV3Projections` · Source: `src/SportsDataIo/Api/MlbV3Projec
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MlbV3ProjectionsDepthCharts(MlbV3ProjectionsDepthChartsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `IReadOnlyList<TeamDepthChart1>`
+- **Returns**: `IReadOnlyList<TeamDepthChartMlbApi>`
 - **Error**: `ApiException<MlbV3ProjectionsDepthChartsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `MlbV3ProjectionsDepthChartsRequest` | `src/SportsDataIo/Requests/MlbV3Projections/MlbV3ProjectionsDepthChartsRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `TeamDepthChart1` | `src/SportsDataIo/Models/TeamDepthChart1.cs` |
+| `TeamDepthChartMlbApi` | `src/SportsDataIo/Models/TeamDepthChartMlbApi.cs` |
 | `MlbV3ProjectionsDepthChartsError` | `src/SportsDataIo/Errors/MlbV3ProjectionsDepthChartsError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -27,15 +27,15 @@ Accessor: `client.MlbV3Projections` · Source: `src/SportsDataIo/Api/MlbV3Projec
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MlbV3ProjectionsDfsSlateOwnershipProjectionsBySlate(MlbV3ProjectionsDfsSlateOwnershipProjectionsBySlateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SlateId`
-- **Returns**: `DfsSlateWithOwnershipProjection`
+- **Returns**: `DfsSlateWithOwnershipProjectionMlbApi`
 - **Error**: `ApiException<MlbV3ProjectionsDfsSlateOwnershipProjectionsBySlateError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `MlbV3ProjectionsDfsSlateOwnershipProjectionsBySlateRequest` | `src/SportsDataIo/Requests/MlbV3Projections/MlbV3ProjectionsDfsSlateOwnershipProjectionsBySlateRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `DfsSlateWithOwnershipProjection` | `src/SportsDataIo/Models/DfsSlateWithOwnershipProjection.cs` |
+| `DfsSlateWithOwnershipProjectionMlbApi` | `src/SportsDataIo/Models/DfsSlateWithOwnershipProjectionMlbApi.cs` |
 | `MlbV3ProjectionsDfsSlateOwnershipProjectionsBySlateError` | `src/SportsDataIo/Errors/MlbV3ProjectionsDfsSlateOwnershipProjectionsBySlateError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -43,15 +43,15 @@ Accessor: `client.MlbV3Projections` · Source: `src/SportsDataIo/Api/MlbV3Projec
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MlbV3ProjectionsDfsSlateOwnershipProjectionsUpcoming(MlbV3ProjectionsDfsSlateOwnershipProjectionsUpcomingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `IReadOnlyList<DfsSlateWithOwnershipProjection>`
+- **Returns**: `IReadOnlyList<DfsSlateWithOwnershipProjectionMlbApi>`
 - **Error**: `ApiException<MlbV3ProjectionsDfsSlateOwnershipProjectionsUpcomingError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `MlbV3ProjectionsDfsSlateOwnershipProjectionsUpcomingRequest` | `src/SportsDataIo/Requests/MlbV3Projections/MlbV3ProjectionsDfsSlateOwnershipProjectionsUpcomingRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `DfsSlateWithOwnershipProjection` | `src/SportsDataIo/Models/DfsSlateWithOwnershipProjection.cs` |
+| `DfsSlateWithOwnershipProjectionMlbApi` | `src/SportsDataIo/Models/DfsSlateWithOwnershipProjectionMlbApi.cs` |
 | `MlbV3ProjectionsDfsSlateOwnershipProjectionsUpcomingError` | `src/SportsDataIo/Errors/MlbV3ProjectionsDfsSlateOwnershipProjectionsUpcomingError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -60,15 +60,15 @@ Accessor: `client.MlbV3Projections` · Source: `src/SportsDataIo/Api/MlbV3Projec
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MlbV3ProjectionsDfsSlatesByDate(MlbV3ProjectionsDfsSlatesByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
-- **Returns**: `IReadOnlyList<DfsSlate>`
+- **Returns**: `IReadOnlyList<DfsSlateMlbApi>`
 - **Error**: `ApiException<MlbV3ProjectionsDfsSlatesByDateError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `MlbV3ProjectionsDfsSlatesByDateRequest` | `src/SportsDataIo/Requests/MlbV3Projections/MlbV3ProjectionsDfsSlatesByDateRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `DfsSlate` | `src/SportsDataIo/Models/DfsSlate.cs` |
+| `DfsSlateMlbApi` | `src/SportsDataIo/Models/DfsSlateMlbApi.cs` |
 | `MlbV3ProjectionsDfsSlatesByDateError` | `src/SportsDataIo/Errors/MlbV3ProjectionsDfsSlatesByDateError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -76,15 +76,15 @@ Accessor: `client.MlbV3Projections` · Source: `src/SportsDataIo/Api/MlbV3Projec
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MlbV3ProjectionsPlayerDetailsByInjured(MlbV3ProjectionsPlayerDetailsByInjuredRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `IReadOnlyList<Player2>`
+- **Returns**: `IReadOnlyList<PlayerMlbApi>`
 - **Error**: `ApiException<MlbV3ProjectionsPlayerDetailsByInjuredError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `MlbV3ProjectionsPlayerDetailsByInjuredRequest` | `src/SportsDataIo/Requests/MlbV3Projections/MlbV3ProjectionsPlayerDetailsByInjuredRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `Player2` | `src/SportsDataIo/Models/Player2.cs` |
+| `PlayerMlbApi` | `src/SportsDataIo/Models/PlayerMlbApi.cs` |
 | `MlbV3ProjectionsPlayerDetailsByInjuredError` | `src/SportsDataIo/Errors/MlbV3ProjectionsPlayerDetailsByInjuredError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -93,15 +93,15 @@ Accessor: `client.MlbV3Projections` · Source: `src/SportsDataIo/Api/MlbV3Projec
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MlbV3ProjectionsProjectedPlayerGameStatsByDate(MlbV3ProjectionsProjectedPlayerGameStatsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
-- **Returns**: `IReadOnlyList<PlayerGameProjection2>`
+- **Returns**: `IReadOnlyList<PlayerGameProjectionMlbApi>`
 - **Error**: `ApiException<MlbV3ProjectionsProjectedPlayerGameStatsByDateError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `MlbV3ProjectionsProjectedPlayerGameStatsByDateRequest` | `src/SportsDataIo/Requests/MlbV3Projections/MlbV3ProjectionsProjectedPlayerGameStatsByDateRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `PlayerGameProjection2` | `src/SportsDataIo/Models/PlayerGameProjection2.cs` |
+| `PlayerGameProjectionMlbApi` | `src/SportsDataIo/Models/PlayerGameProjectionMlbApi.cs` |
 | `MlbV3ProjectionsProjectedPlayerGameStatsByDateError` | `src/SportsDataIo/Errors/MlbV3ProjectionsProjectedPlayerGameStatsByDateError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -110,15 +110,15 @@ Accessor: `client.MlbV3Projections` · Source: `src/SportsDataIo/Api/MlbV3Projec
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MlbV3ProjectionsProjectedPlayerSeasonStatsWithAdp(MlbV3ProjectionsProjectedPlayerSeasonStatsWithAdpRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`
-- **Returns**: `IReadOnlyList<PlayerSeasonProjection2>`
+- **Returns**: `IReadOnlyList<PlayerSeasonProjectionMlbApi>`
 - **Error**: `ApiException<MlbV3ProjectionsProjectedPlayerSeasonStatsWithAdpError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `MlbV3ProjectionsProjectedPlayerSeasonStatsWithAdpRequest` | `src/SportsDataIo/Requests/MlbV3Projections/MlbV3ProjectionsProjectedPlayerSeasonStatsWithAdpRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `PlayerSeasonProjection2` | `src/SportsDataIo/Models/PlayerSeasonProjection2.cs` |
+| `PlayerSeasonProjectionMlbApi` | `src/SportsDataIo/Models/PlayerSeasonProjectionMlbApi.cs` |
 | `MlbV3ProjectionsProjectedPlayerSeasonStatsWithAdpError` | `src/SportsDataIo/Errors/MlbV3ProjectionsProjectedPlayerSeasonStatsWithAdpError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -127,15 +127,15 @@ Accessor: `client.MlbV3Projections` · Source: `src/SportsDataIo/Api/MlbV3Projec
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MlbV3ProjectionsStartingLineupsByDate(MlbV3ProjectionsStartingLineupsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
-- **Returns**: `IReadOnlyList<StartingLineups1>`
+- **Returns**: `IReadOnlyList<StartingLineupsMlbApi>`
 - **Error**: `ApiException<MlbV3ProjectionsStartingLineupsByDateError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `MlbV3ProjectionsStartingLineupsByDateRequest` | `src/SportsDataIo/Requests/MlbV3Projections/MlbV3ProjectionsStartingLineupsByDateRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `StartingLineups1` | `src/SportsDataIo/Models/StartingLineups1.cs` |
+| `StartingLineupsMlbApi` | `src/SportsDataIo/Models/StartingLineupsMlbApi.cs` |
 | `MlbV3ProjectionsStartingLineupsByDateError` | `src/SportsDataIo/Errors/MlbV3ProjectionsStartingLineupsByDateError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 

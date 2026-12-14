@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using SportsDataIo.Core.Extensions;
 using SportsDataIo.Core.Models;
 
 namespace SportsDataIo.Models;
@@ -151,7 +153,7 @@ public record Play
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("ScoringPlay")]
-    public ScoringPlay1? ScoringPlay { get; init; }
+    public ScoringPlayPlay? ScoringPlay { get; init; }
 
     /// <summary>
     /// The list of player stats accumulated during the play
@@ -162,4 +164,68 @@ public record Play
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(Play? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return PlayId.ValueEquals(other.PlayId)
+            && QuarterId.ValueEquals(other.QuarterId)
+            && QuarterName.ValueEquals(other.QuarterName)
+            && Sequence.ValueEquals(other.Sequence)
+            && TimeRemainingMinutes.ValueEquals(other.TimeRemainingMinutes)
+            && TimeRemainingSeconds.ValueEquals(other.TimeRemainingSeconds)
+            && PlayTime.ValueEquals(other.PlayTime)
+            && Updated.ValueEquals(other.Updated)
+            && Created.ValueEquals(other.Created)
+            && Team.ValueEquals(other.Team)
+            && Opponent.ValueEquals(other.Opponent)
+            && Down.ValueEquals(other.Down)
+            && Distance.ValueEquals(other.Distance)
+            && YardLine.ValueEquals(other.YardLine)
+            && YardLineTerritory.ValueEquals(other.YardLineTerritory)
+            && YardsToEndZone.ValueEquals(other.YardsToEndZone)
+            && Type.ValueEquals(other.Type)
+            && YardsGained.ValueEquals(other.YardsGained)
+            && Description.ValueEquals(other.Description)
+            && IsScoringPlay.ValueEquals(other.IsScoringPlay)
+            && ScoringPlay.ValueEquals(other.ScoringPlay)
+            && PlayStats.ValueEquals(other.PlayStats)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(PlayId);
+        hash.AddValue(QuarterId);
+        hash.AddValue(QuarterName);
+        hash.AddValue(Sequence);
+        hash.AddValue(TimeRemainingMinutes);
+        hash.AddValue(TimeRemainingSeconds);
+        hash.AddValue(PlayTime);
+        hash.AddValue(Updated);
+        hash.AddValue(Created);
+        hash.AddValue(Team);
+        hash.AddValue(Opponent);
+        hash.AddValue(Down);
+        hash.AddValue(Distance);
+        hash.AddValue(YardLine);
+        hash.AddValue(YardLineTerritory);
+        hash.AddValue(YardsToEndZone);
+        hash.AddValue(Type);
+        hash.AddValue(YardsGained);
+        hash.AddValue(Description);
+        hash.AddValue(IsScoringPlay);
+        hash.AddValue(ScoringPlay);
+        hash.AddValue(PlayStats);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using SportsDataIo.Core.Extensions;
 using SportsDataIo.Core.Models;
 
 namespace SportsDataIo.Models;
@@ -169,4 +171,70 @@ public record GameInfo
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(GameInfo? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return ScoreId.ValueEquals(other.ScoreId)
+            && Season.ValueEquals(other.Season)
+            && SeasonType.ValueEquals(other.SeasonType)
+            && Week.ValueEquals(other.Week)
+            && Day.ValueEquals(other.Day)
+            && DateTime.ValueEquals(other.DateTime)
+            && Status.ValueEquals(other.Status)
+            && AwayTeamId.ValueEquals(other.AwayTeamId)
+            && HomeTeamId.ValueEquals(other.HomeTeamId)
+            && AwayTeamName.ValueEquals(other.AwayTeamName)
+            && HomeTeamName.ValueEquals(other.HomeTeamName)
+            && GlobalGameId.ValueEquals(other.GlobalGameId)
+            && GlobalAwayTeamId.ValueEquals(other.GlobalAwayTeamId)
+            && GlobalHomeTeamId.ValueEquals(other.GlobalHomeTeamId)
+            && PregameOdds.ValueEquals(other.PregameOdds)
+            && LiveOdds.ValueEquals(other.LiveOdds)
+            && HomeTeamScore.ValueEquals(other.HomeTeamScore)
+            && AwayTeamScore.ValueEquals(other.AwayTeamScore)
+            && TotalScore.ValueEquals(other.TotalScore)
+            && HomeRotationNumber.ValueEquals(other.HomeRotationNumber)
+            && AwayRotationNumber.ValueEquals(other.AwayRotationNumber)
+            && AlternateMarketPregameOdds.ValueEquals(other.AlternateMarketPregameOdds)
+            && GameId.ValueEquals(other.GameId)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(ScoreId);
+        hash.AddValue(Season);
+        hash.AddValue(SeasonType);
+        hash.AddValue(Week);
+        hash.AddValue(Day);
+        hash.AddValue(DateTime);
+        hash.AddValue(Status);
+        hash.AddValue(AwayTeamId);
+        hash.AddValue(HomeTeamId);
+        hash.AddValue(AwayTeamName);
+        hash.AddValue(HomeTeamName);
+        hash.AddValue(GlobalGameId);
+        hash.AddValue(GlobalAwayTeamId);
+        hash.AddValue(GlobalHomeTeamId);
+        hash.AddValue(PregameOdds);
+        hash.AddValue(LiveOdds);
+        hash.AddValue(HomeTeamScore);
+        hash.AddValue(AwayTeamScore);
+        hash.AddValue(TotalScore);
+        hash.AddValue(HomeRotationNumber);
+        hash.AddValue(AwayRotationNumber);
+        hash.AddValue(AlternateMarketPregameOdds);
+        hash.AddValue(GameId);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

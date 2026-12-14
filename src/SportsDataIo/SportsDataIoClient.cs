@@ -1,6 +1,7 @@
 using System.Net.Http;
 using SportsDataIo.Api;
 using SportsDataIo.Core;
+using SportsDataIo.Core.Configuration;
 using SportsDataIo.Core.Logging;
 using SportsDataIo.Core.Models;
 
@@ -21,7 +22,6 @@ public sealed class SportsDataIoClient
         var queryParameterFactory = new QueryParameterFactory([]);
         var templateParamsFactory = new TemplateParamsFactory([]);
         var urlFactory = new UriFactory(queryParameterFactory, templateParamsFactory);
-        var httpStatusPolicy = new HttpStatusPolicy([]);
         var headersFactory = new HeadersFactory([
             new HeaderParam("User-Agent", "SportsDataIoClient/1.0 CSharp"),
             new HeaderParam("X-APIMatic-Lang", "CSharp"),
@@ -30,16 +30,20 @@ public sealed class SportsDataIoClient
             new HeaderParam("X-APIMatic-OS", RuntimeEnvironment.Os),
             new HeaderParam("X-APIMatic-Runtime", RuntimeEnvironment.Runtime),
         ]);
-        var resiliencePipelineFactory = new ResiliencePipelineFactory(options.Retry, options.TimeProvider);
-        var httpLogger = new HttpLogger(options.Logging, "SportsDataIoClient", options.TimeProvider);
+        var retryPolicy = new RetryPolicy(options.Retry, options.TimeProvider);
+        var sendTimeout = SendTimeout.Create(options.Timeout, options.TimeProvider);
+        var httpLogger = new HttpLogger(
+            options.Logging.WithEnvironmentDefaults("SPORTS_DATA_IO_LOG"),
+            "SportsDataIoClient",
+            options.TimeProvider);
         var responseContexts = new ResponseContextFactory(options.TimeProvider, options.StreamReadTimeout);
         _rawClient =
             new RawClient(
                 httpClient,
                 urlFactory,
-                httpStatusPolicy,
                 headersFactory,
-                resiliencePipelineFactory,
+                retryPolicy,
+                sendTimeout,
                 httpLogger,
                 options.Hooks,
                 responseContexts);

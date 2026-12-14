@@ -11,15 +11,15 @@ Accessor: `client.MlbV3Odds` · Source: `src/SportsDataIo/Api/MlbV3Odds.cs` · 3
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MlbV3OddsBettingEventsByDate(MlbV3OddsBettingEventsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
-- **Returns**: `IReadOnlyList<BettingEvent1>`
+- **Returns**: `IReadOnlyList<BettingEventMlbApi>`
 - **Error**: `ApiException<MlbV3OddsBettingEventsByDateError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `MlbV3OddsBettingEventsByDateRequest` | `src/SportsDataIo/Requests/MlbV3Odds/MlbV3OddsBettingEventsByDateRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `BettingEvent1` | `src/SportsDataIo/Models/BettingEvent1.cs` |
+| `BettingEventMlbApi` | `src/SportsDataIo/Models/BettingEventMlbApi.cs` |
 | `MlbV3OddsBettingEventsByDateError` | `src/SportsDataIo/Errors/MlbV3OddsBettingEventsByDateError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -28,15 +28,15 @@ Accessor: `client.MlbV3Odds` · Source: `src/SportsDataIo/Api/MlbV3Odds.cs` · 3
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MlbV3OddsBettingEventsBySeason(MlbV3OddsBettingEventsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`
-- **Returns**: `IReadOnlyList<BettingEvent1>`
+- **Returns**: `IReadOnlyList<BettingEventMlbApi>`
 - **Error**: `ApiException<MlbV3OddsBettingEventsBySeasonError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `MlbV3OddsBettingEventsBySeasonRequest` | `src/SportsDataIo/Requests/MlbV3Odds/MlbV3OddsBettingEventsBySeasonRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `BettingEvent1` | `src/SportsDataIo/Models/BettingEvent1.cs` |
+| `BettingEventMlbApi` | `src/SportsDataIo/Models/BettingEventMlbApi.cs` |
 | `MlbV3OddsBettingEventsBySeasonError` | `src/SportsDataIo/Errors/MlbV3OddsBettingEventsBySeasonError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -45,15 +45,15 @@ Accessor: `client.MlbV3Odds` · Source: `src/SportsDataIo/Api/MlbV3Odds.cs` · 3
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MlbV3OddsBettingFuturesBySeason(MlbV3OddsBettingFuturesBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`
-- **Returns**: `IReadOnlyList<BettingEvent1>`
+- **Returns**: `IReadOnlyList<BettingEventMlbApi>`
 - **Error**: `ApiException<MlbV3OddsBettingFuturesBySeasonError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `MlbV3OddsBettingFuturesBySeasonRequest` | `src/SportsDataIo/Requests/MlbV3Odds/MlbV3OddsBettingFuturesBySeasonRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `BettingEvent1` | `src/SportsDataIo/Models/BettingEvent1.cs` |
+| `BettingEventMlbApi` | `src/SportsDataIo/Models/BettingEventMlbApi.cs` |
 | `MlbV3OddsBettingFuturesBySeasonError` | `src/SportsDataIo/Errors/MlbV3OddsBettingFuturesBySeasonError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -62,15 +62,15 @@ Accessor: `client.MlbV3Odds` · Source: `src/SportsDataIo/Api/MlbV3Odds.cs` · 3
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MlbV3OddsBettingFuturesBySeasonSportsbookGroup(MlbV3OddsBettingFuturesBySeasonSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`, `SportsbookGroup`
-- **Returns**: `IReadOnlyList<BettingEvent1>`
+- **Returns**: `IReadOnlyList<BettingEventMlbApi>`
 - **Error**: `ApiException<MlbV3OddsBettingFuturesBySeasonSportsbookGroupError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `MlbV3OddsBettingFuturesBySeasonSportsbookGroupRequest` | `src/SportsDataIo/Requests/MlbV3Odds/MlbV3OddsBettingFuturesBySeasonSportsbookGroupRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `BettingEvent1` | `src/SportsDataIo/Models/BettingEvent1.cs` |
+| `BettingEventMlbApi` | `src/SportsDataIo/Models/BettingEventMlbApi.cs` |
 | `MlbV3OddsBettingFuturesBySeasonSportsbookGroupError` | `src/SportsDataIo/Errors/MlbV3OddsBettingFuturesBySeasonSportsbookGroupError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -79,15 +79,15 @@ Accessor: `client.MlbV3Odds` · Source: `src/SportsDataIo/Api/MlbV3Odds.cs` · 3
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MlbV3OddsBettingMarket(MlbV3OddsBettingMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `MarketId`
-- **Returns**: `BettingMarket`
+- **Returns**: `BettingMarketMlbApi`
 - **Error**: `ApiException<MlbV3OddsBettingMarketError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `MlbV3OddsBettingMarketRequest` | `src/SportsDataIo/Requests/MlbV3Odds/MlbV3OddsBettingMarketRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `BettingMarket` | `src/SportsDataIo/Models/BettingMarket.cs` |
+| `BettingMarketMlbApi` | `src/SportsDataIo/Models/BettingMarketMlbApi.cs` |
 | `MlbV3OddsBettingMarketError` | `src/SportsDataIo/Errors/MlbV3OddsBettingMarketError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -97,16 +97,16 @@ Accessor: `client.MlbV3Odds` · Source: `src/SportsDataIo/Api/MlbV3Odds.cs` · 3
 - **Signature**: `MlbV3OddsBettingMarketSportsbookGroup(MlbV3OddsBettingMarketSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `MarketId`, `SportsbookGroup`
 - **Query params (wire ← C#)**: `include` ← `Include`
-- **Returns**: `BettingMarket`
+- **Returns**: `BettingMarketMlbApi`
 - **Error**: `ApiException<MlbV3OddsBettingMarketSportsbookGroupError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `MlbV3OddsBettingMarketSportsbookGroupRequest` | `src/SportsDataIo/Requests/MlbV3Odds/MlbV3OddsBettingMarketSportsbookGroupRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
 | `Include` | `src/SportsDataIo/Models/Enums/Include.cs` |
-| `BettingMarket` | `src/SportsDataIo/Models/BettingMarket.cs` |
+| `BettingMarketMlbApi` | `src/SportsDataIo/Models/BettingMarketMlbApi.cs` |
 | `MlbV3OddsBettingMarketSportsbookGroupError` | `src/SportsDataIo/Errors/MlbV3OddsBettingMarketSportsbookGroupError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -116,16 +116,16 @@ Accessor: `client.MlbV3Odds` · Source: `src/SportsDataIo/Api/MlbV3Odds.cs` · 3
 - **Signature**: `MlbV3OddsBettingMarketsByEvent(MlbV3OddsBettingMarketsByEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `EventId`
 - **Query params (wire ← C#)**: `include` ← `Include`
-- **Returns**: `IReadOnlyList<BettingMarket>`
+- **Returns**: `IReadOnlyList<BettingMarketMlbApi>`
 - **Error**: `ApiException<MlbV3OddsBettingMarketsByEventError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `MlbV3OddsBettingMarketsByEventRequest` | `src/SportsDataIo/Requests/MlbV3Odds/MlbV3OddsBettingMarketsByEventRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
 | `Include` | `src/SportsDataIo/Models/Enums/Include.cs` |
-| `BettingMarket` | `src/SportsDataIo/Models/BettingMarket.cs` |
+| `BettingMarketMlbApi` | `src/SportsDataIo/Models/BettingMarketMlbApi.cs` |
 | `MlbV3OddsBettingMarketsByEventError` | `src/SportsDataIo/Errors/MlbV3OddsBettingMarketsByEventError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -135,16 +135,16 @@ Accessor: `client.MlbV3Odds` · Source: `src/SportsDataIo/Api/MlbV3Odds.cs` · 3
 - **Signature**: `MlbV3OddsBettingMarketsByEventSportsbookGroup(MlbV3OddsBettingMarketsByEventSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `EventId`, `SportsbookGroup`
 - **Query params (wire ← C#)**: `include` ← `Include`
-- **Returns**: `IReadOnlyList<BettingMarket>`
+- **Returns**: `IReadOnlyList<BettingMarketMlbApi>`
 - **Error**: `ApiException<MlbV3OddsBettingMarketsByEventSportsbookGroupError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `MlbV3OddsBettingMarketsByEventSportsbookGroupRequest` | `src/SportsDataIo/Requests/MlbV3Odds/MlbV3OddsBettingMarketsByEventSportsbookGroupRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
 | `Include` | `src/SportsDataIo/Models/Enums/Include.cs` |
-| `BettingMarket` | `src/SportsDataIo/Models/BettingMarket.cs` |
+| `BettingMarketMlbApi` | `src/SportsDataIo/Models/BettingMarketMlbApi.cs` |
 | `MlbV3OddsBettingMarketsByEventSportsbookGroupError` | `src/SportsDataIo/Errors/MlbV3OddsBettingMarketsByEventSportsbookGroupError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -154,16 +154,16 @@ Accessor: `client.MlbV3Odds` · Source: `src/SportsDataIo/Api/MlbV3Odds.cs` · 3
 - **Signature**: `MlbV3OddsBettingMarketsByGame(MlbV3OddsBettingMarketsByGameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `GameId`
 - **Query params (wire ← C#)**: `include` ← `Include`
-- **Returns**: `IReadOnlyList<BettingMarket>`
+- **Returns**: `IReadOnlyList<BettingMarketMlbApi>`
 - **Error**: `ApiException<MlbV3OddsBettingMarketsByGameError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `MlbV3OddsBettingMarketsByGameRequest` | `src/SportsDataIo/Requests/MlbV3Odds/MlbV3OddsBettingMarketsByGameRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
 | `Include` | `src/SportsDataIo/Models/Enums/Include.cs` |
-| `BettingMarket` | `src/SportsDataIo/Models/BettingMarket.cs` |
+| `BettingMarketMlbApi` | `src/SportsDataIo/Models/BettingMarketMlbApi.cs` |
 | `MlbV3OddsBettingMarketsByGameError` | `src/SportsDataIo/Errors/MlbV3OddsBettingMarketsByGameError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -173,16 +173,16 @@ Accessor: `client.MlbV3Odds` · Source: `src/SportsDataIo/Api/MlbV3Odds.cs` · 3
 - **Signature**: `MlbV3OddsBettingMarketsByGameSportsbookGroup(MlbV3OddsBettingMarketsByGameSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `GameId`, `SportsbookGroup`
 - **Query params (wire ← C#)**: `include` ← `Include`
-- **Returns**: `IReadOnlyList<BettingMarket>`
+- **Returns**: `IReadOnlyList<BettingMarketMlbApi>`
 - **Error**: `ApiException<MlbV3OddsBettingMarketsByGameSportsbookGroupError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `MlbV3OddsBettingMarketsByGameSportsbookGroupRequest` | `src/SportsDataIo/Requests/MlbV3Odds/MlbV3OddsBettingMarketsByGameSportsbookGroupRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
 | `Include` | `src/SportsDataIo/Models/Enums/Include.cs` |
-| `BettingMarket` | `src/SportsDataIo/Models/BettingMarket.cs` |
+| `BettingMarketMlbApi` | `src/SportsDataIo/Models/BettingMarketMlbApi.cs` |
 | `MlbV3OddsBettingMarketsByGameSportsbookGroupError` | `src/SportsDataIo/Errors/MlbV3OddsBettingMarketsByGameSportsbookGroupError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -192,16 +192,16 @@ Accessor: `client.MlbV3Odds` · Source: `src/SportsDataIo/Api/MlbV3Odds.cs` · 3
 - **Signature**: `MlbV3OddsBettingMarketsByMarketType(MlbV3OddsBettingMarketsByMarketTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `EventId`, `MarketTypeId`
 - **Query params (wire ← C#)**: `include` ← `Include`
-- **Returns**: `IReadOnlyList<BettingMarket>`
+- **Returns**: `IReadOnlyList<BettingMarketMlbApi>`
 - **Error**: `ApiException<MlbV3OddsBettingMarketsByMarketTypeError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `MlbV3OddsBettingMarketsByMarketTypeRequest` | `src/SportsDataIo/Requests/MlbV3Odds/MlbV3OddsBettingMarketsByMarketTypeRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
 | `Include` | `src/SportsDataIo/Models/Enums/Include.cs` |
-| `BettingMarket` | `src/SportsDataIo/Models/BettingMarket.cs` |
+| `BettingMarketMlbApi` | `src/SportsDataIo/Models/BettingMarketMlbApi.cs` |
 | `MlbV3OddsBettingMarketsByMarketTypeError` | `src/SportsDataIo/Errors/MlbV3OddsBettingMarketsByMarketTypeError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -211,16 +211,16 @@ Accessor: `client.MlbV3Odds` · Source: `src/SportsDataIo/Api/MlbV3Odds.cs` · 3
 - **Signature**: `MlbV3OddsBettingMarketsByMarketTypeSportsbookGroup(MlbV3OddsBettingMarketsByMarketTypeSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `EventId`, `MarketTypeId`, `SportsbookGroup`
 - **Query params (wire ← C#)**: `include` ← `Include`
-- **Returns**: `IReadOnlyList<BettingMarket>`
+- **Returns**: `IReadOnlyList<BettingMarketMlbApi>`
 - **Error**: `ApiException<MlbV3OddsBettingMarketsByMarketTypeSportsbookGroupError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `MlbV3OddsBettingMarketsByMarketTypeSportsbookGroupRequest` | `src/SportsDataIo/Requests/MlbV3Odds/MlbV3OddsBettingMarketsByMarketTypeSportsbookGroupRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
 | `Include` | `src/SportsDataIo/Models/Enums/Include.cs` |
-| `BettingMarket` | `src/SportsDataIo/Models/BettingMarket.cs` |
+| `BettingMarketMlbApi` | `src/SportsDataIo/Models/BettingMarketMlbApi.cs` |
 | `MlbV3OddsBettingMarketsByMarketTypeSportsbookGroupError` | `src/SportsDataIo/Errors/MlbV3OddsBettingMarketsByMarketTypeSportsbookGroupError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -228,15 +228,15 @@ Accessor: `client.MlbV3Odds` · Source: `src/SportsDataIo/Api/MlbV3Odds.cs` · 3
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MlbV3OddsBettingMetadata(MlbV3OddsBettingMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `BettingEntityMetadataCollection`
+- **Returns**: `BettingEntityMetadataCollectionMlbApi`
 - **Error**: `ApiException<MlbV3OddsBettingMetadataError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `MlbV3OddsBettingMetadataRequest` | `src/SportsDataIo/Requests/MlbV3Odds/MlbV3OddsBettingMetadataRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `BettingEntityMetadataCollection` | `src/SportsDataIo/Models/BettingEntityMetadataCollection.cs` |
+| `BettingEntityMetadataCollectionMlbApi` | `src/SportsDataIo/Models/BettingEntityMetadataCollectionMlbApi.cs` |
 | `MlbV3OddsBettingMetadataError` | `src/SportsDataIo/Errors/MlbV3OddsBettingMetadataError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -246,16 +246,16 @@ Accessor: `client.MlbV3Odds` · Source: `src/SportsDataIo/Api/MlbV3Odds.cs` · 3
 - **Signature**: `MlbV3OddsBettingPlayerPropsByGame(MlbV3OddsBettingPlayerPropsByGameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `GameId`
 - **Query params (wire ← C#)**: `include` ← `Include`
-- **Returns**: `IReadOnlyList<BettingMarket>`
+- **Returns**: `IReadOnlyList<BettingMarketMlbApi>`
 - **Error**: `ApiException<MlbV3OddsBettingPlayerPropsByGameError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `MlbV3OddsBettingPlayerPropsByGameRequest` | `src/SportsDataIo/Requests/MlbV3Odds/MlbV3OddsBettingPlayerPropsByGameRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
 | `Include` | `src/SportsDataIo/Models/Enums/Include.cs` |
-| `BettingMarket` | `src/SportsDataIo/Models/BettingMarket.cs` |
+| `BettingMarketMlbApi` | `src/SportsDataIo/Models/BettingMarketMlbApi.cs` |
 | `MlbV3OddsBettingPlayerPropsByGameError` | `src/SportsDataIo/Errors/MlbV3OddsBettingPlayerPropsByGameError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -265,16 +265,16 @@ Accessor: `client.MlbV3Odds` · Source: `src/SportsDataIo/Api/MlbV3Odds.cs` · 3
 - **Signature**: `MlbV3OddsBettingPlayerPropsByGameSportsbookGroup(MlbV3OddsBettingPlayerPropsByGameSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `GameId`, `SportsbookGroup`
 - **Query params (wire ← C#)**: `include` ← `Include`
-- **Returns**: `IReadOnlyList<BettingMarket>`
+- **Returns**: `IReadOnlyList<BettingMarketMlbApi>`
 - **Error**: `ApiException<MlbV3OddsBettingPlayerPropsByGameSportsbookGroupError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `MlbV3OddsBettingPlayerPropsByGameSportsbookGroupRequest` | `src/SportsDataIo/Requests/MlbV3Odds/MlbV3OddsBettingPlayerPropsByGameSportsbookGroupRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
 | `Include` | `src/SportsDataIo/Models/Enums/Include.cs` |
-| `BettingMarket` | `src/SportsDataIo/Models/BettingMarket.cs` |
+| `BettingMarketMlbApi` | `src/SportsDataIo/Models/BettingMarketMlbApi.cs` |
 | `MlbV3OddsBettingPlayerPropsByGameSportsbookGroupError` | `src/SportsDataIo/Errors/MlbV3OddsBettingPlayerPropsByGameSportsbookGroupError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -283,15 +283,15 @@ Accessor: `client.MlbV3Odds` · Source: `src/SportsDataIo/Api/MlbV3Odds.cs` · 3
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MlbV3OddsBettingResultsByMarket(MlbV3OddsBettingResultsByMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `MarketId`
-- **Returns**: `BettingMarketResult`
+- **Returns**: `BettingMarketResultMlbApi`
 - **Error**: `ApiException<MlbV3OddsBettingResultsByMarketError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `MlbV3OddsBettingResultsByMarketRequest` | `src/SportsDataIo/Requests/MlbV3Odds/MlbV3OddsBettingResultsByMarketRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `BettingMarketResult` | `src/SportsDataIo/Models/BettingMarketResult.cs` |
+| `BettingMarketResultMlbApi` | `src/SportsDataIo/Models/BettingMarketResultMlbApi.cs` |
 | `MlbV3OddsBettingResultsByMarketError` | `src/SportsDataIo/Errors/MlbV3OddsBettingResultsByMarketError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -300,15 +300,15 @@ Accessor: `client.MlbV3Odds` · Source: `src/SportsDataIo/Api/MlbV3Odds.cs` · 3
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MlbV3OddsBettingResultsByMarketSportsbookGroup(MlbV3OddsBettingResultsByMarketSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `MarketId`, `SportsbookGroup`
-- **Returns**: `BettingMarketResult`
+- **Returns**: `BettingMarketResultMlbApi`
 - **Error**: `ApiException<MlbV3OddsBettingResultsByMarketSportsbookGroupError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `MlbV3OddsBettingResultsByMarketSportsbookGroupRequest` | `src/SportsDataIo/Requests/MlbV3Odds/MlbV3OddsBettingResultsByMarketSportsbookGroupRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `BettingMarketResult` | `src/SportsDataIo/Models/BettingMarketResult.cs` |
+| `BettingMarketResultMlbApi` | `src/SportsDataIo/Models/BettingMarketResultMlbApi.cs` |
 | `MlbV3OddsBettingResultsByMarketSportsbookGroupError` | `src/SportsDataIo/Errors/MlbV3OddsBettingResultsByMarketSportsbookGroupError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -317,15 +317,15 @@ Accessor: `client.MlbV3Odds` · Source: `src/SportsDataIo/Api/MlbV3Odds.cs` · 3
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MlbV3OddsBettingSplitsByBettingMarket(MlbV3OddsBettingSplitsByBettingMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `MarketId`
-- **Returns**: `BettingMarketSplit`
+- **Returns**: `BettingMarketSplitMlbApi`
 - **Error**: `ApiException<MlbV3OddsBettingSplitsByBettingMarketError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `MlbV3OddsBettingSplitsByBettingMarketRequest` | `src/SportsDataIo/Requests/MlbV3Odds/MlbV3OddsBettingSplitsByBettingMarketRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `BettingMarketSplit` | `src/SportsDataIo/Models/BettingMarketSplit.cs` |
+| `BettingMarketSplitMlbApi` | `src/SportsDataIo/Models/BettingMarketSplitMlbApi.cs` |
 | `MlbV3OddsBettingSplitsByBettingMarketError` | `src/SportsDataIo/Errors/MlbV3OddsBettingSplitsByBettingMarketError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -334,15 +334,15 @@ Accessor: `client.MlbV3Odds` · Source: `src/SportsDataIo/Api/MlbV3Odds.cs` · 3
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MlbV3OddsBettingSplitsByGame(MlbV3OddsBettingSplitsByGameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `GameId`
-- **Returns**: `GameBettingSplit1`
+- **Returns**: `GameBettingSplitMlbApi`
 - **Error**: `ApiException<MlbV3OddsBettingSplitsByGameError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `MlbV3OddsBettingSplitsByGameRequest` | `src/SportsDataIo/Requests/MlbV3Odds/MlbV3OddsBettingSplitsByGameRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `GameBettingSplit1` | `src/SportsDataIo/Models/GameBettingSplit1.cs` |
+| `GameBettingSplitMlbApi` | `src/SportsDataIo/Models/GameBettingSplitMlbApi.cs` |
 | `MlbV3OddsBettingSplitsByGameError` | `src/SportsDataIo/Errors/MlbV3OddsBettingSplitsByGameError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -351,15 +351,15 @@ Accessor: `client.MlbV3Odds` · Source: `src/SportsDataIo/Api/MlbV3Odds.cs` · 3
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MlbV3OddsBettingTrendsByMatchup(MlbV3OddsBettingTrendsByMatchupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Team`, `Opponent`
-- **Returns**: `MatchupTrends2`
+- **Returns**: `MatchupTrendsMlbApi`
 - **Error**: `ApiException<MlbV3OddsBettingTrendsByMatchupError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `MlbV3OddsBettingTrendsByMatchupRequest` | `src/SportsDataIo/Requests/MlbV3Odds/MlbV3OddsBettingTrendsByMatchupRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `MatchupTrends2` | `src/SportsDataIo/Models/MatchupTrends2.cs` |
+| `MatchupTrendsMlbApi` | `src/SportsDataIo/Models/MatchupTrendsMlbApi.cs` |
 | `MlbV3OddsBettingTrendsByMatchupError` | `src/SportsDataIo/Errors/MlbV3OddsBettingTrendsByMatchupError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -368,15 +368,15 @@ Accessor: `client.MlbV3Odds` · Source: `src/SportsDataIo/Api/MlbV3Odds.cs` · 3
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MlbV3OddsBettingTrendsByTeam(MlbV3OddsBettingTrendsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Team`
-- **Returns**: `TeamTrends1`
+- **Returns**: `TeamTrendsMlbApi`
 - **Error**: `ApiException<MlbV3OddsBettingTrendsByTeamError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `MlbV3OddsBettingTrendsByTeamRequest` | `src/SportsDataIo/Requests/MlbV3Odds/MlbV3OddsBettingTrendsByTeamRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `TeamTrends1` | `src/SportsDataIo/Models/TeamTrends1.cs` |
+| `TeamTrendsMlbApi` | `src/SportsDataIo/Models/TeamTrendsMlbApi.cs` |
 | `MlbV3OddsBettingTrendsByTeamError` | `src/SportsDataIo/Errors/MlbV3OddsBettingTrendsByTeamError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -385,15 +385,15 @@ Accessor: `client.MlbV3Odds` · Source: `src/SportsDataIo/Api/MlbV3Odds.cs` · 3
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MlbV3OddsInGameOddsByDate(MlbV3OddsInGameOddsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
-- **Returns**: `IReadOnlyList<GameInfo2>`
+- **Returns**: `IReadOnlyList<GameInfoMlbApi>`
 - **Error**: `ApiException<MlbV3OddsInGameOddsByDateError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `MlbV3OddsInGameOddsByDateRequest` | `src/SportsDataIo/Requests/MlbV3Odds/MlbV3OddsInGameOddsByDateRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `GameInfo2` | `src/SportsDataIo/Models/GameInfo2.cs` |
+| `GameInfoMlbApi` | `src/SportsDataIo/Models/GameInfoMlbApi.cs` |
 | `MlbV3OddsInGameOddsByDateError` | `src/SportsDataIo/Errors/MlbV3OddsInGameOddsByDateError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -402,15 +402,15 @@ Accessor: `client.MlbV3Odds` · Source: `src/SportsDataIo/Api/MlbV3Odds.cs` · 3
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MlbV3OddsInGameOddsByDateSportsbookGroup(MlbV3OddsInGameOddsByDateSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`, `SportsbookGroup`
-- **Returns**: `IReadOnlyList<GameInfo2>`
+- **Returns**: `IReadOnlyList<GameInfoMlbApi>`
 - **Error**: `ApiException<MlbV3OddsInGameOddsByDateSportsbookGroupError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `MlbV3OddsInGameOddsByDateSportsbookGroupRequest` | `src/SportsDataIo/Requests/MlbV3Odds/MlbV3OddsInGameOddsByDateSportsbookGroupRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `GameInfo2` | `src/SportsDataIo/Models/GameInfo2.cs` |
+| `GameInfoMlbApi` | `src/SportsDataIo/Models/GameInfoMlbApi.cs` |
 | `MlbV3OddsInGameOddsByDateSportsbookGroupError` | `src/SportsDataIo/Errors/MlbV3OddsInGameOddsByDateSportsbookGroupError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -419,15 +419,15 @@ Accessor: `client.MlbV3Odds` · Source: `src/SportsDataIo/Api/MlbV3Odds.cs` · 3
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MlbV3OddsInGameOddsLineMovement(MlbV3OddsInGameOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Gameid`
-- **Returns**: `IReadOnlyList<GameInfo2>`
+- **Returns**: `IReadOnlyList<GameInfoMlbApi>`
 - **Error**: `ApiException<MlbV3OddsInGameOddsLineMovementError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `MlbV3OddsInGameOddsLineMovementRequest` | `src/SportsDataIo/Requests/MlbV3Odds/MlbV3OddsInGameOddsLineMovementRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `GameInfo2` | `src/SportsDataIo/Models/GameInfo2.cs` |
+| `GameInfoMlbApi` | `src/SportsDataIo/Models/GameInfoMlbApi.cs` |
 | `MlbV3OddsInGameOddsLineMovementError` | `src/SportsDataIo/Errors/MlbV3OddsInGameOddsLineMovementError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -436,15 +436,15 @@ Accessor: `client.MlbV3Odds` · Source: `src/SportsDataIo/Api/MlbV3Odds.cs` · 3
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MlbV3OddsInGameOddsLineMovementSportsbookGroup(MlbV3OddsInGameOddsLineMovementSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Gameid`, `SportsbookGroup`
-- **Returns**: `IReadOnlyList<GameInfo2>`
+- **Returns**: `IReadOnlyList<GameInfoMlbApi>`
 - **Error**: `ApiException<MlbV3OddsInGameOddsLineMovementSportsbookGroupError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `MlbV3OddsInGameOddsLineMovementSportsbookGroupRequest` | `src/SportsDataIo/Requests/MlbV3Odds/MlbV3OddsInGameOddsLineMovementSportsbookGroupRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `GameInfo2` | `src/SportsDataIo/Models/GameInfo2.cs` |
+| `GameInfoMlbApi` | `src/SportsDataIo/Models/GameInfoMlbApi.cs` |
 | `MlbV3OddsInGameOddsLineMovementSportsbookGroupError` | `src/SportsDataIo/Errors/MlbV3OddsInGameOddsLineMovementSportsbookGroupError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -453,15 +453,15 @@ Accessor: `client.MlbV3Odds` · Source: `src/SportsDataIo/Api/MlbV3Odds.cs` · 3
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MlbV3OddsInGameOddsLineMovementWithResultingSportsbookGroup(MlbV3OddsInGameOddsLineMovementWithResultingSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Gameid`, `SportsbookGroup`
-- **Returns**: `IReadOnlyList<GameInfoResult2>`
+- **Returns**: `IReadOnlyList<GameInfoResultMlbApi>`
 - **Error**: `ApiException<MlbV3OddsInGameOddsLineMovementWithResultingSportsbookGroupError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `MlbV3OddsInGameOddsLineMovementWithResultingSportsbookGroupRequest` | `src/SportsDataIo/Requests/MlbV3Odds/MlbV3OddsInGameOddsLineMovementWithResultingSportsbookGroupRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `GameInfoResult2` | `src/SportsDataIo/Models/GameInfoResult2.cs` |
+| `GameInfoResultMlbApi` | `src/SportsDataIo/Models/GameInfoResultMlbApi.cs` |
 | `MlbV3OddsInGameOddsLineMovementWithResultingSportsbookGroupError` | `src/SportsDataIo/Errors/MlbV3OddsInGameOddsLineMovementWithResultingSportsbookGroupError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -470,15 +470,15 @@ Accessor: `client.MlbV3Odds` · Source: `src/SportsDataIo/Api/MlbV3Odds.cs` · 3
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MlbV3OddsPeriodGameOddsByDate(MlbV3OddsPeriodGameOddsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
-- **Returns**: `IReadOnlyList<GameInfo2>`
+- **Returns**: `IReadOnlyList<GameInfoMlbApi>`
 - **Error**: `ApiException<MlbV3OddsPeriodGameOddsByDateError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `MlbV3OddsPeriodGameOddsByDateRequest` | `src/SportsDataIo/Requests/MlbV3Odds/MlbV3OddsPeriodGameOddsByDateRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `GameInfo2` | `src/SportsDataIo/Models/GameInfo2.cs` |
+| `GameInfoMlbApi` | `src/SportsDataIo/Models/GameInfoMlbApi.cs` |
 | `MlbV3OddsPeriodGameOddsByDateError` | `src/SportsDataIo/Errors/MlbV3OddsPeriodGameOddsByDateError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -487,15 +487,15 @@ Accessor: `client.MlbV3Odds` · Source: `src/SportsDataIo/Api/MlbV3Odds.cs` · 3
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MlbV3OddsPeriodGameOddsLineMovement(MlbV3OddsPeriodGameOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Gameid`
-- **Returns**: `IReadOnlyList<GameInfo2>`
+- **Returns**: `IReadOnlyList<GameInfoMlbApi>`
 - **Error**: `ApiException<MlbV3OddsPeriodGameOddsLineMovementError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `MlbV3OddsPeriodGameOddsLineMovementRequest` | `src/SportsDataIo/Requests/MlbV3Odds/MlbV3OddsPeriodGameOddsLineMovementRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `GameInfo2` | `src/SportsDataIo/Models/GameInfo2.cs` |
+| `GameInfoMlbApi` | `src/SportsDataIo/Models/GameInfoMlbApi.cs` |
 | `MlbV3OddsPeriodGameOddsLineMovementError` | `src/SportsDataIo/Errors/MlbV3OddsPeriodGameOddsLineMovementError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -504,15 +504,15 @@ Accessor: `client.MlbV3Odds` · Source: `src/SportsDataIo/Api/MlbV3Odds.cs` · 3
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MlbV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroup(MlbV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`, `SportsbookGroup`
-- **Returns**: `IReadOnlyList<GameInfo2>`
+- **Returns**: `IReadOnlyList<GameInfoMlbApi>`
 - **Error**: `ApiException<MlbV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `MlbV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupRequest` | `src/SportsDataIo/Requests/MlbV3Odds/MlbV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `GameInfo2` | `src/SportsDataIo/Models/GameInfo2.cs` |
+| `GameInfoMlbApi` | `src/SportsDataIo/Models/GameInfoMlbApi.cs` |
 | `MlbV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError` | `src/SportsDataIo/Errors/MlbV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -521,15 +521,15 @@ Accessor: `client.MlbV3Odds` · Source: `src/SportsDataIo/Api/MlbV3Odds.cs` · 3
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MlbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup(MlbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Gameid`, `SportsbookGroup`
-- **Returns**: `IReadOnlyList<GameInfo2>`
+- **Returns**: `IReadOnlyList<GameInfoMlbApi>`
 - **Error**: `ApiException<MlbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `MlbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupRequest` | `src/SportsDataIo/Requests/MlbV3Odds/MlbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `GameInfo2` | `src/SportsDataIo/Models/GameInfo2.cs` |
+| `GameInfoMlbApi` | `src/SportsDataIo/Models/GameInfoMlbApi.cs` |
 | `MlbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError` | `src/SportsDataIo/Errors/MlbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -538,15 +538,15 @@ Accessor: `client.MlbV3Odds` · Source: `src/SportsDataIo/Api/MlbV3Odds.cs` · 3
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MlbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroup(MlbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Gameid`, `SportsbookGroup`
-- **Returns**: `IReadOnlyList<GameInfoResult2>`
+- **Returns**: `IReadOnlyList<GameInfoResultMlbApi>`
 - **Error**: `ApiException<MlbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `MlbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupRequest` | `src/SportsDataIo/Requests/MlbV3Odds/MlbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `GameInfoResult2` | `src/SportsDataIo/Models/GameInfoResult2.cs` |
+| `GameInfoResultMlbApi` | `src/SportsDataIo/Models/GameInfoResultMlbApi.cs` |
 | `MlbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError` | `src/SportsDataIo/Errors/MlbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -555,15 +555,15 @@ Accessor: `client.MlbV3Odds` · Source: `src/SportsDataIo/Api/MlbV3Odds.cs` · 3
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MlbV3OddsPreGameOddsByDate(MlbV3OddsPreGameOddsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
-- **Returns**: `IReadOnlyList<GameInfo2>`
+- **Returns**: `IReadOnlyList<GameInfoMlbApi>`
 - **Error**: `ApiException<MlbV3OddsPreGameOddsByDateError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `MlbV3OddsPreGameOddsByDateRequest` | `src/SportsDataIo/Requests/MlbV3Odds/MlbV3OddsPreGameOddsByDateRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `GameInfo2` | `src/SportsDataIo/Models/GameInfo2.cs` |
+| `GameInfoMlbApi` | `src/SportsDataIo/Models/GameInfoMlbApi.cs` |
 | `MlbV3OddsPreGameOddsByDateError` | `src/SportsDataIo/Errors/MlbV3OddsPreGameOddsByDateError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -572,15 +572,15 @@ Accessor: `client.MlbV3Odds` · Source: `src/SportsDataIo/Api/MlbV3Odds.cs` · 3
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MlbV3OddsPreGameOddsLineMovement(MlbV3OddsPreGameOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Gameid`
-- **Returns**: `IReadOnlyList<GameInfo2>`
+- **Returns**: `IReadOnlyList<GameInfoMlbApi>`
 - **Error**: `ApiException<MlbV3OddsPreGameOddsLineMovementError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `MlbV3OddsPreGameOddsLineMovementRequest` | `src/SportsDataIo/Requests/MlbV3Odds/MlbV3OddsPreGameOddsLineMovementRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `GameInfo2` | `src/SportsDataIo/Models/GameInfo2.cs` |
+| `GameInfoMlbApi` | `src/SportsDataIo/Models/GameInfoMlbApi.cs` |
 | `MlbV3OddsPreGameOddsLineMovementError` | `src/SportsDataIo/Errors/MlbV3OddsPreGameOddsLineMovementError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -590,7 +590,7 @@ Accessor: `client.MlbV3Odds` · Source: `src/SportsDataIo/Api/MlbV3Odds.cs` · 3
 - **Signature**: `MlbV3OddsSportsbooksByActive(MlbV3OddsSportsbooksByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<Sportsbook>`
 - **Error**: `ApiException<MlbV3OddsSportsbooksByActiveError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |

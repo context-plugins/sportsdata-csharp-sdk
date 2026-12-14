@@ -1,3 +1,5 @@
+using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 using SportsDataIo.Core.ErrorResponse;
 using SportsDataIo.Core.Models;
@@ -21,7 +23,25 @@ public sealed class CfbV3OddsBettingMarketsByMarketTypeSportsbookGroupError : Ap
     private static CfbV3OddsBettingMarketsByMarketTypeSportsbookGroupError AsFallback(RawError value) =>
         new(default, Optional<RawError>.Some(value));
 
-    public bool TryGetUnauthorized(out Unauthorized value) => _unauthorizedValue.TryGetValue(out value);
+    public bool TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value) =>
+        _unauthorizedValue.TryGetValue(out value);
+
+    public TResult Match<TResult>(Func<Unauthorized, TResult> onUnauthorized, Func<RawError, TResult> otherwise) =>
+        this switch
+        {
+            _ when TryGetUnauthorized(out var unauthorizedValue) => onUnauthorized(unauthorizedValue),
+            _ when TryGetRawError(out var fallback) => otherwise(fallback),
+            _ => throw new InvalidOperationException(
+                $"{nameof(CfbV3OddsBettingMarketsByMarketTypeSportsbookGroupError)} holds no value.")
+        };
+
+    public void Match(Action<Unauthorized> onUnauthorized, Action<RawError> otherwise)
+    {
+        if (TryGetUnauthorized(out var unauthorizedValue)) onUnauthorized(unauthorizedValue);
+        else if (TryGetRawError(out var fallback)) otherwise(fallback);
+        else throw new InvalidOperationException(
+            $"{nameof(CfbV3OddsBettingMarketsByMarketTypeSportsbookGroupError)} holds no value.");
+    }
 
     private static Task<CfbV3OddsBettingMarketsByMarketTypeSportsbookGroupError> Create(FailedResponse response) =>
         response.StatusCode switch

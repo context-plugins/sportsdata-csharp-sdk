@@ -31,7 +31,7 @@ public sealed class MmaV3Scores
     /// Event
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="EventDetail"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MmaV3ScoresEventError"/> when the server returns an error response.</exception>
@@ -50,7 +50,7 @@ public sealed class MmaV3Scores
             EmptyBody.Instance,
             JsonResponse.Create<EventDetail>(),
             MmaV3ScoresEventError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -58,7 +58,7 @@ public sealed class MmaV3Scores
     /// Fighter Profile - By Fighter
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Fighter"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MmaV3ScoresFighterProfileByFighterError"/> when the server returns an error response.</exception>
@@ -77,7 +77,7 @@ public sealed class MmaV3Scores
             EmptyBody.Instance,
             JsonResponse.Create<Fighter>(),
             MmaV3ScoresFighterProfileByFighterError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -85,7 +85,7 @@ public sealed class MmaV3Scores
     /// Fighter Profiles - All
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Fighter"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MmaV3ScoresFighterProfilesAllError"/> when the server returns an error response.</exception>
@@ -104,7 +104,7 @@ public sealed class MmaV3Scores
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<Fighter>>(),
             MmaV3ScoresFighterProfilesAllError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -112,7 +112,7 @@ public sealed class MmaV3Scores
     /// Fighter Profiles (Basic) - All
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="FighterBasic"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MmaV3ScoresFighterProfilesBasicAllError"/> when the server returns an error response.</exception>
@@ -131,7 +131,7 @@ public sealed class MmaV3Scores
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<FighterBasic>>(),
             MmaV3ScoresFighterProfilesBasicAllError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -139,7 +139,7 @@ public sealed class MmaV3Scores
     /// Leagues
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="League"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MmaV3ScoresLeaguesError"/> when the server returns an error response.</exception>
@@ -158,7 +158,7 @@ public sealed class MmaV3Scores
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<League>>(),
             MmaV3ScoresLeaguesError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -166,7 +166,7 @@ public sealed class MmaV3Scores
     /// Schedules
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Event"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MmaV3ScoresSchedulesError"/> when the server returns an error response.</exception>
@@ -189,7 +189,7 @@ public sealed class MmaV3Scores
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<Event>>(),
             MmaV3ScoresSchedulesError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 }

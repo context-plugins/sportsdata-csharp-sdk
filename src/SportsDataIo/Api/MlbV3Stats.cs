@@ -31,14 +31,14 @@ public sealed class MlbV3Stats
     /// Batter vs. Pitcher Stats
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerSeason3"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerSeasonMlbApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MlbV3StatsBatterVsPitcherStatsError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Stat records for a given hitter and a given pitcher, called by PlayerId in both cases.
     /// </remarks>
-    public Task<IReadOnlyList<PlayerSeason3>> MlbV3StatsBatterVsPitcherStats(MlbV3StatsBatterVsPitcherStatsRequest request,
+    public Task<IReadOnlyList<PlayerSeasonMlbApi>> MlbV3StatsBatterVsPitcherStats(MlbV3StatsBatterVsPitcherStatsRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -52,9 +52,9 @@ public sealed class MlbV3Stats
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<PlayerSeason3>>(),
+            JsonResponse.Create<IReadOnlyList<PlayerSeasonMlbApi>>(),
             MlbV3StatsBatterVsPitcherStatsError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -62,14 +62,14 @@ public sealed class MlbV3Stats
     /// Box Score [Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="BoxScore1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="BoxScoreMlbApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MlbV3StatsBoxScoreFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full statistical information for a specified game, down to the team and player stat level, delivered after the game is complete.
     /// </remarks>
-    public Task<BoxScore1> MlbV3StatsBoxScoreFinal(MlbV3StatsBoxScoreFinalRequest request,
+    public Task<BoxScoreMlbApi> MlbV3StatsBoxScoreFinal(MlbV3StatsBoxScoreFinalRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -79,9 +79,9 @@ public sealed class MlbV3Stats
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<BoxScore1>(),
+            JsonResponse.Create<BoxScoreMlbApi>(),
             MlbV3StatsBoxScoreFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -89,14 +89,14 @@ public sealed class MlbV3Stats
     /// Box Score [Live &amp; Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="BoxScore1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="BoxScoreMlbApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MlbV3StatsBoxScoreLiveFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full statistical information for a specified game, down to the team and player stat level, delivered live during the game, called per individual game.
     /// </remarks>
-    public Task<BoxScore1> MlbV3StatsBoxScoreLiveFinal(MlbV3StatsBoxScoreLiveFinalRequest request,
+    public Task<BoxScoreMlbApi> MlbV3StatsBoxScoreLiveFinal(MlbV3StatsBoxScoreLiveFinalRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -106,9 +106,9 @@ public sealed class MlbV3Stats
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<BoxScore1>(),
+            JsonResponse.Create<BoxScoreMlbApi>(),
             MlbV3StatsBoxScoreLiveFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -116,14 +116,14 @@ public sealed class MlbV3Stats
     /// Box Scores - by Date [Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BoxScore1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BoxScoreMlbApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MlbV3StatsBoxScoresByDateFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full statistical information for a specified date for each game that took place, down to the team and player stat level, delivered after the game is complete.
     /// </remarks>
-    public Task<IReadOnlyList<BoxScore1>> MlbV3StatsBoxScoresByDateFinal(MlbV3StatsBoxScoresByDateFinalRequest request,
+    public Task<IReadOnlyList<BoxScoreMlbApi>> MlbV3StatsBoxScoresByDateFinal(MlbV3StatsBoxScoresByDateFinalRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -133,9 +133,9 @@ public sealed class MlbV3Stats
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BoxScore1>>(),
+            JsonResponse.Create<IReadOnlyList<BoxScoreMlbApi>>(),
             MlbV3StatsBoxScoresByDateFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -143,14 +143,14 @@ public sealed class MlbV3Stats
     /// Box Scores - by Date [Live &amp; Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BoxScore1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BoxScoreMlbApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MlbV3StatsBoxScoresByDateLiveFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full statistical information for a specified game, down to the team and player stat level, delivered live during the game, called for all games on a given date.
     /// </remarks>
-    public Task<IReadOnlyList<BoxScore1>> MlbV3StatsBoxScoresByDateLiveFinal(MlbV3StatsBoxScoresByDateLiveFinalRequest request,
+    public Task<IReadOnlyList<BoxScoreMlbApi>> MlbV3StatsBoxScoresByDateLiveFinal(MlbV3StatsBoxScoresByDateLiveFinalRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -160,9 +160,9 @@ public sealed class MlbV3Stats
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BoxScore1>>(),
+            JsonResponse.Create<IReadOnlyList<BoxScoreMlbApi>>(),
             MlbV3StatsBoxScoresByDateLiveFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -170,14 +170,14 @@ public sealed class MlbV3Stats
     /// Box Scores Delta - by Date
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BoxScore1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BoxScoreMlbApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MlbV3StatsBoxScoresDeltaByDateError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// This method returns all box scores for a given date, but only returns player stats that have changed in the last X minutes as specified in your API call. By definition this is a live endpoint, not final.
     /// </remarks>
-    public Task<IReadOnlyList<BoxScore1>> MlbV3StatsBoxScoresDeltaByDate(MlbV3StatsBoxScoresDeltaByDateRequest request,
+    public Task<IReadOnlyList<BoxScoreMlbApi>> MlbV3StatsBoxScoresDeltaByDate(MlbV3StatsBoxScoresDeltaByDateRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -191,9 +191,9 @@ public sealed class MlbV3Stats
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BoxScore1>>(),
+            JsonResponse.Create<IReadOnlyList<BoxScoreMlbApi>>(),
             MlbV3StatsBoxScoresDeltaByDateError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -201,14 +201,14 @@ public sealed class MlbV3Stats
     /// Fantasy Points - by Date
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="FantasyGame2"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="FantasyGameMlbApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MlbV3StatsFantasyPointsByDateError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns a simple list of fantasy points and stats for each player for a given date.
     /// </remarks>
-    public Task<IReadOnlyList<FantasyGame2>> MlbV3StatsFantasyPointsByDate(MlbV3StatsFantasyPointsByDateRequest request,
+    public Task<IReadOnlyList<FantasyGameMlbApi>> MlbV3StatsFantasyPointsByDate(MlbV3StatsFantasyPointsByDateRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -218,9 +218,9 @@ public sealed class MlbV3Stats
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<FantasyGame2>>(),
+            JsonResponse.Create<IReadOnlyList<FantasyGameMlbApi>>(),
             MlbV3StatsFantasyPointsByDateError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -228,14 +228,14 @@ public sealed class MlbV3Stats
     /// Player Game Logs - by Season
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerGame2"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerGameMlbApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MlbV3StatsPlayerGameLogsBySeasonError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Specify a season, a player, and number of games (either an integer or &lt;code&gt;all&lt;/code&gt;) to see all of their box score logs. Refreshed after their most recent game is complete.
     /// </remarks>
-    public Task<IReadOnlyList<PlayerGame2>> MlbV3StatsPlayerGameLogsBySeason(MlbV3StatsPlayerGameLogsBySeasonRequest request,
+    public Task<IReadOnlyList<PlayerGameMlbApi>> MlbV3StatsPlayerGameLogsBySeason(MlbV3StatsPlayerGameLogsBySeasonRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -250,9 +250,9 @@ public sealed class MlbV3Stats
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<PlayerGame2>>(),
+            JsonResponse.Create<IReadOnlyList<PlayerGameMlbApi>>(),
             MlbV3StatsPlayerGameLogsBySeasonError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -260,14 +260,14 @@ public sealed class MlbV3Stats
     /// Player Game Stats - by Date [Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerGame2"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerGameMlbApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MlbV3StatsPlayerGameStatsByDateFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the box score statistical record for all involved players across all teams' games on a given date after each game has concluded.
     /// </remarks>
-    public Task<IReadOnlyList<PlayerGame2>> MlbV3StatsPlayerGameStatsByDateFinal(MlbV3StatsPlayerGameStatsByDateFinalRequest request,
+    public Task<IReadOnlyList<PlayerGameMlbApi>> MlbV3StatsPlayerGameStatsByDateFinal(MlbV3StatsPlayerGameStatsByDateFinalRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -277,9 +277,9 @@ public sealed class MlbV3Stats
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<PlayerGame2>>(),
+            JsonResponse.Create<IReadOnlyList<PlayerGameMlbApi>>(),
             MlbV3StatsPlayerGameStatsByDateFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -287,14 +287,14 @@ public sealed class MlbV3Stats
     /// Player Game Stats - by Date [Live &amp; Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerGame2"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerGameMlbApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MlbV3StatsPlayerGameStatsByDateLiveFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the box score statistical record for all involved players across a given date, updated live as the game takes place.
     /// </remarks>
-    public Task<IReadOnlyList<PlayerGame2>> MlbV3StatsPlayerGameStatsByDateLiveFinal(MlbV3StatsPlayerGameStatsByDateLiveFinalRequest request,
+    public Task<IReadOnlyList<PlayerGameMlbApi>> MlbV3StatsPlayerGameStatsByDateLiveFinal(MlbV3StatsPlayerGameStatsByDateLiveFinalRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -304,9 +304,9 @@ public sealed class MlbV3Stats
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<PlayerGame2>>(),
+            JsonResponse.Create<IReadOnlyList<PlayerGameMlbApi>>(),
             MlbV3StatsPlayerGameStatsByDateLiveFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -314,14 +314,14 @@ public sealed class MlbV3Stats
     /// Player Season Split Stats
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerSeason3"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerSeasonMlbApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MlbV3StatsPlayerSeasonSplitStatsError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// All players' split stats for the season. Split stats are available for left, right, and switch-handed pitchers and hitters.
     /// </remarks>
-    public Task<IReadOnlyList<PlayerSeason3>> MlbV3StatsPlayerSeasonSplitStats(MlbV3StatsPlayerSeasonSplitStatsRequest request,
+    public Task<IReadOnlyList<PlayerSeasonMlbApi>> MlbV3StatsPlayerSeasonSplitStats(MlbV3StatsPlayerSeasonSplitStatsRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -335,9 +335,9 @@ public sealed class MlbV3Stats
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<PlayerSeason3>>(),
+            JsonResponse.Create<IReadOnlyList<PlayerSeasonMlbApi>>(),
             MlbV3StatsPlayerSeasonSplitStatsError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -345,14 +345,14 @@ public sealed class MlbV3Stats
     /// Player Season Stats
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerSeason3"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerSeasonMlbApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MlbV3StatsPlayerSeasonStatsError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns all season-long stats (i.e. the season total, not each individual game record) for all players for a given season.
     /// </remarks>
-    public Task<IReadOnlyList<PlayerSeason3>> MlbV3StatsPlayerSeasonStats(MlbV3StatsPlayerSeasonStatsRequest request,
+    public Task<IReadOnlyList<PlayerSeasonMlbApi>> MlbV3StatsPlayerSeasonStats(MlbV3StatsPlayerSeasonStatsRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -362,9 +362,9 @@ public sealed class MlbV3Stats
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<PlayerSeason3>>(),
+            JsonResponse.Create<IReadOnlyList<PlayerSeasonMlbApi>>(),
             MlbV3StatsPlayerSeasonStatsError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -372,14 +372,14 @@ public sealed class MlbV3Stats
     /// Player Season Stats - by Away
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerSeason3"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerSeasonMlbApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MlbV3StatsPlayerSeasonStatsByAwayError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// All players' stats for the season taken only from their road games.
     /// </remarks>
-    public Task<IReadOnlyList<PlayerSeason3>> MlbV3StatsPlayerSeasonStatsByAway(MlbV3StatsPlayerSeasonStatsByAwayRequest request,
+    public Task<IReadOnlyList<PlayerSeasonMlbApi>> MlbV3StatsPlayerSeasonStatsByAway(MlbV3StatsPlayerSeasonStatsByAwayRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -389,9 +389,9 @@ public sealed class MlbV3Stats
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<PlayerSeason3>>(),
+            JsonResponse.Create<IReadOnlyList<PlayerSeasonMlbApi>>(),
             MlbV3StatsPlayerSeasonStatsByAwayError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -399,14 +399,14 @@ public sealed class MlbV3Stats
     /// Player Season Stats - by Home
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerSeason3"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerSeasonMlbApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MlbV3StatsPlayerSeasonStatsByHomeError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// All players' stats for the season taken only from their home games.
     /// </remarks>
-    public Task<IReadOnlyList<PlayerSeason3>> MlbV3StatsPlayerSeasonStatsByHome(MlbV3StatsPlayerSeasonStatsByHomeRequest request,
+    public Task<IReadOnlyList<PlayerSeasonMlbApi>> MlbV3StatsPlayerSeasonStatsByHome(MlbV3StatsPlayerSeasonStatsByHomeRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -416,9 +416,9 @@ public sealed class MlbV3Stats
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<PlayerSeason3>>(),
+            JsonResponse.Create<IReadOnlyList<PlayerSeasonMlbApi>>(),
             MlbV3StatsPlayerSeasonStatsByHomeError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -426,14 +426,14 @@ public sealed class MlbV3Stats
     /// Player Season Stats - by Team
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerSeason3"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerSeasonMlbApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MlbV3StatsPlayerSeasonStatsByTeamError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns all season-long stats (i.e. the season total, not each individual game record) for a given team's players in a given season.
     /// </remarks>
-    public Task<IReadOnlyList<PlayerSeason3>> MlbV3StatsPlayerSeasonStatsByTeam(MlbV3StatsPlayerSeasonStatsByTeamRequest request,
+    public Task<IReadOnlyList<PlayerSeasonMlbApi>> MlbV3StatsPlayerSeasonStatsByTeam(MlbV3StatsPlayerSeasonStatsByTeamRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -447,9 +447,9 @@ public sealed class MlbV3Stats
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<PlayerSeason3>>(),
+            JsonResponse.Create<IReadOnlyList<PlayerSeasonMlbApi>>(),
             MlbV3StatsPlayerSeasonStatsByTeamError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -457,14 +457,14 @@ public sealed class MlbV3Stats
     /// Player Season Stats Split - by Team
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerSeason3"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerSeasonMlbApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MlbV3StatsPlayerSeasonStatsSplitByTeamError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// All a given team's players' split stats for the season. Split stats are available for left, right, and switch-handed pitchers and hitters.
     /// </remarks>
-    public Task<IReadOnlyList<PlayerSeason3>> MlbV3StatsPlayerSeasonStatsSplitByTeam(MlbV3StatsPlayerSeasonStatsSplitByTeamRequest request,
+    public Task<IReadOnlyList<PlayerSeasonMlbApi>> MlbV3StatsPlayerSeasonStatsSplitByTeam(MlbV3StatsPlayerSeasonStatsSplitByTeamRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -474,9 +474,9 @@ public sealed class MlbV3Stats
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<PlayerSeason3>>(),
+            JsonResponse.Create<IReadOnlyList<PlayerSeasonMlbApi>>(),
             MlbV3StatsPlayerSeasonStatsSplitByTeamError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -484,14 +484,14 @@ public sealed class MlbV3Stats
     /// Team Hitting vs. Starting Pitcher
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerSeason3"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerSeasonMlbApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MlbV3StatsTeamHittingVsStartingPitcherError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// For a given game, returns a team's hitting record versus the projected or confirmed starting pitcher for the game in question.
     /// </remarks>
-    public Task<IReadOnlyList<PlayerSeason3>> MlbV3StatsTeamHittingVsStartingPitcher(MlbV3StatsTeamHittingVsStartingPitcherRequest request,
+    public Task<IReadOnlyList<PlayerSeasonMlbApi>> MlbV3StatsTeamHittingVsStartingPitcher(MlbV3StatsTeamHittingVsStartingPitcherRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -505,9 +505,9 @@ public sealed class MlbV3Stats
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<PlayerSeason3>>(),
+            JsonResponse.Create<IReadOnlyList<PlayerSeasonMlbApi>>(),
             MlbV3StatsTeamHittingVsStartingPitcherError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 }

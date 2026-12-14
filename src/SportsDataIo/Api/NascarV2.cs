@@ -31,7 +31,7 @@ public sealed class NascarV2
     /// Driver Profiles - by Driver
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Driver"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NascarV2DriverDriverProfilesByDriverError"/> when the server returns an error response.</exception>
@@ -50,7 +50,7 @@ public sealed class NascarV2
             EmptyBody.Instance,
             JsonResponse.Create<Driver>(),
             NascarV2DriverDriverProfilesByDriverError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -58,7 +58,7 @@ public sealed class NascarV2
     /// Projected Player Race Stats - by Race
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="DriverRaceProjection"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NascarV2DriverraceprojectionsProjectedPlayerRaceStatsByRaceError"/> when the server returns an error response.</exception>
@@ -77,7 +77,7 @@ public sealed class NascarV2
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<DriverRaceProjection>>(),
             NascarV2DriverraceprojectionsProjectedPlayerRaceStatsByRaceError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -85,7 +85,7 @@ public sealed class NascarV2
     /// Driver Profiles - All
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Driver"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NascarV2DriversDriverProfilesAllError"/> when the server returns an error response.</exception>
@@ -104,7 +104,7 @@ public sealed class NascarV2
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<Driver>>(),
             NascarV2DriversDriverProfilesAllError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -112,7 +112,7 @@ public sealed class NascarV2
     /// Drivers - by Active
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="DriverBasic"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NascarV2DriversbyactiveDriversByActiveError"/> when the server returns an error response.</exception>
@@ -131,7 +131,7 @@ public sealed class NascarV2
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<DriverBasic>>(),
             NascarV2DriversbyactiveDriversByActiveError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -139,7 +139,7 @@ public sealed class NascarV2
     /// Entry List - by Race
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="DriverRaceBasic"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NascarV2EntrylistbyraceEntryListByRaceError"/> when the server returns an error response.</exception>
@@ -158,7 +158,7 @@ public sealed class NascarV2
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<DriverRaceBasic>>(),
             NascarV2EntrylistbyraceEntryListByRaceError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -166,7 +166,7 @@ public sealed class NascarV2
     /// Fantasy Points - by Race
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FantasyRace"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NascarV2FantasygamestatsbyraceFantasyPointsByRaceError"/> when the server returns an error response.</exception>
@@ -185,7 +185,7 @@ public sealed class NascarV2
             EmptyBody.Instance,
             JsonResponse.Create<FantasyRace>(),
             NascarV2FantasygamestatsbyraceFantasyPointsByRaceError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -193,7 +193,7 @@ public sealed class NascarV2
     /// Leaderboard (Basic)
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="RaceResultBasic"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NascarV2LeaderboardbasicLeaderboardBasicError"/> when the server returns an error response.</exception>
@@ -212,7 +212,7 @@ public sealed class NascarV2
             EmptyBody.Instance,
             JsonResponse.Create<RaceResultBasic>(),
             NascarV2LeaderboardbasicLeaderboardBasicError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -220,7 +220,7 @@ public sealed class NascarV2
     /// Leaderboard (Basic) [Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="RaceResultBasic"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NascarV2LeaderboardbasicfinalLeaderboardBasicFinalError"/> when the server returns an error response.</exception>
@@ -239,7 +239,7 @@ public sealed class NascarV2
             EmptyBody.Instance,
             JsonResponse.Create<RaceResultBasic>(),
             NascarV2LeaderboardbasicfinalLeaderboardBasicFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -247,7 +247,7 @@ public sealed class NascarV2
     /// Leaderboard [Live &amp; Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="RaceResult"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NascarV2RaceresultLeaderboardLiveFinalError"/> when the server returns an error response.</exception>
@@ -266,7 +266,7 @@ public sealed class NascarV2
             EmptyBody.Instance,
             JsonResponse.Create<RaceResult>(),
             NascarV2RaceresultLeaderboardLiveFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -274,7 +274,7 @@ public sealed class NascarV2
     /// Leaderboard [Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="RaceResult"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NascarV2RaceresultfinalLeaderboardFinalError"/> when the server returns an error response.</exception>
@@ -293,7 +293,7 @@ public sealed class NascarV2
             EmptyBody.Instance,
             JsonResponse.Create<RaceResult>(),
             NascarV2RaceresultfinalLeaderboardFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -301,7 +301,7 @@ public sealed class NascarV2
     /// Schedules
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Race"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NascarV2RacesSchedulesError"/> when the server returns an error response.</exception>
@@ -320,7 +320,7 @@ public sealed class NascarV2
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<Race>>(),
             NascarV2RacesSchedulesError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -328,14 +328,14 @@ public sealed class NascarV2
     /// Series
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Series1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="SeriesNascarApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NascarV2SeriesSeriesError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Lists the different Series - the type of races administered by NASCAR - currently active.
     /// </remarks>
-    public Task<IReadOnlyList<Series1>> NascarV2SeriesSeries(NascarV2SeriesSeriesRequest request,
+    public Task<IReadOnlyList<SeriesNascarApi>> NascarV2SeriesSeries(NascarV2SeriesSeriesRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -345,9 +345,9 @@ public sealed class NascarV2
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Series1>>(),
+            JsonResponse.Create<IReadOnlyList<SeriesNascarApi>>(),
             NascarV2SeriesSeriesError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -355,7 +355,7 @@ public sealed class NascarV2
     /// Tracks
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Tracks"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NascarV2TracksTracksError"/> when the server returns an error response.</exception>
@@ -374,7 +374,7 @@ public sealed class NascarV2
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<Tracks>>(),
             NascarV2TracksTracksError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 }

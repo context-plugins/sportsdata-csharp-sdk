@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using SportsDataIo.Core.Extensions;
 using SportsDataIo.Core.Models;
 
 namespace SportsDataIo.Models;
@@ -11,7 +13,7 @@ public record EventOdds
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Event")]
-    public Event1? Event { get; init; }
+    public EventEventOdds? Event { get; init; }
 
     /// <summary>
     /// The Event's collection of FightOdds
@@ -22,4 +24,28 @@ public record EventOdds
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(EventOdds? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Event.ValueEquals(other.Event)
+            && FightOdds.ValueEquals(other.FightOdds)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Event);
+        hash.AddValue(FightOdds);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

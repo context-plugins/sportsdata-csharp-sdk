@@ -80,14 +80,14 @@ public record StartingGoaltenders
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("HomeGoaltender")]
-    public Goaltender3? HomeGoaltender { get; init; }
+    public GoaltenderStartingGoaltendersVariantHljusx? HomeGoaltender { get; init; }
 
     /// <summary>
     /// The information of the away goaltender (PlayerID, TeamID, Team, First &amp; Last Name, Jersey Number, Confirmed)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("AwayGoaltender")]
-    public Goaltender1? AwayGoaltender { get; init; }
+    public GoaltenderStartingGoaltenders? AwayGoaltender { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

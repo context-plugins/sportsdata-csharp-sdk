@@ -11,15 +11,15 @@ Accessor: `client.CbbV3Odds` · Source: `src/SportsDataIo/Api/CbbV3Odds.cs` · 3
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `CbbV3OddsAlternateMarketPreGameOddsByDate(CbbV3OddsAlternateMarketPreGameOddsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
-- **Returns**: `IReadOnlyList<GameInfo5>`
+- **Returns**: `IReadOnlyList<GameInfoCbbApi>`
 - **Error**: `ApiException<CbbV3OddsAlternateMarketPreGameOddsByDateError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CbbV3OddsAlternateMarketPreGameOddsByDateRequest` | `src/SportsDataIo/Requests/CbbV3Odds/CbbV3OddsAlternateMarketPreGameOddsByDateRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `GameInfo5` | `src/SportsDataIo/Models/GameInfo5.cs` |
+| `GameInfoCbbApi` | `src/SportsDataIo/Models/GameInfoCbbApi.cs` |
 | `CbbV3OddsAlternateMarketPreGameOddsByDateError` | `src/SportsDataIo/Errors/CbbV3OddsAlternateMarketPreGameOddsByDateError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -28,15 +28,15 @@ Accessor: `client.CbbV3Odds` · Source: `src/SportsDataIo/Api/CbbV3Odds.cs` · 3
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `CbbV3OddsAlternateMarketPreGameOddsLineMovement(CbbV3OddsAlternateMarketPreGameOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Gameid`
-- **Returns**: `IReadOnlyList<GameInfo5>`
+- **Returns**: `IReadOnlyList<GameInfoCbbApi>`
 - **Error**: `ApiException<CbbV3OddsAlternateMarketPreGameOddsLineMovementError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CbbV3OddsAlternateMarketPreGameOddsLineMovementRequest` | `src/SportsDataIo/Requests/CbbV3Odds/CbbV3OddsAlternateMarketPreGameOddsLineMovementRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `GameInfo5` | `src/SportsDataIo/Models/GameInfo5.cs` |
+| `GameInfoCbbApi` | `src/SportsDataIo/Models/GameInfoCbbApi.cs` |
 | `CbbV3OddsAlternateMarketPreGameOddsLineMovementError` | `src/SportsDataIo/Errors/CbbV3OddsAlternateMarketPreGameOddsLineMovementError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -45,15 +45,15 @@ Accessor: `client.CbbV3Odds` · Source: `src/SportsDataIo/Api/CbbV3Odds.cs` · 3
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `CbbV3OddsBettingEventsByDate(CbbV3OddsBettingEventsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
-- **Returns**: `IReadOnlyList<BettingEvent2>`
+- **Returns**: `IReadOnlyList<BettingEventCbbApi>`
 - **Error**: `ApiException<CbbV3OddsBettingEventsByDateError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CbbV3OddsBettingEventsByDateRequest` | `src/SportsDataIo/Requests/CbbV3Odds/CbbV3OddsBettingEventsByDateRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `BettingEvent2` | `src/SportsDataIo/Models/BettingEvent2.cs` |
+| `BettingEventCbbApi` | `src/SportsDataIo/Models/BettingEventCbbApi.cs` |
 | `CbbV3OddsBettingEventsByDateError` | `src/SportsDataIo/Errors/CbbV3OddsBettingEventsByDateError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -62,15 +62,15 @@ Accessor: `client.CbbV3Odds` · Source: `src/SportsDataIo/Api/CbbV3Odds.cs` · 3
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `CbbV3OddsBettingEventsBySeason(CbbV3OddsBettingEventsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`
-- **Returns**: `IReadOnlyList<BettingEvent2>`
+- **Returns**: `IReadOnlyList<BettingEventCbbApi>`
 - **Error**: `ApiException<CbbV3OddsBettingEventsBySeasonError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CbbV3OddsBettingEventsBySeasonRequest` | `src/SportsDataIo/Requests/CbbV3Odds/CbbV3OddsBettingEventsBySeasonRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `BettingEvent2` | `src/SportsDataIo/Models/BettingEvent2.cs` |
+| `BettingEventCbbApi` | `src/SportsDataIo/Models/BettingEventCbbApi.cs` |
 | `CbbV3OddsBettingEventsBySeasonError` | `src/SportsDataIo/Errors/CbbV3OddsBettingEventsBySeasonError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -79,15 +79,15 @@ Accessor: `client.CbbV3Odds` · Source: `src/SportsDataIo/Api/CbbV3Odds.cs` · 3
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `CbbV3OddsBettingFuturesBySeason(CbbV3OddsBettingFuturesBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`
-- **Returns**: `IReadOnlyList<BettingEvent2>`
+- **Returns**: `IReadOnlyList<BettingEventCbbApi>`
 - **Error**: `ApiException<CbbV3OddsBettingFuturesBySeasonError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CbbV3OddsBettingFuturesBySeasonRequest` | `src/SportsDataIo/Requests/CbbV3Odds/CbbV3OddsBettingFuturesBySeasonRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `BettingEvent2` | `src/SportsDataIo/Models/BettingEvent2.cs` |
+| `BettingEventCbbApi` | `src/SportsDataIo/Models/BettingEventCbbApi.cs` |
 | `CbbV3OddsBettingFuturesBySeasonError` | `src/SportsDataIo/Errors/CbbV3OddsBettingFuturesBySeasonError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -96,15 +96,15 @@ Accessor: `client.CbbV3Odds` · Source: `src/SportsDataIo/Api/CbbV3Odds.cs` · 3
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `CbbV3OddsBettingFuturesBySeasonSportsbookGroup(CbbV3OddsBettingFuturesBySeasonSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`, `Sportsbookgroup`
-- **Returns**: `IReadOnlyList<BettingEvent2>`
+- **Returns**: `IReadOnlyList<BettingEventCbbApi>`
 - **Error**: `ApiException<CbbV3OddsBettingFuturesBySeasonSportsbookGroupError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CbbV3OddsBettingFuturesBySeasonSportsbookGroupRequest` | `src/SportsDataIo/Requests/CbbV3Odds/CbbV3OddsBettingFuturesBySeasonSportsbookGroupRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `BettingEvent2` | `src/SportsDataIo/Models/BettingEvent2.cs` |
+| `BettingEventCbbApi` | `src/SportsDataIo/Models/BettingEventCbbApi.cs` |
 | `CbbV3OddsBettingFuturesBySeasonSportsbookGroupError` | `src/SportsDataIo/Errors/CbbV3OddsBettingFuturesBySeasonSportsbookGroupError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -113,15 +113,15 @@ Accessor: `client.CbbV3Odds` · Source: `src/SportsDataIo/Api/CbbV3Odds.cs` · 3
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `CbbV3OddsBettingMarket(CbbV3OddsBettingMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `MarketId`
-- **Returns**: `BettingMarket`
+- **Returns**: `BettingMarketCbbApi`
 - **Error**: `ApiException<CbbV3OddsBettingMarketError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CbbV3OddsBettingMarketRequest` | `src/SportsDataIo/Requests/CbbV3Odds/CbbV3OddsBettingMarketRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `BettingMarket` | `src/SportsDataIo/Models/BettingMarket.cs` |
+| `BettingMarketCbbApi` | `src/SportsDataIo/Models/BettingMarketCbbApi.cs` |
 | `CbbV3OddsBettingMarketError` | `src/SportsDataIo/Errors/CbbV3OddsBettingMarketError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -130,15 +130,15 @@ Accessor: `client.CbbV3Odds` · Source: `src/SportsDataIo/Api/CbbV3Odds.cs` · 3
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `CbbV3OddsBettingMarketSportsbookGroup(CbbV3OddsBettingMarketSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `MarketId`, `Sportsbookgroup`
-- **Returns**: `BettingMarket`
+- **Returns**: `BettingMarketCbbApi`
 - **Error**: `ApiException<CbbV3OddsBettingMarketSportsbookGroupError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CbbV3OddsBettingMarketSportsbookGroupRequest` | `src/SportsDataIo/Requests/CbbV3Odds/CbbV3OddsBettingMarketSportsbookGroupRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `BettingMarket` | `src/SportsDataIo/Models/BettingMarket.cs` |
+| `BettingMarketCbbApi` | `src/SportsDataIo/Models/BettingMarketCbbApi.cs` |
 | `CbbV3OddsBettingMarketSportsbookGroupError` | `src/SportsDataIo/Errors/CbbV3OddsBettingMarketSportsbookGroupError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -148,16 +148,16 @@ Accessor: `client.CbbV3Odds` · Source: `src/SportsDataIo/Api/CbbV3Odds.cs` · 3
 - **Signature**: `CbbV3OddsBettingMarketsByEvent(CbbV3OddsBettingMarketsByEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `EventId`
 - **Query params (wire ← C#)**: `include` ← `Include`
-- **Returns**: `IReadOnlyList<BettingMarket>`
+- **Returns**: `IReadOnlyList<BettingMarketCbbApi>`
 - **Error**: `ApiException<CbbV3OddsBettingMarketsByEventError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CbbV3OddsBettingMarketsByEventRequest` | `src/SportsDataIo/Requests/CbbV3Odds/CbbV3OddsBettingMarketsByEventRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
 | `Include` | `src/SportsDataIo/Models/Enums/Include.cs` |
-| `BettingMarket` | `src/SportsDataIo/Models/BettingMarket.cs` |
+| `BettingMarketCbbApi` | `src/SportsDataIo/Models/BettingMarketCbbApi.cs` |
 | `CbbV3OddsBettingMarketsByEventError` | `src/SportsDataIo/Errors/CbbV3OddsBettingMarketsByEventError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -167,16 +167,16 @@ Accessor: `client.CbbV3Odds` · Source: `src/SportsDataIo/Api/CbbV3Odds.cs` · 3
 - **Signature**: `CbbV3OddsBettingMarketsByEventSportsbookGroup(CbbV3OddsBettingMarketsByEventSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `EventId`, `Sportsbookgroup`
 - **Query params (wire ← C#)**: `include` ← `Include`
-- **Returns**: `IReadOnlyList<BettingMarket>`
+- **Returns**: `IReadOnlyList<BettingMarketCbbApi>`
 - **Error**: `ApiException<CbbV3OddsBettingMarketsByEventSportsbookGroupError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CbbV3OddsBettingMarketsByEventSportsbookGroupRequest` | `src/SportsDataIo/Requests/CbbV3Odds/CbbV3OddsBettingMarketsByEventSportsbookGroupRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
 | `Include` | `src/SportsDataIo/Models/Enums/Include.cs` |
-| `BettingMarket` | `src/SportsDataIo/Models/BettingMarket.cs` |
+| `BettingMarketCbbApi` | `src/SportsDataIo/Models/BettingMarketCbbApi.cs` |
 | `CbbV3OddsBettingMarketsByEventSportsbookGroupError` | `src/SportsDataIo/Errors/CbbV3OddsBettingMarketsByEventSportsbookGroupError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -186,16 +186,16 @@ Accessor: `client.CbbV3Odds` · Source: `src/SportsDataIo/Api/CbbV3Odds.cs` · 3
 - **Signature**: `CbbV3OddsBettingMarketsByGame(CbbV3OddsBettingMarketsByGameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Gameid`
 - **Query params (wire ← C#)**: `include` ← `Include`
-- **Returns**: `IReadOnlyList<BettingMarket>`
+- **Returns**: `IReadOnlyList<BettingMarketCbbApi>`
 - **Error**: `ApiException<CbbV3OddsBettingMarketsByGameError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CbbV3OddsBettingMarketsByGameRequest` | `src/SportsDataIo/Requests/CbbV3Odds/CbbV3OddsBettingMarketsByGameRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
 | `Include` | `src/SportsDataIo/Models/Enums/Include.cs` |
-| `BettingMarket` | `src/SportsDataIo/Models/BettingMarket.cs` |
+| `BettingMarketCbbApi` | `src/SportsDataIo/Models/BettingMarketCbbApi.cs` |
 | `CbbV3OddsBettingMarketsByGameError` | `src/SportsDataIo/Errors/CbbV3OddsBettingMarketsByGameError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -205,16 +205,16 @@ Accessor: `client.CbbV3Odds` · Source: `src/SportsDataIo/Api/CbbV3Odds.cs` · 3
 - **Signature**: `CbbV3OddsBettingMarketsByGameSportsbookGroup(CbbV3OddsBettingMarketsByGameSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Gameid`, `Sportsbookgroup`
 - **Query params (wire ← C#)**: `include` ← `Include`
-- **Returns**: `IReadOnlyList<BettingMarket>`
+- **Returns**: `IReadOnlyList<BettingMarketCbbApi>`
 - **Error**: `ApiException<CbbV3OddsBettingMarketsByGameSportsbookGroupError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CbbV3OddsBettingMarketsByGameSportsbookGroupRequest` | `src/SportsDataIo/Requests/CbbV3Odds/CbbV3OddsBettingMarketsByGameSportsbookGroupRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
 | `Include` | `src/SportsDataIo/Models/Enums/Include.cs` |
-| `BettingMarket` | `src/SportsDataIo/Models/BettingMarket.cs` |
+| `BettingMarketCbbApi` | `src/SportsDataIo/Models/BettingMarketCbbApi.cs` |
 | `CbbV3OddsBettingMarketsByGameSportsbookGroupError` | `src/SportsDataIo/Errors/CbbV3OddsBettingMarketsByGameSportsbookGroupError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -224,16 +224,16 @@ Accessor: `client.CbbV3Odds` · Source: `src/SportsDataIo/Api/CbbV3Odds.cs` · 3
 - **Signature**: `CbbV3OddsBettingMarketsByMarketType(CbbV3OddsBettingMarketsByMarketTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `EventId`, `MarketTypeId`
 - **Query params (wire ← C#)**: `include` ← `Include`
-- **Returns**: `IReadOnlyList<BettingMarket>`
+- **Returns**: `IReadOnlyList<BettingMarketCbbApi>`
 - **Error**: `ApiException<CbbV3OddsBettingMarketsByMarketTypeError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CbbV3OddsBettingMarketsByMarketTypeRequest` | `src/SportsDataIo/Requests/CbbV3Odds/CbbV3OddsBettingMarketsByMarketTypeRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
 | `Include` | `src/SportsDataIo/Models/Enums/Include.cs` |
-| `BettingMarket` | `src/SportsDataIo/Models/BettingMarket.cs` |
+| `BettingMarketCbbApi` | `src/SportsDataIo/Models/BettingMarketCbbApi.cs` |
 | `CbbV3OddsBettingMarketsByMarketTypeError` | `src/SportsDataIo/Errors/CbbV3OddsBettingMarketsByMarketTypeError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -243,16 +243,16 @@ Accessor: `client.CbbV3Odds` · Source: `src/SportsDataIo/Api/CbbV3Odds.cs` · 3
 - **Signature**: `CbbV3OddsBettingMarketsByMarketTypeSportsbookGroup(CbbV3OddsBettingMarketsByMarketTypeSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `EventId`, `MarketTypeId`, `Sportsbookgroup`
 - **Query params (wire ← C#)**: `include` ← `Include`
-- **Returns**: `IReadOnlyList<BettingMarket>`
+- **Returns**: `IReadOnlyList<BettingMarketCbbApi>`
 - **Error**: `ApiException<CbbV3OddsBettingMarketsByMarketTypeSportsbookGroupError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CbbV3OddsBettingMarketsByMarketTypeSportsbookGroupRequest` | `src/SportsDataIo/Requests/CbbV3Odds/CbbV3OddsBettingMarketsByMarketTypeSportsbookGroupRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
 | `Include` | `src/SportsDataIo/Models/Enums/Include.cs` |
-| `BettingMarket` | `src/SportsDataIo/Models/BettingMarket.cs` |
+| `BettingMarketCbbApi` | `src/SportsDataIo/Models/BettingMarketCbbApi.cs` |
 | `CbbV3OddsBettingMarketsByMarketTypeSportsbookGroupError` | `src/SportsDataIo/Errors/CbbV3OddsBettingMarketsByMarketTypeSportsbookGroupError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -260,15 +260,15 @@ Accessor: `client.CbbV3Odds` · Source: `src/SportsDataIo/Api/CbbV3Odds.cs` · 3
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `CbbV3OddsBettingMetadata(CbbV3OddsBettingMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `BettingEntityMetadataCollection`
+- **Returns**: `BettingEntityMetadataCollectionCbbApi`
 - **Error**: `ApiException<CbbV3OddsBettingMetadataError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CbbV3OddsBettingMetadataRequest` | `src/SportsDataIo/Requests/CbbV3Odds/CbbV3OddsBettingMetadataRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `BettingEntityMetadataCollection` | `src/SportsDataIo/Models/BettingEntityMetadataCollection.cs` |
+| `BettingEntityMetadataCollectionCbbApi` | `src/SportsDataIo/Models/BettingEntityMetadataCollectionCbbApi.cs` |
 | `CbbV3OddsBettingMetadataError` | `src/SportsDataIo/Errors/CbbV3OddsBettingMetadataError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -278,16 +278,16 @@ Accessor: `client.CbbV3Odds` · Source: `src/SportsDataIo/Api/CbbV3Odds.cs` · 3
 - **Signature**: `CbbV3OddsBettingPlayerPropsByGame(CbbV3OddsBettingPlayerPropsByGameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `GameId`
 - **Query params (wire ← C#)**: `include` ← `Include`
-- **Returns**: `IReadOnlyList<BettingMarket>`
+- **Returns**: `IReadOnlyList<BettingMarketCbbApi>`
 - **Error**: `ApiException<CbbV3OddsBettingPlayerPropsByGameError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CbbV3OddsBettingPlayerPropsByGameRequest` | `src/SportsDataIo/Requests/CbbV3Odds/CbbV3OddsBettingPlayerPropsByGameRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
 | `Include` | `src/SportsDataIo/Models/Enums/Include.cs` |
-| `BettingMarket` | `src/SportsDataIo/Models/BettingMarket.cs` |
+| `BettingMarketCbbApi` | `src/SportsDataIo/Models/BettingMarketCbbApi.cs` |
 | `CbbV3OddsBettingPlayerPropsByGameError` | `src/SportsDataIo/Errors/CbbV3OddsBettingPlayerPropsByGameError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -297,16 +297,16 @@ Accessor: `client.CbbV3Odds` · Source: `src/SportsDataIo/Api/CbbV3Odds.cs` · 3
 - **Signature**: `CbbV3OddsBettingPlayerPropsByGameSportsbookGroup(CbbV3OddsBettingPlayerPropsByGameSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `GameId`, `Sportsbookgroup`
 - **Query params (wire ← C#)**: `include` ← `Include`
-- **Returns**: `IReadOnlyList<BettingMarket>`
+- **Returns**: `IReadOnlyList<BettingMarketCbbApi>`
 - **Error**: `ApiException<CbbV3OddsBettingPlayerPropsByGameSportsbookGroupError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CbbV3OddsBettingPlayerPropsByGameSportsbookGroupRequest` | `src/SportsDataIo/Requests/CbbV3Odds/CbbV3OddsBettingPlayerPropsByGameSportsbookGroupRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
 | `Include` | `src/SportsDataIo/Models/Enums/Include.cs` |
-| `BettingMarket` | `src/SportsDataIo/Models/BettingMarket.cs` |
+| `BettingMarketCbbApi` | `src/SportsDataIo/Models/BettingMarketCbbApi.cs` |
 | `CbbV3OddsBettingPlayerPropsByGameSportsbookGroupError` | `src/SportsDataIo/Errors/CbbV3OddsBettingPlayerPropsByGameSportsbookGroupError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -315,15 +315,15 @@ Accessor: `client.CbbV3Odds` · Source: `src/SportsDataIo/Api/CbbV3Odds.cs` · 3
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `CbbV3OddsBettingResultsByMarket(CbbV3OddsBettingResultsByMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `MarketId`
-- **Returns**: `BettingMarketResult`
+- **Returns**: `BettingMarketResultCbbApi`
 - **Error**: `ApiException<CbbV3OddsBettingResultsByMarketError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CbbV3OddsBettingResultsByMarketRequest` | `src/SportsDataIo/Requests/CbbV3Odds/CbbV3OddsBettingResultsByMarketRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `BettingMarketResult` | `src/SportsDataIo/Models/BettingMarketResult.cs` |
+| `BettingMarketResultCbbApi` | `src/SportsDataIo/Models/BettingMarketResultCbbApi.cs` |
 | `CbbV3OddsBettingResultsByMarketError` | `src/SportsDataIo/Errors/CbbV3OddsBettingResultsByMarketError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -332,15 +332,15 @@ Accessor: `client.CbbV3Odds` · Source: `src/SportsDataIo/Api/CbbV3Odds.cs` · 3
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `CbbV3OddsBettingResultsByMarketSportsbookGroup(CbbV3OddsBettingResultsByMarketSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `MarketId`, `Sportsbookgroup`
-- **Returns**: `BettingMarketResult`
+- **Returns**: `BettingMarketResultCbbApi`
 - **Error**: `ApiException<CbbV3OddsBettingResultsByMarketSportsbookGroupError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CbbV3OddsBettingResultsByMarketSportsbookGroupRequest` | `src/SportsDataIo/Requests/CbbV3Odds/CbbV3OddsBettingResultsByMarketSportsbookGroupRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `BettingMarketResult` | `src/SportsDataIo/Models/BettingMarketResult.cs` |
+| `BettingMarketResultCbbApi` | `src/SportsDataIo/Models/BettingMarketResultCbbApi.cs` |
 | `CbbV3OddsBettingResultsByMarketSportsbookGroupError` | `src/SportsDataIo/Errors/CbbV3OddsBettingResultsByMarketSportsbookGroupError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -349,15 +349,15 @@ Accessor: `client.CbbV3Odds` · Source: `src/SportsDataIo/Api/CbbV3Odds.cs` · 3
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `CbbV3OddsBettingSplitsByBettingMarket(CbbV3OddsBettingSplitsByBettingMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `MarketId`
-- **Returns**: `BettingMarketSplit`
+- **Returns**: `BettingMarketSplitCbbApi`
 - **Error**: `ApiException<CbbV3OddsBettingSplitsByBettingMarketError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CbbV3OddsBettingSplitsByBettingMarketRequest` | `src/SportsDataIo/Requests/CbbV3Odds/CbbV3OddsBettingSplitsByBettingMarketRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `BettingMarketSplit` | `src/SportsDataIo/Models/BettingMarketSplit.cs` |
+| `BettingMarketSplitCbbApi` | `src/SportsDataIo/Models/BettingMarketSplitCbbApi.cs` |
 | `CbbV3OddsBettingSplitsByBettingMarketError` | `src/SportsDataIo/Errors/CbbV3OddsBettingSplitsByBettingMarketError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -366,15 +366,15 @@ Accessor: `client.CbbV3Odds` · Source: `src/SportsDataIo/Api/CbbV3Odds.cs` · 3
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `CbbV3OddsBettingSplitsByGame(CbbV3OddsBettingSplitsByGameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `GameId`
-- **Returns**: `GameBettingSplit1`
+- **Returns**: `GameBettingSplitCbbApi`
 - **Error**: `ApiException<CbbV3OddsBettingSplitsByGameError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CbbV3OddsBettingSplitsByGameRequest` | `src/SportsDataIo/Requests/CbbV3Odds/CbbV3OddsBettingSplitsByGameRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `GameBettingSplit1` | `src/SportsDataIo/Models/GameBettingSplit1.cs` |
+| `GameBettingSplitCbbApi` | `src/SportsDataIo/Models/GameBettingSplitCbbApi.cs` |
 | `CbbV3OddsBettingSplitsByGameError` | `src/SportsDataIo/Errors/CbbV3OddsBettingSplitsByGameError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -383,15 +383,15 @@ Accessor: `client.CbbV3Odds` · Source: `src/SportsDataIo/Api/CbbV3Odds.cs` · 3
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `CbbV3OddsBettingTrendsByMatchup(CbbV3OddsBettingTrendsByMatchupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Team`, `Opponent`
-- **Returns**: `MatchupTrends5`
+- **Returns**: `MatchupTrendsCbbApi`
 - **Error**: `ApiException<CbbV3OddsBettingTrendsByMatchupError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CbbV3OddsBettingTrendsByMatchupRequest` | `src/SportsDataIo/Requests/CbbV3Odds/CbbV3OddsBettingTrendsByMatchupRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `MatchupTrends5` | `src/SportsDataIo/Models/MatchupTrends5.cs` |
+| `MatchupTrendsCbbApi` | `src/SportsDataIo/Models/MatchupTrendsCbbApi.cs` |
 | `CbbV3OddsBettingTrendsByMatchupError` | `src/SportsDataIo/Errors/CbbV3OddsBettingTrendsByMatchupError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -400,15 +400,15 @@ Accessor: `client.CbbV3Odds` · Source: `src/SportsDataIo/Api/CbbV3Odds.cs` · 3
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `CbbV3OddsBettingTrendsByTeam(CbbV3OddsBettingTrendsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Team`
-- **Returns**: `TeamTrends3`
+- **Returns**: `TeamTrendsCbbApi`
 - **Error**: `ApiException<CbbV3OddsBettingTrendsByTeamError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CbbV3OddsBettingTrendsByTeamRequest` | `src/SportsDataIo/Requests/CbbV3Odds/CbbV3OddsBettingTrendsByTeamRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `TeamTrends3` | `src/SportsDataIo/Models/TeamTrends3.cs` |
+| `TeamTrendsCbbApi` | `src/SportsDataIo/Models/TeamTrendsCbbApi.cs` |
 | `CbbV3OddsBettingTrendsByTeamError` | `src/SportsDataIo/Errors/CbbV3OddsBettingTrendsByTeamError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -417,15 +417,15 @@ Accessor: `client.CbbV3Odds` · Source: `src/SportsDataIo/Api/CbbV3Odds.cs` · 3
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `CbbV3OddsInGameOddsByDate(CbbV3OddsInGameOddsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
-- **Returns**: `IReadOnlyList<GameInfo5>`
+- **Returns**: `IReadOnlyList<GameInfoCbbApi>`
 - **Error**: `ApiException<CbbV3OddsInGameOddsByDateError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CbbV3OddsInGameOddsByDateRequest` | `src/SportsDataIo/Requests/CbbV3Odds/CbbV3OddsInGameOddsByDateRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `GameInfo5` | `src/SportsDataIo/Models/GameInfo5.cs` |
+| `GameInfoCbbApi` | `src/SportsDataIo/Models/GameInfoCbbApi.cs` |
 | `CbbV3OddsInGameOddsByDateError` | `src/SportsDataIo/Errors/CbbV3OddsInGameOddsByDateError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -434,15 +434,15 @@ Accessor: `client.CbbV3Odds` · Source: `src/SportsDataIo/Api/CbbV3Odds.cs` · 3
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `CbbV3OddsInGameOddsByDateSportsbookGroup(CbbV3OddsInGameOddsByDateSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`, `Sportsbookgroup`
-- **Returns**: `IReadOnlyList<GameInfo5>`
+- **Returns**: `IReadOnlyList<GameInfoCbbApi>`
 - **Error**: `ApiException<CbbV3OddsInGameOddsByDateSportsbookGroupError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CbbV3OddsInGameOddsByDateSportsbookGroupRequest` | `src/SportsDataIo/Requests/CbbV3Odds/CbbV3OddsInGameOddsByDateSportsbookGroupRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `GameInfo5` | `src/SportsDataIo/Models/GameInfo5.cs` |
+| `GameInfoCbbApi` | `src/SportsDataIo/Models/GameInfoCbbApi.cs` |
 | `CbbV3OddsInGameOddsByDateSportsbookGroupError` | `src/SportsDataIo/Errors/CbbV3OddsInGameOddsByDateSportsbookGroupError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -451,15 +451,15 @@ Accessor: `client.CbbV3Odds` · Source: `src/SportsDataIo/Api/CbbV3Odds.cs` · 3
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `CbbV3OddsInGameOddsLineMovement(CbbV3OddsInGameOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Gameid`
-- **Returns**: `IReadOnlyList<GameInfo5>`
+- **Returns**: `IReadOnlyList<GameInfoCbbApi>`
 - **Error**: `ApiException<CbbV3OddsInGameOddsLineMovementError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CbbV3OddsInGameOddsLineMovementRequest` | `src/SportsDataIo/Requests/CbbV3Odds/CbbV3OddsInGameOddsLineMovementRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `GameInfo5` | `src/SportsDataIo/Models/GameInfo5.cs` |
+| `GameInfoCbbApi` | `src/SportsDataIo/Models/GameInfoCbbApi.cs` |
 | `CbbV3OddsInGameOddsLineMovementError` | `src/SportsDataIo/Errors/CbbV3OddsInGameOddsLineMovementError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -468,15 +468,15 @@ Accessor: `client.CbbV3Odds` · Source: `src/SportsDataIo/Api/CbbV3Odds.cs` · 3
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `CbbV3OddsInGameOddsLineMovementSportsbookGroup(CbbV3OddsInGameOddsLineMovementSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Gameid`, `Sportsbookgroup`
-- **Returns**: `IReadOnlyList<GameInfo5>`
+- **Returns**: `IReadOnlyList<GameInfoCbbApi>`
 - **Error**: `ApiException<CbbV3OddsInGameOddsLineMovementSportsbookGroupError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CbbV3OddsInGameOddsLineMovementSportsbookGroupRequest` | `src/SportsDataIo/Requests/CbbV3Odds/CbbV3OddsInGameOddsLineMovementSportsbookGroupRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `GameInfo5` | `src/SportsDataIo/Models/GameInfo5.cs` |
+| `GameInfoCbbApi` | `src/SportsDataIo/Models/GameInfoCbbApi.cs` |
 | `CbbV3OddsInGameOddsLineMovementSportsbookGroupError` | `src/SportsDataIo/Errors/CbbV3OddsInGameOddsLineMovementSportsbookGroupError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -485,15 +485,15 @@ Accessor: `client.CbbV3Odds` · Source: `src/SportsDataIo/Api/CbbV3Odds.cs` · 3
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `CbbV3OddsInGameOddsLineMovementWithResultingSportsbookGroup(CbbV3OddsInGameOddsLineMovementWithResultingSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Gameid`, `Sportsbookgroup`
-- **Returns**: `IReadOnlyList<GameInfoResult5>`
+- **Returns**: `IReadOnlyList<GameInfoResultCbbApi>`
 - **Error**: `ApiException<CbbV3OddsInGameOddsLineMovementWithResultingSportsbookGroupError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CbbV3OddsInGameOddsLineMovementWithResultingSportsbookGroupRequest` | `src/SportsDataIo/Requests/CbbV3Odds/CbbV3OddsInGameOddsLineMovementWithResultingSportsbookGroupRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `GameInfoResult5` | `src/SportsDataIo/Models/GameInfoResult5.cs` |
+| `GameInfoResultCbbApi` | `src/SportsDataIo/Models/GameInfoResultCbbApi.cs` |
 | `CbbV3OddsInGameOddsLineMovementWithResultingSportsbookGroupError` | `src/SportsDataIo/Errors/CbbV3OddsInGameOddsLineMovementWithResultingSportsbookGroupError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -502,15 +502,15 @@ Accessor: `client.CbbV3Odds` · Source: `src/SportsDataIo/Api/CbbV3Odds.cs` · 3
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `CbbV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroup(CbbV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`, `Sportsbookgroup`
-- **Returns**: `IReadOnlyList<GameInfo5>`
+- **Returns**: `IReadOnlyList<GameInfoCbbApi>`
 - **Error**: `ApiException<CbbV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CbbV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupRequest` | `src/SportsDataIo/Requests/CbbV3Odds/CbbV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `GameInfo5` | `src/SportsDataIo/Models/GameInfo5.cs` |
+| `GameInfoCbbApi` | `src/SportsDataIo/Models/GameInfoCbbApi.cs` |
 | `CbbV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError` | `src/SportsDataIo/Errors/CbbV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -519,15 +519,15 @@ Accessor: `client.CbbV3Odds` · Source: `src/SportsDataIo/Api/CbbV3Odds.cs` · 3
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `CbbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup(CbbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Gameid`, `Sportsbookgroup`
-- **Returns**: `IReadOnlyList<GameInfo5>`
+- **Returns**: `IReadOnlyList<GameInfoCbbApi>`
 - **Error**: `ApiException<CbbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CbbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupRequest` | `src/SportsDataIo/Requests/CbbV3Odds/CbbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `GameInfo5` | `src/SportsDataIo/Models/GameInfo5.cs` |
+| `GameInfoCbbApi` | `src/SportsDataIo/Models/GameInfoCbbApi.cs` |
 | `CbbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError` | `src/SportsDataIo/Errors/CbbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -536,15 +536,15 @@ Accessor: `client.CbbV3Odds` · Source: `src/SportsDataIo/Api/CbbV3Odds.cs` · 3
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `CbbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroup(CbbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Gameid`, `Sportsbookgroup`
-- **Returns**: `IReadOnlyList<GameInfoResult5>`
+- **Returns**: `IReadOnlyList<GameInfoResultCbbApi>`
 - **Error**: `ApiException<CbbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CbbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupRequest` | `src/SportsDataIo/Requests/CbbV3Odds/CbbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `GameInfoResult5` | `src/SportsDataIo/Models/GameInfoResult5.cs` |
+| `GameInfoResultCbbApi` | `src/SportsDataIo/Models/GameInfoResultCbbApi.cs` |
 | `CbbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError` | `src/SportsDataIo/Errors/CbbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -553,15 +553,15 @@ Accessor: `client.CbbV3Odds` · Source: `src/SportsDataIo/Api/CbbV3Odds.cs` · 3
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `CbbV3OddsPreGameOddsByDate(CbbV3OddsPreGameOddsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
-- **Returns**: `IReadOnlyList<GameInfo5>`
+- **Returns**: `IReadOnlyList<GameInfoCbbApi>`
 - **Error**: `ApiException<CbbV3OddsPreGameOddsByDateError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CbbV3OddsPreGameOddsByDateRequest` | `src/SportsDataIo/Requests/CbbV3Odds/CbbV3OddsPreGameOddsByDateRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `GameInfo5` | `src/SportsDataIo/Models/GameInfo5.cs` |
+| `GameInfoCbbApi` | `src/SportsDataIo/Models/GameInfoCbbApi.cs` |
 | `CbbV3OddsPreGameOddsByDateError` | `src/SportsDataIo/Errors/CbbV3OddsPreGameOddsByDateError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -570,15 +570,15 @@ Accessor: `client.CbbV3Odds` · Source: `src/SportsDataIo/Api/CbbV3Odds.cs` · 3
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `CbbV3OddsPreGameOddsLineMovement(CbbV3OddsPreGameOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Gameid`
-- **Returns**: `IReadOnlyList<GameInfo5>`
+- **Returns**: `IReadOnlyList<GameInfoCbbApi>`
 - **Error**: `ApiException<CbbV3OddsPreGameOddsLineMovementError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CbbV3OddsPreGameOddsLineMovementRequest` | `src/SportsDataIo/Requests/CbbV3Odds/CbbV3OddsPreGameOddsLineMovementRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `GameInfo5` | `src/SportsDataIo/Models/GameInfo5.cs` |
+| `GameInfoCbbApi` | `src/SportsDataIo/Models/GameInfoCbbApi.cs` |
 | `CbbV3OddsPreGameOddsLineMovementError` | `src/SportsDataIo/Errors/CbbV3OddsPreGameOddsLineMovementError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -586,15 +586,15 @@ Accessor: `client.CbbV3Odds` · Source: `src/SportsDataIo/Api/CbbV3Odds.cs` · 3
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `CbbV3OddsSportsbooksByActive(CbbV3OddsSportsbooksByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `IReadOnlyList<Sportsbook>`
+- **Returns**: `IReadOnlyList<SportsbookCbbApi>`
 - **Error**: `ApiException<CbbV3OddsSportsbooksByActiveError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CbbV3OddsSportsbooksByActiveRequest` | `src/SportsDataIo/Requests/CbbV3Odds/CbbV3OddsSportsbooksByActiveRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `Sportsbook` | `src/SportsDataIo/Models/Sportsbook.cs` |
+| `SportsbookCbbApi` | `src/SportsDataIo/Models/SportsbookCbbApi.cs` |
 | `CbbV3OddsSportsbooksByActiveError` | `src/SportsDataIo/Errors/CbbV3OddsSportsbooksByActiveError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 

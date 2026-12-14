@@ -31,14 +31,14 @@ public sealed class GolfV3Headshots
     /// Headshots
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Headshot1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="HeadshotGolfApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GolfV3HeadshotsHeadshotsError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Headshots
     /// </remarks>
-    public Task<IReadOnlyList<Headshot1>> GolfV3HeadshotsHeadshots(GolfV3HeadshotsHeadshotsRequest request,
+    public Task<IReadOnlyList<HeadshotGolfApi>> GolfV3HeadshotsHeadshots(GolfV3HeadshotsHeadshotsRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -48,9 +48,9 @@ public sealed class GolfV3Headshots
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Headshot1>>(),
+            JsonResponse.Create<IReadOnlyList<HeadshotGolfApi>>(),
             GolfV3HeadshotsHeadshotsError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 }

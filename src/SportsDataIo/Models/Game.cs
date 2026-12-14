@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using SportsDataIo.Core.Extensions;
 using SportsDataIo.Core.Models;
 
 namespace SportsDataIo.Models;
@@ -221,7 +223,7 @@ public record Game
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Quarters")]
-    public IReadOnlyList<Quarter1>? Quarters { get; init; }
+    public IReadOnlyList<QuarterNbaApi>? Quarters { get; init; }
 
     /// <summary>
     /// The date and time that the game ended (in US Eastern Time)
@@ -305,7 +307,7 @@ public record Game
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("SeriesInfo")]
-    public Series2? SeriesInfo { get; init; }
+    public SeriesVariantKrsnqy? SeriesInfo { get; init; }
 
     /// <summary>
     /// A flag to indicate this game is part of the inseason NBA tournament (can be considered a part of regular season still) - a null would also indicate false
@@ -330,4 +332,116 @@ public record Game
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(Game? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return GameId.ValueEquals(other.GameId)
+            && Season.ValueEquals(other.Season)
+            && SeasonType.ValueEquals(other.SeasonType)
+            && Status.ValueEquals(other.Status)
+            && Day.ValueEquals(other.Day)
+            && DateTime.ValueEquals(other.DateTime)
+            && AwayTeam.ValueEquals(other.AwayTeam)
+            && HomeTeam.ValueEquals(other.HomeTeam)
+            && AwayTeamId.ValueEquals(other.AwayTeamId)
+            && HomeTeamId.ValueEquals(other.HomeTeamId)
+            && StadiumId.ValueEquals(other.StadiumId)
+            && Channel.ValueEquals(other.Channel)
+            && Attendance.ValueEquals(other.Attendance)
+            && AwayTeamScore.ValueEquals(other.AwayTeamScore)
+            && HomeTeamScore.ValueEquals(other.HomeTeamScore)
+            && Updated.ValueEquals(other.Updated)
+            && Quarter.ValueEquals(other.Quarter)
+            && TimeRemainingMinutes.ValueEquals(other.TimeRemainingMinutes)
+            && TimeRemainingSeconds.ValueEquals(other.TimeRemainingSeconds)
+            && PointSpread.ValueEquals(other.PointSpread)
+            && OverUnder.ValueEquals(other.OverUnder)
+            && AwayTeamMoneyLine.ValueEquals(other.AwayTeamMoneyLine)
+            && HomeTeamMoneyLine.ValueEquals(other.HomeTeamMoneyLine)
+            && GlobalGameId.ValueEquals(other.GlobalGameId)
+            && GlobalAwayTeamId.ValueEquals(other.GlobalAwayTeamId)
+            && GlobalHomeTeamId.ValueEquals(other.GlobalHomeTeamId)
+            && PointSpreadAwayTeamMoneyLine.ValueEquals(other.PointSpreadAwayTeamMoneyLine)
+            && PointSpreadHomeTeamMoneyLine.ValueEquals(other.PointSpreadHomeTeamMoneyLine)
+            && LastPlay.ValueEquals(other.LastPlay)
+            && IsClosed.ValueEquals(other.IsClosed)
+            && Quarters.ValueEquals(other.Quarters)
+            && GameEndDateTime.ValueEquals(other.GameEndDateTime)
+            && HomeRotationNumber.ValueEquals(other.HomeRotationNumber)
+            && AwayRotationNumber.ValueEquals(other.AwayRotationNumber)
+            && NeutralVenue.ValueEquals(other.NeutralVenue)
+            && OverPayout.ValueEquals(other.OverPayout)
+            && UnderPayout.ValueEquals(other.UnderPayout)
+            && CrewChiefId.ValueEquals(other.CrewChiefId)
+            && UmpireId.ValueEquals(other.UmpireId)
+            && RefereeId.ValueEquals(other.RefereeId)
+            && AlternateId.ValueEquals(other.AlternateId)
+            && DateTimeUtc.ValueEquals(other.DateTimeUtc)
+            && SeriesInfo.ValueEquals(other.SeriesInfo)
+            && InseasonTournament.ValueEquals(other.InseasonTournament)
+            && RescheduledFromGameId.ValueEquals(other.RescheduledFromGameId)
+            && RescheduledGameId.ValueEquals(other.RescheduledGameId)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(GameId);
+        hash.AddValue(Season);
+        hash.AddValue(SeasonType);
+        hash.AddValue(Status);
+        hash.AddValue(Day);
+        hash.AddValue(DateTime);
+        hash.AddValue(AwayTeam);
+        hash.AddValue(HomeTeam);
+        hash.AddValue(AwayTeamId);
+        hash.AddValue(HomeTeamId);
+        hash.AddValue(StadiumId);
+        hash.AddValue(Channel);
+        hash.AddValue(Attendance);
+        hash.AddValue(AwayTeamScore);
+        hash.AddValue(HomeTeamScore);
+        hash.AddValue(Updated);
+        hash.AddValue(Quarter);
+        hash.AddValue(TimeRemainingMinutes);
+        hash.AddValue(TimeRemainingSeconds);
+        hash.AddValue(PointSpread);
+        hash.AddValue(OverUnder);
+        hash.AddValue(AwayTeamMoneyLine);
+        hash.AddValue(HomeTeamMoneyLine);
+        hash.AddValue(GlobalGameId);
+        hash.AddValue(GlobalAwayTeamId);
+        hash.AddValue(GlobalHomeTeamId);
+        hash.AddValue(PointSpreadAwayTeamMoneyLine);
+        hash.AddValue(PointSpreadHomeTeamMoneyLine);
+        hash.AddValue(LastPlay);
+        hash.AddValue(IsClosed);
+        hash.AddValue(Quarters);
+        hash.AddValue(GameEndDateTime);
+        hash.AddValue(HomeRotationNumber);
+        hash.AddValue(AwayRotationNumber);
+        hash.AddValue(NeutralVenue);
+        hash.AddValue(OverPayout);
+        hash.AddValue(UnderPayout);
+        hash.AddValue(CrewChiefId);
+        hash.AddValue(UmpireId);
+        hash.AddValue(RefereeId);
+        hash.AddValue(AlternateId);
+        hash.AddValue(DateTimeUtc);
+        hash.AddValue(SeriesInfo);
+        hash.AddValue(InseasonTournament);
+        hash.AddValue(RescheduledFromGameId);
+        hash.AddValue(RescheduledGameId);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

@@ -1,6 +1,8 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a credential that cannot be applied as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+
+Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
 > Source: [SportsDataIoClient](src/SportsDataIo/SportsDataIoClient.cs)
 
@@ -9,7 +11,7 @@ Every operation below is shown in its throwing form. On an error status it throw
 > Source: [CbbV3Odds](src/SportsDataIo/Api/CbbV3Odds.cs)
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo5&gt;&gt; CbbV3OddsAlternateMarketPreGameOddsByDate(CbbV3OddsAlternateMarketPreGameOddsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoCbbApi&gt;&gt; CbbV3OddsAlternateMarketPreGameOddsByDate(CbbV3OddsAlternateMarketPreGameOddsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -34,7 +36,7 @@ try
 {
     var response = await client.CbbV3Odds.CbbV3OddsAlternateMarketPreGameOddsByDate(
         new CbbV3OddsAlternateMarketPreGameOddsByDateRequest { Format = Format.Json, Date = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo5>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoCbbApi>
 }
 catch (ApiException<CbbV3OddsAlternateMarketPreGameOddsByDateError> ex)
 {
@@ -63,7 +65,7 @@ catch (ApiException<CbbV3OddsAlternateMarketPreGameOddsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo5](src/SportsDataIo/Models/GameInfo5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoCbbApi](src/SportsDataIo/Models/GameInfoCbbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3OddsAlternateMarketPreGameOddsByDateError](src/SportsDataIo/Errors/CbbV3OddsAlternateMarketPreGameOddsByDateError.cs)&gt;</code>
 
@@ -76,7 +78,7 @@ catch (ApiException<CbbV3OddsAlternateMarketPreGameOddsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo5&gt;&gt; CbbV3OddsAlternateMarketPreGameOddsLineMovement(CbbV3OddsAlternateMarketPreGameOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoCbbApi&gt;&gt; CbbV3OddsAlternateMarketPreGameOddsLineMovement(CbbV3OddsAlternateMarketPreGameOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -105,7 +107,7 @@ try
             Format = Format.Json,
             Gameid = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo5>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoCbbApi>
 }
 catch (ApiException<CbbV3OddsAlternateMarketPreGameOddsLineMovementError> ex)
 {
@@ -134,7 +136,7 @@ catch (ApiException<CbbV3OddsAlternateMarketPreGameOddsLineMovementError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo5](src/SportsDataIo/Models/GameInfo5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoCbbApi](src/SportsDataIo/Models/GameInfoCbbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3OddsAlternateMarketPreGameOddsLineMovementError](src/SportsDataIo/Errors/CbbV3OddsAlternateMarketPreGameOddsLineMovementError.cs)&gt;</code>
 
@@ -147,7 +149,7 @@ catch (ApiException<CbbV3OddsAlternateMarketPreGameOddsLineMovementError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent2&gt;&gt; CbbV3OddsBettingEventsByDate(CbbV3OddsBettingEventsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEventCbbApi&gt;&gt; CbbV3OddsBettingEventsByDate(CbbV3OddsBettingEventsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -175,7 +177,7 @@ try
         Format = Format.Json,
         Date = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent2>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEventCbbApi>
 }
 catch (ApiException<CbbV3OddsBettingEventsByDateError> ex)
 {
@@ -204,7 +206,7 @@ catch (ApiException<CbbV3OddsBettingEventsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent2](src/SportsDataIo/Models/BettingEvent2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEventCbbApi](src/SportsDataIo/Models/BettingEventCbbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3OddsBettingEventsByDateError](src/SportsDataIo/Errors/CbbV3OddsBettingEventsByDateError.cs)&gt;</code>
 
@@ -217,7 +219,7 @@ catch (ApiException<CbbV3OddsBettingEventsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent2&gt;&gt; CbbV3OddsBettingEventsBySeason(CbbV3OddsBettingEventsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEventCbbApi&gt;&gt; CbbV3OddsBettingEventsBySeason(CbbV3OddsBettingEventsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -245,7 +247,7 @@ try
         Format = Format.Json,
         Season = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent2>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEventCbbApi>
 }
 catch (ApiException<CbbV3OddsBettingEventsBySeasonError> ex)
 {
@@ -274,7 +276,7 @@ catch (ApiException<CbbV3OddsBettingEventsBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent2](src/SportsDataIo/Models/BettingEvent2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEventCbbApi](src/SportsDataIo/Models/BettingEventCbbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3OddsBettingEventsBySeasonError](src/SportsDataIo/Errors/CbbV3OddsBettingEventsBySeasonError.cs)&gt;</code>
 
@@ -287,7 +289,7 @@ catch (ApiException<CbbV3OddsBettingEventsBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent2&gt;&gt; CbbV3OddsBettingFuturesBySeason(CbbV3OddsBettingFuturesBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEventCbbApi&gt;&gt; CbbV3OddsBettingFuturesBySeason(CbbV3OddsBettingFuturesBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -315,7 +317,7 @@ try
         Format = Format.Json,
         Season = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent2>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEventCbbApi>
 }
 catch (ApiException<CbbV3OddsBettingFuturesBySeasonError> ex)
 {
@@ -344,7 +346,7 @@ catch (ApiException<CbbV3OddsBettingFuturesBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent2](src/SportsDataIo/Models/BettingEvent2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEventCbbApi](src/SportsDataIo/Models/BettingEventCbbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3OddsBettingFuturesBySeasonError](src/SportsDataIo/Errors/CbbV3OddsBettingFuturesBySeasonError.cs)&gt;</code>
 
@@ -357,7 +359,7 @@ catch (ApiException<CbbV3OddsBettingFuturesBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent2&gt;&gt; CbbV3OddsBettingFuturesBySeasonSportsbookGroup(CbbV3OddsBettingFuturesBySeasonSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEventCbbApi&gt;&gt; CbbV3OddsBettingFuturesBySeasonSportsbookGroup(CbbV3OddsBettingFuturesBySeasonSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -387,7 +389,7 @@ try
             Season = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent2>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEventCbbApi>
 }
 catch (ApiException<CbbV3OddsBettingFuturesBySeasonSportsbookGroupError> ex)
 {
@@ -416,7 +418,7 @@ catch (ApiException<CbbV3OddsBettingFuturesBySeasonSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent2](src/SportsDataIo/Models/BettingEvent2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEventCbbApi](src/SportsDataIo/Models/BettingEventCbbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3OddsBettingFuturesBySeasonSportsbookGroupError](src/SportsDataIo/Errors/CbbV3OddsBettingFuturesBySeasonSportsbookGroupError.cs)&gt;</code>
 
@@ -429,7 +431,7 @@ catch (ApiException<CbbV3OddsBettingFuturesBySeasonSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BettingMarket&gt; CbbV3OddsBettingMarket(CbbV3OddsBettingMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;BettingMarketCbbApi&gt; CbbV3OddsBettingMarket(CbbV3OddsBettingMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -457,7 +459,7 @@ try
         Format = Format.Json,
         MarketId = "some example string",
     });
-    // TODO: Handle 'response' of type BettingMarket
+    // TODO: Handle 'response' of type BettingMarketCbbApi
 }
 catch (ApiException<CbbV3OddsBettingMarketError> ex)
 {
@@ -486,7 +488,7 @@ catch (ApiException<CbbV3OddsBettingMarketError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BettingMarket](src/SportsDataIo/Models/BettingMarket.cs)</code>
+**OnSuccess**: <code>[BettingMarketCbbApi](src/SportsDataIo/Models/BettingMarketCbbApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3OddsBettingMarketError](src/SportsDataIo/Errors/CbbV3OddsBettingMarketError.cs)&gt;</code>
 
@@ -499,7 +501,7 @@ catch (ApiException<CbbV3OddsBettingMarketError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BettingMarket&gt; CbbV3OddsBettingMarketSportsbookGroup(CbbV3OddsBettingMarketSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;BettingMarketCbbApi&gt; CbbV3OddsBettingMarketSportsbookGroup(CbbV3OddsBettingMarketSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -529,7 +531,7 @@ try
             MarketId = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type BettingMarket
+    // TODO: Handle 'response' of type BettingMarketCbbApi
 }
 catch (ApiException<CbbV3OddsBettingMarketSportsbookGroupError> ex)
 {
@@ -558,7 +560,7 @@ catch (ApiException<CbbV3OddsBettingMarketSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BettingMarket](src/SportsDataIo/Models/BettingMarket.cs)</code>
+**OnSuccess**: <code>[BettingMarketCbbApi](src/SportsDataIo/Models/BettingMarketCbbApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3OddsBettingMarketSportsbookGroupError](src/SportsDataIo/Errors/CbbV3OddsBettingMarketSportsbookGroupError.cs)&gt;</code>
 
@@ -571,7 +573,7 @@ catch (ApiException<CbbV3OddsBettingMarketSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket&gt;&gt; CbbV3OddsBettingMarketsByEvent(CbbV3OddsBettingMarketsByEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketCbbApi&gt;&gt; CbbV3OddsBettingMarketsByEvent(CbbV3OddsBettingMarketsByEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -599,7 +601,7 @@ try
         Format = Format.Json,
         EventId = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketCbbApi>
 }
 catch (ApiException<CbbV3OddsBettingMarketsByEventError> ex)
 {
@@ -628,7 +630,7 @@ catch (ApiException<CbbV3OddsBettingMarketsByEventError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket](src/SportsDataIo/Models/BettingMarket.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketCbbApi](src/SportsDataIo/Models/BettingMarketCbbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3OddsBettingMarketsByEventError](src/SportsDataIo/Errors/CbbV3OddsBettingMarketsByEventError.cs)&gt;</code>
 
@@ -641,7 +643,7 @@ catch (ApiException<CbbV3OddsBettingMarketsByEventError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket&gt;&gt; CbbV3OddsBettingMarketsByEventSportsbookGroup(CbbV3OddsBettingMarketsByEventSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketCbbApi&gt;&gt; CbbV3OddsBettingMarketsByEventSportsbookGroup(CbbV3OddsBettingMarketsByEventSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -671,7 +673,7 @@ try
             EventId = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketCbbApi>
 }
 catch (ApiException<CbbV3OddsBettingMarketsByEventSportsbookGroupError> ex)
 {
@@ -700,7 +702,7 @@ catch (ApiException<CbbV3OddsBettingMarketsByEventSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket](src/SportsDataIo/Models/BettingMarket.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketCbbApi](src/SportsDataIo/Models/BettingMarketCbbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3OddsBettingMarketsByEventSportsbookGroupError](src/SportsDataIo/Errors/CbbV3OddsBettingMarketsByEventSportsbookGroupError.cs)&gt;</code>
 
@@ -713,7 +715,7 @@ catch (ApiException<CbbV3OddsBettingMarketsByEventSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket&gt;&gt; CbbV3OddsBettingMarketsByGame(CbbV3OddsBettingMarketsByGameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketCbbApi&gt;&gt; CbbV3OddsBettingMarketsByGame(CbbV3OddsBettingMarketsByGameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -741,7 +743,7 @@ try
         Format = Format.Json,
         Gameid = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketCbbApi>
 }
 catch (ApiException<CbbV3OddsBettingMarketsByGameError> ex)
 {
@@ -770,7 +772,7 @@ catch (ApiException<CbbV3OddsBettingMarketsByGameError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket](src/SportsDataIo/Models/BettingMarket.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketCbbApi](src/SportsDataIo/Models/BettingMarketCbbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3OddsBettingMarketsByGameError](src/SportsDataIo/Errors/CbbV3OddsBettingMarketsByGameError.cs)&gt;</code>
 
@@ -783,7 +785,7 @@ catch (ApiException<CbbV3OddsBettingMarketsByGameError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket&gt;&gt; CbbV3OddsBettingMarketsByGameSportsbookGroup(CbbV3OddsBettingMarketsByGameSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketCbbApi&gt;&gt; CbbV3OddsBettingMarketsByGameSportsbookGroup(CbbV3OddsBettingMarketsByGameSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -813,7 +815,7 @@ try
             Gameid = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketCbbApi>
 }
 catch (ApiException<CbbV3OddsBettingMarketsByGameSportsbookGroupError> ex)
 {
@@ -842,7 +844,7 @@ catch (ApiException<CbbV3OddsBettingMarketsByGameSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket](src/SportsDataIo/Models/BettingMarket.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketCbbApi](src/SportsDataIo/Models/BettingMarketCbbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3OddsBettingMarketsByGameSportsbookGroupError](src/SportsDataIo/Errors/CbbV3OddsBettingMarketsByGameSportsbookGroupError.cs)&gt;</code>
 
@@ -855,7 +857,7 @@ catch (ApiException<CbbV3OddsBettingMarketsByGameSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket&gt;&gt; CbbV3OddsBettingMarketsByMarketType(CbbV3OddsBettingMarketsByMarketTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketCbbApi&gt;&gt; CbbV3OddsBettingMarketsByMarketType(CbbV3OddsBettingMarketsByMarketTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -885,7 +887,7 @@ try
             EventId = "some example string",
             MarketTypeId = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketCbbApi>
 }
 catch (ApiException<CbbV3OddsBettingMarketsByMarketTypeError> ex)
 {
@@ -914,7 +916,7 @@ catch (ApiException<CbbV3OddsBettingMarketsByMarketTypeError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket](src/SportsDataIo/Models/BettingMarket.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketCbbApi](src/SportsDataIo/Models/BettingMarketCbbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3OddsBettingMarketsByMarketTypeError](src/SportsDataIo/Errors/CbbV3OddsBettingMarketsByMarketTypeError.cs)&gt;</code>
 
@@ -927,7 +929,7 @@ catch (ApiException<CbbV3OddsBettingMarketsByMarketTypeError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket&gt;&gt; CbbV3OddsBettingMarketsByMarketTypeSportsbookGroup(CbbV3OddsBettingMarketsByMarketTypeSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketCbbApi&gt;&gt; CbbV3OddsBettingMarketsByMarketTypeSportsbookGroup(CbbV3OddsBettingMarketsByMarketTypeSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -958,7 +960,7 @@ try
             MarketTypeId = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketCbbApi>
 }
 catch (ApiException<CbbV3OddsBettingMarketsByMarketTypeSportsbookGroupError> ex)
 {
@@ -987,7 +989,7 @@ catch (ApiException<CbbV3OddsBettingMarketsByMarketTypeSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket](src/SportsDataIo/Models/BettingMarket.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketCbbApi](src/SportsDataIo/Models/BettingMarketCbbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3OddsBettingMarketsByMarketTypeSportsbookGroupError](src/SportsDataIo/Errors/CbbV3OddsBettingMarketsByMarketTypeSportsbookGroupError.cs)&gt;</code>
 
@@ -1000,7 +1002,7 @@ catch (ApiException<CbbV3OddsBettingMarketsByMarketTypeSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BettingEntityMetadataCollection&gt; CbbV3OddsBettingMetadata(CbbV3OddsBettingMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;BettingEntityMetadataCollectionCbbApi&gt; CbbV3OddsBettingMetadata(CbbV3OddsBettingMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -1027,7 +1029,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type BettingEntityMetadataCollection
+    // TODO: Handle 'response' of type BettingEntityMetadataCollectionCbbApi
 }
 catch (ApiException<CbbV3OddsBettingMetadataError> ex)
 {
@@ -1056,7 +1058,7 @@ catch (ApiException<CbbV3OddsBettingMetadataError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BettingEntityMetadataCollection](src/SportsDataIo/Models/BettingEntityMetadataCollection.cs)</code>
+**OnSuccess**: <code>[BettingEntityMetadataCollectionCbbApi](src/SportsDataIo/Models/BettingEntityMetadataCollectionCbbApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3OddsBettingMetadataError](src/SportsDataIo/Errors/CbbV3OddsBettingMetadataError.cs)&gt;</code>
 
@@ -1069,7 +1071,7 @@ catch (ApiException<CbbV3OddsBettingMetadataError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket&gt;&gt; CbbV3OddsBettingPlayerPropsByGame(CbbV3OddsBettingPlayerPropsByGameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketCbbApi&gt;&gt; CbbV3OddsBettingPlayerPropsByGame(CbbV3OddsBettingPlayerPropsByGameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -1097,7 +1099,7 @@ try
         Format = Format.Json,
         GameId = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketCbbApi>
 }
 catch (ApiException<CbbV3OddsBettingPlayerPropsByGameError> ex)
 {
@@ -1126,7 +1128,7 @@ catch (ApiException<CbbV3OddsBettingPlayerPropsByGameError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket](src/SportsDataIo/Models/BettingMarket.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketCbbApi](src/SportsDataIo/Models/BettingMarketCbbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3OddsBettingPlayerPropsByGameError](src/SportsDataIo/Errors/CbbV3OddsBettingPlayerPropsByGameError.cs)&gt;</code>
 
@@ -1139,7 +1141,7 @@ catch (ApiException<CbbV3OddsBettingPlayerPropsByGameError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket&gt;&gt; CbbV3OddsBettingPlayerPropsByGameSportsbookGroup(CbbV3OddsBettingPlayerPropsByGameSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketCbbApi&gt;&gt; CbbV3OddsBettingPlayerPropsByGameSportsbookGroup(CbbV3OddsBettingPlayerPropsByGameSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -1169,7 +1171,7 @@ try
             GameId = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketCbbApi>
 }
 catch (ApiException<CbbV3OddsBettingPlayerPropsByGameSportsbookGroupError> ex)
 {
@@ -1198,7 +1200,7 @@ catch (ApiException<CbbV3OddsBettingPlayerPropsByGameSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket](src/SportsDataIo/Models/BettingMarket.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketCbbApi](src/SportsDataIo/Models/BettingMarketCbbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3OddsBettingPlayerPropsByGameSportsbookGroupError](src/SportsDataIo/Errors/CbbV3OddsBettingPlayerPropsByGameSportsbookGroupError.cs)&gt;</code>
 
@@ -1211,7 +1213,7 @@ catch (ApiException<CbbV3OddsBettingPlayerPropsByGameSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BettingMarketResult&gt; CbbV3OddsBettingResultsByMarket(CbbV3OddsBettingResultsByMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;BettingMarketResultCbbApi&gt; CbbV3OddsBettingResultsByMarket(CbbV3OddsBettingResultsByMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -1239,7 +1241,7 @@ try
         Format = Format.Json,
         MarketId = "some example string",
     });
-    // TODO: Handle 'response' of type BettingMarketResult
+    // TODO: Handle 'response' of type BettingMarketResultCbbApi
 }
 catch (ApiException<CbbV3OddsBettingResultsByMarketError> ex)
 {
@@ -1268,7 +1270,7 @@ catch (ApiException<CbbV3OddsBettingResultsByMarketError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BettingMarketResult](src/SportsDataIo/Models/BettingMarketResult.cs)</code>
+**OnSuccess**: <code>[BettingMarketResultCbbApi](src/SportsDataIo/Models/BettingMarketResultCbbApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3OddsBettingResultsByMarketError](src/SportsDataIo/Errors/CbbV3OddsBettingResultsByMarketError.cs)&gt;</code>
 
@@ -1281,7 +1283,7 @@ catch (ApiException<CbbV3OddsBettingResultsByMarketError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BettingMarketResult&gt; CbbV3OddsBettingResultsByMarketSportsbookGroup(CbbV3OddsBettingResultsByMarketSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;BettingMarketResultCbbApi&gt; CbbV3OddsBettingResultsByMarketSportsbookGroup(CbbV3OddsBettingResultsByMarketSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -1311,7 +1313,7 @@ try
             MarketId = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type BettingMarketResult
+    // TODO: Handle 'response' of type BettingMarketResultCbbApi
 }
 catch (ApiException<CbbV3OddsBettingResultsByMarketSportsbookGroupError> ex)
 {
@@ -1340,7 +1342,7 @@ catch (ApiException<CbbV3OddsBettingResultsByMarketSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BettingMarketResult](src/SportsDataIo/Models/BettingMarketResult.cs)</code>
+**OnSuccess**: <code>[BettingMarketResultCbbApi](src/SportsDataIo/Models/BettingMarketResultCbbApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3OddsBettingResultsByMarketSportsbookGroupError](src/SportsDataIo/Errors/CbbV3OddsBettingResultsByMarketSportsbookGroupError.cs)&gt;</code>
 
@@ -1353,7 +1355,7 @@ catch (ApiException<CbbV3OddsBettingResultsByMarketSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BettingMarketSplit&gt; CbbV3OddsBettingSplitsByBettingMarket(CbbV3OddsBettingSplitsByBettingMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;BettingMarketSplitCbbApi&gt; CbbV3OddsBettingSplitsByBettingMarket(CbbV3OddsBettingSplitsByBettingMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -1378,7 +1380,7 @@ try
 {
     var response = await client.CbbV3Odds.CbbV3OddsBettingSplitsByBettingMarket(
         new CbbV3OddsBettingSplitsByBettingMarketRequest { Format = Format.Json, MarketId = "some example string" });
-    // TODO: Handle 'response' of type BettingMarketSplit
+    // TODO: Handle 'response' of type BettingMarketSplitCbbApi
 }
 catch (ApiException<CbbV3OddsBettingSplitsByBettingMarketError> ex)
 {
@@ -1407,7 +1409,7 @@ catch (ApiException<CbbV3OddsBettingSplitsByBettingMarketError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BettingMarketSplit](src/SportsDataIo/Models/BettingMarketSplit.cs)</code>
+**OnSuccess**: <code>[BettingMarketSplitCbbApi](src/SportsDataIo/Models/BettingMarketSplitCbbApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3OddsBettingSplitsByBettingMarketError](src/SportsDataIo/Errors/CbbV3OddsBettingSplitsByBettingMarketError.cs)&gt;</code>
 
@@ -1420,7 +1422,7 @@ catch (ApiException<CbbV3OddsBettingSplitsByBettingMarketError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;GameBettingSplit1&gt; CbbV3OddsBettingSplitsByGame(CbbV3OddsBettingSplitsByGameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;GameBettingSplitCbbApi&gt; CbbV3OddsBettingSplitsByGame(CbbV3OddsBettingSplitsByGameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -1448,7 +1450,7 @@ try
         Format = Format.Json,
         GameId = "some example string",
     });
-    // TODO: Handle 'response' of type GameBettingSplit1
+    // TODO: Handle 'response' of type GameBettingSplitCbbApi
 }
 catch (ApiException<CbbV3OddsBettingSplitsByGameError> ex)
 {
@@ -1477,7 +1479,7 @@ catch (ApiException<CbbV3OddsBettingSplitsByGameError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[GameBettingSplit1](src/SportsDataIo/Models/GameBettingSplit1.cs)</code>
+**OnSuccess**: <code>[GameBettingSplitCbbApi](src/SportsDataIo/Models/GameBettingSplitCbbApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3OddsBettingSplitsByGameError](src/SportsDataIo/Errors/CbbV3OddsBettingSplitsByGameError.cs)&gt;</code>
 
@@ -1490,7 +1492,7 @@ catch (ApiException<CbbV3OddsBettingSplitsByGameError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;MatchupTrends5&gt; CbbV3OddsBettingTrendsByMatchup(CbbV3OddsBettingTrendsByMatchupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;MatchupTrendsCbbApi&gt; CbbV3OddsBettingTrendsByMatchup(CbbV3OddsBettingTrendsByMatchupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -1519,7 +1521,7 @@ try
         Team = "some example string",
         Opponent = "some example string",
     });
-    // TODO: Handle 'response' of type MatchupTrends5
+    // TODO: Handle 'response' of type MatchupTrendsCbbApi
 }
 catch (ApiException<CbbV3OddsBettingTrendsByMatchupError> ex)
 {
@@ -1548,7 +1550,7 @@ catch (ApiException<CbbV3OddsBettingTrendsByMatchupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[MatchupTrends5](src/SportsDataIo/Models/MatchupTrends5.cs)</code>
+**OnSuccess**: <code>[MatchupTrendsCbbApi](src/SportsDataIo/Models/MatchupTrendsCbbApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3OddsBettingTrendsByMatchupError](src/SportsDataIo/Errors/CbbV3OddsBettingTrendsByMatchupError.cs)&gt;</code>
 
@@ -1561,7 +1563,7 @@ catch (ApiException<CbbV3OddsBettingTrendsByMatchupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;TeamTrends3&gt; CbbV3OddsBettingTrendsByTeam(CbbV3OddsBettingTrendsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;TeamTrendsCbbApi&gt; CbbV3OddsBettingTrendsByTeam(CbbV3OddsBettingTrendsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -1589,7 +1591,7 @@ try
         Format = Format.Json,
         Team = "some example string",
     });
-    // TODO: Handle 'response' of type TeamTrends3
+    // TODO: Handle 'response' of type TeamTrendsCbbApi
 }
 catch (ApiException<CbbV3OddsBettingTrendsByTeamError> ex)
 {
@@ -1618,7 +1620,7 @@ catch (ApiException<CbbV3OddsBettingTrendsByTeamError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[TeamTrends3](src/SportsDataIo/Models/TeamTrends3.cs)</code>
+**OnSuccess**: <code>[TeamTrendsCbbApi](src/SportsDataIo/Models/TeamTrendsCbbApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3OddsBettingTrendsByTeamError](src/SportsDataIo/Errors/CbbV3OddsBettingTrendsByTeamError.cs)&gt;</code>
 
@@ -1631,7 +1633,7 @@ catch (ApiException<CbbV3OddsBettingTrendsByTeamError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo5&gt;&gt; CbbV3OddsInGameOddsByDate(CbbV3OddsInGameOddsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoCbbApi&gt;&gt; CbbV3OddsInGameOddsByDate(CbbV3OddsInGameOddsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -1659,7 +1661,7 @@ try
         Format = Format.Json,
         Date = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo5>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoCbbApi>
 }
 catch (ApiException<CbbV3OddsInGameOddsByDateError> ex)
 {
@@ -1688,7 +1690,7 @@ catch (ApiException<CbbV3OddsInGameOddsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo5](src/SportsDataIo/Models/GameInfo5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoCbbApi](src/SportsDataIo/Models/GameInfoCbbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3OddsInGameOddsByDateError](src/SportsDataIo/Errors/CbbV3OddsInGameOddsByDateError.cs)&gt;</code>
 
@@ -1701,7 +1703,7 @@ catch (ApiException<CbbV3OddsInGameOddsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo5&gt;&gt; CbbV3OddsInGameOddsByDateSportsbookGroup(CbbV3OddsInGameOddsByDateSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoCbbApi&gt;&gt; CbbV3OddsInGameOddsByDateSportsbookGroup(CbbV3OddsInGameOddsByDateSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -1731,7 +1733,7 @@ try
             Date = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo5>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoCbbApi>
 }
 catch (ApiException<CbbV3OddsInGameOddsByDateSportsbookGroupError> ex)
 {
@@ -1760,7 +1762,7 @@ catch (ApiException<CbbV3OddsInGameOddsByDateSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo5](src/SportsDataIo/Models/GameInfo5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoCbbApi](src/SportsDataIo/Models/GameInfoCbbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3OddsInGameOddsByDateSportsbookGroupError](src/SportsDataIo/Errors/CbbV3OddsInGameOddsByDateSportsbookGroupError.cs)&gt;</code>
 
@@ -1773,7 +1775,7 @@ catch (ApiException<CbbV3OddsInGameOddsByDateSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo5&gt;&gt; CbbV3OddsInGameOddsLineMovement(CbbV3OddsInGameOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoCbbApi&gt;&gt; CbbV3OddsInGameOddsLineMovement(CbbV3OddsInGameOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -1801,7 +1803,7 @@ try
         Format = Format.Json,
         Gameid = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo5>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoCbbApi>
 }
 catch (ApiException<CbbV3OddsInGameOddsLineMovementError> ex)
 {
@@ -1830,7 +1832,7 @@ catch (ApiException<CbbV3OddsInGameOddsLineMovementError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo5](src/SportsDataIo/Models/GameInfo5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoCbbApi](src/SportsDataIo/Models/GameInfoCbbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3OddsInGameOddsLineMovementError](src/SportsDataIo/Errors/CbbV3OddsInGameOddsLineMovementError.cs)&gt;</code>
 
@@ -1843,7 +1845,7 @@ catch (ApiException<CbbV3OddsInGameOddsLineMovementError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo5&gt;&gt; CbbV3OddsInGameOddsLineMovementSportsbookGroup(CbbV3OddsInGameOddsLineMovementSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoCbbApi&gt;&gt; CbbV3OddsInGameOddsLineMovementSportsbookGroup(CbbV3OddsInGameOddsLineMovementSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -1873,7 +1875,7 @@ try
             Gameid = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo5>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoCbbApi>
 }
 catch (ApiException<CbbV3OddsInGameOddsLineMovementSportsbookGroupError> ex)
 {
@@ -1902,7 +1904,7 @@ catch (ApiException<CbbV3OddsInGameOddsLineMovementSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo5](src/SportsDataIo/Models/GameInfo5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoCbbApi](src/SportsDataIo/Models/GameInfoCbbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3OddsInGameOddsLineMovementSportsbookGroupError](src/SportsDataIo/Errors/CbbV3OddsInGameOddsLineMovementSportsbookGroupError.cs)&gt;</code>
 
@@ -1915,7 +1917,7 @@ catch (ApiException<CbbV3OddsInGameOddsLineMovementSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfoResult5&gt;&gt; CbbV3OddsInGameOddsLineMovementWithResultingSportsbookGroup(CbbV3OddsInGameOddsLineMovementWithResultingSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoResultCbbApi&gt;&gt; CbbV3OddsInGameOddsLineMovementWithResultingSportsbookGroup(CbbV3OddsInGameOddsLineMovementWithResultingSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -1945,7 +1947,7 @@ try
             Gameid = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfoResult5>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoResultCbbApi>
 }
 catch (ApiException<CbbV3OddsInGameOddsLineMovementWithResultingSportsbookGroupError> ex)
 {
@@ -1974,7 +1976,7 @@ catch (ApiException<CbbV3OddsInGameOddsLineMovementWithResultingSportsbookGroupE
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoResult5](src/SportsDataIo/Models/GameInfoResult5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoResultCbbApi](src/SportsDataIo/Models/GameInfoResultCbbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3OddsInGameOddsLineMovementWithResultingSportsbookGroupError](src/SportsDataIo/Errors/CbbV3OddsInGameOddsLineMovementWithResultingSportsbookGroupError.cs)&gt;</code>
 
@@ -1987,7 +1989,7 @@ catch (ApiException<CbbV3OddsInGameOddsLineMovementWithResultingSportsbookGroupE
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo5&gt;&gt; CbbV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroup(CbbV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoCbbApi&gt;&gt; CbbV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroup(CbbV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -2017,7 +2019,7 @@ try
             Date = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo5>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoCbbApi>
 }
 catch (ApiException<CbbV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError> ex)
 {
@@ -2046,7 +2048,7 @@ catch (ApiException<CbbV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError>
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo5](src/SportsDataIo/Models/GameInfo5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoCbbApi](src/SportsDataIo/Models/GameInfoCbbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError](src/SportsDataIo/Errors/CbbV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError.cs)&gt;</code>
 
@@ -2059,7 +2061,7 @@ catch (ApiException<CbbV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError>
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo5&gt;&gt; CbbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup(CbbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoCbbApi&gt;&gt; CbbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup(CbbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -2089,7 +2091,7 @@ try
             Gameid = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo5>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoCbbApi>
 }
 catch (ApiException<CbbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError> ex)
 {
@@ -2118,7 +2120,7 @@ catch (ApiException<CbbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo5](src/SportsDataIo/Models/GameInfo5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoCbbApi](src/SportsDataIo/Models/GameInfoCbbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError](src/SportsDataIo/Errors/CbbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError.cs)&gt;</code>
 
@@ -2131,7 +2133,7 @@ catch (ApiException<CbbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfoResult5&gt;&gt; CbbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroup(CbbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoResultCbbApi&gt;&gt; CbbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroup(CbbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -2161,7 +2163,7 @@ try
             Gameid = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfoResult5>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoResultCbbApi>
 }
 catch (ApiException<CbbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError> ex)
 {
@@ -2190,7 +2192,7 @@ catch (ApiException<CbbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSp
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoResult5](src/SportsDataIo/Models/GameInfoResult5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoResultCbbApi](src/SportsDataIo/Models/GameInfoResultCbbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError](src/SportsDataIo/Errors/CbbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError.cs)&gt;</code>
 
@@ -2203,7 +2205,7 @@ catch (ApiException<CbbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSp
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo5&gt;&gt; CbbV3OddsPreGameOddsByDate(CbbV3OddsPreGameOddsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoCbbApi&gt;&gt; CbbV3OddsPreGameOddsByDate(CbbV3OddsPreGameOddsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -2231,7 +2233,7 @@ try
         Format = Format.Json,
         Date = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo5>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoCbbApi>
 }
 catch (ApiException<CbbV3OddsPreGameOddsByDateError> ex)
 {
@@ -2260,7 +2262,7 @@ catch (ApiException<CbbV3OddsPreGameOddsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo5](src/SportsDataIo/Models/GameInfo5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoCbbApi](src/SportsDataIo/Models/GameInfoCbbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3OddsPreGameOddsByDateError](src/SportsDataIo/Errors/CbbV3OddsPreGameOddsByDateError.cs)&gt;</code>
 
@@ -2273,7 +2275,7 @@ catch (ApiException<CbbV3OddsPreGameOddsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo5&gt;&gt; CbbV3OddsPreGameOddsLineMovement(CbbV3OddsPreGameOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoCbbApi&gt;&gt; CbbV3OddsPreGameOddsLineMovement(CbbV3OddsPreGameOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -2301,7 +2303,7 @@ try
         Format = Format.Json,
         Gameid = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo5>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoCbbApi>
 }
 catch (ApiException<CbbV3OddsPreGameOddsLineMovementError> ex)
 {
@@ -2330,7 +2332,7 @@ catch (ApiException<CbbV3OddsPreGameOddsLineMovementError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo5](src/SportsDataIo/Models/GameInfo5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoCbbApi](src/SportsDataIo/Models/GameInfoCbbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3OddsPreGameOddsLineMovementError](src/SportsDataIo/Errors/CbbV3OddsPreGameOddsLineMovementError.cs)&gt;</code>
 
@@ -2343,7 +2345,7 @@ catch (ApiException<CbbV3OddsPreGameOddsLineMovementError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Sportsbook&gt;&gt; CbbV3OddsSportsbooksByActive(CbbV3OddsSportsbooksByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;SportsbookCbbApi&gt;&gt; CbbV3OddsSportsbooksByActive(CbbV3OddsSportsbooksByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -2370,7 +2372,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Sportsbook>
+    // TODO: Handle 'response' of type IReadOnlyList<SportsbookCbbApi>
 }
 catch (ApiException<CbbV3OddsSportsbooksByActiveError> ex)
 {
@@ -2399,7 +2401,7 @@ catch (ApiException<CbbV3OddsSportsbooksByActiveError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Sportsbook](src/SportsDataIo/Models/Sportsbook.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[SportsbookCbbApi](src/SportsDataIo/Models/SportsbookCbbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3OddsSportsbooksByActiveError](src/SportsDataIo/Errors/CbbV3OddsSportsbooksByActiveError.cs)&gt;</code>
 
@@ -2485,7 +2487,7 @@ catch (ApiException<CbbV3ScoresAreGamesInProgressError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Game9&gt;&gt; CbbV3ScoresGamesByDateFinal(CbbV3ScoresGamesByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameCbbApi&gt;&gt; CbbV3ScoresGamesByDateFinal(CbbV3ScoresGamesByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -2513,7 +2515,7 @@ try
         Format = Format.Json,
         Date = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Game9>
+    // TODO: Handle 'response' of type IReadOnlyList<GameCbbApi>
 }
 catch (ApiException<CbbV3ScoresGamesByDateFinalError> ex)
 {
@@ -2542,7 +2544,7 @@ catch (ApiException<CbbV3ScoresGamesByDateFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Game9](src/SportsDataIo/Models/Game9.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameCbbApi](src/SportsDataIo/Models/GameCbbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3ScoresGamesByDateFinalError](src/SportsDataIo/Errors/CbbV3ScoresGamesByDateFinalError.cs)&gt;</code>
 
@@ -2555,7 +2557,7 @@ catch (ApiException<CbbV3ScoresGamesByDateFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Game9&gt;&gt; CbbV3ScoresGamesByDateLiveFinal(CbbV3ScoresGamesByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameCbbApi&gt;&gt; CbbV3ScoresGamesByDateLiveFinal(CbbV3ScoresGamesByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -2583,7 +2585,7 @@ try
         Format = Format.Json,
         Date = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Game9>
+    // TODO: Handle 'response' of type IReadOnlyList<GameCbbApi>
 }
 catch (ApiException<CbbV3ScoresGamesByDateLiveFinalError> ex)
 {
@@ -2612,7 +2614,7 @@ catch (ApiException<CbbV3ScoresGamesByDateLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Game9](src/SportsDataIo/Models/Game9.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameCbbApi](src/SportsDataIo/Models/GameCbbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3ScoresGamesByDateLiveFinalError](src/SportsDataIo/Errors/CbbV3ScoresGamesByDateLiveFinalError.cs)&gt;</code>
 
@@ -2625,7 +2627,7 @@ catch (ApiException<CbbV3ScoresGamesByDateLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Game9&gt;&gt; CbbV3ScoresGamesBySeason(CbbV3ScoresGamesBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameCbbApi&gt;&gt; CbbV3ScoresGamesBySeason(CbbV3ScoresGamesBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -2653,7 +2655,7 @@ try
         Format = Format.Json,
         Season = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Game9>
+    // TODO: Handle 'response' of type IReadOnlyList<GameCbbApi>
 }
 catch (ApiException<CbbV3ScoresGamesBySeasonError> ex)
 {
@@ -2682,7 +2684,7 @@ catch (ApiException<CbbV3ScoresGamesBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Game9](src/SportsDataIo/Models/Game9.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameCbbApi](src/SportsDataIo/Models/GameCbbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3ScoresGamesBySeasonError](src/SportsDataIo/Errors/CbbV3ScoresGamesBySeasonError.cs)&gt;</code>
 
@@ -2695,7 +2697,7 @@ catch (ApiException<CbbV3ScoresGamesBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Game9&gt;&gt; CbbV3ScoresGamesBySeasonFinal(CbbV3ScoresGamesBySeasonFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameCbbApi&gt;&gt; CbbV3ScoresGamesBySeasonFinal(CbbV3ScoresGamesBySeasonFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -2723,7 +2725,7 @@ try
         Format = Format.Json,
         Season = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Game9>
+    // TODO: Handle 'response' of type IReadOnlyList<GameCbbApi>
 }
 catch (ApiException<CbbV3ScoresGamesBySeasonFinalError> ex)
 {
@@ -2752,7 +2754,7 @@ catch (ApiException<CbbV3ScoresGamesBySeasonFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Game9](src/SportsDataIo/Models/Game9.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameCbbApi](src/SportsDataIo/Models/GameCbbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3ScoresGamesBySeasonFinalError](src/SportsDataIo/Errors/CbbV3ScoresGamesBySeasonFinalError.cs)&gt;</code>
 
@@ -2765,7 +2767,7 @@ catch (ApiException<CbbV3ScoresGamesBySeasonFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;ScoreBasic5&gt;&gt; CbbV3ScoresGamesBasicByDate(CbbV3ScoresGamesBasicByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;ScoreBasicCbbApi&gt;&gt; CbbV3ScoresGamesBasicByDate(CbbV3ScoresGamesBasicByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -2793,7 +2795,7 @@ try
         Format = Format.Json,
         Date = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<ScoreBasic5>
+    // TODO: Handle 'response' of type IReadOnlyList<ScoreBasicCbbApi>
 }
 catch (ApiException<CbbV3ScoresGamesBasicByDateError> ex)
 {
@@ -2822,7 +2824,7 @@ catch (ApiException<CbbV3ScoresGamesBasicByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[ScoreBasic5](src/SportsDataIo/Models/ScoreBasic5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[ScoreBasicCbbApi](src/SportsDataIo/Models/ScoreBasicCbbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3ScoresGamesBasicByDateError](src/SportsDataIo/Errors/CbbV3ScoresGamesBasicByDateError.cs)&gt;</code>
 
@@ -2835,7 +2837,7 @@ catch (ApiException<CbbV3ScoresGamesBasicByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Conference1&gt;&gt; CbbV3ScoresLeagueHierarchy(CbbV3ScoresLeagueHierarchyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;ConferenceCbbApi&gt;&gt; CbbV3ScoresLeagueHierarchy(CbbV3ScoresLeagueHierarchyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -2862,7 +2864,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Conference1>
+    // TODO: Handle 'response' of type IReadOnlyList<ConferenceCbbApi>
 }
 catch (ApiException<CbbV3ScoresLeagueHierarchyError> ex)
 {
@@ -2891,7 +2893,7 @@ catch (ApiException<CbbV3ScoresLeagueHierarchyError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Conference1](src/SportsDataIo/Models/Conference1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[ConferenceCbbApi](src/SportsDataIo/Models/ConferenceCbbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3ScoresLeagueHierarchyError](src/SportsDataIo/Errors/CbbV3ScoresLeagueHierarchyError.cs)&gt;</code>
 
@@ -2904,7 +2906,7 @@ catch (ApiException<CbbV3ScoresLeagueHierarchyError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Player5&gt;&gt; CbbV3ScoresPlayerDetailsByActive(CbbV3ScoresPlayerDetailsByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerCbbApi&gt;&gt; CbbV3ScoresPlayerDetailsByActive(CbbV3ScoresPlayerDetailsByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -2931,7 +2933,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Player5>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerCbbApi>
 }
 catch (ApiException<CbbV3ScoresPlayerDetailsByActiveError> ex)
 {
@@ -2960,7 +2962,7 @@ catch (ApiException<CbbV3ScoresPlayerDetailsByActiveError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Player5](src/SportsDataIo/Models/Player5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerCbbApi](src/SportsDataIo/Models/PlayerCbbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3ScoresPlayerDetailsByActiveError](src/SportsDataIo/Errors/CbbV3ScoresPlayerDetailsByActiveError.cs)&gt;</code>
 
@@ -2973,7 +2975,7 @@ catch (ApiException<CbbV3ScoresPlayerDetailsByActiveError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerBasic5&gt;&gt; CbbV3ScoresPlayerDetailsByActive2(CbbV3ScoresPlayerDetailsByActive2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerBasicCbbApi&gt;&gt; CbbV3ScoresPlayerDetailsByActive2(CbbV3ScoresPlayerDetailsByActive2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -2998,7 +3000,7 @@ try
 {
     var response = await client.CbbV3Scores.CbbV3ScoresPlayerDetailsByActive2(
         new CbbV3ScoresPlayerDetailsByActive2Request { Format = Format.Json });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerBasic5>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerBasicCbbApi>
 }
 catch (ApiException<CbbV3ScoresPlayerDetailsByActive2Error> ex)
 {
@@ -3027,7 +3029,7 @@ catch (ApiException<CbbV3ScoresPlayerDetailsByActive2Error> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerBasic5](src/SportsDataIo/Models/PlayerBasic5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerBasicCbbApi](src/SportsDataIo/Models/PlayerBasicCbbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3ScoresPlayerDetailsByActive2Error](src/SportsDataIo/Errors/CbbV3ScoresPlayerDetailsByActive2Error.cs)&gt;</code>
 
@@ -3040,7 +3042,7 @@ catch (ApiException<CbbV3ScoresPlayerDetailsByActive2Error> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Player5&gt;&gt; CbbV3ScoresPlayerDetailsByInjured(CbbV3ScoresPlayerDetailsByInjuredRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerCbbApi&gt;&gt; CbbV3ScoresPlayerDetailsByInjured(CbbV3ScoresPlayerDetailsByInjuredRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -3065,7 +3067,7 @@ try
 {
     var response = await client.CbbV3Scores.CbbV3ScoresPlayerDetailsByInjured(
         new CbbV3ScoresPlayerDetailsByInjuredRequest { Format = Format.Json });
-    // TODO: Handle 'response' of type IReadOnlyList<Player5>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerCbbApi>
 }
 catch (ApiException<CbbV3ScoresPlayerDetailsByInjuredError> ex)
 {
@@ -3094,7 +3096,7 @@ catch (ApiException<CbbV3ScoresPlayerDetailsByInjuredError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Player5](src/SportsDataIo/Models/Player5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerCbbApi](src/SportsDataIo/Models/PlayerCbbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3ScoresPlayerDetailsByInjuredError](src/SportsDataIo/Errors/CbbV3ScoresPlayerDetailsByInjuredError.cs)&gt;</code>
 
@@ -3107,7 +3109,7 @@ catch (ApiException<CbbV3ScoresPlayerDetailsByInjuredError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Player5&gt;&gt; CbbV3ScoresPlayerDetailsByTeam(CbbV3ScoresPlayerDetailsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerCbbApi&gt;&gt; CbbV3ScoresPlayerDetailsByTeam(CbbV3ScoresPlayerDetailsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -3135,7 +3137,7 @@ try
         Format = Format.Json,
         Team = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Player5>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerCbbApi>
 }
 catch (ApiException<CbbV3ScoresPlayerDetailsByTeamError> ex)
 {
@@ -3164,7 +3166,7 @@ catch (ApiException<CbbV3ScoresPlayerDetailsByTeamError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Player5](src/SportsDataIo/Models/Player5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerCbbApi](src/SportsDataIo/Models/PlayerCbbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3ScoresPlayerDetailsByTeamError](src/SportsDataIo/Errors/CbbV3ScoresPlayerDetailsByTeamError.cs)&gt;</code>
 
@@ -3177,7 +3179,7 @@ catch (ApiException<CbbV3ScoresPlayerDetailsByTeamError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerBasic5&gt;&gt; CbbV3ScoresPlayerProfilesByTeam(CbbV3ScoresPlayerProfilesByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerBasicCbbApi&gt;&gt; CbbV3ScoresPlayerProfilesByTeam(CbbV3ScoresPlayerProfilesByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -3205,7 +3207,7 @@ try
         Format = Format.Json,
         Team = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerBasic5>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerBasicCbbApi>
 }
 catch (ApiException<CbbV3ScoresPlayerProfilesByTeamError> ex)
 {
@@ -3234,7 +3236,7 @@ catch (ApiException<CbbV3ScoresPlayerProfilesByTeamError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerBasic5](src/SportsDataIo/Models/PlayerBasic5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerBasicCbbApi](src/SportsDataIo/Models/PlayerBasicCbbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3ScoresPlayerProfilesByTeamError](src/SportsDataIo/Errors/CbbV3ScoresPlayerProfilesByTeamError.cs)&gt;</code>
 
@@ -3247,7 +3249,7 @@ catch (ApiException<CbbV3ScoresPlayerProfilesByTeamError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Game9&gt;&gt; CbbV3ScoresSchedulesByTeam(CbbV3ScoresSchedulesByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameCbbApi&gt;&gt; CbbV3ScoresSchedulesByTeam(CbbV3ScoresSchedulesByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -3276,7 +3278,7 @@ try
         Season = "some example string",
         Team = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Game9>
+    // TODO: Handle 'response' of type IReadOnlyList<GameCbbApi>
 }
 catch (ApiException<CbbV3ScoresSchedulesByTeamError> ex)
 {
@@ -3305,7 +3307,7 @@ catch (ApiException<CbbV3ScoresSchedulesByTeamError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Game9](src/SportsDataIo/Models/Game9.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameCbbApi](src/SportsDataIo/Models/GameCbbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3ScoresSchedulesByTeamError](src/SportsDataIo/Errors/CbbV3ScoresSchedulesByTeamError.cs)&gt;</code>
 
@@ -3318,7 +3320,7 @@ catch (ApiException<CbbV3ScoresSchedulesByTeamError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;ScheduleBasic5&gt;&gt; CbbV3ScoresSchedulesBasic(CbbV3ScoresSchedulesBasicRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;ScheduleBasicCbbApi&gt;&gt; CbbV3ScoresSchedulesBasic(CbbV3ScoresSchedulesBasicRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -3346,7 +3348,7 @@ try
         Format = Format.Json,
         Season = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<ScheduleBasic5>
+    // TODO: Handle 'response' of type IReadOnlyList<ScheduleBasicCbbApi>
 }
 catch (ApiException<CbbV3ScoresSchedulesBasicError> ex)
 {
@@ -3375,7 +3377,7 @@ catch (ApiException<CbbV3ScoresSchedulesBasicError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[ScheduleBasic5](src/SportsDataIo/Models/ScheduleBasic5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[ScheduleBasicCbbApi](src/SportsDataIo/Models/ScheduleBasicCbbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3ScoresSchedulesBasicError](src/SportsDataIo/Errors/CbbV3ScoresSchedulesBasicError.cs)&gt;</code>
 
@@ -3388,7 +3390,7 @@ catch (ApiException<CbbV3ScoresSchedulesBasicError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;Season3&gt; CbbV3ScoresSeasonCurrent(CbbV3ScoresSeasonCurrentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;SeasonCbbApi&gt; CbbV3ScoresSeasonCurrent(CbbV3ScoresSeasonCurrentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -3415,7 +3417,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type Season3
+    // TODO: Handle 'response' of type SeasonCbbApi
 }
 catch (ApiException<CbbV3ScoresSeasonCurrentError> ex)
 {
@@ -3444,7 +3446,7 @@ catch (ApiException<CbbV3ScoresSeasonCurrentError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[Season3](src/SportsDataIo/Models/Season3.cs)</code>
+**OnSuccess**: <code>[SeasonCbbApi](src/SportsDataIo/Models/SeasonCbbApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3ScoresSeasonCurrentError](src/SportsDataIo/Errors/CbbV3ScoresSeasonCurrentError.cs)&gt;</code>
 
@@ -3457,7 +3459,7 @@ catch (ApiException<CbbV3ScoresSeasonCurrentError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Stadium1&gt;&gt; CbbV3ScoresStadiums(CbbV3ScoresStadiumsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;StadiumCbbApi&gt;&gt; CbbV3ScoresStadiums(CbbV3ScoresStadiumsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -3484,7 +3486,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Stadium1>
+    // TODO: Handle 'response' of type IReadOnlyList<StadiumCbbApi>
 }
 catch (ApiException<CbbV3ScoresStadiumsError> ex)
 {
@@ -3513,7 +3515,7 @@ catch (ApiException<CbbV3ScoresStadiumsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Stadium1](src/SportsDataIo/Models/Stadium1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[StadiumCbbApi](src/SportsDataIo/Models/StadiumCbbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3ScoresStadiumsError](src/SportsDataIo/Errors/CbbV3ScoresStadiumsError.cs)&gt;</code>
 
@@ -3526,7 +3528,7 @@ catch (ApiException<CbbV3ScoresStadiumsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamGame5&gt;&gt; CbbV3ScoresTeamGameLogsBySeason(CbbV3ScoresTeamGameLogsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamGameCbbApi&gt;&gt; CbbV3ScoresTeamGameLogsBySeason(CbbV3ScoresTeamGameLogsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -3556,7 +3558,7 @@ try
         Teamid = "some example string",
         Numberofgames = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<TeamGame5>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamGameCbbApi>
 }
 catch (ApiException<CbbV3ScoresTeamGameLogsBySeasonError> ex)
 {
@@ -3585,7 +3587,7 @@ catch (ApiException<CbbV3ScoresTeamGameLogsBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamGame5](src/SportsDataIo/Models/TeamGame5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamGameCbbApi](src/SportsDataIo/Models/TeamGameCbbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3ScoresTeamGameLogsBySeasonError](src/SportsDataIo/Errors/CbbV3ScoresTeamGameLogsBySeasonError.cs)&gt;</code>
 
@@ -3598,7 +3600,7 @@ catch (ApiException<CbbV3ScoresTeamGameLogsBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamGame5&gt;&gt; CbbV3ScoresTeamGameStatsByDateLiveFinal(CbbV3ScoresTeamGameStatsByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamGameCbbApi&gt;&gt; CbbV3ScoresTeamGameStatsByDateLiveFinal(CbbV3ScoresTeamGameStatsByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -3623,7 +3625,7 @@ try
 {
     var response = await client.CbbV3Scores.CbbV3ScoresTeamGameStatsByDateLiveFinal(
         new CbbV3ScoresTeamGameStatsByDateLiveFinalRequest { Format = Format.Json, Date = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<TeamGame5>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamGameCbbApi>
 }
 catch (ApiException<CbbV3ScoresTeamGameStatsByDateLiveFinalError> ex)
 {
@@ -3652,7 +3654,7 @@ catch (ApiException<CbbV3ScoresTeamGameStatsByDateLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamGame5](src/SportsDataIo/Models/TeamGame5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamGameCbbApi](src/SportsDataIo/Models/TeamGameCbbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3ScoresTeamGameStatsByDateLiveFinalError](src/SportsDataIo/Errors/CbbV3ScoresTeamGameStatsByDateLiveFinalError.cs)&gt;</code>
 
@@ -3665,7 +3667,7 @@ catch (ApiException<CbbV3ScoresTeamGameStatsByDateLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Team5&gt;&gt; CbbV3ScoresTeamProfilesAll(CbbV3ScoresTeamProfilesAllRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamCbbApi&gt;&gt; CbbV3ScoresTeamProfilesAll(CbbV3ScoresTeamProfilesAllRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -3692,7 +3694,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Team5>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamCbbApi>
 }
 catch (ApiException<CbbV3ScoresTeamProfilesAllError> ex)
 {
@@ -3721,7 +3723,7 @@ catch (ApiException<CbbV3ScoresTeamProfilesAllError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Team5](src/SportsDataIo/Models/Team5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamCbbApi](src/SportsDataIo/Models/TeamCbbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3ScoresTeamProfilesAllError](src/SportsDataIo/Errors/CbbV3ScoresTeamProfilesAllError.cs)&gt;</code>
 
@@ -3734,7 +3736,7 @@ catch (ApiException<CbbV3ScoresTeamProfilesAllError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamSeason5&gt;&gt; CbbV3ScoresTeamSeasonStats(CbbV3ScoresTeamSeasonStatsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamSeasonCbbApi&gt;&gt; CbbV3ScoresTeamSeasonStats(CbbV3ScoresTeamSeasonStatsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -3762,7 +3764,7 @@ try
         Format = Format.Json,
         Season = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<TeamSeason5>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamSeasonCbbApi>
 }
 catch (ApiException<CbbV3ScoresTeamSeasonStatsError> ex)
 {
@@ -3791,7 +3793,7 @@ catch (ApiException<CbbV3ScoresTeamSeasonStatsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamSeason5](src/SportsDataIo/Models/TeamSeason5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamSeasonCbbApi](src/SportsDataIo/Models/TeamSeasonCbbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3ScoresTeamSeasonStatsError](src/SportsDataIo/Errors/CbbV3ScoresTeamSeasonStatsError.cs)&gt;</code>
 
@@ -3804,7 +3806,7 @@ catch (ApiException<CbbV3ScoresTeamSeasonStatsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamBasic2&gt;&gt; CbbV3ScoresTeamsBasicAll(CbbV3ScoresTeamsBasicAllRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamBasicCbbApi&gt;&gt; CbbV3ScoresTeamsBasicAll(CbbV3ScoresTeamsBasicAllRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -3831,7 +3833,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type IReadOnlyList<TeamBasic2>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamBasicCbbApi>
 }
 catch (ApiException<CbbV3ScoresTeamsBasicAllError> ex)
 {
@@ -3860,7 +3862,7 @@ catch (ApiException<CbbV3ScoresTeamsBasicAllError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamBasic2](src/SportsDataIo/Models/TeamBasic2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamBasicCbbApi](src/SportsDataIo/Models/TeamBasicCbbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3ScoresTeamsBasicAllError](src/SportsDataIo/Errors/CbbV3ScoresTeamsBasicAllError.cs)&gt;</code>
 
@@ -3947,7 +3949,7 @@ catch (ApiException<CbbV3ScoresTournamentHierarchyError> ex)
 > Source: [CbbV3Stats](src/SportsDataIo/Api/CbbV3Stats.cs)
 
 <details>
-<summary><code>Task&lt;BoxScore4&gt; CbbV3StatsBoxScoreFinal(CbbV3StatsBoxScoreFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;BoxScoreCbbApi&gt; CbbV3StatsBoxScoreFinal(CbbV3StatsBoxScoreFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -3975,7 +3977,7 @@ try
         Format = Format.Json,
         Gameid = "some example string",
     });
-    // TODO: Handle 'response' of type BoxScore4
+    // TODO: Handle 'response' of type BoxScoreCbbApi
 }
 catch (ApiException<CbbV3StatsBoxScoreFinalError> ex)
 {
@@ -4004,7 +4006,7 @@ catch (ApiException<CbbV3StatsBoxScoreFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BoxScore4](src/SportsDataIo/Models/BoxScore4.cs)</code>
+**OnSuccess**: <code>[BoxScoreCbbApi](src/SportsDataIo/Models/BoxScoreCbbApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3StatsBoxScoreFinalError](src/SportsDataIo/Errors/CbbV3StatsBoxScoreFinalError.cs)&gt;</code>
 
@@ -4017,7 +4019,7 @@ catch (ApiException<CbbV3StatsBoxScoreFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BoxScore4&gt; CbbV3StatsBoxScoreLiveFinal(CbbV3StatsBoxScoreLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;BoxScoreCbbApi&gt; CbbV3StatsBoxScoreLiveFinal(CbbV3StatsBoxScoreLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -4045,7 +4047,7 @@ try
         Format = Format.Json,
         Gameid = "some example string",
     });
-    // TODO: Handle 'response' of type BoxScore4
+    // TODO: Handle 'response' of type BoxScoreCbbApi
 }
 catch (ApiException<CbbV3StatsBoxScoreLiveFinalError> ex)
 {
@@ -4074,7 +4076,7 @@ catch (ApiException<CbbV3StatsBoxScoreLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BoxScore4](src/SportsDataIo/Models/BoxScore4.cs)</code>
+**OnSuccess**: <code>[BoxScoreCbbApi](src/SportsDataIo/Models/BoxScoreCbbApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3StatsBoxScoreLiveFinalError](src/SportsDataIo/Errors/CbbV3StatsBoxScoreLiveFinalError.cs)&gt;</code>
 
@@ -4087,7 +4089,7 @@ catch (ApiException<CbbV3StatsBoxScoreLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BoxScore4&gt;&gt; CbbV3StatsBoxScoresByDateFinal(CbbV3StatsBoxScoresByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BoxScoreCbbApi&gt;&gt; CbbV3StatsBoxScoresByDateFinal(CbbV3StatsBoxScoresByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -4115,7 +4117,7 @@ try
         Format = Format.Json,
         Date = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<BoxScore4>
+    // TODO: Handle 'response' of type IReadOnlyList<BoxScoreCbbApi>
 }
 catch (ApiException<CbbV3StatsBoxScoresByDateFinalError> ex)
 {
@@ -4144,7 +4146,7 @@ catch (ApiException<CbbV3StatsBoxScoresByDateFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore4](src/SportsDataIo/Models/BoxScore4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BoxScoreCbbApi](src/SportsDataIo/Models/BoxScoreCbbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3StatsBoxScoresByDateFinalError](src/SportsDataIo/Errors/CbbV3StatsBoxScoresByDateFinalError.cs)&gt;</code>
 
@@ -4157,7 +4159,7 @@ catch (ApiException<CbbV3StatsBoxScoresByDateFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BoxScore4&gt;&gt; CbbV3StatsBoxScoresByDateLiveFinal(CbbV3StatsBoxScoresByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BoxScoreCbbApi&gt;&gt; CbbV3StatsBoxScoresByDateLiveFinal(CbbV3StatsBoxScoresByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -4182,7 +4184,7 @@ try
 {
     var response = await client.CbbV3Stats.CbbV3StatsBoxScoresByDateLiveFinal(
         new CbbV3StatsBoxScoresByDateLiveFinalRequest { Format = Format.Json, Date = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<BoxScore4>
+    // TODO: Handle 'response' of type IReadOnlyList<BoxScoreCbbApi>
 }
 catch (ApiException<CbbV3StatsBoxScoresByDateLiveFinalError> ex)
 {
@@ -4211,7 +4213,7 @@ catch (ApiException<CbbV3StatsBoxScoresByDateLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore4](src/SportsDataIo/Models/BoxScore4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BoxScoreCbbApi](src/SportsDataIo/Models/BoxScoreCbbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3StatsBoxScoresByDateLiveFinalError](src/SportsDataIo/Errors/CbbV3StatsBoxScoresByDateLiveFinalError.cs)&gt;</code>
 
@@ -4224,7 +4226,7 @@ catch (ApiException<CbbV3StatsBoxScoresByDateLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BoxScore4&gt;&gt; CbbV3StatsBoxScoresDeltaByDate(CbbV3StatsBoxScoresDeltaByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BoxScoreCbbApi&gt;&gt; CbbV3StatsBoxScoresDeltaByDate(CbbV3StatsBoxScoresDeltaByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -4253,7 +4255,7 @@ try
         Date = "some example string",
         Minutes = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<BoxScore4>
+    // TODO: Handle 'response' of type IReadOnlyList<BoxScoreCbbApi>
 }
 catch (ApiException<CbbV3StatsBoxScoresDeltaByDateError> ex)
 {
@@ -4282,7 +4284,7 @@ catch (ApiException<CbbV3StatsBoxScoresDeltaByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore4](src/SportsDataIo/Models/BoxScore4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BoxScoreCbbApi](src/SportsDataIo/Models/BoxScoreCbbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3StatsBoxScoresDeltaByDateError](src/SportsDataIo/Errors/CbbV3StatsBoxScoresDeltaByDateError.cs)&gt;</code>
 
@@ -4295,7 +4297,7 @@ catch (ApiException<CbbV3StatsBoxScoresDeltaByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerGame5&gt;&gt; CbbV3StatsPlayerGameLogsBySeason(CbbV3StatsPlayerGameLogsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerGameCbbApi&gt;&gt; CbbV3StatsPlayerGameLogsBySeason(CbbV3StatsPlayerGameLogsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -4325,7 +4327,7 @@ try
         Playerid = "some example string",
         Numberofgames = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerGame5>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerGameCbbApi>
 }
 catch (ApiException<CbbV3StatsPlayerGameLogsBySeasonError> ex)
 {
@@ -4354,7 +4356,7 @@ catch (ApiException<CbbV3StatsPlayerGameLogsBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGame5](src/SportsDataIo/Models/PlayerGame5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGameCbbApi](src/SportsDataIo/Models/PlayerGameCbbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3StatsPlayerGameLogsBySeasonError](src/SportsDataIo/Errors/CbbV3StatsPlayerGameLogsBySeasonError.cs)&gt;</code>
 
@@ -4367,7 +4369,7 @@ catch (ApiException<CbbV3StatsPlayerGameLogsBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerGame5&gt;&gt; CbbV3StatsPlayerGameStatsByDateFinal(CbbV3StatsPlayerGameStatsByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerGameCbbApi&gt;&gt; CbbV3StatsPlayerGameStatsByDateFinal(CbbV3StatsPlayerGameStatsByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -4392,7 +4394,7 @@ try
 {
     var response = await client.CbbV3Stats.CbbV3StatsPlayerGameStatsByDateFinal(
         new CbbV3StatsPlayerGameStatsByDateFinalRequest { Format = Format.Json, Date = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerGame5>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerGameCbbApi>
 }
 catch (ApiException<CbbV3StatsPlayerGameStatsByDateFinalError> ex)
 {
@@ -4421,7 +4423,7 @@ catch (ApiException<CbbV3StatsPlayerGameStatsByDateFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGame5](src/SportsDataIo/Models/PlayerGame5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGameCbbApi](src/SportsDataIo/Models/PlayerGameCbbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3StatsPlayerGameStatsByDateFinalError](src/SportsDataIo/Errors/CbbV3StatsPlayerGameStatsByDateFinalError.cs)&gt;</code>
 
@@ -4434,7 +4436,7 @@ catch (ApiException<CbbV3StatsPlayerGameStatsByDateFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerGame5&gt;&gt; CbbV3StatsPlayerGameStatsByDateLiveFinal(CbbV3StatsPlayerGameStatsByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerGameCbbApi&gt;&gt; CbbV3StatsPlayerGameStatsByDateLiveFinal(CbbV3StatsPlayerGameStatsByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -4459,7 +4461,7 @@ try
 {
     var response = await client.CbbV3Stats.CbbV3StatsPlayerGameStatsByDateLiveFinal(
         new CbbV3StatsPlayerGameStatsByDateLiveFinalRequest { Format = Format.Json, Date = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerGame5>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerGameCbbApi>
 }
 catch (ApiException<CbbV3StatsPlayerGameStatsByDateLiveFinalError> ex)
 {
@@ -4488,7 +4490,7 @@ catch (ApiException<CbbV3StatsPlayerGameStatsByDateLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGame5](src/SportsDataIo/Models/PlayerGame5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGameCbbApi](src/SportsDataIo/Models/PlayerGameCbbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3StatsPlayerGameStatsByDateLiveFinalError](src/SportsDataIo/Errors/CbbV3StatsPlayerGameStatsByDateLiveFinalError.cs)&gt;</code>
 
@@ -4501,7 +4503,7 @@ catch (ApiException<CbbV3StatsPlayerGameStatsByDateLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeason6&gt;&gt; CbbV3StatsPlayerSeasonStats(CbbV3StatsPlayerSeasonStatsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeasonCbbApi&gt;&gt; CbbV3StatsPlayerSeasonStats(CbbV3StatsPlayerSeasonStatsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -4529,7 +4531,7 @@ try
         Format = Format.Json,
         Season = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeason6>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeasonCbbApi>
 }
 catch (ApiException<CbbV3StatsPlayerSeasonStatsError> ex)
 {
@@ -4558,7 +4560,7 @@ catch (ApiException<CbbV3StatsPlayerSeasonStatsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeason6](src/SportsDataIo/Models/PlayerSeason6.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeasonCbbApi](src/SportsDataIo/Models/PlayerSeasonCbbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3StatsPlayerSeasonStatsError](src/SportsDataIo/Errors/CbbV3StatsPlayerSeasonStatsError.cs)&gt;</code>
 
@@ -4571,7 +4573,7 @@ catch (ApiException<CbbV3StatsPlayerSeasonStatsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeason6&gt;&gt; CbbV3StatsPlayerSeasonStatsByTeam(CbbV3StatsPlayerSeasonStatsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeasonCbbApi&gt;&gt; CbbV3StatsPlayerSeasonStatsByTeam(CbbV3StatsPlayerSeasonStatsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -4601,7 +4603,7 @@ try
             Season = "some example string",
             Team = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeason6>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeasonCbbApi>
 }
 catch (ApiException<CbbV3StatsPlayerSeasonStatsByTeamError> ex)
 {
@@ -4630,7 +4632,7 @@ catch (ApiException<CbbV3StatsPlayerSeasonStatsByTeamError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeason6](src/SportsDataIo/Models/PlayerSeason6.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeasonCbbApi](src/SportsDataIo/Models/PlayerSeasonCbbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3StatsPlayerSeasonStatsByTeamError](src/SportsDataIo/Errors/CbbV3StatsPlayerSeasonStatsByTeamError.cs)&gt;</code>
 
@@ -4643,7 +4645,7 @@ catch (ApiException<CbbV3StatsPlayerSeasonStatsByTeamError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamGame5&gt;&gt; CbbV3StatsTeamGameStatsByDateFinal(CbbV3StatsTeamGameStatsByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamGameCbbApi&gt;&gt; CbbV3StatsTeamGameStatsByDateFinal(CbbV3StatsTeamGameStatsByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -4668,7 +4670,7 @@ try
 {
     var response = await client.CbbV3Stats.CbbV3StatsTeamGameStatsByDateFinal(
         new CbbV3StatsTeamGameStatsByDateFinalRequest { Format = Format.Json, Date = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<TeamGame5>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamGameCbbApi>
 }
 catch (ApiException<CbbV3StatsTeamGameStatsByDateFinalError> ex)
 {
@@ -4697,7 +4699,7 @@ catch (ApiException<CbbV3StatsTeamGameStatsByDateFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamGame5](src/SportsDataIo/Models/TeamGame5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamGameCbbApi](src/SportsDataIo/Models/TeamGameCbbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CbbV3StatsTeamGameStatsByDateFinalError](src/SportsDataIo/Errors/CbbV3StatsTeamGameStatsByDateFinalError.cs)&gt;</code>
 
@@ -4714,7 +4716,7 @@ catch (ApiException<CbbV3StatsTeamGameStatsByDateFinalError> ex)
 > Source: [CfbV3Odds](src/SportsDataIo/Api/CfbV3Odds.cs)
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent2&gt;&gt; CfbV3OddsBettingEventsByDate(CfbV3OddsBettingEventsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEventCfbApi&gt;&gt; CfbV3OddsBettingEventsByDate(CfbV3OddsBettingEventsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -4742,7 +4744,7 @@ try
         Format = Format.Json,
         Date = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent2>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEventCfbApi>
 }
 catch (ApiException<CfbV3OddsBettingEventsByDateError> ex)
 {
@@ -4771,7 +4773,7 @@ catch (ApiException<CfbV3OddsBettingEventsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent2](src/SportsDataIo/Models/BettingEvent2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEventCfbApi](src/SportsDataIo/Models/BettingEventCfbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3OddsBettingEventsByDateError](src/SportsDataIo/Errors/CfbV3OddsBettingEventsByDateError.cs)&gt;</code>
 
@@ -4784,7 +4786,7 @@ catch (ApiException<CfbV3OddsBettingEventsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent2&gt;&gt; CfbV3OddsBettingEventsBySeason(CfbV3OddsBettingEventsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEventCfbApi&gt;&gt; CfbV3OddsBettingEventsBySeason(CfbV3OddsBettingEventsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -4812,7 +4814,7 @@ try
         Format = Format.Json,
         Season = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent2>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEventCfbApi>
 }
 catch (ApiException<CfbV3OddsBettingEventsBySeasonError> ex)
 {
@@ -4841,7 +4843,7 @@ catch (ApiException<CfbV3OddsBettingEventsBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent2](src/SportsDataIo/Models/BettingEvent2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEventCfbApi](src/SportsDataIo/Models/BettingEventCfbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3OddsBettingEventsBySeasonError](src/SportsDataIo/Errors/CfbV3OddsBettingEventsBySeasonError.cs)&gt;</code>
 
@@ -4854,7 +4856,7 @@ catch (ApiException<CfbV3OddsBettingEventsBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent2&gt;&gt; CfbV3OddsBettingFuturesBySeason(CfbV3OddsBettingFuturesBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEventCfbApi&gt;&gt; CfbV3OddsBettingFuturesBySeason(CfbV3OddsBettingFuturesBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -4882,7 +4884,7 @@ try
         Format = Format.Json,
         Season = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent2>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEventCfbApi>
 }
 catch (ApiException<CfbV3OddsBettingFuturesBySeasonError> ex)
 {
@@ -4911,7 +4913,7 @@ catch (ApiException<CfbV3OddsBettingFuturesBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent2](src/SportsDataIo/Models/BettingEvent2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEventCfbApi](src/SportsDataIo/Models/BettingEventCfbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3OddsBettingFuturesBySeasonError](src/SportsDataIo/Errors/CfbV3OddsBettingFuturesBySeasonError.cs)&gt;</code>
 
@@ -4924,7 +4926,7 @@ catch (ApiException<CfbV3OddsBettingFuturesBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent2&gt;&gt; CfbV3OddsBettingFuturesBySeasonSportsbookGroup(CfbV3OddsBettingFuturesBySeasonSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEventCfbApi&gt;&gt; CfbV3OddsBettingFuturesBySeasonSportsbookGroup(CfbV3OddsBettingFuturesBySeasonSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -4954,7 +4956,7 @@ try
             Season = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent2>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEventCfbApi>
 }
 catch (ApiException<CfbV3OddsBettingFuturesBySeasonSportsbookGroupError> ex)
 {
@@ -4983,7 +4985,7 @@ catch (ApiException<CfbV3OddsBettingFuturesBySeasonSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent2](src/SportsDataIo/Models/BettingEvent2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEventCfbApi](src/SportsDataIo/Models/BettingEventCfbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3OddsBettingFuturesBySeasonSportsbookGroupError](src/SportsDataIo/Errors/CfbV3OddsBettingFuturesBySeasonSportsbookGroupError.cs)&gt;</code>
 
@@ -4996,7 +4998,7 @@ catch (ApiException<CfbV3OddsBettingFuturesBySeasonSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BettingMarket&gt; CfbV3OddsBettingMarket(CfbV3OddsBettingMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;BettingMarketCfbApi&gt; CfbV3OddsBettingMarket(CfbV3OddsBettingMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -5024,7 +5026,7 @@ try
         Format = Format.Json,
         MarketId = "some example string",
     });
-    // TODO: Handle 'response' of type BettingMarket
+    // TODO: Handle 'response' of type BettingMarketCfbApi
 }
 catch (ApiException<CfbV3OddsBettingMarketError> ex)
 {
@@ -5053,7 +5055,7 @@ catch (ApiException<CfbV3OddsBettingMarketError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BettingMarket](src/SportsDataIo/Models/BettingMarket.cs)</code>
+**OnSuccess**: <code>[BettingMarketCfbApi](src/SportsDataIo/Models/BettingMarketCfbApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3OddsBettingMarketError](src/SportsDataIo/Errors/CfbV3OddsBettingMarketError.cs)&gt;</code>
 
@@ -5066,7 +5068,7 @@ catch (ApiException<CfbV3OddsBettingMarketError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BettingMarket&gt; CfbV3OddsBettingMarketSportsbookGroup(CfbV3OddsBettingMarketSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;BettingMarketCfbApi&gt; CfbV3OddsBettingMarketSportsbookGroup(CfbV3OddsBettingMarketSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -5096,7 +5098,7 @@ try
             MarketId = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type BettingMarket
+    // TODO: Handle 'response' of type BettingMarketCfbApi
 }
 catch (ApiException<CfbV3OddsBettingMarketSportsbookGroupError> ex)
 {
@@ -5125,7 +5127,7 @@ catch (ApiException<CfbV3OddsBettingMarketSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BettingMarket](src/SportsDataIo/Models/BettingMarket.cs)</code>
+**OnSuccess**: <code>[BettingMarketCfbApi](src/SportsDataIo/Models/BettingMarketCfbApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3OddsBettingMarketSportsbookGroupError](src/SportsDataIo/Errors/CfbV3OddsBettingMarketSportsbookGroupError.cs)&gt;</code>
 
@@ -5138,7 +5140,7 @@ catch (ApiException<CfbV3OddsBettingMarketSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket&gt;&gt; CfbV3OddsBettingMarketsByEvent(CfbV3OddsBettingMarketsByEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketCfbApi&gt;&gt; CfbV3OddsBettingMarketsByEvent(CfbV3OddsBettingMarketsByEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -5166,7 +5168,7 @@ try
         Format = Format.Json,
         EventId = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketCfbApi>
 }
 catch (ApiException<CfbV3OddsBettingMarketsByEventError> ex)
 {
@@ -5195,7 +5197,7 @@ catch (ApiException<CfbV3OddsBettingMarketsByEventError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket](src/SportsDataIo/Models/BettingMarket.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketCfbApi](src/SportsDataIo/Models/BettingMarketCfbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3OddsBettingMarketsByEventError](src/SportsDataIo/Errors/CfbV3OddsBettingMarketsByEventError.cs)&gt;</code>
 
@@ -5208,7 +5210,7 @@ catch (ApiException<CfbV3OddsBettingMarketsByEventError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket&gt;&gt; CfbV3OddsBettingMarketsByEventSportsbookGroup(CfbV3OddsBettingMarketsByEventSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketCfbApi&gt;&gt; CfbV3OddsBettingMarketsByEventSportsbookGroup(CfbV3OddsBettingMarketsByEventSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -5238,7 +5240,7 @@ try
             EventId = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketCfbApi>
 }
 catch (ApiException<CfbV3OddsBettingMarketsByEventSportsbookGroupError> ex)
 {
@@ -5267,7 +5269,7 @@ catch (ApiException<CfbV3OddsBettingMarketsByEventSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket](src/SportsDataIo/Models/BettingMarket.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketCfbApi](src/SportsDataIo/Models/BettingMarketCfbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3OddsBettingMarketsByEventSportsbookGroupError](src/SportsDataIo/Errors/CfbV3OddsBettingMarketsByEventSportsbookGroupError.cs)&gt;</code>
 
@@ -5280,7 +5282,7 @@ catch (ApiException<CfbV3OddsBettingMarketsByEventSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket&gt;&gt; CfbV3OddsBettingMarketsByGame(CfbV3OddsBettingMarketsByGameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketCfbApi&gt;&gt; CfbV3OddsBettingMarketsByGame(CfbV3OddsBettingMarketsByGameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -5308,7 +5310,7 @@ try
         Format = Format.Json,
         Gameid = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketCfbApi>
 }
 catch (ApiException<CfbV3OddsBettingMarketsByGameError> ex)
 {
@@ -5337,7 +5339,7 @@ catch (ApiException<CfbV3OddsBettingMarketsByGameError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket](src/SportsDataIo/Models/BettingMarket.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketCfbApi](src/SportsDataIo/Models/BettingMarketCfbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3OddsBettingMarketsByGameError](src/SportsDataIo/Errors/CfbV3OddsBettingMarketsByGameError.cs)&gt;</code>
 
@@ -5350,7 +5352,7 @@ catch (ApiException<CfbV3OddsBettingMarketsByGameError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket&gt;&gt; CfbV3OddsBettingMarketsByGameSportsbookGroup(CfbV3OddsBettingMarketsByGameSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketCfbApi&gt;&gt; CfbV3OddsBettingMarketsByGameSportsbookGroup(CfbV3OddsBettingMarketsByGameSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -5380,7 +5382,7 @@ try
             Gameid = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketCfbApi>
 }
 catch (ApiException<CfbV3OddsBettingMarketsByGameSportsbookGroupError> ex)
 {
@@ -5409,7 +5411,7 @@ catch (ApiException<CfbV3OddsBettingMarketsByGameSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket](src/SportsDataIo/Models/BettingMarket.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketCfbApi](src/SportsDataIo/Models/BettingMarketCfbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3OddsBettingMarketsByGameSportsbookGroupError](src/SportsDataIo/Errors/CfbV3OddsBettingMarketsByGameSportsbookGroupError.cs)&gt;</code>
 
@@ -5422,7 +5424,7 @@ catch (ApiException<CfbV3OddsBettingMarketsByGameSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket&gt;&gt; CfbV3OddsBettingMarketsByMarketType(CfbV3OddsBettingMarketsByMarketTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketCfbApi&gt;&gt; CfbV3OddsBettingMarketsByMarketType(CfbV3OddsBettingMarketsByMarketTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -5452,7 +5454,7 @@ try
             EventId = "some example string",
             MarketTypeId = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketCfbApi>
 }
 catch (ApiException<CfbV3OddsBettingMarketsByMarketTypeError> ex)
 {
@@ -5481,7 +5483,7 @@ catch (ApiException<CfbV3OddsBettingMarketsByMarketTypeError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket](src/SportsDataIo/Models/BettingMarket.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketCfbApi](src/SportsDataIo/Models/BettingMarketCfbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3OddsBettingMarketsByMarketTypeError](src/SportsDataIo/Errors/CfbV3OddsBettingMarketsByMarketTypeError.cs)&gt;</code>
 
@@ -5494,7 +5496,7 @@ catch (ApiException<CfbV3OddsBettingMarketsByMarketTypeError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket&gt;&gt; CfbV3OddsBettingMarketsByMarketTypeSportsbookGroup(CfbV3OddsBettingMarketsByMarketTypeSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketCfbApi&gt;&gt; CfbV3OddsBettingMarketsByMarketTypeSportsbookGroup(CfbV3OddsBettingMarketsByMarketTypeSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -5525,7 +5527,7 @@ try
             MarketTypeId = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketCfbApi>
 }
 catch (ApiException<CfbV3OddsBettingMarketsByMarketTypeSportsbookGroupError> ex)
 {
@@ -5554,7 +5556,7 @@ catch (ApiException<CfbV3OddsBettingMarketsByMarketTypeSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket](src/SportsDataIo/Models/BettingMarket.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketCfbApi](src/SportsDataIo/Models/BettingMarketCfbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3OddsBettingMarketsByMarketTypeSportsbookGroupError](src/SportsDataIo/Errors/CfbV3OddsBettingMarketsByMarketTypeSportsbookGroupError.cs)&gt;</code>
 
@@ -5567,7 +5569,7 @@ catch (ApiException<CfbV3OddsBettingMarketsByMarketTypeSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BettingEntityMetadataCollection&gt; CfbV3OddsBettingMetadata(CfbV3OddsBettingMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;BettingEntityMetadataCollectionCfbApi&gt; CfbV3OddsBettingMetadata(CfbV3OddsBettingMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -5594,7 +5596,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type BettingEntityMetadataCollection
+    // TODO: Handle 'response' of type BettingEntityMetadataCollectionCfbApi
 }
 catch (ApiException<CfbV3OddsBettingMetadataError> ex)
 {
@@ -5623,7 +5625,7 @@ catch (ApiException<CfbV3OddsBettingMetadataError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BettingEntityMetadataCollection](src/SportsDataIo/Models/BettingEntityMetadataCollection.cs)</code>
+**OnSuccess**: <code>[BettingEntityMetadataCollectionCfbApi](src/SportsDataIo/Models/BettingEntityMetadataCollectionCfbApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3OddsBettingMetadataError](src/SportsDataIo/Errors/CfbV3OddsBettingMetadataError.cs)&gt;</code>
 
@@ -5636,7 +5638,7 @@ catch (ApiException<CfbV3OddsBettingMetadataError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket&gt;&gt; CfbV3OddsBettingPlayerPropsByGame(CfbV3OddsBettingPlayerPropsByGameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketCfbApi&gt;&gt; CfbV3OddsBettingPlayerPropsByGame(CfbV3OddsBettingPlayerPropsByGameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -5664,7 +5666,7 @@ try
         Format = Format.Json,
         GameId = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketCfbApi>
 }
 catch (ApiException<CfbV3OddsBettingPlayerPropsByGameError> ex)
 {
@@ -5693,7 +5695,7 @@ catch (ApiException<CfbV3OddsBettingPlayerPropsByGameError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket](src/SportsDataIo/Models/BettingMarket.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketCfbApi](src/SportsDataIo/Models/BettingMarketCfbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3OddsBettingPlayerPropsByGameError](src/SportsDataIo/Errors/CfbV3OddsBettingPlayerPropsByGameError.cs)&gt;</code>
 
@@ -5706,7 +5708,7 @@ catch (ApiException<CfbV3OddsBettingPlayerPropsByGameError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket&gt;&gt; CfbV3OddsBettingPlayerPropsByGameSportsbookGroup(CfbV3OddsBettingPlayerPropsByGameSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketCfbApi&gt;&gt; CfbV3OddsBettingPlayerPropsByGameSportsbookGroup(CfbV3OddsBettingPlayerPropsByGameSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -5736,7 +5738,7 @@ try
             GameId = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketCfbApi>
 }
 catch (ApiException<CfbV3OddsBettingPlayerPropsByGameSportsbookGroupError> ex)
 {
@@ -5765,7 +5767,7 @@ catch (ApiException<CfbV3OddsBettingPlayerPropsByGameSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket](src/SportsDataIo/Models/BettingMarket.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketCfbApi](src/SportsDataIo/Models/BettingMarketCfbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3OddsBettingPlayerPropsByGameSportsbookGroupError](src/SportsDataIo/Errors/CfbV3OddsBettingPlayerPropsByGameSportsbookGroupError.cs)&gt;</code>
 
@@ -5778,7 +5780,7 @@ catch (ApiException<CfbV3OddsBettingPlayerPropsByGameSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BettingMarketResult&gt; CfbV3OddsBettingResultsByMarket(CfbV3OddsBettingResultsByMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;BettingMarketResultCfbApi&gt; CfbV3OddsBettingResultsByMarket(CfbV3OddsBettingResultsByMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -5806,7 +5808,7 @@ try
         Format = Format.Json,
         MarketId = "some example string",
     });
-    // TODO: Handle 'response' of type BettingMarketResult
+    // TODO: Handle 'response' of type BettingMarketResultCfbApi
 }
 catch (ApiException<CfbV3OddsBettingResultsByMarketError> ex)
 {
@@ -5835,7 +5837,7 @@ catch (ApiException<CfbV3OddsBettingResultsByMarketError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BettingMarketResult](src/SportsDataIo/Models/BettingMarketResult.cs)</code>
+**OnSuccess**: <code>[BettingMarketResultCfbApi](src/SportsDataIo/Models/BettingMarketResultCfbApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3OddsBettingResultsByMarketError](src/SportsDataIo/Errors/CfbV3OddsBettingResultsByMarketError.cs)&gt;</code>
 
@@ -5848,7 +5850,7 @@ catch (ApiException<CfbV3OddsBettingResultsByMarketError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BettingMarketResult&gt; CfbV3OddsBettingResultsByMarketSportsbookGroup(CfbV3OddsBettingResultsByMarketSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;BettingMarketResultCfbApi&gt; CfbV3OddsBettingResultsByMarketSportsbookGroup(CfbV3OddsBettingResultsByMarketSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -5878,7 +5880,7 @@ try
             MarketId = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type BettingMarketResult
+    // TODO: Handle 'response' of type BettingMarketResultCfbApi
 }
 catch (ApiException<CfbV3OddsBettingResultsByMarketSportsbookGroupError> ex)
 {
@@ -5907,7 +5909,7 @@ catch (ApiException<CfbV3OddsBettingResultsByMarketSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BettingMarketResult](src/SportsDataIo/Models/BettingMarketResult.cs)</code>
+**OnSuccess**: <code>[BettingMarketResultCfbApi](src/SportsDataIo/Models/BettingMarketResultCfbApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3OddsBettingResultsByMarketSportsbookGroupError](src/SportsDataIo/Errors/CfbV3OddsBettingResultsByMarketSportsbookGroupError.cs)&gt;</code>
 
@@ -5920,7 +5922,7 @@ catch (ApiException<CfbV3OddsBettingResultsByMarketSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BettingMarketSplit&gt; CfbV3OddsBettingSplitsByBettingMarket(CfbV3OddsBettingSplitsByBettingMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;BettingMarketSplitCfbApi&gt; CfbV3OddsBettingSplitsByBettingMarket(CfbV3OddsBettingSplitsByBettingMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -5945,7 +5947,7 @@ try
 {
     var response = await client.CfbV3Odds.CfbV3OddsBettingSplitsByBettingMarket(
         new CfbV3OddsBettingSplitsByBettingMarketRequest { Format = Format.Json, MarketId = "some example string" });
-    // TODO: Handle 'response' of type BettingMarketSplit
+    // TODO: Handle 'response' of type BettingMarketSplitCfbApi
 }
 catch (ApiException<CfbV3OddsBettingSplitsByBettingMarketError> ex)
 {
@@ -5974,7 +5976,7 @@ catch (ApiException<CfbV3OddsBettingSplitsByBettingMarketError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BettingMarketSplit](src/SportsDataIo/Models/BettingMarketSplit.cs)</code>
+**OnSuccess**: <code>[BettingMarketSplitCfbApi](src/SportsDataIo/Models/BettingMarketSplitCfbApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3OddsBettingSplitsByBettingMarketError](src/SportsDataIo/Errors/CfbV3OddsBettingSplitsByBettingMarketError.cs)&gt;</code>
 
@@ -5987,7 +5989,7 @@ catch (ApiException<CfbV3OddsBettingSplitsByBettingMarketError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;GameBettingSplit2&gt; CfbV3OddsBettingSplitsByGame(CfbV3OddsBettingSplitsByGameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;GameBettingSplitCfbApi&gt; CfbV3OddsBettingSplitsByGame(CfbV3OddsBettingSplitsByGameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -6015,7 +6017,7 @@ try
         Format = Format.Json,
         Gameid = "some example string",
     });
-    // TODO: Handle 'response' of type GameBettingSplit2
+    // TODO: Handle 'response' of type GameBettingSplitCfbApi
 }
 catch (ApiException<CfbV3OddsBettingSplitsByGameError> ex)
 {
@@ -6044,7 +6046,7 @@ catch (ApiException<CfbV3OddsBettingSplitsByGameError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[GameBettingSplit2](src/SportsDataIo/Models/GameBettingSplit2.cs)</code>
+**OnSuccess**: <code>[GameBettingSplitCfbApi](src/SportsDataIo/Models/GameBettingSplitCfbApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3OddsBettingSplitsByGameError](src/SportsDataIo/Errors/CfbV3OddsBettingSplitsByGameError.cs)&gt;</code>
 
@@ -6057,7 +6059,7 @@ catch (ApiException<CfbV3OddsBettingSplitsByGameError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;MatchupTrends4&gt; CfbV3OddsBettingTrendsByMatchup(CfbV3OddsBettingTrendsByMatchupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;MatchupTrendsCfbApi&gt; CfbV3OddsBettingTrendsByMatchup(CfbV3OddsBettingTrendsByMatchupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -6086,7 +6088,7 @@ try
         Team = "some example string",
         Opponent = "some example string",
     });
-    // TODO: Handle 'response' of type MatchupTrends4
+    // TODO: Handle 'response' of type MatchupTrendsCfbApi
 }
 catch (ApiException<CfbV3OddsBettingTrendsByMatchupError> ex)
 {
@@ -6115,7 +6117,7 @@ catch (ApiException<CfbV3OddsBettingTrendsByMatchupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[MatchupTrends4](src/SportsDataIo/Models/MatchupTrends4.cs)</code>
+**OnSuccess**: <code>[MatchupTrendsCfbApi](src/SportsDataIo/Models/MatchupTrendsCfbApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3OddsBettingTrendsByMatchupError](src/SportsDataIo/Errors/CfbV3OddsBettingTrendsByMatchupError.cs)&gt;</code>
 
@@ -6128,7 +6130,7 @@ catch (ApiException<CfbV3OddsBettingTrendsByMatchupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;TeamTrends2&gt; CfbV3OddsBettingTrendsByTeam(CfbV3OddsBettingTrendsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;TeamTrendsCfbApi&gt; CfbV3OddsBettingTrendsByTeam(CfbV3OddsBettingTrendsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -6156,7 +6158,7 @@ try
         Format = Format.Json,
         Team = "some example string",
     });
-    // TODO: Handle 'response' of type TeamTrends2
+    // TODO: Handle 'response' of type TeamTrendsCfbApi
 }
 catch (ApiException<CfbV3OddsBettingTrendsByTeamError> ex)
 {
@@ -6185,7 +6187,7 @@ catch (ApiException<CfbV3OddsBettingTrendsByTeamError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[TeamTrends2](src/SportsDataIo/Models/TeamTrends2.cs)</code>
+**OnSuccess**: <code>[TeamTrendsCfbApi](src/SportsDataIo/Models/TeamTrendsCfbApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3OddsBettingTrendsByTeamError](src/SportsDataIo/Errors/CfbV3OddsBettingTrendsByTeamError.cs)&gt;</code>
 
@@ -6198,7 +6200,7 @@ catch (ApiException<CfbV3OddsBettingTrendsByTeamError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo4&gt;&gt; CfbV3OddsInGameOddsByWeek(CfbV3OddsInGameOddsByWeekRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoCfbApi&gt;&gt; CfbV3OddsInGameOddsByWeek(CfbV3OddsInGameOddsByWeekRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -6227,7 +6229,7 @@ try
         Season = "some example string",
         Week = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo4>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoCfbApi>
 }
 catch (ApiException<CfbV3OddsInGameOddsByWeekError> ex)
 {
@@ -6256,7 +6258,7 @@ catch (ApiException<CfbV3OddsInGameOddsByWeekError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo4](src/SportsDataIo/Models/GameInfo4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoCfbApi](src/SportsDataIo/Models/GameInfoCfbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3OddsInGameOddsByWeekError](src/SportsDataIo/Errors/CfbV3OddsInGameOddsByWeekError.cs)&gt;</code>
 
@@ -6269,7 +6271,7 @@ catch (ApiException<CfbV3OddsInGameOddsByWeekError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo4&gt;&gt; CfbV3OddsInGameOddsByWeekSportsbookGroup(CfbV3OddsInGameOddsByWeekSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoCfbApi&gt;&gt; CfbV3OddsInGameOddsByWeekSportsbookGroup(CfbV3OddsInGameOddsByWeekSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -6300,7 +6302,7 @@ try
             Week = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo4>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoCfbApi>
 }
 catch (ApiException<CfbV3OddsInGameOddsByWeekSportsbookGroupError> ex)
 {
@@ -6329,7 +6331,7 @@ catch (ApiException<CfbV3OddsInGameOddsByWeekSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo4](src/SportsDataIo/Models/GameInfo4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoCfbApi](src/SportsDataIo/Models/GameInfoCfbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3OddsInGameOddsByWeekSportsbookGroupError](src/SportsDataIo/Errors/CfbV3OddsInGameOddsByWeekSportsbookGroupError.cs)&gt;</code>
 
@@ -6342,7 +6344,7 @@ catch (ApiException<CfbV3OddsInGameOddsByWeekSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo4&gt;&gt; CfbV3OddsInGameOddsLineMovement(CfbV3OddsInGameOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoCfbApi&gt;&gt; CfbV3OddsInGameOddsLineMovement(CfbV3OddsInGameOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -6370,7 +6372,7 @@ try
         Format = Format.Json,
         Gameid = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo4>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoCfbApi>
 }
 catch (ApiException<CfbV3OddsInGameOddsLineMovementError> ex)
 {
@@ -6399,7 +6401,7 @@ catch (ApiException<CfbV3OddsInGameOddsLineMovementError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo4](src/SportsDataIo/Models/GameInfo4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoCfbApi](src/SportsDataIo/Models/GameInfoCfbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3OddsInGameOddsLineMovementError](src/SportsDataIo/Errors/CfbV3OddsInGameOddsLineMovementError.cs)&gt;</code>
 
@@ -6412,7 +6414,7 @@ catch (ApiException<CfbV3OddsInGameOddsLineMovementError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo4&gt;&gt; CfbV3OddsInGameOddsLineMovementSportsbookGroup(CfbV3OddsInGameOddsLineMovementSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoCfbApi&gt;&gt; CfbV3OddsInGameOddsLineMovementSportsbookGroup(CfbV3OddsInGameOddsLineMovementSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -6442,7 +6444,7 @@ try
             Gameid = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo4>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoCfbApi>
 }
 catch (ApiException<CfbV3OddsInGameOddsLineMovementSportsbookGroupError> ex)
 {
@@ -6471,7 +6473,7 @@ catch (ApiException<CfbV3OddsInGameOddsLineMovementSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo4](src/SportsDataIo/Models/GameInfo4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoCfbApi](src/SportsDataIo/Models/GameInfoCfbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3OddsInGameOddsLineMovementSportsbookGroupError](src/SportsDataIo/Errors/CfbV3OddsInGameOddsLineMovementSportsbookGroupError.cs)&gt;</code>
 
@@ -6484,7 +6486,7 @@ catch (ApiException<CfbV3OddsInGameOddsLineMovementSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfoResult4&gt;&gt; CfbV3OddsInGameOddsLineMovementWithResultingSportsbookGroup(CfbV3OddsInGameOddsLineMovementWithResultingSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoResultCfbApi&gt;&gt; CfbV3OddsInGameOddsLineMovementWithResultingSportsbookGroup(CfbV3OddsInGameOddsLineMovementWithResultingSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -6514,7 +6516,7 @@ try
             Gameid = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfoResult4>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoResultCfbApi>
 }
 catch (ApiException<CfbV3OddsInGameOddsLineMovementWithResultingSportsbookGroupError> ex)
 {
@@ -6543,7 +6545,7 @@ catch (ApiException<CfbV3OddsInGameOddsLineMovementWithResultingSportsbookGroupE
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoResult4](src/SportsDataIo/Models/GameInfoResult4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoResultCfbApi](src/SportsDataIo/Models/GameInfoResultCfbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3OddsInGameOddsLineMovementWithResultingSportsbookGroupError](src/SportsDataIo/Errors/CfbV3OddsInGameOddsLineMovementWithResultingSportsbookGroupError.cs)&gt;</code>
 
@@ -6556,7 +6558,7 @@ catch (ApiException<CfbV3OddsInGameOddsLineMovementWithResultingSportsbookGroupE
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo4&gt;&gt; CfbV3OddsPeriodGameOddsByWeek(CfbV3OddsPeriodGameOddsByWeekRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoCfbApi&gt;&gt; CfbV3OddsPeriodGameOddsByWeek(CfbV3OddsPeriodGameOddsByWeekRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -6585,7 +6587,7 @@ try
         Season = "some example string",
         Week = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo4>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoCfbApi>
 }
 catch (ApiException<CfbV3OddsPeriodGameOddsByWeekError> ex)
 {
@@ -6614,7 +6616,7 @@ catch (ApiException<CfbV3OddsPeriodGameOddsByWeekError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo4](src/SportsDataIo/Models/GameInfo4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoCfbApi](src/SportsDataIo/Models/GameInfoCfbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3OddsPeriodGameOddsByWeekError](src/SportsDataIo/Errors/CfbV3OddsPeriodGameOddsByWeekError.cs)&gt;</code>
 
@@ -6627,7 +6629,7 @@ catch (ApiException<CfbV3OddsPeriodGameOddsByWeekError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo4&gt;&gt; CfbV3OddsPeriodGameOddsLineMovement(CfbV3OddsPeriodGameOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoCfbApi&gt;&gt; CfbV3OddsPeriodGameOddsLineMovement(CfbV3OddsPeriodGameOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -6652,7 +6654,7 @@ try
 {
     var response = await client.CfbV3Odds.CfbV3OddsPeriodGameOddsLineMovement(
         new CfbV3OddsPeriodGameOddsLineMovementRequest { Format = Format.Json, Gameid = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo4>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoCfbApi>
 }
 catch (ApiException<CfbV3OddsPeriodGameOddsLineMovementError> ex)
 {
@@ -6681,7 +6683,7 @@ catch (ApiException<CfbV3OddsPeriodGameOddsLineMovementError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo4](src/SportsDataIo/Models/GameInfo4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoCfbApi](src/SportsDataIo/Models/GameInfoCfbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3OddsPeriodGameOddsLineMovementError](src/SportsDataIo/Errors/CfbV3OddsPeriodGameOddsLineMovementError.cs)&gt;</code>
 
@@ -6694,7 +6696,7 @@ catch (ApiException<CfbV3OddsPeriodGameOddsLineMovementError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo4&gt;&gt; CfbV3OddsPreGameAndPeriodGameOddsByWeekSportsbookGroup(CfbV3OddsPreGameAndPeriodGameOddsByWeekSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoCfbApi&gt;&gt; CfbV3OddsPreGameAndPeriodGameOddsByWeekSportsbookGroup(CfbV3OddsPreGameAndPeriodGameOddsByWeekSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -6725,7 +6727,7 @@ try
             Week = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo4>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoCfbApi>
 }
 catch (ApiException<CfbV3OddsPreGameAndPeriodGameOddsByWeekSportsbookGroupError> ex)
 {
@@ -6754,7 +6756,7 @@ catch (ApiException<CfbV3OddsPreGameAndPeriodGameOddsByWeekSportsbookGroupError>
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo4](src/SportsDataIo/Models/GameInfo4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoCfbApi](src/SportsDataIo/Models/GameInfoCfbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3OddsPreGameAndPeriodGameOddsByWeekSportsbookGroupError](src/SportsDataIo/Errors/CfbV3OddsPreGameAndPeriodGameOddsByWeekSportsbookGroupError.cs)&gt;</code>
 
@@ -6767,7 +6769,7 @@ catch (ApiException<CfbV3OddsPreGameAndPeriodGameOddsByWeekSportsbookGroupError>
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo4&gt;&gt; CfbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup(CfbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoCfbApi&gt;&gt; CfbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup(CfbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -6797,7 +6799,7 @@ try
             Gameid = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo4>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoCfbApi>
 }
 catch (ApiException<CfbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError> ex)
 {
@@ -6826,7 +6828,7 @@ catch (ApiException<CfbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo4](src/SportsDataIo/Models/GameInfo4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoCfbApi](src/SportsDataIo/Models/GameInfoCfbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError](src/SportsDataIo/Errors/CfbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError.cs)&gt;</code>
 
@@ -6839,7 +6841,7 @@ catch (ApiException<CfbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfoResult4&gt;&gt; CfbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroup(CfbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoResultCfbApi&gt;&gt; CfbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroup(CfbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -6869,7 +6871,7 @@ try
             Gameid = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfoResult4>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoResultCfbApi>
 }
 catch (ApiException<CfbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError> ex)
 {
@@ -6898,7 +6900,7 @@ catch (ApiException<CfbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSp
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoResult4](src/SportsDataIo/Models/GameInfoResult4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoResultCfbApi](src/SportsDataIo/Models/GameInfoResultCfbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError](src/SportsDataIo/Errors/CfbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError.cs)&gt;</code>
 
@@ -6911,7 +6913,7 @@ catch (ApiException<CfbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSp
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo4&gt;&gt; CfbV3OddsPreGameOddsByWeek(CfbV3OddsPreGameOddsByWeekRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoCfbApi&gt;&gt; CfbV3OddsPreGameOddsByWeek(CfbV3OddsPreGameOddsByWeekRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -6940,7 +6942,7 @@ try
         Season = "some example string",
         Week = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo4>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoCfbApi>
 }
 catch (ApiException<CfbV3OddsPreGameOddsByWeekError> ex)
 {
@@ -6969,7 +6971,7 @@ catch (ApiException<CfbV3OddsPreGameOddsByWeekError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo4](src/SportsDataIo/Models/GameInfo4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoCfbApi](src/SportsDataIo/Models/GameInfoCfbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3OddsPreGameOddsByWeekError](src/SportsDataIo/Errors/CfbV3OddsPreGameOddsByWeekError.cs)&gt;</code>
 
@@ -6982,7 +6984,7 @@ catch (ApiException<CfbV3OddsPreGameOddsByWeekError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo4&gt;&gt; CfbV3OddsPreGameOddsLineMovement(CfbV3OddsPreGameOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoCfbApi&gt;&gt; CfbV3OddsPreGameOddsLineMovement(CfbV3OddsPreGameOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -7010,7 +7012,7 @@ try
         Format = Format.Json,
         Gameid = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo4>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoCfbApi>
 }
 catch (ApiException<CfbV3OddsPreGameOddsLineMovementError> ex)
 {
@@ -7039,7 +7041,7 @@ catch (ApiException<CfbV3OddsPreGameOddsLineMovementError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo4](src/SportsDataIo/Models/GameInfo4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoCfbApi](src/SportsDataIo/Models/GameInfoCfbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3OddsPreGameOddsLineMovementError](src/SportsDataIo/Errors/CfbV3OddsPreGameOddsLineMovementError.cs)&gt;</code>
 
@@ -7052,7 +7054,7 @@ catch (ApiException<CfbV3OddsPreGameOddsLineMovementError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Sportsbook&gt;&gt; CfbV3OddsSportsbooksByActive(CfbV3OddsSportsbooksByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;SportsbookCfbApi&gt;&gt; CfbV3OddsSportsbooksByActive(CfbV3OddsSportsbooksByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -7079,7 +7081,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Sportsbook>
+    // TODO: Handle 'response' of type IReadOnlyList<SportsbookCfbApi>
 }
 catch (ApiException<CfbV3OddsSportsbooksByActiveError> ex)
 {
@@ -7108,7 +7110,7 @@ catch (ApiException<CfbV3OddsSportsbooksByActiveError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Sportsbook](src/SportsDataIo/Models/Sportsbook.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[SportsbookCfbApi](src/SportsDataIo/Models/SportsbookCfbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3OddsSportsbooksByActiveError](src/SportsDataIo/Errors/CfbV3OddsSportsbooksByActiveError.cs)&gt;</code>
 
@@ -7263,7 +7265,7 @@ catch (ApiException<CfbV3ScoresConferenceHierarchyError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Game8&gt;&gt; CfbV3ScoresGamesByDateLiveFinal(CfbV3ScoresGamesByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameCfbApi&gt;&gt; CfbV3ScoresGamesByDateLiveFinal(CfbV3ScoresGamesByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -7291,7 +7293,7 @@ try
         Format = Format.Json,
         Date = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Game8>
+    // TODO: Handle 'response' of type IReadOnlyList<GameCfbApi>
 }
 catch (ApiException<CfbV3ScoresGamesByDateLiveFinalError> ex)
 {
@@ -7320,7 +7322,7 @@ catch (ApiException<CfbV3ScoresGamesByDateLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Game8](src/SportsDataIo/Models/Game8.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameCfbApi](src/SportsDataIo/Models/GameCfbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3ScoresGamesByDateLiveFinalError](src/SportsDataIo/Errors/CfbV3ScoresGamesByDateLiveFinalError.cs)&gt;</code>
 
@@ -7333,7 +7335,7 @@ catch (ApiException<CfbV3ScoresGamesByDateLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Game8&gt;&gt; CfbV3ScoresGamesByWeekFinal(CfbV3ScoresGamesByWeekFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameCfbApi&gt;&gt; CfbV3ScoresGamesByWeekFinal(CfbV3ScoresGamesByWeekFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -7362,7 +7364,7 @@ try
         Season = "some example string",
         Week = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Game8>
+    // TODO: Handle 'response' of type IReadOnlyList<GameCfbApi>
 }
 catch (ApiException<CfbV3ScoresGamesByWeekFinalError> ex)
 {
@@ -7391,7 +7393,7 @@ catch (ApiException<CfbV3ScoresGamesByWeekFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Game8](src/SportsDataIo/Models/Game8.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameCfbApi](src/SportsDataIo/Models/GameCfbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3ScoresGamesByWeekFinalError](src/SportsDataIo/Errors/CfbV3ScoresGamesByWeekFinalError.cs)&gt;</code>
 
@@ -7404,7 +7406,7 @@ catch (ApiException<CfbV3ScoresGamesByWeekFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Game8&gt;&gt; CfbV3ScoresGamesByWeekLiveFinal(CfbV3ScoresGamesByWeekLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameCfbApi&gt;&gt; CfbV3ScoresGamesByWeekLiveFinal(CfbV3ScoresGamesByWeekLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -7433,7 +7435,7 @@ try
         Season = "some example string",
         Week = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Game8>
+    // TODO: Handle 'response' of type IReadOnlyList<GameCfbApi>
 }
 catch (ApiException<CfbV3ScoresGamesByWeekLiveFinalError> ex)
 {
@@ -7462,7 +7464,7 @@ catch (ApiException<CfbV3ScoresGamesByWeekLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Game8](src/SportsDataIo/Models/Game8.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameCfbApi](src/SportsDataIo/Models/GameCfbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3ScoresGamesByWeekLiveFinalError](src/SportsDataIo/Errors/CfbV3ScoresGamesByWeekLiveFinalError.cs)&gt;</code>
 
@@ -7475,7 +7477,7 @@ catch (ApiException<CfbV3ScoresGamesByWeekLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;ScoreBasic4&gt;&gt; CfbV3ScoresGamesBasicByDateLiveFinal(CfbV3ScoresGamesBasicByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;ScoreBasicCfbApi&gt;&gt; CfbV3ScoresGamesBasicByDateLiveFinal(CfbV3ScoresGamesBasicByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -7500,7 +7502,7 @@ try
 {
     var response = await client.CfbV3Scores.CfbV3ScoresGamesBasicByDateLiveFinal(
         new CfbV3ScoresGamesBasicByDateLiveFinalRequest { Format = Format.Json, Date = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<ScoreBasic4>
+    // TODO: Handle 'response' of type IReadOnlyList<ScoreBasicCfbApi>
 }
 catch (ApiException<CfbV3ScoresGamesBasicByDateLiveFinalError> ex)
 {
@@ -7529,7 +7531,7 @@ catch (ApiException<CfbV3ScoresGamesBasicByDateLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[ScoreBasic4](src/SportsDataIo/Models/ScoreBasic4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[ScoreBasicCfbApi](src/SportsDataIo/Models/ScoreBasicCfbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3ScoresGamesBasicByDateLiveFinalError](src/SportsDataIo/Errors/CfbV3ScoresGamesBasicByDateLiveFinalError.cs)&gt;</code>
 
@@ -7542,7 +7544,7 @@ catch (ApiException<CfbV3ScoresGamesBasicByDateLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;ScoreBasic4&gt;&gt; CfbV3ScoresGamesBasicByWeekFinal(CfbV3ScoresGamesBasicByWeekFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;ScoreBasicCfbApi&gt;&gt; CfbV3ScoresGamesBasicByWeekFinal(CfbV3ScoresGamesBasicByWeekFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -7571,7 +7573,7 @@ try
         Season = "some example string",
         Week = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<ScoreBasic4>
+    // TODO: Handle 'response' of type IReadOnlyList<ScoreBasicCfbApi>
 }
 catch (ApiException<CfbV3ScoresGamesBasicByWeekFinalError> ex)
 {
@@ -7600,7 +7602,7 @@ catch (ApiException<CfbV3ScoresGamesBasicByWeekFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[ScoreBasic4](src/SportsDataIo/Models/ScoreBasic4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[ScoreBasicCfbApi](src/SportsDataIo/Models/ScoreBasicCfbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3ScoresGamesBasicByWeekFinalError](src/SportsDataIo/Errors/CfbV3ScoresGamesBasicByWeekFinalError.cs)&gt;</code>
 
@@ -7613,7 +7615,7 @@ catch (ApiException<CfbV3ScoresGamesBasicByWeekFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;ScoreBasic4&gt;&gt; CfbV3ScoresGamesBasicByDateFinal(CfbV3ScoresGamesBasicByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;ScoreBasicCfbApi&gt;&gt; CfbV3ScoresGamesBasicByDateFinal(CfbV3ScoresGamesBasicByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -7641,7 +7643,7 @@ try
         Format = Format.Json,
         Date = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<ScoreBasic4>
+    // TODO: Handle 'response' of type IReadOnlyList<ScoreBasicCfbApi>
 }
 catch (ApiException<CfbV3ScoresGamesBasicByDateFinalError> ex)
 {
@@ -7670,7 +7672,7 @@ catch (ApiException<CfbV3ScoresGamesBasicByDateFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[ScoreBasic4](src/SportsDataIo/Models/ScoreBasic4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[ScoreBasicCfbApi](src/SportsDataIo/Models/ScoreBasicCfbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3ScoresGamesBasicByDateFinalError](src/SportsDataIo/Errors/CfbV3ScoresGamesBasicByDateFinalError.cs)&gt;</code>
 
@@ -7683,7 +7685,7 @@ catch (ApiException<CfbV3ScoresGamesBasicByDateFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Game8&gt;&gt; CfbV3ScoresGamesByDateFinal(CfbV3ScoresGamesByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameCfbApi&gt;&gt; CfbV3ScoresGamesByDateFinal(CfbV3ScoresGamesByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -7711,7 +7713,7 @@ try
         Format = Format.Json,
         Date = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Game8>
+    // TODO: Handle 'response' of type IReadOnlyList<GameCfbApi>
 }
 catch (ApiException<CfbV3ScoresGamesByDateFinalError> ex)
 {
@@ -7740,7 +7742,7 @@ catch (ApiException<CfbV3ScoresGamesByDateFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Game8](src/SportsDataIo/Models/Game8.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameCfbApi](src/SportsDataIo/Models/GameCfbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3ScoresGamesByDateFinalError](src/SportsDataIo/Errors/CfbV3ScoresGamesByDateFinalError.cs)&gt;</code>
 
@@ -7753,7 +7755,7 @@ catch (ApiException<CfbV3ScoresGamesByDateFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Player4&gt;&gt; CfbV3ScoresPlayerDetailsByActive(CfbV3ScoresPlayerDetailsByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerCfbApi&gt;&gt; CfbV3ScoresPlayerDetailsByActive(CfbV3ScoresPlayerDetailsByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -7780,7 +7782,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Player4>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerCfbApi>
 }
 catch (ApiException<CfbV3ScoresPlayerDetailsByActiveError> ex)
 {
@@ -7809,7 +7811,7 @@ catch (ApiException<CfbV3ScoresPlayerDetailsByActiveError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Player4](src/SportsDataIo/Models/Player4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerCfbApi](src/SportsDataIo/Models/PlayerCfbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3ScoresPlayerDetailsByActiveError](src/SportsDataIo/Errors/CfbV3ScoresPlayerDetailsByActiveError.cs)&gt;</code>
 
@@ -7822,7 +7824,7 @@ catch (ApiException<CfbV3ScoresPlayerDetailsByActiveError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerBasic4&gt;&gt; CfbV3ScoresPlayerDetailsByActive2(CfbV3ScoresPlayerDetailsByActive2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerBasicCfbApi&gt;&gt; CfbV3ScoresPlayerDetailsByActive2(CfbV3ScoresPlayerDetailsByActive2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -7847,7 +7849,7 @@ try
 {
     var response = await client.CfbV3Scores.CfbV3ScoresPlayerDetailsByActive2(
         new CfbV3ScoresPlayerDetailsByActive2Request { Format = Format.Json });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerBasic4>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerBasicCfbApi>
 }
 catch (ApiException<CfbV3ScoresPlayerDetailsByActive2Error> ex)
 {
@@ -7876,7 +7878,7 @@ catch (ApiException<CfbV3ScoresPlayerDetailsByActive2Error> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerBasic4](src/SportsDataIo/Models/PlayerBasic4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerBasicCfbApi](src/SportsDataIo/Models/PlayerBasicCfbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3ScoresPlayerDetailsByActive2Error](src/SportsDataIo/Errors/CfbV3ScoresPlayerDetailsByActive2Error.cs)&gt;</code>
 
@@ -7889,7 +7891,7 @@ catch (ApiException<CfbV3ScoresPlayerDetailsByActive2Error> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Player4&gt;&gt; CfbV3ScoresPlayerDetailsByInjured(CfbV3ScoresPlayerDetailsByInjuredRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerCfbApi&gt;&gt; CfbV3ScoresPlayerDetailsByInjured(CfbV3ScoresPlayerDetailsByInjuredRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -7914,7 +7916,7 @@ try
 {
     var response = await client.CfbV3Scores.CfbV3ScoresPlayerDetailsByInjured(
         new CfbV3ScoresPlayerDetailsByInjuredRequest { Format = Format.Json });
-    // TODO: Handle 'response' of type IReadOnlyList<Player4>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerCfbApi>
 }
 catch (ApiException<CfbV3ScoresPlayerDetailsByInjuredError> ex)
 {
@@ -7943,7 +7945,7 @@ catch (ApiException<CfbV3ScoresPlayerDetailsByInjuredError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Player4](src/SportsDataIo/Models/Player4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerCfbApi](src/SportsDataIo/Models/PlayerCfbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3ScoresPlayerDetailsByInjuredError](src/SportsDataIo/Errors/CfbV3ScoresPlayerDetailsByInjuredError.cs)&gt;</code>
 
@@ -7956,7 +7958,7 @@ catch (ApiException<CfbV3ScoresPlayerDetailsByInjuredError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Player4&gt;&gt; CfbV3ScoresPlayerDetailsByTeam(CfbV3ScoresPlayerDetailsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerCfbApi&gt;&gt; CfbV3ScoresPlayerDetailsByTeam(CfbV3ScoresPlayerDetailsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -7984,7 +7986,7 @@ try
         Format = Format.Json,
         Team = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Player4>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerCfbApi>
 }
 catch (ApiException<CfbV3ScoresPlayerDetailsByTeamError> ex)
 {
@@ -8013,7 +8015,7 @@ catch (ApiException<CfbV3ScoresPlayerDetailsByTeamError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Player4](src/SportsDataIo/Models/Player4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerCfbApi](src/SportsDataIo/Models/PlayerCfbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3ScoresPlayerDetailsByTeamError](src/SportsDataIo/Errors/CfbV3ScoresPlayerDetailsByTeamError.cs)&gt;</code>
 
@@ -8026,7 +8028,7 @@ catch (ApiException<CfbV3ScoresPlayerDetailsByTeamError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerBasic4&gt;&gt; CfbV3ScoresPlayerProfilesByTeam(CfbV3ScoresPlayerProfilesByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerBasicCfbApi&gt;&gt; CfbV3ScoresPlayerProfilesByTeam(CfbV3ScoresPlayerProfilesByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -8054,7 +8056,7 @@ try
         Format = Format.Json,
         Team = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerBasic4>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerBasicCfbApi>
 }
 catch (ApiException<CfbV3ScoresPlayerProfilesByTeamError> ex)
 {
@@ -8083,7 +8085,7 @@ catch (ApiException<CfbV3ScoresPlayerProfilesByTeamError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerBasic4](src/SportsDataIo/Models/PlayerBasic4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerBasicCfbApi](src/SportsDataIo/Models/PlayerBasicCfbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3ScoresPlayerProfilesByTeamError](src/SportsDataIo/Errors/CfbV3ScoresPlayerProfilesByTeamError.cs)&gt;</code>
 
@@ -8096,7 +8098,7 @@ catch (ApiException<CfbV3ScoresPlayerProfilesByTeamError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Game8&gt;&gt; CfbV3ScoresSchedules(CfbV3ScoresSchedulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameCfbApi&gt;&gt; CfbV3ScoresSchedules(CfbV3ScoresSchedulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -8124,7 +8126,7 @@ try
         Format = Format.Json,
         Season = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Game8>
+    // TODO: Handle 'response' of type IReadOnlyList<GameCfbApi>
 }
 catch (ApiException<CfbV3ScoresSchedulesError> ex)
 {
@@ -8153,7 +8155,7 @@ catch (ApiException<CfbV3ScoresSchedulesError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Game8](src/SportsDataIo/Models/Game8.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameCfbApi](src/SportsDataIo/Models/GameCfbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3ScoresSchedulesError](src/SportsDataIo/Errors/CfbV3ScoresSchedulesError.cs)&gt;</code>
 
@@ -8166,7 +8168,7 @@ catch (ApiException<CfbV3ScoresSchedulesError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;ScheduleBasic4&gt;&gt; CfbV3ScoresSchedulesBasic(CfbV3ScoresSchedulesBasicRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;ScheduleBasicCfbApi&gt;&gt; CfbV3ScoresSchedulesBasic(CfbV3ScoresSchedulesBasicRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -8194,7 +8196,7 @@ try
         Format = Format.Json,
         Season = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<ScheduleBasic4>
+    // TODO: Handle 'response' of type IReadOnlyList<ScheduleBasicCfbApi>
 }
 catch (ApiException<CfbV3ScoresSchedulesBasicError> ex)
 {
@@ -8223,7 +8225,7 @@ catch (ApiException<CfbV3ScoresSchedulesBasicError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[ScheduleBasic4](src/SportsDataIo/Models/ScheduleBasic4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[ScheduleBasicCfbApi](src/SportsDataIo/Models/ScheduleBasicCfbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3ScoresSchedulesBasicError](src/SportsDataIo/Errors/CfbV3ScoresSchedulesBasicError.cs)&gt;</code>
 
@@ -8305,7 +8307,7 @@ catch (ApiException<CfbV3ScoresSeasonCurrentError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;Season2&gt; CfbV3ScoresSeasonCurrentDetails(CfbV3ScoresSeasonCurrentDetailsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;SeasonCfbApi&gt; CfbV3ScoresSeasonCurrentDetails(CfbV3ScoresSeasonCurrentDetailsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -8332,7 +8334,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type Season2
+    // TODO: Handle 'response' of type SeasonCfbApi
 }
 catch (ApiException<CfbV3ScoresSeasonCurrentDetailsError> ex)
 {
@@ -8361,7 +8363,7 @@ catch (ApiException<CfbV3ScoresSeasonCurrentDetailsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[Season2](src/SportsDataIo/Models/Season2.cs)</code>
+**OnSuccess**: <code>[SeasonCfbApi](src/SportsDataIo/Models/SeasonCfbApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3ScoresSeasonCurrentDetailsError](src/SportsDataIo/Errors/CfbV3ScoresSeasonCurrentDetailsError.cs)&gt;</code>
 
@@ -8443,7 +8445,7 @@ catch (ApiException<CfbV3ScoresSeasonTypeCurrentError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Stadium5&gt;&gt; CfbV3ScoresStadiums(CfbV3ScoresStadiumsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;StadiumCfbApi&gt;&gt; CfbV3ScoresStadiums(CfbV3ScoresStadiumsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -8470,7 +8472,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Stadium5>
+    // TODO: Handle 'response' of type IReadOnlyList<StadiumCfbApi>
 }
 catch (ApiException<CfbV3ScoresStadiumsError> ex)
 {
@@ -8499,7 +8501,7 @@ catch (ApiException<CfbV3ScoresStadiumsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Stadium5](src/SportsDataIo/Models/Stadium5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[StadiumCfbApi](src/SportsDataIo/Models/StadiumCfbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3ScoresStadiumsError](src/SportsDataIo/Errors/CfbV3ScoresStadiumsError.cs)&gt;</code>
 
@@ -8512,7 +8514,7 @@ catch (ApiException<CfbV3ScoresStadiumsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamGame4&gt;&gt; CfbV3ScoresTeamGameLogsBySeason(CfbV3ScoresTeamGameLogsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamGameCfbApi&gt;&gt; CfbV3ScoresTeamGameLogsBySeason(CfbV3ScoresTeamGameLogsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -8542,7 +8544,7 @@ try
         Teamid = "some example string",
         Numberofgames = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<TeamGame4>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamGameCfbApi>
 }
 catch (ApiException<CfbV3ScoresTeamGameLogsBySeasonError> ex)
 {
@@ -8571,7 +8573,7 @@ catch (ApiException<CfbV3ScoresTeamGameLogsBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamGame4](src/SportsDataIo/Models/TeamGame4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamGameCfbApi](src/SportsDataIo/Models/TeamGameCfbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3ScoresTeamGameLogsBySeasonError](src/SportsDataIo/Errors/CfbV3ScoresTeamGameLogsBySeasonError.cs)&gt;</code>
 
@@ -8584,7 +8586,7 @@ catch (ApiException<CfbV3ScoresTeamGameLogsBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamGame4&gt;&gt; CfbV3ScoresTeamGameStatsByWeekLiveFinal(CfbV3ScoresTeamGameStatsByWeekLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamGameCfbApi&gt;&gt; CfbV3ScoresTeamGameStatsByWeekLiveFinal(CfbV3ScoresTeamGameStatsByWeekLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -8614,7 +8616,7 @@ try
             Season = "some example string",
             Week = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<TeamGame4>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamGameCfbApi>
 }
 catch (ApiException<CfbV3ScoresTeamGameStatsByWeekLiveFinalError> ex)
 {
@@ -8643,7 +8645,7 @@ catch (ApiException<CfbV3ScoresTeamGameStatsByWeekLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamGame4](src/SportsDataIo/Models/TeamGame4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamGameCfbApi](src/SportsDataIo/Models/TeamGameCfbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3ScoresTeamGameStatsByWeekLiveFinalError](src/SportsDataIo/Errors/CfbV3ScoresTeamGameStatsByWeekLiveFinalError.cs)&gt;</code>
 
@@ -8656,7 +8658,7 @@ catch (ApiException<CfbV3ScoresTeamGameStatsByWeekLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Team4&gt;&gt; CfbV3ScoresTeamProfilesAll(CfbV3ScoresTeamProfilesAllRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamCfbApi&gt;&gt; CfbV3ScoresTeamProfilesAll(CfbV3ScoresTeamProfilesAllRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -8683,7 +8685,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Team4>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamCfbApi>
 }
 catch (ApiException<CfbV3ScoresTeamProfilesAllError> ex)
 {
@@ -8712,7 +8714,7 @@ catch (ApiException<CfbV3ScoresTeamProfilesAllError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Team4](src/SportsDataIo/Models/Team4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamCfbApi](src/SportsDataIo/Models/TeamCfbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3ScoresTeamProfilesAllError](src/SportsDataIo/Errors/CfbV3ScoresTeamProfilesAllError.cs)&gt;</code>
 
@@ -8725,7 +8727,7 @@ catch (ApiException<CfbV3ScoresTeamProfilesAllError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamSeason4&gt;&gt; CfbV3ScoresTeamSeasonStatsStandings(CfbV3ScoresTeamSeasonStatsStandingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamSeasonCfbApi&gt;&gt; CfbV3ScoresTeamSeasonStatsStandings(CfbV3ScoresTeamSeasonStatsStandingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -8750,7 +8752,7 @@ try
 {
     var response = await client.CfbV3Scores.CfbV3ScoresTeamSeasonStatsStandings(
         new CfbV3ScoresTeamSeasonStatsStandingsRequest { Format = Format.Json, Season = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<TeamSeason4>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamSeasonCfbApi>
 }
 catch (ApiException<CfbV3ScoresTeamSeasonStatsStandingsError> ex)
 {
@@ -8779,7 +8781,7 @@ catch (ApiException<CfbV3ScoresTeamSeasonStatsStandingsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamSeason4](src/SportsDataIo/Models/TeamSeason4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamSeasonCfbApi](src/SportsDataIo/Models/TeamSeasonCfbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3ScoresTeamSeasonStatsStandingsError](src/SportsDataIo/Errors/CfbV3ScoresTeamSeasonStatsStandingsError.cs)&gt;</code>
 
@@ -8792,7 +8794,7 @@ catch (ApiException<CfbV3ScoresTeamSeasonStatsStandingsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamBasic1&gt;&gt; CfbV3ScoresTeamsBasicAll(CfbV3ScoresTeamsBasicAllRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamBasicCfbApi&gt;&gt; CfbV3ScoresTeamsBasicAll(CfbV3ScoresTeamsBasicAllRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -8819,7 +8821,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type IReadOnlyList<TeamBasic1>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamBasicCfbApi>
 }
 catch (ApiException<CfbV3ScoresTeamsBasicAllError> ex)
 {
@@ -8848,7 +8850,7 @@ catch (ApiException<CfbV3ScoresTeamsBasicAllError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamBasic1](src/SportsDataIo/Models/TeamBasic1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamBasicCfbApi](src/SportsDataIo/Models/TeamBasicCfbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3ScoresTeamsBasicAllError](src/SportsDataIo/Errors/CfbV3ScoresTeamsBasicAllError.cs)&gt;</code>
 
@@ -8934,7 +8936,7 @@ catch (ApiException<CfbV3ScoresWeekCurrentError> ex)
 > Source: [CfbV3Stats](src/SportsDataIo/Api/CfbV3Stats.cs)
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BoxScore3&gt;&gt; CfbV3StatsBoxScoreFinal(CfbV3StatsBoxScoreFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BoxScoreCfbApi&gt;&gt; CfbV3StatsBoxScoreFinal(CfbV3StatsBoxScoreFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -8962,7 +8964,7 @@ try
         Format = Format.Json,
         Gameid = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<BoxScore3>
+    // TODO: Handle 'response' of type IReadOnlyList<BoxScoreCfbApi>
 }
 catch (ApiException<CfbV3StatsBoxScoreFinalError> ex)
 {
@@ -8991,7 +8993,7 @@ catch (ApiException<CfbV3StatsBoxScoreFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore3](src/SportsDataIo/Models/BoxScore3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BoxScoreCfbApi](src/SportsDataIo/Models/BoxScoreCfbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3StatsBoxScoreFinalError](src/SportsDataIo/Errors/CfbV3StatsBoxScoreFinalError.cs)&gt;</code>
 
@@ -9004,7 +9006,7 @@ catch (ApiException<CfbV3StatsBoxScoreFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BoxScore3&gt;&gt; CfbV3StatsBoxScoreLiveFinal(CfbV3StatsBoxScoreLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BoxScoreCfbApi&gt;&gt; CfbV3StatsBoxScoreLiveFinal(CfbV3StatsBoxScoreLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -9032,7 +9034,7 @@ try
         Format = Format.Json,
         Gameid = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<BoxScore3>
+    // TODO: Handle 'response' of type IReadOnlyList<BoxScoreCfbApi>
 }
 catch (ApiException<CfbV3StatsBoxScoreLiveFinalError> ex)
 {
@@ -9061,7 +9063,7 @@ catch (ApiException<CfbV3StatsBoxScoreLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore3](src/SportsDataIo/Models/BoxScore3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BoxScoreCfbApi](src/SportsDataIo/Models/BoxScoreCfbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3StatsBoxScoreLiveFinalError](src/SportsDataIo/Errors/CfbV3StatsBoxScoreLiveFinalError.cs)&gt;</code>
 
@@ -9074,7 +9076,7 @@ catch (ApiException<CfbV3StatsBoxScoreLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BoxScore3&gt;&gt; CfbV3StatsBoxScoresByDateFinal(CfbV3StatsBoxScoresByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BoxScoreCfbApi&gt;&gt; CfbV3StatsBoxScoresByDateFinal(CfbV3StatsBoxScoresByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -9102,7 +9104,7 @@ try
         Format = Format.Json,
         Date = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<BoxScore3>
+    // TODO: Handle 'response' of type IReadOnlyList<BoxScoreCfbApi>
 }
 catch (ApiException<CfbV3StatsBoxScoresByDateFinalError> ex)
 {
@@ -9131,7 +9133,7 @@ catch (ApiException<CfbV3StatsBoxScoresByDateFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore3](src/SportsDataIo/Models/BoxScore3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BoxScoreCfbApi](src/SportsDataIo/Models/BoxScoreCfbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3StatsBoxScoresByDateFinalError](src/SportsDataIo/Errors/CfbV3StatsBoxScoresByDateFinalError.cs)&gt;</code>
 
@@ -9144,7 +9146,7 @@ catch (ApiException<CfbV3StatsBoxScoresByDateFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BoxScore3&gt;&gt; CfbV3StatsBoxScoresByDateLiveFinal(CfbV3StatsBoxScoresByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BoxScoreCfbApi&gt;&gt; CfbV3StatsBoxScoresByDateLiveFinal(CfbV3StatsBoxScoresByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -9169,7 +9171,7 @@ try
 {
     var response = await client.CfbV3Stats.CfbV3StatsBoxScoresByDateLiveFinal(
         new CfbV3StatsBoxScoresByDateLiveFinalRequest { Format = Format.Json, Date = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<BoxScore3>
+    // TODO: Handle 'response' of type IReadOnlyList<BoxScoreCfbApi>
 }
 catch (ApiException<CfbV3StatsBoxScoresByDateLiveFinalError> ex)
 {
@@ -9198,7 +9200,7 @@ catch (ApiException<CfbV3StatsBoxScoresByDateLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore3](src/SportsDataIo/Models/BoxScore3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BoxScoreCfbApi](src/SportsDataIo/Models/BoxScoreCfbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3StatsBoxScoresByDateLiveFinalError](src/SportsDataIo/Errors/CfbV3StatsBoxScoresByDateLiveFinalError.cs)&gt;</code>
 
@@ -9211,7 +9213,7 @@ catch (ApiException<CfbV3StatsBoxScoresByDateLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BoxScore3&gt;&gt; CfbV3StatsBoxScoresByWeekFinal(CfbV3StatsBoxScoresByWeekFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BoxScoreCfbApi&gt;&gt; CfbV3StatsBoxScoresByWeekFinal(CfbV3StatsBoxScoresByWeekFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -9240,7 +9242,7 @@ try
         Season = "some example string",
         Week = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<BoxScore3>
+    // TODO: Handle 'response' of type IReadOnlyList<BoxScoreCfbApi>
 }
 catch (ApiException<CfbV3StatsBoxScoresByWeekFinalError> ex)
 {
@@ -9269,7 +9271,7 @@ catch (ApiException<CfbV3StatsBoxScoresByWeekFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore3](src/SportsDataIo/Models/BoxScore3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BoxScoreCfbApi](src/SportsDataIo/Models/BoxScoreCfbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3StatsBoxScoresByWeekFinalError](src/SportsDataIo/Errors/CfbV3StatsBoxScoresByWeekFinalError.cs)&gt;</code>
 
@@ -9282,7 +9284,7 @@ catch (ApiException<CfbV3StatsBoxScoresByWeekFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BoxScore3&gt;&gt; CfbV3StatsBoxScoresByWeekLiveFinal(CfbV3StatsBoxScoresByWeekLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BoxScoreCfbApi&gt;&gt; CfbV3StatsBoxScoresByWeekLiveFinal(CfbV3StatsBoxScoresByWeekLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -9312,7 +9314,7 @@ try
             Season = "some example string",
             Week = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<BoxScore3>
+    // TODO: Handle 'response' of type IReadOnlyList<BoxScoreCfbApi>
 }
 catch (ApiException<CfbV3StatsBoxScoresByWeekLiveFinalError> ex)
 {
@@ -9341,7 +9343,7 @@ catch (ApiException<CfbV3StatsBoxScoresByWeekLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore3](src/SportsDataIo/Models/BoxScore3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BoxScoreCfbApi](src/SportsDataIo/Models/BoxScoreCfbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3StatsBoxScoresByWeekLiveFinalError](src/SportsDataIo/Errors/CfbV3StatsBoxScoresByWeekLiveFinalError.cs)&gt;</code>
 
@@ -9354,7 +9356,7 @@ catch (ApiException<CfbV3StatsBoxScoresByWeekLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BoxScore3&gt;&gt; CfbV3StatsBoxScoresDeltaByWeek(CfbV3StatsBoxScoresDeltaByWeekRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BoxScoreCfbApi&gt;&gt; CfbV3StatsBoxScoresDeltaByWeek(CfbV3StatsBoxScoresDeltaByWeekRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -9384,7 +9386,7 @@ try
         Week = "some example string",
         Minutes = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<BoxScore3>
+    // TODO: Handle 'response' of type IReadOnlyList<BoxScoreCfbApi>
 }
 catch (ApiException<CfbV3StatsBoxScoresDeltaByWeekError> ex)
 {
@@ -9413,7 +9415,7 @@ catch (ApiException<CfbV3StatsBoxScoresDeltaByWeekError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore3](src/SportsDataIo/Models/BoxScore3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BoxScoreCfbApi](src/SportsDataIo/Models/BoxScoreCfbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3StatsBoxScoresDeltaByWeekError](src/SportsDataIo/Errors/CfbV3StatsBoxScoresDeltaByWeekError.cs)&gt;</code>
 
@@ -9426,7 +9428,7 @@ catch (ApiException<CfbV3StatsBoxScoresDeltaByWeekError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerGame4&gt;&gt; CfbV3StatsPlayerGameLogsBySeason(CfbV3StatsPlayerGameLogsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerGameCfbApi&gt;&gt; CfbV3StatsPlayerGameLogsBySeason(CfbV3StatsPlayerGameLogsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -9456,7 +9458,7 @@ try
         Playerid = "some example string",
         Numberofgames = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerGame4>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerGameCfbApi>
 }
 catch (ApiException<CfbV3StatsPlayerGameLogsBySeasonError> ex)
 {
@@ -9485,7 +9487,7 @@ catch (ApiException<CfbV3StatsPlayerGameLogsBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGame4](src/SportsDataIo/Models/PlayerGame4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGameCfbApi](src/SportsDataIo/Models/PlayerGameCfbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3StatsPlayerGameLogsBySeasonError](src/SportsDataIo/Errors/CfbV3StatsPlayerGameLogsBySeasonError.cs)&gt;</code>
 
@@ -9498,7 +9500,7 @@ catch (ApiException<CfbV3StatsPlayerGameLogsBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerGame4&gt;&gt; CfbV3StatsPlayerGameStatsByWeekFinal(CfbV3StatsPlayerGameStatsByWeekFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerGameCfbApi&gt;&gt; CfbV3StatsPlayerGameStatsByWeekFinal(CfbV3StatsPlayerGameStatsByWeekFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -9528,7 +9530,7 @@ try
             Season = "some example string",
             Week = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerGame4>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerGameCfbApi>
 }
 catch (ApiException<CfbV3StatsPlayerGameStatsByWeekFinalError> ex)
 {
@@ -9557,7 +9559,7 @@ catch (ApiException<CfbV3StatsPlayerGameStatsByWeekFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGame4](src/SportsDataIo/Models/PlayerGame4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGameCfbApi](src/SportsDataIo/Models/PlayerGameCfbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3StatsPlayerGameStatsByWeekFinalError](src/SportsDataIo/Errors/CfbV3StatsPlayerGameStatsByWeekFinalError.cs)&gt;</code>
 
@@ -9570,7 +9572,7 @@ catch (ApiException<CfbV3StatsPlayerGameStatsByWeekFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerGame4&gt;&gt; CfbV3StatsPlayerGameStatsByWeekLiveFinal(CfbV3StatsPlayerGameStatsByWeekLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerGameCfbApi&gt;&gt; CfbV3StatsPlayerGameStatsByWeekLiveFinal(CfbV3StatsPlayerGameStatsByWeekLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -9600,7 +9602,7 @@ try
             Season = "some example string",
             Week = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerGame4>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerGameCfbApi>
 }
 catch (ApiException<CfbV3StatsPlayerGameStatsByWeekLiveFinalError> ex)
 {
@@ -9629,7 +9631,7 @@ catch (ApiException<CfbV3StatsPlayerGameStatsByWeekLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGame4](src/SportsDataIo/Models/PlayerGame4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGameCfbApi](src/SportsDataIo/Models/PlayerGameCfbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3StatsPlayerGameStatsByWeekLiveFinalError](src/SportsDataIo/Errors/CfbV3StatsPlayerGameStatsByWeekLiveFinalError.cs)&gt;</code>
 
@@ -9642,7 +9644,7 @@ catch (ApiException<CfbV3StatsPlayerGameStatsByWeekLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeason5&gt;&gt; CfbV3StatsPlayerSeasonStats(CfbV3StatsPlayerSeasonStatsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeasonCfbApi&gt;&gt; CfbV3StatsPlayerSeasonStats(CfbV3StatsPlayerSeasonStatsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -9670,7 +9672,7 @@ try
         Format = Format.Json,
         Season = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeason5>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeasonCfbApi>
 }
 catch (ApiException<CfbV3StatsPlayerSeasonStatsError> ex)
 {
@@ -9699,7 +9701,7 @@ catch (ApiException<CfbV3StatsPlayerSeasonStatsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeason5](src/SportsDataIo/Models/PlayerSeason5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeasonCfbApi](src/SportsDataIo/Models/PlayerSeasonCfbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3StatsPlayerSeasonStatsError](src/SportsDataIo/Errors/CfbV3StatsPlayerSeasonStatsError.cs)&gt;</code>
 
@@ -9712,7 +9714,7 @@ catch (ApiException<CfbV3StatsPlayerSeasonStatsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeason5&gt;&gt; CfbV3StatsPlayerSeasonStatsByTeam(CfbV3StatsPlayerSeasonStatsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeasonCfbApi&gt;&gt; CfbV3StatsPlayerSeasonStatsByTeam(CfbV3StatsPlayerSeasonStatsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -9742,7 +9744,7 @@ try
             Season = "some example string",
             Team = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeason5>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeasonCfbApi>
 }
 catch (ApiException<CfbV3StatsPlayerSeasonStatsByTeamError> ex)
 {
@@ -9771,7 +9773,7 @@ catch (ApiException<CfbV3StatsPlayerSeasonStatsByTeamError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeason5](src/SportsDataIo/Models/PlayerSeason5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeasonCfbApi](src/SportsDataIo/Models/PlayerSeasonCfbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3StatsPlayerSeasonStatsByTeamError](src/SportsDataIo/Errors/CfbV3StatsPlayerSeasonStatsByTeamError.cs)&gt;</code>
 
@@ -9784,7 +9786,7 @@ catch (ApiException<CfbV3StatsPlayerSeasonStatsByTeamError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamGame4&gt;&gt; CfbV3StatsTeamGameStatsByWeekFinal(CfbV3StatsTeamGameStatsByWeekFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamGameCfbApi&gt;&gt; CfbV3StatsTeamGameStatsByWeekFinal(CfbV3StatsTeamGameStatsByWeekFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -9814,7 +9816,7 @@ try
             Season = "some example string",
             Week = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<TeamGame4>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamGameCfbApi>
 }
 catch (ApiException<CfbV3StatsTeamGameStatsByWeekFinalError> ex)
 {
@@ -9843,7 +9845,7 @@ catch (ApiException<CfbV3StatsTeamGameStatsByWeekFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamGame4](src/SportsDataIo/Models/TeamGame4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamGameCfbApi](src/SportsDataIo/Models/TeamGameCfbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CfbV3StatsTeamGameStatsByWeekFinalError](src/SportsDataIo/Errors/CfbV3StatsTeamGameStatsByWeekFinalError.cs)&gt;</code>
 
@@ -9927,7 +9929,7 @@ catch (ApiException<CwbbV3ScoresAreAnyGamesInProgressError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Game16&gt;&gt; CwbbV3ScoresGamesByDateFinal(CwbbV3ScoresGamesByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameCwbbApi&gt;&gt; CwbbV3ScoresGamesByDateFinal(CwbbV3ScoresGamesByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -9955,7 +9957,7 @@ try
         Format = Format.Json,
         Date = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Game16>
+    // TODO: Handle 'response' of type IReadOnlyList<GameCwbbApi>
 }
 catch (ApiException<CwbbV3ScoresGamesByDateFinalError> ex)
 {
@@ -9984,7 +9986,7 @@ catch (ApiException<CwbbV3ScoresGamesByDateFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Game16](src/SportsDataIo/Models/Game16.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameCwbbApi](src/SportsDataIo/Models/GameCwbbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CwbbV3ScoresGamesByDateFinalError](src/SportsDataIo/Errors/CwbbV3ScoresGamesByDateFinalError.cs)&gt;</code>
 
@@ -9997,7 +9999,7 @@ catch (ApiException<CwbbV3ScoresGamesByDateFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Game16&gt;&gt; CwbbV3ScoresGamesByDateLiveFinal(CwbbV3ScoresGamesByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameCwbbApi&gt;&gt; CwbbV3ScoresGamesByDateLiveFinal(CwbbV3ScoresGamesByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -10022,7 +10024,7 @@ try
 {
     var response = await client.CwbbV3Scores.CwbbV3ScoresGamesByDateLiveFinal(
         new CwbbV3ScoresGamesByDateLiveFinalRequest { Format = Format.Json, Date = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<Game16>
+    // TODO: Handle 'response' of type IReadOnlyList<GameCwbbApi>
 }
 catch (ApiException<CwbbV3ScoresGamesByDateLiveFinalError> ex)
 {
@@ -10051,7 +10053,7 @@ catch (ApiException<CwbbV3ScoresGamesByDateLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Game16](src/SportsDataIo/Models/Game16.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameCwbbApi](src/SportsDataIo/Models/GameCwbbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CwbbV3ScoresGamesByDateLiveFinalError](src/SportsDataIo/Errors/CwbbV3ScoresGamesByDateLiveFinalError.cs)&gt;</code>
 
@@ -10064,7 +10066,7 @@ catch (ApiException<CwbbV3ScoresGamesByDateLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Conference2&gt;&gt; CwbbV3ScoresLeagueHierarchy(CwbbV3ScoresLeagueHierarchyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;ConferenceCwbbApi&gt;&gt; CwbbV3ScoresLeagueHierarchy(CwbbV3ScoresLeagueHierarchyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -10091,7 +10093,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Conference2>
+    // TODO: Handle 'response' of type IReadOnlyList<ConferenceCwbbApi>
 }
 catch (ApiException<CwbbV3ScoresLeagueHierarchyError> ex)
 {
@@ -10120,7 +10122,7 @@ catch (ApiException<CwbbV3ScoresLeagueHierarchyError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Conference2](src/SportsDataIo/Models/Conference2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[ConferenceCwbbApi](src/SportsDataIo/Models/ConferenceCwbbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CwbbV3ScoresLeagueHierarchyError](src/SportsDataIo/Errors/CwbbV3ScoresLeagueHierarchyError.cs)&gt;</code>
 
@@ -10133,7 +10135,7 @@ catch (ApiException<CwbbV3ScoresLeagueHierarchyError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Game16&gt;&gt; CwbbV3ScoresSchedules(CwbbV3ScoresSchedulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameCwbbApi&gt;&gt; CwbbV3ScoresSchedules(CwbbV3ScoresSchedulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -10161,7 +10163,7 @@ try
         Format = Format.Json,
         Season = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Game16>
+    // TODO: Handle 'response' of type IReadOnlyList<GameCwbbApi>
 }
 catch (ApiException<CwbbV3ScoresSchedulesError> ex)
 {
@@ -10190,7 +10192,7 @@ catch (ApiException<CwbbV3ScoresSchedulesError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Game16](src/SportsDataIo/Models/Game16.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameCwbbApi](src/SportsDataIo/Models/GameCwbbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CwbbV3ScoresSchedulesError](src/SportsDataIo/Errors/CwbbV3ScoresSchedulesError.cs)&gt;</code>
 
@@ -10203,7 +10205,7 @@ catch (ApiException<CwbbV3ScoresSchedulesError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;ScheduleBasic6&gt;&gt; CwbbV3ScoresSchedulesBasic(CwbbV3ScoresSchedulesBasicRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;ScheduleBasicCwbbApi&gt;&gt; CwbbV3ScoresSchedulesBasic(CwbbV3ScoresSchedulesBasicRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -10231,7 +10233,7 @@ try
         Format = Format.Json,
         Season = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<ScheduleBasic6>
+    // TODO: Handle 'response' of type IReadOnlyList<ScheduleBasicCwbbApi>
 }
 catch (ApiException<CwbbV3ScoresSchedulesBasicError> ex)
 {
@@ -10260,7 +10262,7 @@ catch (ApiException<CwbbV3ScoresSchedulesBasicError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[ScheduleBasic6](src/SportsDataIo/Models/ScheduleBasic6.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[ScheduleBasicCwbbApi](src/SportsDataIo/Models/ScheduleBasicCwbbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CwbbV3ScoresSchedulesBasicError](src/SportsDataIo/Errors/CwbbV3ScoresSchedulesBasicError.cs)&gt;</code>
 
@@ -10273,7 +10275,7 @@ catch (ApiException<CwbbV3ScoresSchedulesBasicError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;Season5&gt; CwbbV3ScoresSeasonCurrent(CwbbV3ScoresSeasonCurrentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;SeasonCwbbApi&gt; CwbbV3ScoresSeasonCurrent(CwbbV3ScoresSeasonCurrentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -10300,7 +10302,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type Season5
+    // TODO: Handle 'response' of type SeasonCwbbApi
 }
 catch (ApiException<CwbbV3ScoresSeasonCurrentError> ex)
 {
@@ -10329,7 +10331,7 @@ catch (ApiException<CwbbV3ScoresSeasonCurrentError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[Season5](src/SportsDataIo/Models/Season5.cs)</code>
+**OnSuccess**: <code>[SeasonCwbbApi](src/SportsDataIo/Models/SeasonCwbbApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CwbbV3ScoresSeasonCurrentError](src/SportsDataIo/Errors/CwbbV3ScoresSeasonCurrentError.cs)&gt;</code>
 
@@ -10342,7 +10344,7 @@ catch (ApiException<CwbbV3ScoresSeasonCurrentError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Team7&gt;&gt; CwbbV3ScoresTeamProfilesAll(CwbbV3ScoresTeamProfilesAllRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamCwbbApi&gt;&gt; CwbbV3ScoresTeamProfilesAll(CwbbV3ScoresTeamProfilesAllRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -10369,7 +10371,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Team7>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamCwbbApi>
 }
 catch (ApiException<CwbbV3ScoresTeamProfilesAllError> ex)
 {
@@ -10398,7 +10400,7 @@ catch (ApiException<CwbbV3ScoresTeamProfilesAllError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Team7](src/SportsDataIo/Models/Team7.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamCwbbApi](src/SportsDataIo/Models/TeamCwbbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[CwbbV3ScoresTeamProfilesAllError](src/SportsDataIo/Errors/CwbbV3ScoresTeamProfilesAllError.cs)&gt;</code>
 
@@ -10481,7 +10483,7 @@ catch (ApiException<GolfV2CoursesCoursesError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;Season7&gt; GolfV2CurrentseasonSeasonCurrent(GolfV2CurrentseasonSeasonCurrentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;SeasonGolfApi&gt; GolfV2CurrentseasonSeasonCurrent(GolfV2CurrentseasonSeasonCurrentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -10508,7 +10510,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type Season7
+    // TODO: Handle 'response' of type SeasonGolfApi
 }
 catch (ApiException<GolfV2CurrentseasonSeasonCurrentError> ex)
 {
@@ -10537,7 +10539,7 @@ catch (ApiException<GolfV2CurrentseasonSeasonCurrentError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[Season7](src/SportsDataIo/Models/Season7.cs)</code>
+**OnSuccess**: <code>[SeasonGolfApi](src/SportsDataIo/Models/SeasonGolfApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[GolfV2CurrentseasonSeasonCurrentError](src/SportsDataIo/Errors/GolfV2CurrentseasonSeasonCurrentError.cs)&gt;</code>
 
@@ -10550,7 +10552,7 @@ catch (ApiException<GolfV2CurrentseasonSeasonCurrentError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;DfsSlateWithOwnershipProjection&gt; GolfV2DfsslateownershipprojectionsbyslateidDfsSlateOwnershipProjectionsBySlate(GolfV2DfsslateownershipprojectionsbyslateidDfsSlateOwnershipProjectionsBySlateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;DfsSlateWithOwnershipProjectionGolfApi&gt; GolfV2DfsslateownershipprojectionsbyslateidDfsSlateOwnershipProjectionsBySlate(GolfV2DfsslateownershipprojectionsbyslateidDfsSlateOwnershipProjectionsBySlateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -10579,7 +10581,7 @@ try
             Format = Format.Json,
             SlateId = 1,
         });
-    // TODO: Handle 'response' of type DfsSlateWithOwnershipProjection
+    // TODO: Handle 'response' of type DfsSlateWithOwnershipProjectionGolfApi
 }
 catch (ApiException<GolfV2DfsslateownershipprojectionsbyslateidDfsSlateOwnershipProjectionsBySlateError> ex)
 {
@@ -10608,7 +10610,7 @@ catch (ApiException<GolfV2DfsslateownershipprojectionsbyslateidDfsSlateOwnership
 <dl>
 <dd>
 
-**OnSuccess**: <code>[DfsSlateWithOwnershipProjection](src/SportsDataIo/Models/DfsSlateWithOwnershipProjection.cs)</code>
+**OnSuccess**: <code>[DfsSlateWithOwnershipProjectionGolfApi](src/SportsDataIo/Models/DfsSlateWithOwnershipProjectionGolfApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[GolfV2DfsslateownershipprojectionsbyslateidDfsSlateOwnershipProjectionsBySlateError](src/SportsDataIo/Errors/GolfV2DfsslateownershipprojectionsbyslateidDfsSlateOwnershipProjectionsBySlateError.cs)&gt;</code>
 
@@ -10621,7 +10623,7 @@ catch (ApiException<GolfV2DfsslateownershipprojectionsbyslateidDfsSlateOwnership
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;DfsSlate2&gt;&gt; GolfV2DfsslatesbytournamentDfsSlatesByTournament(GolfV2DfsslatesbytournamentDfsSlatesByTournamentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;DfsSlateGolfApi&gt;&gt; GolfV2DfsslatesbytournamentDfsSlatesByTournament(GolfV2DfsslatesbytournamentDfsSlatesByTournamentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -10650,7 +10652,7 @@ try
             Format = Format.Json,
             Tournamentid = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<DfsSlate2>
+    // TODO: Handle 'response' of type IReadOnlyList<DfsSlateGolfApi>
 }
 catch (ApiException<GolfV2DfsslatesbytournamentDfsSlatesByTournamentError> ex)
 {
@@ -10679,7 +10681,7 @@ catch (ApiException<GolfV2DfsslatesbytournamentDfsSlatesByTournamentError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[DfsSlate2](src/SportsDataIo/Models/DfsSlate2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[DfsSlateGolfApi](src/SportsDataIo/Models/DfsSlateGolfApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[GolfV2DfsslatesbytournamentDfsSlatesByTournamentError](src/SportsDataIo/Errors/GolfV2DfsslatesbytournamentDfsSlatesByTournamentError.cs)&gt;</code>
 
@@ -11047,7 +11049,7 @@ catch (ApiException<GolfV2LeaderboardfinalLeaderboardFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;News2&gt;&gt; GolfV2NewsNews(GolfV2NewsNewsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;NewsGolfApi&gt;&gt; GolfV2NewsNews(GolfV2NewsNewsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -11071,7 +11073,7 @@ Basic RotoBaller news feed, with limited stories available - usually 0-1 stories
 try
 {
     var response = await client.GolfV2.GolfV2NewsNews(new GolfV2NewsNewsRequest { Format = Format.Json });
-    // TODO: Handle 'response' of type IReadOnlyList<News2>
+    // TODO: Handle 'response' of type IReadOnlyList<NewsGolfApi>
 }
 catch (ApiException<GolfV2NewsNewsError> ex)
 {
@@ -11100,7 +11102,7 @@ catch (ApiException<GolfV2NewsNewsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[News2](src/SportsDataIo/Models/News2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[NewsGolfApi](src/SportsDataIo/Models/NewsGolfApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[GolfV2NewsNewsError](src/SportsDataIo/Errors/GolfV2NewsNewsError.cs)&gt;</code>
 
@@ -11113,7 +11115,7 @@ catch (ApiException<GolfV2NewsNewsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;News2&gt;&gt; GolfV2NewsbydateNewsByDate(GolfV2NewsbydateNewsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;NewsGolfApi&gt;&gt; GolfV2NewsbydateNewsByDate(GolfV2NewsbydateNewsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -11141,7 +11143,7 @@ try
         Format = Format.Json,
         Date = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<News2>
+    // TODO: Handle 'response' of type IReadOnlyList<NewsGolfApi>
 }
 catch (ApiException<GolfV2NewsbydateNewsByDateError> ex)
 {
@@ -11170,7 +11172,7 @@ catch (ApiException<GolfV2NewsbydateNewsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[News2](src/SportsDataIo/Models/News2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[NewsGolfApi](src/SportsDataIo/Models/NewsGolfApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[GolfV2NewsbydateNewsByDateError](src/SportsDataIo/Errors/GolfV2NewsbydateNewsByDateError.cs)&gt;</code>
 
@@ -11183,7 +11185,7 @@ catch (ApiException<GolfV2NewsbydateNewsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;Player8&gt; GolfV2PlayerPlayer(GolfV2PlayerPlayerRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;PlayerGolfApi&gt; GolfV2PlayerPlayer(GolfV2PlayerPlayerRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -11211,7 +11213,7 @@ try
         Format = Format.Json,
         Playerid = "some example string",
     });
-    // TODO: Handle 'response' of type Player8
+    // TODO: Handle 'response' of type PlayerGolfApi
 }
 catch (ApiException<GolfV2PlayerPlayerError> ex)
 {
@@ -11240,7 +11242,7 @@ catch (ApiException<GolfV2PlayerPlayerError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[Player8](src/SportsDataIo/Models/Player8.cs)</code>
+**OnSuccess**: <code>[PlayerGolfApi](src/SportsDataIo/Models/PlayerGolfApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[GolfV2PlayerPlayerError](src/SportsDataIo/Errors/GolfV2PlayerPlayerError.cs)&gt;</code>
 
@@ -11253,7 +11255,7 @@ catch (ApiException<GolfV2PlayerPlayerError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Player8&gt;&gt; GolfV2PlayersPlayerProfilesAll(GolfV2PlayersPlayerProfilesAllRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerGolfApi&gt;&gt; GolfV2PlayersPlayerProfilesAll(GolfV2PlayersPlayerProfilesAllRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -11280,7 +11282,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Player8>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerGolfApi>
 }
 catch (ApiException<GolfV2PlayersPlayerProfilesAllError> ex)
 {
@@ -11309,7 +11311,7 @@ catch (ApiException<GolfV2PlayersPlayerProfilesAllError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Player8](src/SportsDataIo/Models/Player8.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGolfApi](src/SportsDataIo/Models/PlayerGolfApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[GolfV2PlayersPlayerProfilesAllError](src/SportsDataIo/Errors/GolfV2PlayersPlayerProfilesAllError.cs)&gt;</code>
 
@@ -11322,7 +11324,7 @@ catch (ApiException<GolfV2PlayersPlayerProfilesAllError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeason9&gt;&gt; GolfV2PlayerseasonstatsPlayerSeasonStats(GolfV2PlayerseasonstatsPlayerSeasonStatsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeasonGolfApi&gt;&gt; GolfV2PlayerseasonstatsPlayerSeasonStats(GolfV2PlayerseasonstatsPlayerSeasonStatsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -11347,7 +11349,7 @@ try
 {
     var response = await client.GolfV2.GolfV2PlayerseasonstatsPlayerSeasonStats(
         new GolfV2PlayerseasonstatsPlayerSeasonStatsRequest { Format = Format.Json, Season = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeason9>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeasonGolfApi>
 }
 catch (ApiException<GolfV2PlayerseasonstatsPlayerSeasonStatsError> ex)
 {
@@ -11376,7 +11378,7 @@ catch (ApiException<GolfV2PlayerseasonstatsPlayerSeasonStatsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeason9](src/SportsDataIo/Models/PlayerSeason9.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeasonGolfApi](src/SportsDataIo/Models/PlayerSeasonGolfApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[GolfV2PlayerseasonstatsPlayerSeasonStatsError](src/SportsDataIo/Errors/GolfV2PlayerseasonstatsPlayerSeasonStatsError.cs)&gt;</code>
 
@@ -11744,7 +11746,7 @@ catch (ApiException<GolfV2PlayertournamentroundscoresfinalScoresByTournamentFina
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeason9&gt;&gt; GolfV2RankingsRankings(GolfV2RankingsRankingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeasonGolfApi&gt;&gt; GolfV2RankingsRankings(GolfV2RankingsRankingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -11772,7 +11774,7 @@ try
         Format = Format.Json,
         Season = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeason9>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeasonGolfApi>
 }
 catch (ApiException<GolfV2RankingsRankingsError> ex)
 {
@@ -11801,7 +11803,7 @@ catch (ApiException<GolfV2RankingsRankingsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeason9](src/SportsDataIo/Models/PlayerSeason9.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeasonGolfApi](src/SportsDataIo/Models/PlayerSeasonGolfApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[GolfV2RankingsRankingsError](src/SportsDataIo/Errors/GolfV2RankingsRankingsError.cs)&gt;</code>
 
@@ -11814,7 +11816,7 @@ catch (ApiException<GolfV2RankingsRankingsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Tournament1&gt;&gt; GolfV2TournamentsScheduleBySeason(GolfV2TournamentsScheduleBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TournamentGolfApi&gt;&gt; GolfV2TournamentsScheduleBySeason(GolfV2TournamentsScheduleBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -11842,7 +11844,7 @@ try
         Format = Format.Json,
         Season = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Tournament1>
+    // TODO: Handle 'response' of type IReadOnlyList<TournamentGolfApi>
 }
 catch (ApiException<GolfV2TournamentsScheduleBySeasonError> ex)
 {
@@ -11871,7 +11873,7 @@ catch (ApiException<GolfV2TournamentsScheduleBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Tournament1](src/SportsDataIo/Models/Tournament1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TournamentGolfApi](src/SportsDataIo/Models/TournamentGolfApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[GolfV2TournamentsScheduleBySeasonError](src/SportsDataIo/Errors/GolfV2TournamentsScheduleBySeasonError.cs)&gt;</code>
 
@@ -11884,7 +11886,7 @@ catch (ApiException<GolfV2TournamentsScheduleBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Tournament1&gt;&gt; GolfV2TournamentsSchedules(GolfV2TournamentsSchedulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TournamentGolfApi&gt;&gt; GolfV2TournamentsSchedules(GolfV2TournamentsSchedulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -11911,7 +11913,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Tournament1>
+    // TODO: Handle 'response' of type IReadOnlyList<TournamentGolfApi>
 }
 catch (ApiException<GolfV2TournamentsSchedulesError> ex)
 {
@@ -11940,7 +11942,7 @@ catch (ApiException<GolfV2TournamentsSchedulesError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Tournament1](src/SportsDataIo/Models/Tournament1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TournamentGolfApi](src/SportsDataIo/Models/TournamentGolfApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[GolfV2TournamentsSchedulesError](src/SportsDataIo/Errors/GolfV2TournamentsSchedulesError.cs)&gt;</code>
 
@@ -11953,7 +11955,7 @@ catch (ApiException<GolfV2TournamentsSchedulesError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;DfsSlateWithOwnershipProjection&gt;&gt; GolfV2UpcomingdfsslateownershipprojectionsDfsSlateOwnershipProjectionsUpcoming(GolfV2UpcomingdfsslateownershipprojectionsDfsSlateOwnershipProjectionsUpcomingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;DfsSlateWithOwnershipProjectionGolfApi&gt;&gt; GolfV2UpcomingdfsslateownershipprojectionsDfsSlateOwnershipProjectionsUpcoming(GolfV2UpcomingdfsslateownershipprojectionsDfsSlateOwnershipProjectionsUpcomingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -11981,7 +11983,7 @@ try
         {
             Format = Format.Json,
         });
-    // TODO: Handle 'response' of type IReadOnlyList<DfsSlateWithOwnershipProjection>
+    // TODO: Handle 'response' of type IReadOnlyList<DfsSlateWithOwnershipProjectionGolfApi>
 }
 catch (ApiException<GolfV2UpcomingdfsslateownershipprojectionsDfsSlateOwnershipProjectionsUpcomingError> ex)
 {
@@ -12010,7 +12012,7 @@ catch (ApiException<GolfV2UpcomingdfsslateownershipprojectionsDfsSlateOwnershipP
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[DfsSlateWithOwnershipProjection](src/SportsDataIo/Models/DfsSlateWithOwnershipProjection.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[DfsSlateWithOwnershipProjectionGolfApi](src/SportsDataIo/Models/DfsSlateWithOwnershipProjectionGolfApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[GolfV2UpcomingdfsslateownershipprojectionsDfsSlateOwnershipProjectionsUpcomingError](src/SportsDataIo/Errors/GolfV2UpcomingdfsslateownershipprojectionsDfsSlateOwnershipProjectionsUpcomingError.cs)&gt;</code>
 
@@ -12027,7 +12029,7 @@ catch (ApiException<GolfV2UpcomingdfsslateownershipprojectionsDfsSlateOwnershipP
 > Source: [GolfV3Headshots](src/SportsDataIo/Api/GolfV3Headshots.cs)
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Headshot1&gt;&gt; GolfV3HeadshotsHeadshots(GolfV3HeadshotsHeadshotsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;HeadshotGolfApi&gt;&gt; GolfV3HeadshotsHeadshots(GolfV3HeadshotsHeadshotsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -12054,7 +12056,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Headshot1>
+    // TODO: Handle 'response' of type IReadOnlyList<HeadshotGolfApi>
 }
 catch (ApiException<GolfV3HeadshotsHeadshotsError> ex)
 {
@@ -12083,7 +12085,7 @@ catch (ApiException<GolfV3HeadshotsHeadshotsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Headshot1](src/SportsDataIo/Models/Headshot1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[HeadshotGolfApi](src/SportsDataIo/Models/HeadshotGolfApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[GolfV3HeadshotsHeadshotsError](src/SportsDataIo/Errors/GolfV3HeadshotsHeadshotsError.cs)&gt;</code>
 
@@ -12100,7 +12102,7 @@ catch (ApiException<GolfV3HeadshotsHeadshotsError> ex)
 > Source: [GolfV3Odds](src/SportsDataIo/Api/GolfV3Odds.cs)
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent4&gt;&gt; GolfV3OddsBettingEventsByDate(GolfV3OddsBettingEventsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEventGolfApi&gt;&gt; GolfV3OddsBettingEventsByDate(GolfV3OddsBettingEventsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -12128,7 +12130,7 @@ try
         Format = Format.Json,
         Date = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent4>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEventGolfApi>
 }
 catch (ApiException<GolfV3OddsBettingEventsByDateError> ex)
 {
@@ -12157,7 +12159,7 @@ catch (ApiException<GolfV3OddsBettingEventsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent4](src/SportsDataIo/Models/BettingEvent4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEventGolfApi](src/SportsDataIo/Models/BettingEventGolfApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[GolfV3OddsBettingEventsByDateError](src/SportsDataIo/Errors/GolfV3OddsBettingEventsByDateError.cs)&gt;</code>
 
@@ -12170,7 +12172,7 @@ catch (ApiException<GolfV3OddsBettingEventsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent4&gt;&gt; GolfV3OddsBettingEventsBySeason(GolfV3OddsBettingEventsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEventGolfApi&gt;&gt; GolfV3OddsBettingEventsBySeason(GolfV3OddsBettingEventsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -12198,7 +12200,7 @@ try
         Format = Format.Json,
         Season = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent4>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEventGolfApi>
 }
 catch (ApiException<GolfV3OddsBettingEventsBySeasonError> ex)
 {
@@ -12227,7 +12229,7 @@ catch (ApiException<GolfV3OddsBettingEventsBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent4](src/SportsDataIo/Models/BettingEvent4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEventGolfApi](src/SportsDataIo/Models/BettingEventGolfApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[GolfV3OddsBettingEventsBySeasonError](src/SportsDataIo/Errors/GolfV3OddsBettingEventsBySeasonError.cs)&gt;</code>
 
@@ -12240,7 +12242,7 @@ catch (ApiException<GolfV3OddsBettingEventsBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BettingMarket2&gt; GolfV3OddsBettingMarket(GolfV3OddsBettingMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;BettingMarketGolfApi&gt; GolfV3OddsBettingMarket(GolfV3OddsBettingMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -12268,7 +12270,7 @@ try
         Format = Format.Json,
         MarketId = "some example string",
     });
-    // TODO: Handle 'response' of type BettingMarket2
+    // TODO: Handle 'response' of type BettingMarketGolfApi
 }
 catch (ApiException<GolfV3OddsBettingMarketError> ex)
 {
@@ -12297,7 +12299,7 @@ catch (ApiException<GolfV3OddsBettingMarketError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BettingMarket2](src/SportsDataIo/Models/BettingMarket2.cs)</code>
+**OnSuccess**: <code>[BettingMarketGolfApi](src/SportsDataIo/Models/BettingMarketGolfApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[GolfV3OddsBettingMarketError](src/SportsDataIo/Errors/GolfV3OddsBettingMarketError.cs)&gt;</code>
 
@@ -12310,7 +12312,7 @@ catch (ApiException<GolfV3OddsBettingMarketError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BettingMarket2&gt; GolfV3OddsBettingMarketSportsbookGroup(GolfV3OddsBettingMarketSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;BettingMarketGolfApi&gt; GolfV3OddsBettingMarketSportsbookGroup(GolfV3OddsBettingMarketSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -12340,7 +12342,7 @@ try
             MarketId = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type BettingMarket2
+    // TODO: Handle 'response' of type BettingMarketGolfApi
 }
 catch (ApiException<GolfV3OddsBettingMarketSportsbookGroupError> ex)
 {
@@ -12369,7 +12371,7 @@ catch (ApiException<GolfV3OddsBettingMarketSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BettingMarket2](src/SportsDataIo/Models/BettingMarket2.cs)</code>
+**OnSuccess**: <code>[BettingMarketGolfApi](src/SportsDataIo/Models/BettingMarketGolfApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[GolfV3OddsBettingMarketSportsbookGroupError](src/SportsDataIo/Errors/GolfV3OddsBettingMarketSportsbookGroupError.cs)&gt;</code>
 
@@ -12382,7 +12384,7 @@ catch (ApiException<GolfV3OddsBettingMarketSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket2&gt;&gt; GolfV3OddsBettingMarketsByEvent(GolfV3OddsBettingMarketsByEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketGolfApi&gt;&gt; GolfV3OddsBettingMarketsByEvent(GolfV3OddsBettingMarketsByEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -12410,7 +12412,7 @@ try
         Format = Format.Json,
         EventId = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket2>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketGolfApi>
 }
 catch (ApiException<GolfV3OddsBettingMarketsByEventError> ex)
 {
@@ -12439,7 +12441,7 @@ catch (ApiException<GolfV3OddsBettingMarketsByEventError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket2](src/SportsDataIo/Models/BettingMarket2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketGolfApi](src/SportsDataIo/Models/BettingMarketGolfApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[GolfV3OddsBettingMarketsByEventError](src/SportsDataIo/Errors/GolfV3OddsBettingMarketsByEventError.cs)&gt;</code>
 
@@ -12452,7 +12454,7 @@ catch (ApiException<GolfV3OddsBettingMarketsByEventError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket2&gt;&gt; GolfV3OddsBettingMarketsByEventSportsbookGroup(GolfV3OddsBettingMarketsByEventSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketGolfApi&gt;&gt; GolfV3OddsBettingMarketsByEventSportsbookGroup(GolfV3OddsBettingMarketsByEventSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -12482,7 +12484,7 @@ try
             EventId = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket2>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketGolfApi>
 }
 catch (ApiException<GolfV3OddsBettingMarketsByEventSportsbookGroupError> ex)
 {
@@ -12511,7 +12513,7 @@ catch (ApiException<GolfV3OddsBettingMarketsByEventSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket2](src/SportsDataIo/Models/BettingMarket2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketGolfApi](src/SportsDataIo/Models/BettingMarketGolfApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[GolfV3OddsBettingMarketsByEventSportsbookGroupError](src/SportsDataIo/Errors/GolfV3OddsBettingMarketsByEventSportsbookGroupError.cs)&gt;</code>
 
@@ -12524,7 +12526,7 @@ catch (ApiException<GolfV3OddsBettingMarketsByEventSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket2&gt;&gt; GolfV3OddsBettingMarketsByMarketType(GolfV3OddsBettingMarketsByMarketTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketGolfApi&gt;&gt; GolfV3OddsBettingMarketsByMarketType(GolfV3OddsBettingMarketsByMarketTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -12554,7 +12556,7 @@ try
             EventId = "some example string",
             MarketTypeId = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket2>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketGolfApi>
 }
 catch (ApiException<GolfV3OddsBettingMarketsByMarketTypeError> ex)
 {
@@ -12583,7 +12585,7 @@ catch (ApiException<GolfV3OddsBettingMarketsByMarketTypeError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket2](src/SportsDataIo/Models/BettingMarket2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketGolfApi](src/SportsDataIo/Models/BettingMarketGolfApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[GolfV3OddsBettingMarketsByMarketTypeError](src/SportsDataIo/Errors/GolfV3OddsBettingMarketsByMarketTypeError.cs)&gt;</code>
 
@@ -12596,7 +12598,7 @@ catch (ApiException<GolfV3OddsBettingMarketsByMarketTypeError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket2&gt;&gt; GolfV3OddsBettingMarketsByMarketTypeSportsbookGroup(GolfV3OddsBettingMarketsByMarketTypeSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketGolfApi&gt;&gt; GolfV3OddsBettingMarketsByMarketTypeSportsbookGroup(GolfV3OddsBettingMarketsByMarketTypeSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -12627,7 +12629,7 @@ try
             MarketTypeId = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket2>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketGolfApi>
 }
 catch (ApiException<GolfV3OddsBettingMarketsByMarketTypeSportsbookGroupError> ex)
 {
@@ -12656,7 +12658,7 @@ catch (ApiException<GolfV3OddsBettingMarketsByMarketTypeSportsbookGroupError> ex
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket2](src/SportsDataIo/Models/BettingMarket2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketGolfApi](src/SportsDataIo/Models/BettingMarketGolfApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[GolfV3OddsBettingMarketsByMarketTypeSportsbookGroupError](src/SportsDataIo/Errors/GolfV3OddsBettingMarketsByMarketTypeSportsbookGroupError.cs)&gt;</code>
 
@@ -12669,7 +12671,7 @@ catch (ApiException<GolfV3OddsBettingMarketsByMarketTypeSportsbookGroupError> ex
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket2&gt;&gt; GolfV3OddsBettingMarketsByTournament(GolfV3OddsBettingMarketsByTournamentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketGolfApi&gt;&gt; GolfV3OddsBettingMarketsByTournament(GolfV3OddsBettingMarketsByTournamentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -12694,7 +12696,7 @@ try
 {
     var response = await client.GolfV3Odds.GolfV3OddsBettingMarketsByTournament(
         new GolfV3OddsBettingMarketsByTournamentRequest { Format = Format.Json, Tournamentid = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket2>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketGolfApi>
 }
 catch (ApiException<GolfV3OddsBettingMarketsByTournamentError> ex)
 {
@@ -12723,7 +12725,7 @@ catch (ApiException<GolfV3OddsBettingMarketsByTournamentError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket2](src/SportsDataIo/Models/BettingMarket2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketGolfApi](src/SportsDataIo/Models/BettingMarketGolfApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[GolfV3OddsBettingMarketsByTournamentError](src/SportsDataIo/Errors/GolfV3OddsBettingMarketsByTournamentError.cs)&gt;</code>
 
@@ -12736,7 +12738,7 @@ catch (ApiException<GolfV3OddsBettingMarketsByTournamentError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket2&gt;&gt; GolfV3OddsBettingMarketsByTournamentSportsbookGroup(GolfV3OddsBettingMarketsByTournamentSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketGolfApi&gt;&gt; GolfV3OddsBettingMarketsByTournamentSportsbookGroup(GolfV3OddsBettingMarketsByTournamentSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -12766,7 +12768,7 @@ try
             Tournamentid = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket2>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketGolfApi>
 }
 catch (ApiException<GolfV3OddsBettingMarketsByTournamentSportsbookGroupError> ex)
 {
@@ -12795,7 +12797,7 @@ catch (ApiException<GolfV3OddsBettingMarketsByTournamentSportsbookGroupError> ex
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket2](src/SportsDataIo/Models/BettingMarket2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketGolfApi](src/SportsDataIo/Models/BettingMarketGolfApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[GolfV3OddsBettingMarketsByTournamentSportsbookGroupError](src/SportsDataIo/Errors/GolfV3OddsBettingMarketsByTournamentSportsbookGroupError.cs)&gt;</code>
 
@@ -12808,7 +12810,7 @@ catch (ApiException<GolfV3OddsBettingMarketsByTournamentSportsbookGroupError> ex
 </details>
 
 <details>
-<summary><code>Task&lt;BettingEntityMetadataCollection2&gt; GolfV3OddsBettingMetadata(GolfV3OddsBettingMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;BettingEntityMetadataCollectionGolfApi&gt; GolfV3OddsBettingMetadata(GolfV3OddsBettingMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -12835,7 +12837,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type BettingEntityMetadataCollection2
+    // TODO: Handle 'response' of type BettingEntityMetadataCollectionGolfApi
 }
 catch (ApiException<GolfV3OddsBettingMetadataError> ex)
 {
@@ -12864,7 +12866,7 @@ catch (ApiException<GolfV3OddsBettingMetadataError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BettingEntityMetadataCollection2](src/SportsDataIo/Models/BettingEntityMetadataCollection2.cs)</code>
+**OnSuccess**: <code>[BettingEntityMetadataCollectionGolfApi](src/SportsDataIo/Models/BettingEntityMetadataCollectionGolfApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[GolfV3OddsBettingMetadataError](src/SportsDataIo/Errors/GolfV3OddsBettingMetadataError.cs)&gt;</code>
 
@@ -12877,7 +12879,7 @@ catch (ApiException<GolfV3OddsBettingMetadataError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket2&gt;&gt; GolfV3OddsBettingPlayerPropsByTournamentSportsbookGroup(GolfV3OddsBettingPlayerPropsByTournamentSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketGolfApi&gt;&gt; GolfV3OddsBettingPlayerPropsByTournamentSportsbookGroup(GolfV3OddsBettingPlayerPropsByTournamentSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -12907,7 +12909,7 @@ try
             Tournamentid = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket2>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketGolfApi>
 }
 catch (ApiException<GolfV3OddsBettingPlayerPropsByTournamentSportsbookGroupError> ex)
 {
@@ -12936,7 +12938,7 @@ catch (ApiException<GolfV3OddsBettingPlayerPropsByTournamentSportsbookGroupError
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket2](src/SportsDataIo/Models/BettingMarket2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketGolfApi](src/SportsDataIo/Models/BettingMarketGolfApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[GolfV3OddsBettingPlayerPropsByTournamentSportsbookGroupError](src/SportsDataIo/Errors/GolfV3OddsBettingPlayerPropsByTournamentSportsbookGroupError.cs)&gt;</code>
 
@@ -13234,7 +13236,7 @@ catch (ApiException<GolfV3OddsInPlayTournamentOddsLineMovementSportsbookGroupErr
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Sportsbook&gt;&gt; GolfV3OddsSportsbooksByActive(GolfV3OddsSportsbooksByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;SportsbookGolfApi&gt;&gt; GolfV3OddsSportsbooksByActive(GolfV3OddsSportsbooksByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -13261,7 +13263,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Sportsbook>
+    // TODO: Handle 'response' of type IReadOnlyList<SportsbookGolfApi>
 }
 catch (ApiException<GolfV3OddsSportsbooksByActiveError> ex)
 {
@@ -13290,7 +13292,7 @@ catch (ApiException<GolfV3OddsSportsbooksByActiveError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Sportsbook](src/SportsDataIo/Models/Sportsbook.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[SportsbookGolfApi](src/SportsDataIo/Models/SportsbookGolfApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[GolfV3OddsSportsbooksByActiveError](src/SportsDataIo/Errors/GolfV3OddsSportsbooksByActiveError.cs)&gt;</code>
 
@@ -13588,7 +13590,7 @@ catch (ApiException<GolfV3OddsTournamentOddsLineMovementSportsbookGroupError> ex
 > Source: [GolfV3RotoBallerPremiumNews](src/SportsDataIo/Api/GolfV3RotoBallerPremiumNews.cs)
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;News2&gt;&gt; GolfV3NewsRotoballerPremiumNews(GolfV3NewsRotoballerPremiumNewsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;NewsGolfApi&gt;&gt; GolfV3NewsRotoballerPremiumNews(GolfV3NewsRotoballerPremiumNewsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -13613,7 +13615,7 @@ try
 {
     var response = await client.GolfV3RotoBallerPremiumNews.GolfV3NewsRotoballerPremiumNews(
         new GolfV3NewsRotoballerPremiumNewsRequest { Format = Format.Json });
-    // TODO: Handle 'response' of type IReadOnlyList<News2>
+    // TODO: Handle 'response' of type IReadOnlyList<NewsGolfApi>
 }
 catch (ApiException<GolfV3NewsRotoballerPremiumNewsError> ex)
 {
@@ -13642,7 +13644,7 @@ catch (ApiException<GolfV3NewsRotoballerPremiumNewsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[News2](src/SportsDataIo/Models/News2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[NewsGolfApi](src/SportsDataIo/Models/NewsGolfApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[GolfV3NewsRotoballerPremiumNewsError](src/SportsDataIo/Errors/GolfV3NewsRotoballerPremiumNewsError.cs)&gt;</code>
 
@@ -13655,7 +13657,7 @@ catch (ApiException<GolfV3NewsRotoballerPremiumNewsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;News2&gt;&gt; GolfV3NewsRotoballerPremiumNewsByDate(GolfV3NewsRotoballerPremiumNewsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;NewsGolfApi&gt;&gt; GolfV3NewsRotoballerPremiumNewsByDate(GolfV3NewsRotoballerPremiumNewsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -13680,7 +13682,7 @@ try
 {
     var response = await client.GolfV3RotoBallerPremiumNews.GolfV3NewsRotoballerPremiumNewsByDate(
         new GolfV3NewsRotoballerPremiumNewsByDateRequest { Format = Format.Json, Date = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<News2>
+    // TODO: Handle 'response' of type IReadOnlyList<NewsGolfApi>
 }
 catch (ApiException<GolfV3NewsRotoballerPremiumNewsByDateError> ex)
 {
@@ -13709,7 +13711,7 @@ catch (ApiException<GolfV3NewsRotoballerPremiumNewsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[News2](src/SportsDataIo/Models/News2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[NewsGolfApi](src/SportsDataIo/Models/NewsGolfApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[GolfV3NewsRotoballerPremiumNewsByDateError](src/SportsDataIo/Errors/GolfV3NewsRotoballerPremiumNewsByDateError.cs)&gt;</code>
 
@@ -13726,7 +13728,7 @@ catch (ApiException<GolfV3NewsRotoballerPremiumNewsByDateError> ex)
 > Source: [MlbV3Headshots](src/SportsDataIo/Api/MlbV3Headshots.cs)
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Headshot&gt;&gt; MlbV3HeadshotsHeadshots(MlbV3HeadshotsHeadshotsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;HeadshotMlbApi&gt;&gt; MlbV3HeadshotsHeadshots(MlbV3HeadshotsHeadshotsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -13753,7 +13755,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Headshot>
+    // TODO: Handle 'response' of type IReadOnlyList<HeadshotMlbApi>
 }
 catch (ApiException<MlbV3HeadshotsHeadshotsError> ex)
 {
@@ -13782,7 +13784,7 @@ catch (ApiException<MlbV3HeadshotsHeadshotsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Headshot](src/SportsDataIo/Models/Headshot.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[HeadshotMlbApi](src/SportsDataIo/Models/HeadshotMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3HeadshotsHeadshotsError](src/SportsDataIo/Errors/MlbV3HeadshotsHeadshotsError.cs)&gt;</code>
 
@@ -13799,7 +13801,7 @@ catch (ApiException<MlbV3HeadshotsHeadshotsError> ex)
 > Source: [MlbV3Odds](src/SportsDataIo/Api/MlbV3Odds.cs)
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent1&gt;&gt; MlbV3OddsBettingEventsByDate(MlbV3OddsBettingEventsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEventMlbApi&gt;&gt; MlbV3OddsBettingEventsByDate(MlbV3OddsBettingEventsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -13827,7 +13829,7 @@ try
         Format = Format.Json,
         Date = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent1>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEventMlbApi>
 }
 catch (ApiException<MlbV3OddsBettingEventsByDateError> ex)
 {
@@ -13856,7 +13858,7 @@ catch (ApiException<MlbV3OddsBettingEventsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent1](src/SportsDataIo/Models/BettingEvent1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEventMlbApi](src/SportsDataIo/Models/BettingEventMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3OddsBettingEventsByDateError](src/SportsDataIo/Errors/MlbV3OddsBettingEventsByDateError.cs)&gt;</code>
 
@@ -13869,7 +13871,7 @@ catch (ApiException<MlbV3OddsBettingEventsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent1&gt;&gt; MlbV3OddsBettingEventsBySeason(MlbV3OddsBettingEventsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEventMlbApi&gt;&gt; MlbV3OddsBettingEventsBySeason(MlbV3OddsBettingEventsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -13897,7 +13899,7 @@ try
         Format = Format.Json,
         Season = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent1>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEventMlbApi>
 }
 catch (ApiException<MlbV3OddsBettingEventsBySeasonError> ex)
 {
@@ -13926,7 +13928,7 @@ catch (ApiException<MlbV3OddsBettingEventsBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent1](src/SportsDataIo/Models/BettingEvent1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEventMlbApi](src/SportsDataIo/Models/BettingEventMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3OddsBettingEventsBySeasonError](src/SportsDataIo/Errors/MlbV3OddsBettingEventsBySeasonError.cs)&gt;</code>
 
@@ -13939,7 +13941,7 @@ catch (ApiException<MlbV3OddsBettingEventsBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent1&gt;&gt; MlbV3OddsBettingFuturesBySeason(MlbV3OddsBettingFuturesBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEventMlbApi&gt;&gt; MlbV3OddsBettingFuturesBySeason(MlbV3OddsBettingFuturesBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -13967,7 +13969,7 @@ try
         Format = Format.Json,
         Season = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent1>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEventMlbApi>
 }
 catch (ApiException<MlbV3OddsBettingFuturesBySeasonError> ex)
 {
@@ -13996,7 +13998,7 @@ catch (ApiException<MlbV3OddsBettingFuturesBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent1](src/SportsDataIo/Models/BettingEvent1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEventMlbApi](src/SportsDataIo/Models/BettingEventMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3OddsBettingFuturesBySeasonError](src/SportsDataIo/Errors/MlbV3OddsBettingFuturesBySeasonError.cs)&gt;</code>
 
@@ -14009,7 +14011,7 @@ catch (ApiException<MlbV3OddsBettingFuturesBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent1&gt;&gt; MlbV3OddsBettingFuturesBySeasonSportsbookGroup(MlbV3OddsBettingFuturesBySeasonSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEventMlbApi&gt;&gt; MlbV3OddsBettingFuturesBySeasonSportsbookGroup(MlbV3OddsBettingFuturesBySeasonSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -14039,7 +14041,7 @@ try
             Season = "some example string",
             SportsbookGroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent1>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEventMlbApi>
 }
 catch (ApiException<MlbV3OddsBettingFuturesBySeasonSportsbookGroupError> ex)
 {
@@ -14068,7 +14070,7 @@ catch (ApiException<MlbV3OddsBettingFuturesBySeasonSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent1](src/SportsDataIo/Models/BettingEvent1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEventMlbApi](src/SportsDataIo/Models/BettingEventMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3OddsBettingFuturesBySeasonSportsbookGroupError](src/SportsDataIo/Errors/MlbV3OddsBettingFuturesBySeasonSportsbookGroupError.cs)&gt;</code>
 
@@ -14081,7 +14083,7 @@ catch (ApiException<MlbV3OddsBettingFuturesBySeasonSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BettingMarket&gt; MlbV3OddsBettingMarket(MlbV3OddsBettingMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;BettingMarketMlbApi&gt; MlbV3OddsBettingMarket(MlbV3OddsBettingMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -14109,7 +14111,7 @@ try
         Format = Format.Json,
         MarketId = "some example string",
     });
-    // TODO: Handle 'response' of type BettingMarket
+    // TODO: Handle 'response' of type BettingMarketMlbApi
 }
 catch (ApiException<MlbV3OddsBettingMarketError> ex)
 {
@@ -14138,7 +14140,7 @@ catch (ApiException<MlbV3OddsBettingMarketError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BettingMarket](src/SportsDataIo/Models/BettingMarket.cs)</code>
+**OnSuccess**: <code>[BettingMarketMlbApi](src/SportsDataIo/Models/BettingMarketMlbApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3OddsBettingMarketError](src/SportsDataIo/Errors/MlbV3OddsBettingMarketError.cs)&gt;</code>
 
@@ -14151,7 +14153,7 @@ catch (ApiException<MlbV3OddsBettingMarketError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BettingMarket&gt; MlbV3OddsBettingMarketSportsbookGroup(MlbV3OddsBettingMarketSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;BettingMarketMlbApi&gt; MlbV3OddsBettingMarketSportsbookGroup(MlbV3OddsBettingMarketSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -14181,7 +14183,7 @@ try
             MarketId = "some example string",
             SportsbookGroup = "some example string",
         });
-    // TODO: Handle 'response' of type BettingMarket
+    // TODO: Handle 'response' of type BettingMarketMlbApi
 }
 catch (ApiException<MlbV3OddsBettingMarketSportsbookGroupError> ex)
 {
@@ -14210,7 +14212,7 @@ catch (ApiException<MlbV3OddsBettingMarketSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BettingMarket](src/SportsDataIo/Models/BettingMarket.cs)</code>
+**OnSuccess**: <code>[BettingMarketMlbApi](src/SportsDataIo/Models/BettingMarketMlbApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3OddsBettingMarketSportsbookGroupError](src/SportsDataIo/Errors/MlbV3OddsBettingMarketSportsbookGroupError.cs)&gt;</code>
 
@@ -14223,7 +14225,7 @@ catch (ApiException<MlbV3OddsBettingMarketSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket&gt;&gt; MlbV3OddsBettingMarketsByEvent(MlbV3OddsBettingMarketsByEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketMlbApi&gt;&gt; MlbV3OddsBettingMarketsByEvent(MlbV3OddsBettingMarketsByEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -14251,7 +14253,7 @@ try
         Format = Format.Json,
         EventId = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketMlbApi>
 }
 catch (ApiException<MlbV3OddsBettingMarketsByEventError> ex)
 {
@@ -14280,7 +14282,7 @@ catch (ApiException<MlbV3OddsBettingMarketsByEventError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket](src/SportsDataIo/Models/BettingMarket.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketMlbApi](src/SportsDataIo/Models/BettingMarketMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3OddsBettingMarketsByEventError](src/SportsDataIo/Errors/MlbV3OddsBettingMarketsByEventError.cs)&gt;</code>
 
@@ -14293,7 +14295,7 @@ catch (ApiException<MlbV3OddsBettingMarketsByEventError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket&gt;&gt; MlbV3OddsBettingMarketsByEventSportsbookGroup(MlbV3OddsBettingMarketsByEventSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketMlbApi&gt;&gt; MlbV3OddsBettingMarketsByEventSportsbookGroup(MlbV3OddsBettingMarketsByEventSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -14323,7 +14325,7 @@ try
             EventId = "some example string",
             SportsbookGroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketMlbApi>
 }
 catch (ApiException<MlbV3OddsBettingMarketsByEventSportsbookGroupError> ex)
 {
@@ -14352,7 +14354,7 @@ catch (ApiException<MlbV3OddsBettingMarketsByEventSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket](src/SportsDataIo/Models/BettingMarket.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketMlbApi](src/SportsDataIo/Models/BettingMarketMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3OddsBettingMarketsByEventSportsbookGroupError](src/SportsDataIo/Errors/MlbV3OddsBettingMarketsByEventSportsbookGroupError.cs)&gt;</code>
 
@@ -14365,7 +14367,7 @@ catch (ApiException<MlbV3OddsBettingMarketsByEventSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket&gt;&gt; MlbV3OddsBettingMarketsByGame(MlbV3OddsBettingMarketsByGameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketMlbApi&gt;&gt; MlbV3OddsBettingMarketsByGame(MlbV3OddsBettingMarketsByGameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -14393,7 +14395,7 @@ try
         Format = Format.Json,
         GameId = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketMlbApi>
 }
 catch (ApiException<MlbV3OddsBettingMarketsByGameError> ex)
 {
@@ -14422,7 +14424,7 @@ catch (ApiException<MlbV3OddsBettingMarketsByGameError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket](src/SportsDataIo/Models/BettingMarket.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketMlbApi](src/SportsDataIo/Models/BettingMarketMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3OddsBettingMarketsByGameError](src/SportsDataIo/Errors/MlbV3OddsBettingMarketsByGameError.cs)&gt;</code>
 
@@ -14435,7 +14437,7 @@ catch (ApiException<MlbV3OddsBettingMarketsByGameError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket&gt;&gt; MlbV3OddsBettingMarketsByGameSportsbookGroup(MlbV3OddsBettingMarketsByGameSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketMlbApi&gt;&gt; MlbV3OddsBettingMarketsByGameSportsbookGroup(MlbV3OddsBettingMarketsByGameSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -14465,7 +14467,7 @@ try
             GameId = "some example string",
             SportsbookGroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketMlbApi>
 }
 catch (ApiException<MlbV3OddsBettingMarketsByGameSportsbookGroupError> ex)
 {
@@ -14494,7 +14496,7 @@ catch (ApiException<MlbV3OddsBettingMarketsByGameSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket](src/SportsDataIo/Models/BettingMarket.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketMlbApi](src/SportsDataIo/Models/BettingMarketMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3OddsBettingMarketsByGameSportsbookGroupError](src/SportsDataIo/Errors/MlbV3OddsBettingMarketsByGameSportsbookGroupError.cs)&gt;</code>
 
@@ -14507,7 +14509,7 @@ catch (ApiException<MlbV3OddsBettingMarketsByGameSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket&gt;&gt; MlbV3OddsBettingMarketsByMarketType(MlbV3OddsBettingMarketsByMarketTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketMlbApi&gt;&gt; MlbV3OddsBettingMarketsByMarketType(MlbV3OddsBettingMarketsByMarketTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -14537,7 +14539,7 @@ try
             EventId = "some example string",
             MarketTypeId = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketMlbApi>
 }
 catch (ApiException<MlbV3OddsBettingMarketsByMarketTypeError> ex)
 {
@@ -14566,7 +14568,7 @@ catch (ApiException<MlbV3OddsBettingMarketsByMarketTypeError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket](src/SportsDataIo/Models/BettingMarket.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketMlbApi](src/SportsDataIo/Models/BettingMarketMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3OddsBettingMarketsByMarketTypeError](src/SportsDataIo/Errors/MlbV3OddsBettingMarketsByMarketTypeError.cs)&gt;</code>
 
@@ -14579,7 +14581,7 @@ catch (ApiException<MlbV3OddsBettingMarketsByMarketTypeError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket&gt;&gt; MlbV3OddsBettingMarketsByMarketTypeSportsbookGroup(MlbV3OddsBettingMarketsByMarketTypeSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketMlbApi&gt;&gt; MlbV3OddsBettingMarketsByMarketTypeSportsbookGroup(MlbV3OddsBettingMarketsByMarketTypeSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -14610,7 +14612,7 @@ try
             MarketTypeId = "some example string",
             SportsbookGroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketMlbApi>
 }
 catch (ApiException<MlbV3OddsBettingMarketsByMarketTypeSportsbookGroupError> ex)
 {
@@ -14639,7 +14641,7 @@ catch (ApiException<MlbV3OddsBettingMarketsByMarketTypeSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket](src/SportsDataIo/Models/BettingMarket.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketMlbApi](src/SportsDataIo/Models/BettingMarketMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3OddsBettingMarketsByMarketTypeSportsbookGroupError](src/SportsDataIo/Errors/MlbV3OddsBettingMarketsByMarketTypeSportsbookGroupError.cs)&gt;</code>
 
@@ -14652,7 +14654,7 @@ catch (ApiException<MlbV3OddsBettingMarketsByMarketTypeSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BettingEntityMetadataCollection&gt; MlbV3OddsBettingMetadata(MlbV3OddsBettingMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;BettingEntityMetadataCollectionMlbApi&gt; MlbV3OddsBettingMetadata(MlbV3OddsBettingMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -14679,7 +14681,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type BettingEntityMetadataCollection
+    // TODO: Handle 'response' of type BettingEntityMetadataCollectionMlbApi
 }
 catch (ApiException<MlbV3OddsBettingMetadataError> ex)
 {
@@ -14708,7 +14710,7 @@ catch (ApiException<MlbV3OddsBettingMetadataError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BettingEntityMetadataCollection](src/SportsDataIo/Models/BettingEntityMetadataCollection.cs)</code>
+**OnSuccess**: <code>[BettingEntityMetadataCollectionMlbApi](src/SportsDataIo/Models/BettingEntityMetadataCollectionMlbApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3OddsBettingMetadataError](src/SportsDataIo/Errors/MlbV3OddsBettingMetadataError.cs)&gt;</code>
 
@@ -14721,7 +14723,7 @@ catch (ApiException<MlbV3OddsBettingMetadataError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket&gt;&gt; MlbV3OddsBettingPlayerPropsByGame(MlbV3OddsBettingPlayerPropsByGameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketMlbApi&gt;&gt; MlbV3OddsBettingPlayerPropsByGame(MlbV3OddsBettingPlayerPropsByGameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -14749,7 +14751,7 @@ try
         Format = Format.Json,
         GameId = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketMlbApi>
 }
 catch (ApiException<MlbV3OddsBettingPlayerPropsByGameError> ex)
 {
@@ -14778,7 +14780,7 @@ catch (ApiException<MlbV3OddsBettingPlayerPropsByGameError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket](src/SportsDataIo/Models/BettingMarket.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketMlbApi](src/SportsDataIo/Models/BettingMarketMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3OddsBettingPlayerPropsByGameError](src/SportsDataIo/Errors/MlbV3OddsBettingPlayerPropsByGameError.cs)&gt;</code>
 
@@ -14791,7 +14793,7 @@ catch (ApiException<MlbV3OddsBettingPlayerPropsByGameError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket&gt;&gt; MlbV3OddsBettingPlayerPropsByGameSportsbookGroup(MlbV3OddsBettingPlayerPropsByGameSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketMlbApi&gt;&gt; MlbV3OddsBettingPlayerPropsByGameSportsbookGroup(MlbV3OddsBettingPlayerPropsByGameSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -14821,7 +14823,7 @@ try
             GameId = "some example string",
             SportsbookGroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketMlbApi>
 }
 catch (ApiException<MlbV3OddsBettingPlayerPropsByGameSportsbookGroupError> ex)
 {
@@ -14850,7 +14852,7 @@ catch (ApiException<MlbV3OddsBettingPlayerPropsByGameSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket](src/SportsDataIo/Models/BettingMarket.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketMlbApi](src/SportsDataIo/Models/BettingMarketMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3OddsBettingPlayerPropsByGameSportsbookGroupError](src/SportsDataIo/Errors/MlbV3OddsBettingPlayerPropsByGameSportsbookGroupError.cs)&gt;</code>
 
@@ -14863,7 +14865,7 @@ catch (ApiException<MlbV3OddsBettingPlayerPropsByGameSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BettingMarketResult&gt; MlbV3OddsBettingResultsByMarket(MlbV3OddsBettingResultsByMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;BettingMarketResultMlbApi&gt; MlbV3OddsBettingResultsByMarket(MlbV3OddsBettingResultsByMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -14891,7 +14893,7 @@ try
         Format = Format.Json,
         MarketId = "some example string",
     });
-    // TODO: Handle 'response' of type BettingMarketResult
+    // TODO: Handle 'response' of type BettingMarketResultMlbApi
 }
 catch (ApiException<MlbV3OddsBettingResultsByMarketError> ex)
 {
@@ -14920,7 +14922,7 @@ catch (ApiException<MlbV3OddsBettingResultsByMarketError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BettingMarketResult](src/SportsDataIo/Models/BettingMarketResult.cs)</code>
+**OnSuccess**: <code>[BettingMarketResultMlbApi](src/SportsDataIo/Models/BettingMarketResultMlbApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3OddsBettingResultsByMarketError](src/SportsDataIo/Errors/MlbV3OddsBettingResultsByMarketError.cs)&gt;</code>
 
@@ -14933,7 +14935,7 @@ catch (ApiException<MlbV3OddsBettingResultsByMarketError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BettingMarketResult&gt; MlbV3OddsBettingResultsByMarketSportsbookGroup(MlbV3OddsBettingResultsByMarketSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;BettingMarketResultMlbApi&gt; MlbV3OddsBettingResultsByMarketSportsbookGroup(MlbV3OddsBettingResultsByMarketSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -14963,7 +14965,7 @@ try
             MarketId = "some example string",
             SportsbookGroup = "some example string",
         });
-    // TODO: Handle 'response' of type BettingMarketResult
+    // TODO: Handle 'response' of type BettingMarketResultMlbApi
 }
 catch (ApiException<MlbV3OddsBettingResultsByMarketSportsbookGroupError> ex)
 {
@@ -14992,7 +14994,7 @@ catch (ApiException<MlbV3OddsBettingResultsByMarketSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BettingMarketResult](src/SportsDataIo/Models/BettingMarketResult.cs)</code>
+**OnSuccess**: <code>[BettingMarketResultMlbApi](src/SportsDataIo/Models/BettingMarketResultMlbApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3OddsBettingResultsByMarketSportsbookGroupError](src/SportsDataIo/Errors/MlbV3OddsBettingResultsByMarketSportsbookGroupError.cs)&gt;</code>
 
@@ -15005,7 +15007,7 @@ catch (ApiException<MlbV3OddsBettingResultsByMarketSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;GameBettingSplit1&gt; MlbV3OddsBettingSplitsByGame(MlbV3OddsBettingSplitsByGameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;GameBettingSplitMlbApi&gt; MlbV3OddsBettingSplitsByGame(MlbV3OddsBettingSplitsByGameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -15033,7 +15035,7 @@ try
         Format = Format.Json,
         GameId = "some example string",
     });
-    // TODO: Handle 'response' of type GameBettingSplit1
+    // TODO: Handle 'response' of type GameBettingSplitMlbApi
 }
 catch (ApiException<MlbV3OddsBettingSplitsByGameError> ex)
 {
@@ -15062,7 +15064,7 @@ catch (ApiException<MlbV3OddsBettingSplitsByGameError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[GameBettingSplit1](src/SportsDataIo/Models/GameBettingSplit1.cs)</code>
+**OnSuccess**: <code>[GameBettingSplitMlbApi](src/SportsDataIo/Models/GameBettingSplitMlbApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3OddsBettingSplitsByGameError](src/SportsDataIo/Errors/MlbV3OddsBettingSplitsByGameError.cs)&gt;</code>
 
@@ -15075,7 +15077,7 @@ catch (ApiException<MlbV3OddsBettingSplitsByGameError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BettingMarketSplit&gt; MlbV3OddsBettingSplitsByBettingMarket(MlbV3OddsBettingSplitsByBettingMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;BettingMarketSplitMlbApi&gt; MlbV3OddsBettingSplitsByBettingMarket(MlbV3OddsBettingSplitsByBettingMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -15100,7 +15102,7 @@ try
 {
     var response = await client.MlbV3Odds.MlbV3OddsBettingSplitsByBettingMarket(
         new MlbV3OddsBettingSplitsByBettingMarketRequest { Format = Format.Json, MarketId = "some example string" });
-    // TODO: Handle 'response' of type BettingMarketSplit
+    // TODO: Handle 'response' of type BettingMarketSplitMlbApi
 }
 catch (ApiException<MlbV3OddsBettingSplitsByBettingMarketError> ex)
 {
@@ -15129,7 +15131,7 @@ catch (ApiException<MlbV3OddsBettingSplitsByBettingMarketError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BettingMarketSplit](src/SportsDataIo/Models/BettingMarketSplit.cs)</code>
+**OnSuccess**: <code>[BettingMarketSplitMlbApi](src/SportsDataIo/Models/BettingMarketSplitMlbApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3OddsBettingSplitsByBettingMarketError](src/SportsDataIo/Errors/MlbV3OddsBettingSplitsByBettingMarketError.cs)&gt;</code>
 
@@ -15142,7 +15144,7 @@ catch (ApiException<MlbV3OddsBettingSplitsByBettingMarketError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;MatchupTrends2&gt; MlbV3OddsBettingTrendsByMatchup(MlbV3OddsBettingTrendsByMatchupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;MatchupTrendsMlbApi&gt; MlbV3OddsBettingTrendsByMatchup(MlbV3OddsBettingTrendsByMatchupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -15171,7 +15173,7 @@ try
         Team = "some example string",
         Opponent = "some example string",
     });
-    // TODO: Handle 'response' of type MatchupTrends2
+    // TODO: Handle 'response' of type MatchupTrendsMlbApi
 }
 catch (ApiException<MlbV3OddsBettingTrendsByMatchupError> ex)
 {
@@ -15200,7 +15202,7 @@ catch (ApiException<MlbV3OddsBettingTrendsByMatchupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[MatchupTrends2](src/SportsDataIo/Models/MatchupTrends2.cs)</code>
+**OnSuccess**: <code>[MatchupTrendsMlbApi](src/SportsDataIo/Models/MatchupTrendsMlbApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3OddsBettingTrendsByMatchupError](src/SportsDataIo/Errors/MlbV3OddsBettingTrendsByMatchupError.cs)&gt;</code>
 
@@ -15213,7 +15215,7 @@ catch (ApiException<MlbV3OddsBettingTrendsByMatchupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;TeamTrends1&gt; MlbV3OddsBettingTrendsByTeam(MlbV3OddsBettingTrendsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;TeamTrendsMlbApi&gt; MlbV3OddsBettingTrendsByTeam(MlbV3OddsBettingTrendsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -15241,7 +15243,7 @@ try
         Format = Format.Json,
         Team = "some example string",
     });
-    // TODO: Handle 'response' of type TeamTrends1
+    // TODO: Handle 'response' of type TeamTrendsMlbApi
 }
 catch (ApiException<MlbV3OddsBettingTrendsByTeamError> ex)
 {
@@ -15270,7 +15272,7 @@ catch (ApiException<MlbV3OddsBettingTrendsByTeamError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[TeamTrends1](src/SportsDataIo/Models/TeamTrends1.cs)</code>
+**OnSuccess**: <code>[TeamTrendsMlbApi](src/SportsDataIo/Models/TeamTrendsMlbApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3OddsBettingTrendsByTeamError](src/SportsDataIo/Errors/MlbV3OddsBettingTrendsByTeamError.cs)&gt;</code>
 
@@ -15283,7 +15285,7 @@ catch (ApiException<MlbV3OddsBettingTrendsByTeamError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo2&gt;&gt; MlbV3OddsInGameOddsByDate(MlbV3OddsInGameOddsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoMlbApi&gt;&gt; MlbV3OddsInGameOddsByDate(MlbV3OddsInGameOddsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -15311,7 +15313,7 @@ try
         Format = Format.Json,
         Date = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo2>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoMlbApi>
 }
 catch (ApiException<MlbV3OddsInGameOddsByDateError> ex)
 {
@@ -15340,7 +15342,7 @@ catch (ApiException<MlbV3OddsInGameOddsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo2](src/SportsDataIo/Models/GameInfo2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoMlbApi](src/SportsDataIo/Models/GameInfoMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3OddsInGameOddsByDateError](src/SportsDataIo/Errors/MlbV3OddsInGameOddsByDateError.cs)&gt;</code>
 
@@ -15353,7 +15355,7 @@ catch (ApiException<MlbV3OddsInGameOddsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo2&gt;&gt; MlbV3OddsInGameOddsByDateSportsbookGroup(MlbV3OddsInGameOddsByDateSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoMlbApi&gt;&gt; MlbV3OddsInGameOddsByDateSportsbookGroup(MlbV3OddsInGameOddsByDateSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -15383,7 +15385,7 @@ try
             Date = "some example string",
             SportsbookGroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo2>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoMlbApi>
 }
 catch (ApiException<MlbV3OddsInGameOddsByDateSportsbookGroupError> ex)
 {
@@ -15412,7 +15414,7 @@ catch (ApiException<MlbV3OddsInGameOddsByDateSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo2](src/SportsDataIo/Models/GameInfo2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoMlbApi](src/SportsDataIo/Models/GameInfoMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3OddsInGameOddsByDateSportsbookGroupError](src/SportsDataIo/Errors/MlbV3OddsInGameOddsByDateSportsbookGroupError.cs)&gt;</code>
 
@@ -15425,7 +15427,7 @@ catch (ApiException<MlbV3OddsInGameOddsByDateSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo2&gt;&gt; MlbV3OddsInGameOddsLineMovement(MlbV3OddsInGameOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoMlbApi&gt;&gt; MlbV3OddsInGameOddsLineMovement(MlbV3OddsInGameOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -15453,7 +15455,7 @@ try
         Format = Format.Json,
         Gameid = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo2>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoMlbApi>
 }
 catch (ApiException<MlbV3OddsInGameOddsLineMovementError> ex)
 {
@@ -15482,7 +15484,7 @@ catch (ApiException<MlbV3OddsInGameOddsLineMovementError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo2](src/SportsDataIo/Models/GameInfo2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoMlbApi](src/SportsDataIo/Models/GameInfoMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3OddsInGameOddsLineMovementError](src/SportsDataIo/Errors/MlbV3OddsInGameOddsLineMovementError.cs)&gt;</code>
 
@@ -15495,7 +15497,7 @@ catch (ApiException<MlbV3OddsInGameOddsLineMovementError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo2&gt;&gt; MlbV3OddsInGameOddsLineMovementSportsbookGroup(MlbV3OddsInGameOddsLineMovementSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoMlbApi&gt;&gt; MlbV3OddsInGameOddsLineMovementSportsbookGroup(MlbV3OddsInGameOddsLineMovementSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -15525,7 +15527,7 @@ try
             Gameid = "some example string",
             SportsbookGroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo2>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoMlbApi>
 }
 catch (ApiException<MlbV3OddsInGameOddsLineMovementSportsbookGroupError> ex)
 {
@@ -15554,7 +15556,7 @@ catch (ApiException<MlbV3OddsInGameOddsLineMovementSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo2](src/SportsDataIo/Models/GameInfo2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoMlbApi](src/SportsDataIo/Models/GameInfoMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3OddsInGameOddsLineMovementSportsbookGroupError](src/SportsDataIo/Errors/MlbV3OddsInGameOddsLineMovementSportsbookGroupError.cs)&gt;</code>
 
@@ -15567,7 +15569,7 @@ catch (ApiException<MlbV3OddsInGameOddsLineMovementSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfoResult2&gt;&gt; MlbV3OddsInGameOddsLineMovementWithResultingSportsbookGroup(MlbV3OddsInGameOddsLineMovementWithResultingSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoResultMlbApi&gt;&gt; MlbV3OddsInGameOddsLineMovementWithResultingSportsbookGroup(MlbV3OddsInGameOddsLineMovementWithResultingSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -15597,7 +15599,7 @@ try
             Gameid = "some example string",
             SportsbookGroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfoResult2>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoResultMlbApi>
 }
 catch (ApiException<MlbV3OddsInGameOddsLineMovementWithResultingSportsbookGroupError> ex)
 {
@@ -15626,7 +15628,7 @@ catch (ApiException<MlbV3OddsInGameOddsLineMovementWithResultingSportsbookGroupE
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoResult2](src/SportsDataIo/Models/GameInfoResult2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoResultMlbApi](src/SportsDataIo/Models/GameInfoResultMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3OddsInGameOddsLineMovementWithResultingSportsbookGroupError](src/SportsDataIo/Errors/MlbV3OddsInGameOddsLineMovementWithResultingSportsbookGroupError.cs)&gt;</code>
 
@@ -15639,7 +15641,7 @@ catch (ApiException<MlbV3OddsInGameOddsLineMovementWithResultingSportsbookGroupE
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo2&gt;&gt; MlbV3OddsPeriodGameOddsByDate(MlbV3OddsPeriodGameOddsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoMlbApi&gt;&gt; MlbV3OddsPeriodGameOddsByDate(MlbV3OddsPeriodGameOddsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -15667,7 +15669,7 @@ try
         Format = Format.Json,
         Date = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo2>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoMlbApi>
 }
 catch (ApiException<MlbV3OddsPeriodGameOddsByDateError> ex)
 {
@@ -15696,7 +15698,7 @@ catch (ApiException<MlbV3OddsPeriodGameOddsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo2](src/SportsDataIo/Models/GameInfo2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoMlbApi](src/SportsDataIo/Models/GameInfoMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3OddsPeriodGameOddsByDateError](src/SportsDataIo/Errors/MlbV3OddsPeriodGameOddsByDateError.cs)&gt;</code>
 
@@ -15709,7 +15711,7 @@ catch (ApiException<MlbV3OddsPeriodGameOddsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo2&gt;&gt; MlbV3OddsPeriodGameOddsLineMovement(MlbV3OddsPeriodGameOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoMlbApi&gt;&gt; MlbV3OddsPeriodGameOddsLineMovement(MlbV3OddsPeriodGameOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -15734,7 +15736,7 @@ try
 {
     var response = await client.MlbV3Odds.MlbV3OddsPeriodGameOddsLineMovement(
         new MlbV3OddsPeriodGameOddsLineMovementRequest { Format = Format.Json, Gameid = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo2>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoMlbApi>
 }
 catch (ApiException<MlbV3OddsPeriodGameOddsLineMovementError> ex)
 {
@@ -15763,7 +15765,7 @@ catch (ApiException<MlbV3OddsPeriodGameOddsLineMovementError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo2](src/SportsDataIo/Models/GameInfo2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoMlbApi](src/SportsDataIo/Models/GameInfoMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3OddsPeriodGameOddsLineMovementError](src/SportsDataIo/Errors/MlbV3OddsPeriodGameOddsLineMovementError.cs)&gt;</code>
 
@@ -15776,7 +15778,7 @@ catch (ApiException<MlbV3OddsPeriodGameOddsLineMovementError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo2&gt;&gt; MlbV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroup(MlbV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoMlbApi&gt;&gt; MlbV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroup(MlbV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -15806,7 +15808,7 @@ try
             Date = "some example string",
             SportsbookGroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo2>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoMlbApi>
 }
 catch (ApiException<MlbV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError> ex)
 {
@@ -15835,7 +15837,7 @@ catch (ApiException<MlbV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError>
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo2](src/SportsDataIo/Models/GameInfo2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoMlbApi](src/SportsDataIo/Models/GameInfoMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError](src/SportsDataIo/Errors/MlbV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError.cs)&gt;</code>
 
@@ -15848,7 +15850,7 @@ catch (ApiException<MlbV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError>
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo2&gt;&gt; MlbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup(MlbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoMlbApi&gt;&gt; MlbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup(MlbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -15878,7 +15880,7 @@ try
             Gameid = "some example string",
             SportsbookGroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo2>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoMlbApi>
 }
 catch (ApiException<MlbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError> ex)
 {
@@ -15907,7 +15909,7 @@ catch (ApiException<MlbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo2](src/SportsDataIo/Models/GameInfo2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoMlbApi](src/SportsDataIo/Models/GameInfoMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError](src/SportsDataIo/Errors/MlbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError.cs)&gt;</code>
 
@@ -15920,7 +15922,7 @@ catch (ApiException<MlbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfoResult2&gt;&gt; MlbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroup(MlbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoResultMlbApi&gt;&gt; MlbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroup(MlbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -15950,7 +15952,7 @@ try
             Gameid = "some example string",
             SportsbookGroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfoResult2>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoResultMlbApi>
 }
 catch (ApiException<MlbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError> ex)
 {
@@ -15979,7 +15981,7 @@ catch (ApiException<MlbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSp
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoResult2](src/SportsDataIo/Models/GameInfoResult2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoResultMlbApi](src/SportsDataIo/Models/GameInfoResultMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError](src/SportsDataIo/Errors/MlbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError.cs)&gt;</code>
 
@@ -15992,7 +15994,7 @@ catch (ApiException<MlbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSp
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo2&gt;&gt; MlbV3OddsPreGameOddsByDate(MlbV3OddsPreGameOddsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoMlbApi&gt;&gt; MlbV3OddsPreGameOddsByDate(MlbV3OddsPreGameOddsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -16020,7 +16022,7 @@ try
         Format = Format.Json,
         Date = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo2>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoMlbApi>
 }
 catch (ApiException<MlbV3OddsPreGameOddsByDateError> ex)
 {
@@ -16049,7 +16051,7 @@ catch (ApiException<MlbV3OddsPreGameOddsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo2](src/SportsDataIo/Models/GameInfo2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoMlbApi](src/SportsDataIo/Models/GameInfoMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3OddsPreGameOddsByDateError](src/SportsDataIo/Errors/MlbV3OddsPreGameOddsByDateError.cs)&gt;</code>
 
@@ -16062,7 +16064,7 @@ catch (ApiException<MlbV3OddsPreGameOddsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo2&gt;&gt; MlbV3OddsPreGameOddsLineMovement(MlbV3OddsPreGameOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoMlbApi&gt;&gt; MlbV3OddsPreGameOddsLineMovement(MlbV3OddsPreGameOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -16090,7 +16092,7 @@ try
         Format = Format.Json,
         Gameid = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo2>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoMlbApi>
 }
 catch (ApiException<MlbV3OddsPreGameOddsLineMovementError> ex)
 {
@@ -16119,7 +16121,7 @@ catch (ApiException<MlbV3OddsPreGameOddsLineMovementError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo2](src/SportsDataIo/Models/GameInfo2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoMlbApi](src/SportsDataIo/Models/GameInfoMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3OddsPreGameOddsLineMovementError](src/SportsDataIo/Errors/MlbV3OddsPreGameOddsLineMovementError.cs)&gt;</code>
 
@@ -16205,7 +16207,7 @@ catch (ApiException<MlbV3OddsSportsbooksByActiveError> ex)
 > Source: [MlbV3PlayByPlay](src/SportsDataIo/Api/MlbV3PlayByPlay.cs)
 
 <details>
-<summary><code>Task&lt;PlayByPlay2&gt; MlbV3PbpPlayByPlayFinal(MlbV3PbpPlayByPlayFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;PlayByPlayMlbApi&gt; MlbV3PbpPlayByPlayFinal(MlbV3PbpPlayByPlayFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -16233,7 +16235,7 @@ try
         Format = Format.Json,
         Gameid = "some example string",
     });
-    // TODO: Handle 'response' of type PlayByPlay2
+    // TODO: Handle 'response' of type PlayByPlayMlbApi
 }
 catch (ApiException<MlbV3PbpPlayByPlayFinalError> ex)
 {
@@ -16262,7 +16264,7 @@ catch (ApiException<MlbV3PbpPlayByPlayFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[PlayByPlay2](src/SportsDataIo/Models/PlayByPlay2.cs)</code>
+**OnSuccess**: <code>[PlayByPlayMlbApi](src/SportsDataIo/Models/PlayByPlayMlbApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3PbpPlayByPlayFinalError](src/SportsDataIo/Errors/MlbV3PbpPlayByPlayFinalError.cs)&gt;</code>
 
@@ -16275,7 +16277,7 @@ catch (ApiException<MlbV3PbpPlayByPlayFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;PlayByPlay2&gt; MlbV3PbpPlayByPlayLiveFinal(MlbV3PbpPlayByPlayLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;PlayByPlayMlbApi&gt; MlbV3PbpPlayByPlayLiveFinal(MlbV3PbpPlayByPlayLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -16303,7 +16305,7 @@ try
         Format = Format.Json,
         Gameid = "some example string",
     });
-    // TODO: Handle 'response' of type PlayByPlay2
+    // TODO: Handle 'response' of type PlayByPlayMlbApi
 }
 catch (ApiException<MlbV3PbpPlayByPlayLiveFinalError> ex)
 {
@@ -16332,7 +16334,7 @@ catch (ApiException<MlbV3PbpPlayByPlayLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[PlayByPlay2](src/SportsDataIo/Models/PlayByPlay2.cs)</code>
+**OnSuccess**: <code>[PlayByPlayMlbApi](src/SportsDataIo/Models/PlayByPlayMlbApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3PbpPlayByPlayLiveFinalError](src/SportsDataIo/Errors/MlbV3PbpPlayByPlayLiveFinalError.cs)&gt;</code>
 
@@ -16345,7 +16347,7 @@ catch (ApiException<MlbV3PbpPlayByPlayLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayByPlay2&gt;&gt; MlbV3PbpPlayByPlayDelta(MlbV3PbpPlayByPlayDeltaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayByPlayMlbApi&gt;&gt; MlbV3PbpPlayByPlayDelta(MlbV3PbpPlayByPlayDeltaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -16374,7 +16376,7 @@ try
         Date = "some example string",
         Minutes = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayByPlay2>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayByPlayMlbApi>
 }
 catch (ApiException<MlbV3PbpPlayByPlayDeltaError> ex)
 {
@@ -16403,7 +16405,7 @@ catch (ApiException<MlbV3PbpPlayByPlayDeltaError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayByPlay2](src/SportsDataIo/Models/PlayByPlay2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayByPlayMlbApi](src/SportsDataIo/Models/PlayByPlayMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3PbpPlayByPlayDeltaError](src/SportsDataIo/Errors/MlbV3PbpPlayByPlayDeltaError.cs)&gt;</code>
 
@@ -16420,7 +16422,7 @@ catch (ApiException<MlbV3PbpPlayByPlayDeltaError> ex)
 > Source: [MlbV3Projections](src/SportsDataIo/Api/MlbV3Projections.cs)
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamDepthChart1&gt;&gt; MlbV3ProjectionsDepthCharts(MlbV3ProjectionsDepthChartsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamDepthChartMlbApi&gt;&gt; MlbV3ProjectionsDepthCharts(MlbV3ProjectionsDepthChartsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -16447,7 +16449,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type IReadOnlyList<TeamDepthChart1>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamDepthChartMlbApi>
 }
 catch (ApiException<MlbV3ProjectionsDepthChartsError> ex)
 {
@@ -16476,7 +16478,7 @@ catch (ApiException<MlbV3ProjectionsDepthChartsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamDepthChart1](src/SportsDataIo/Models/TeamDepthChart1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamDepthChartMlbApi](src/SportsDataIo/Models/TeamDepthChartMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3ProjectionsDepthChartsError](src/SportsDataIo/Errors/MlbV3ProjectionsDepthChartsError.cs)&gt;</code>
 
@@ -16489,7 +16491,7 @@ catch (ApiException<MlbV3ProjectionsDepthChartsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;DfsSlateWithOwnershipProjection&gt; MlbV3ProjectionsDfsSlateOwnershipProjectionsBySlate(MlbV3ProjectionsDfsSlateOwnershipProjectionsBySlateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;DfsSlateWithOwnershipProjectionMlbApi&gt; MlbV3ProjectionsDfsSlateOwnershipProjectionsBySlate(MlbV3ProjectionsDfsSlateOwnershipProjectionsBySlateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -16514,7 +16516,7 @@ try
 {
     var response = await client.MlbV3Projections.MlbV3ProjectionsDfsSlateOwnershipProjectionsBySlate(
         new MlbV3ProjectionsDfsSlateOwnershipProjectionsBySlateRequest { Format = Format.Json, SlateId = 1 });
-    // TODO: Handle 'response' of type DfsSlateWithOwnershipProjection
+    // TODO: Handle 'response' of type DfsSlateWithOwnershipProjectionMlbApi
 }
 catch (ApiException<MlbV3ProjectionsDfsSlateOwnershipProjectionsBySlateError> ex)
 {
@@ -16543,7 +16545,7 @@ catch (ApiException<MlbV3ProjectionsDfsSlateOwnershipProjectionsBySlateError> ex
 <dl>
 <dd>
 
-**OnSuccess**: <code>[DfsSlateWithOwnershipProjection](src/SportsDataIo/Models/DfsSlateWithOwnershipProjection.cs)</code>
+**OnSuccess**: <code>[DfsSlateWithOwnershipProjectionMlbApi](src/SportsDataIo/Models/DfsSlateWithOwnershipProjectionMlbApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3ProjectionsDfsSlateOwnershipProjectionsBySlateError](src/SportsDataIo/Errors/MlbV3ProjectionsDfsSlateOwnershipProjectionsBySlateError.cs)&gt;</code>
 
@@ -16556,7 +16558,7 @@ catch (ApiException<MlbV3ProjectionsDfsSlateOwnershipProjectionsBySlateError> ex
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;DfsSlateWithOwnershipProjection&gt;&gt; MlbV3ProjectionsDfsSlateOwnershipProjectionsUpcoming(MlbV3ProjectionsDfsSlateOwnershipProjectionsUpcomingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;DfsSlateWithOwnershipProjectionMlbApi&gt;&gt; MlbV3ProjectionsDfsSlateOwnershipProjectionsUpcoming(MlbV3ProjectionsDfsSlateOwnershipProjectionsUpcomingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -16581,7 +16583,7 @@ try
 {
     var response = await client.MlbV3Projections.MlbV3ProjectionsDfsSlateOwnershipProjectionsUpcoming(
         new MlbV3ProjectionsDfsSlateOwnershipProjectionsUpcomingRequest { Format = Format.Json });
-    // TODO: Handle 'response' of type IReadOnlyList<DfsSlateWithOwnershipProjection>
+    // TODO: Handle 'response' of type IReadOnlyList<DfsSlateWithOwnershipProjectionMlbApi>
 }
 catch (ApiException<MlbV3ProjectionsDfsSlateOwnershipProjectionsUpcomingError> ex)
 {
@@ -16610,7 +16612,7 @@ catch (ApiException<MlbV3ProjectionsDfsSlateOwnershipProjectionsUpcomingError> e
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[DfsSlateWithOwnershipProjection](src/SportsDataIo/Models/DfsSlateWithOwnershipProjection.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[DfsSlateWithOwnershipProjectionMlbApi](src/SportsDataIo/Models/DfsSlateWithOwnershipProjectionMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3ProjectionsDfsSlateOwnershipProjectionsUpcomingError](src/SportsDataIo/Errors/MlbV3ProjectionsDfsSlateOwnershipProjectionsUpcomingError.cs)&gt;</code>
 
@@ -16623,7 +16625,7 @@ catch (ApiException<MlbV3ProjectionsDfsSlateOwnershipProjectionsUpcomingError> e
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;DfsSlate&gt;&gt; MlbV3ProjectionsDfsSlatesByDate(MlbV3ProjectionsDfsSlatesByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;DfsSlateMlbApi&gt;&gt; MlbV3ProjectionsDfsSlatesByDate(MlbV3ProjectionsDfsSlatesByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -16648,7 +16650,7 @@ try
 {
     var response = await client.MlbV3Projections.MlbV3ProjectionsDfsSlatesByDate(
         new MlbV3ProjectionsDfsSlatesByDateRequest { Format = Format.Json, Date = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<DfsSlate>
+    // TODO: Handle 'response' of type IReadOnlyList<DfsSlateMlbApi>
 }
 catch (ApiException<MlbV3ProjectionsDfsSlatesByDateError> ex)
 {
@@ -16677,7 +16679,7 @@ catch (ApiException<MlbV3ProjectionsDfsSlatesByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[DfsSlate](src/SportsDataIo/Models/DfsSlate.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[DfsSlateMlbApi](src/SportsDataIo/Models/DfsSlateMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3ProjectionsDfsSlatesByDateError](src/SportsDataIo/Errors/MlbV3ProjectionsDfsSlatesByDateError.cs)&gt;</code>
 
@@ -16690,7 +16692,7 @@ catch (ApiException<MlbV3ProjectionsDfsSlatesByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Player2&gt;&gt; MlbV3ProjectionsPlayerDetailsByInjured(MlbV3ProjectionsPlayerDetailsByInjuredRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerMlbApi&gt;&gt; MlbV3ProjectionsPlayerDetailsByInjured(MlbV3ProjectionsPlayerDetailsByInjuredRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -16715,7 +16717,7 @@ try
 {
     var response = await client.MlbV3Projections.MlbV3ProjectionsPlayerDetailsByInjured(
         new MlbV3ProjectionsPlayerDetailsByInjuredRequest { Format = Format.Json });
-    // TODO: Handle 'response' of type IReadOnlyList<Player2>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerMlbApi>
 }
 catch (ApiException<MlbV3ProjectionsPlayerDetailsByInjuredError> ex)
 {
@@ -16744,7 +16746,7 @@ catch (ApiException<MlbV3ProjectionsPlayerDetailsByInjuredError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Player2](src/SportsDataIo/Models/Player2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerMlbApi](src/SportsDataIo/Models/PlayerMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3ProjectionsPlayerDetailsByInjuredError](src/SportsDataIo/Errors/MlbV3ProjectionsPlayerDetailsByInjuredError.cs)&gt;</code>
 
@@ -16757,7 +16759,7 @@ catch (ApiException<MlbV3ProjectionsPlayerDetailsByInjuredError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerGameProjection2&gt;&gt; MlbV3ProjectionsProjectedPlayerGameStatsByDate(MlbV3ProjectionsProjectedPlayerGameStatsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerGameProjectionMlbApi&gt;&gt; MlbV3ProjectionsProjectedPlayerGameStatsByDate(MlbV3ProjectionsProjectedPlayerGameStatsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -16786,7 +16788,7 @@ try
             Format = Format.Json,
             Date = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerGameProjection2>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerGameProjectionMlbApi>
 }
 catch (ApiException<MlbV3ProjectionsProjectedPlayerGameStatsByDateError> ex)
 {
@@ -16815,7 +16817,7 @@ catch (ApiException<MlbV3ProjectionsProjectedPlayerGameStatsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGameProjection2](src/SportsDataIo/Models/PlayerGameProjection2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGameProjectionMlbApi](src/SportsDataIo/Models/PlayerGameProjectionMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3ProjectionsProjectedPlayerGameStatsByDateError](src/SportsDataIo/Errors/MlbV3ProjectionsProjectedPlayerGameStatsByDateError.cs)&gt;</code>
 
@@ -16828,7 +16830,7 @@ catch (ApiException<MlbV3ProjectionsProjectedPlayerGameStatsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeasonProjection2&gt;&gt; MlbV3ProjectionsProjectedPlayerSeasonStatsWithAdp(MlbV3ProjectionsProjectedPlayerSeasonStatsWithAdpRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeasonProjectionMlbApi&gt;&gt; MlbV3ProjectionsProjectedPlayerSeasonStatsWithAdp(MlbV3ProjectionsProjectedPlayerSeasonStatsWithAdpRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -16857,7 +16859,7 @@ try
             Format = Format.Json,
             Season = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeasonProjection2>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeasonProjectionMlbApi>
 }
 catch (ApiException<MlbV3ProjectionsProjectedPlayerSeasonStatsWithAdpError> ex)
 {
@@ -16886,7 +16888,7 @@ catch (ApiException<MlbV3ProjectionsProjectedPlayerSeasonStatsWithAdpError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeasonProjection2](src/SportsDataIo/Models/PlayerSeasonProjection2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeasonProjectionMlbApi](src/SportsDataIo/Models/PlayerSeasonProjectionMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3ProjectionsProjectedPlayerSeasonStatsWithAdpError](src/SportsDataIo/Errors/MlbV3ProjectionsProjectedPlayerSeasonStatsWithAdpError.cs)&gt;</code>
 
@@ -16899,7 +16901,7 @@ catch (ApiException<MlbV3ProjectionsProjectedPlayerSeasonStatsWithAdpError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;StartingLineups1&gt;&gt; MlbV3ProjectionsStartingLineupsByDate(MlbV3ProjectionsStartingLineupsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;StartingLineupsMlbApi&gt;&gt; MlbV3ProjectionsStartingLineupsByDate(MlbV3ProjectionsStartingLineupsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -16924,7 +16926,7 @@ try
 {
     var response = await client.MlbV3Projections.MlbV3ProjectionsStartingLineupsByDate(
         new MlbV3ProjectionsStartingLineupsByDateRequest { Format = Format.Json, Date = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<StartingLineups1>
+    // TODO: Handle 'response' of type IReadOnlyList<StartingLineupsMlbApi>
 }
 catch (ApiException<MlbV3ProjectionsStartingLineupsByDateError> ex)
 {
@@ -16953,7 +16955,7 @@ catch (ApiException<MlbV3ProjectionsStartingLineupsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[StartingLineups1](src/SportsDataIo/Models/StartingLineups1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[StartingLineupsMlbApi](src/SportsDataIo/Models/StartingLineupsMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3ProjectionsStartingLineupsByDateError](src/SportsDataIo/Errors/MlbV3ProjectionsStartingLineupsByDateError.cs)&gt;</code>
 
@@ -16970,7 +16972,7 @@ catch (ApiException<MlbV3ProjectionsStartingLineupsByDateError> ex)
 > Source: [MlbV3RotoBallerPremiumNews](src/SportsDataIo/Api/MlbV3RotoBallerPremiumNews.cs)
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;News&gt;&gt; MlbV3NewsRotoballerPremiumNews(MlbV3NewsRotoballerPremiumNewsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;NewsMlbApi&gt;&gt; MlbV3NewsRotoballerPremiumNews(MlbV3NewsRotoballerPremiumNewsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -16995,7 +16997,7 @@ try
 {
     var response = await client.MlbV3RotoBallerPremiumNews.MlbV3NewsRotoballerPremiumNews(
         new MlbV3NewsRotoballerPremiumNewsRequest { Format = Format.Json });
-    // TODO: Handle 'response' of type IReadOnlyList<News>
+    // TODO: Handle 'response' of type IReadOnlyList<NewsMlbApi>
 }
 catch (ApiException<MlbV3NewsRotoballerPremiumNewsError> ex)
 {
@@ -17024,7 +17026,7 @@ catch (ApiException<MlbV3NewsRotoballerPremiumNewsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[News](src/SportsDataIo/Models/News.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[NewsMlbApi](src/SportsDataIo/Models/NewsMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3NewsRotoballerPremiumNewsError](src/SportsDataIo/Errors/MlbV3NewsRotoballerPremiumNewsError.cs)&gt;</code>
 
@@ -17037,7 +17039,7 @@ catch (ApiException<MlbV3NewsRotoballerPremiumNewsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;News&gt;&gt; MlbV3NewsRotoballerPremiumNewsByDate(MlbV3NewsRotoballerPremiumNewsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;NewsMlbApi&gt;&gt; MlbV3NewsRotoballerPremiumNewsByDate(MlbV3NewsRotoballerPremiumNewsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -17062,7 +17064,7 @@ try
 {
     var response = await client.MlbV3RotoBallerPremiumNews.MlbV3NewsRotoballerPremiumNewsByDate(
         new MlbV3NewsRotoballerPremiumNewsByDateRequest { Format = Format.Json, Date = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<News>
+    // TODO: Handle 'response' of type IReadOnlyList<NewsMlbApi>
 }
 catch (ApiException<MlbV3NewsRotoballerPremiumNewsByDateError> ex)
 {
@@ -17091,7 +17093,7 @@ catch (ApiException<MlbV3NewsRotoballerPremiumNewsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[News](src/SportsDataIo/Models/News.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[NewsMlbApi](src/SportsDataIo/Models/NewsMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3NewsRotoballerPremiumNewsByDateError](src/SportsDataIo/Errors/MlbV3NewsRotoballerPremiumNewsByDateError.cs)&gt;</code>
 
@@ -17177,7 +17179,7 @@ catch (ApiException<MlbV3ScoresAreGamesInProgressError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Game6&gt;&gt; MlbV3ScoresGamesByDateFinal(MlbV3ScoresGamesByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameMlbApi&gt;&gt; MlbV3ScoresGamesByDateFinal(MlbV3ScoresGamesByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -17205,7 +17207,7 @@ try
         Format = Format.Json,
         Date = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Game6>
+    // TODO: Handle 'response' of type IReadOnlyList<GameMlbApi>
 }
 catch (ApiException<MlbV3ScoresGamesByDateFinalError> ex)
 {
@@ -17234,7 +17236,7 @@ catch (ApiException<MlbV3ScoresGamesByDateFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Game6](src/SportsDataIo/Models/Game6.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameMlbApi](src/SportsDataIo/Models/GameMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3ScoresGamesByDateFinalError](src/SportsDataIo/Errors/MlbV3ScoresGamesByDateFinalError.cs)&gt;</code>
 
@@ -17247,7 +17249,7 @@ catch (ApiException<MlbV3ScoresGamesByDateFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Game6&gt;&gt; MlbV3ScoresGamesByDateLiveFinal(MlbV3ScoresGamesByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameMlbApi&gt;&gt; MlbV3ScoresGamesByDateLiveFinal(MlbV3ScoresGamesByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -17275,7 +17277,7 @@ try
         Format = Format.Json,
         Date = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Game6>
+    // TODO: Handle 'response' of type IReadOnlyList<GameMlbApi>
 }
 catch (ApiException<MlbV3ScoresGamesByDateLiveFinalError> ex)
 {
@@ -17304,7 +17306,7 @@ catch (ApiException<MlbV3ScoresGamesByDateLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Game6](src/SportsDataIo/Models/Game6.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameMlbApi](src/SportsDataIo/Models/GameMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3ScoresGamesByDateLiveFinalError](src/SportsDataIo/Errors/MlbV3ScoresGamesByDateLiveFinalError.cs)&gt;</code>
 
@@ -17317,7 +17319,7 @@ catch (ApiException<MlbV3ScoresGamesByDateLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;ScoreBasic2&gt;&gt; MlbV3ScoresGamesBasicByDateFinal(MlbV3ScoresGamesBasicByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;ScoreBasicMlbApi&gt;&gt; MlbV3ScoresGamesBasicByDateFinal(MlbV3ScoresGamesBasicByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -17345,7 +17347,7 @@ try
         Format = Format.Json,
         Date = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<ScoreBasic2>
+    // TODO: Handle 'response' of type IReadOnlyList<ScoreBasicMlbApi>
 }
 catch (ApiException<MlbV3ScoresGamesBasicByDateFinalError> ex)
 {
@@ -17374,7 +17376,7 @@ catch (ApiException<MlbV3ScoresGamesBasicByDateFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[ScoreBasic2](src/SportsDataIo/Models/ScoreBasic2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[ScoreBasicMlbApi](src/SportsDataIo/Models/ScoreBasicMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3ScoresGamesBasicByDateFinalError](src/SportsDataIo/Errors/MlbV3ScoresGamesBasicByDateFinalError.cs)&gt;</code>
 
@@ -17387,7 +17389,7 @@ catch (ApiException<MlbV3ScoresGamesBasicByDateFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;ScoreBasic2&gt;&gt; MlbV3ScoresGamesBasicByDateLiveFinal(MlbV3ScoresGamesBasicByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;ScoreBasicMlbApi&gt;&gt; MlbV3ScoresGamesBasicByDateLiveFinal(MlbV3ScoresGamesBasicByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -17412,7 +17414,7 @@ try
 {
     var response = await client.MlbV3Scores.MlbV3ScoresGamesBasicByDateLiveFinal(
         new MlbV3ScoresGamesBasicByDateLiveFinalRequest { Format = Format.Json, Date = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<ScoreBasic2>
+    // TODO: Handle 'response' of type IReadOnlyList<ScoreBasicMlbApi>
 }
 catch (ApiException<MlbV3ScoresGamesBasicByDateLiveFinalError> ex)
 {
@@ -17441,7 +17443,7 @@ catch (ApiException<MlbV3ScoresGamesBasicByDateLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[ScoreBasic2](src/SportsDataIo/Models/ScoreBasic2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[ScoreBasicMlbApi](src/SportsDataIo/Models/ScoreBasicMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3ScoresGamesBasicByDateLiveFinalError](src/SportsDataIo/Errors/MlbV3ScoresGamesBasicByDateLiveFinalError.cs)&gt;</code>
 
@@ -17454,7 +17456,7 @@ catch (ApiException<MlbV3ScoresGamesBasicByDateLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;News&gt;&gt; MlbV3ScoresNews(MlbV3ScoresNewsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;NewsMlbApi&gt;&gt; MlbV3ScoresNews(MlbV3ScoresNewsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -17478,7 +17480,7 @@ Basic RotoBaller news feed, with limited stories available - usually 0-1 stories
 try
 {
     var response = await client.MlbV3Scores.MlbV3ScoresNews(new MlbV3ScoresNewsRequest { Format = Format.Json });
-    // TODO: Handle 'response' of type IReadOnlyList<News>
+    // TODO: Handle 'response' of type IReadOnlyList<NewsMlbApi>
 }
 catch (ApiException<MlbV3ScoresNewsError> ex)
 {
@@ -17507,7 +17509,7 @@ catch (ApiException<MlbV3ScoresNewsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[News](src/SportsDataIo/Models/News.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[NewsMlbApi](src/SportsDataIo/Models/NewsMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3ScoresNewsError](src/SportsDataIo/Errors/MlbV3ScoresNewsError.cs)&gt;</code>
 
@@ -17520,7 +17522,7 @@ catch (ApiException<MlbV3ScoresNewsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;News&gt;&gt; MlbV3ScoresNewsByDate(MlbV3ScoresNewsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;NewsMlbApi&gt;&gt; MlbV3ScoresNewsByDate(MlbV3ScoresNewsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -17548,7 +17550,7 @@ try
         Format = Format.Json,
         Date = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<News>
+    // TODO: Handle 'response' of type IReadOnlyList<NewsMlbApi>
 }
 catch (ApiException<MlbV3ScoresNewsByDateError> ex)
 {
@@ -17577,7 +17579,7 @@ catch (ApiException<MlbV3ScoresNewsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[News](src/SportsDataIo/Models/News.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[NewsMlbApi](src/SportsDataIo/Models/NewsMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3ScoresNewsByDateError](src/SportsDataIo/Errors/MlbV3ScoresNewsByDateError.cs)&gt;</code>
 
@@ -17590,7 +17592,7 @@ catch (ApiException<MlbV3ScoresNewsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Player2&gt;&gt; MlbV3ScoresPlayerDetailsByActive(MlbV3ScoresPlayerDetailsByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerMlbApi&gt;&gt; MlbV3ScoresPlayerDetailsByActive(MlbV3ScoresPlayerDetailsByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -17617,7 +17619,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Player2>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerMlbApi>
 }
 catch (ApiException<MlbV3ScoresPlayerDetailsByActiveError> ex)
 {
@@ -17646,7 +17648,7 @@ catch (ApiException<MlbV3ScoresPlayerDetailsByActiveError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Player2](src/SportsDataIo/Models/Player2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerMlbApi](src/SportsDataIo/Models/PlayerMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3ScoresPlayerDetailsByActiveError](src/SportsDataIo/Errors/MlbV3ScoresPlayerDetailsByActiveError.cs)&gt;</code>
 
@@ -17659,7 +17661,7 @@ catch (ApiException<MlbV3ScoresPlayerDetailsByActiveError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Player2&gt;&gt; MlbV3ScoresPlayerDetailsByFreeAgents(MlbV3ScoresPlayerDetailsByFreeAgentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerMlbApi&gt;&gt; MlbV3ScoresPlayerDetailsByFreeAgents(MlbV3ScoresPlayerDetailsByFreeAgentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -17684,7 +17686,7 @@ try
 {
     var response = await client.MlbV3Scores.MlbV3ScoresPlayerDetailsByFreeAgents(
         new MlbV3ScoresPlayerDetailsByFreeAgentsRequest { Format = Format.Json });
-    // TODO: Handle 'response' of type IReadOnlyList<Player2>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerMlbApi>
 }
 catch (ApiException<MlbV3ScoresPlayerDetailsByFreeAgentsError> ex)
 {
@@ -17713,7 +17715,7 @@ catch (ApiException<MlbV3ScoresPlayerDetailsByFreeAgentsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Player2](src/SportsDataIo/Models/Player2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerMlbApi](src/SportsDataIo/Models/PlayerMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3ScoresPlayerDetailsByFreeAgentsError](src/SportsDataIo/Errors/MlbV3ScoresPlayerDetailsByFreeAgentsError.cs)&gt;</code>
 
@@ -17726,7 +17728,7 @@ catch (ApiException<MlbV3ScoresPlayerDetailsByFreeAgentsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerBasic2&gt;&gt; MlbV3ScoresPlayerProfilesByActive(MlbV3ScoresPlayerProfilesByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerBasicMlbApi&gt;&gt; MlbV3ScoresPlayerProfilesByActive(MlbV3ScoresPlayerProfilesByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -17751,7 +17753,7 @@ try
 {
     var response = await client.MlbV3Scores.MlbV3ScoresPlayerProfilesByActive(
         new MlbV3ScoresPlayerProfilesByActiveRequest { Format = Format.Json });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerBasic2>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerBasicMlbApi>
 }
 catch (ApiException<MlbV3ScoresPlayerProfilesByActiveError> ex)
 {
@@ -17780,7 +17782,7 @@ catch (ApiException<MlbV3ScoresPlayerProfilesByActiveError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerBasic2](src/SportsDataIo/Models/PlayerBasic2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerBasicMlbApi](src/SportsDataIo/Models/PlayerBasicMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3ScoresPlayerProfilesByActiveError](src/SportsDataIo/Errors/MlbV3ScoresPlayerProfilesByActiveError.cs)&gt;</code>
 
@@ -17793,7 +17795,7 @@ catch (ApiException<MlbV3ScoresPlayerProfilesByActiveError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerBasic2&gt;&gt; MlbV3ScoresPlayerProfilesByFreeAgents(MlbV3ScoresPlayerProfilesByFreeAgentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerBasicMlbApi&gt;&gt; MlbV3ScoresPlayerProfilesByFreeAgents(MlbV3ScoresPlayerProfilesByFreeAgentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -17818,7 +17820,7 @@ try
 {
     var response = await client.MlbV3Scores.MlbV3ScoresPlayerProfilesByFreeAgents(
         new MlbV3ScoresPlayerProfilesByFreeAgentsRequest { Format = Format.Json });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerBasic2>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerBasicMlbApi>
 }
 catch (ApiException<MlbV3ScoresPlayerProfilesByFreeAgentsError> ex)
 {
@@ -17847,7 +17849,7 @@ catch (ApiException<MlbV3ScoresPlayerProfilesByFreeAgentsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerBasic2](src/SportsDataIo/Models/PlayerBasic2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerBasicMlbApi](src/SportsDataIo/Models/PlayerBasicMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3ScoresPlayerProfilesByFreeAgentsError](src/SportsDataIo/Errors/MlbV3ScoresPlayerProfilesByFreeAgentsError.cs)&gt;</code>
 
@@ -17860,7 +17862,7 @@ catch (ApiException<MlbV3ScoresPlayerProfilesByFreeAgentsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerBasic2&gt;&gt; MlbV3ScoresPlayerProfilesByTeam(MlbV3ScoresPlayerProfilesByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerBasicMlbApi&gt;&gt; MlbV3ScoresPlayerProfilesByTeam(MlbV3ScoresPlayerProfilesByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -17888,7 +17890,7 @@ try
         Format = Format.Json,
         Team = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerBasic2>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerBasicMlbApi>
 }
 catch (ApiException<MlbV3ScoresPlayerProfilesByTeamError> ex)
 {
@@ -17917,7 +17919,7 @@ catch (ApiException<MlbV3ScoresPlayerProfilesByTeamError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerBasic2](src/SportsDataIo/Models/PlayerBasic2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerBasicMlbApi](src/SportsDataIo/Models/PlayerBasicMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3ScoresPlayerProfilesByTeamError](src/SportsDataIo/Errors/MlbV3ScoresPlayerProfilesByTeamError.cs)&gt;</code>
 
@@ -17930,7 +17932,7 @@ catch (ApiException<MlbV3ScoresPlayerProfilesByTeamError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Player2&gt;&gt; MlbV3ScoresPlayersDetailsByTeam(MlbV3ScoresPlayersDetailsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerMlbApi&gt;&gt; MlbV3ScoresPlayersDetailsByTeam(MlbV3ScoresPlayersDetailsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -17958,7 +17960,7 @@ try
         Format = Format.Json,
         Team = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Player2>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerMlbApi>
 }
 catch (ApiException<MlbV3ScoresPlayersDetailsByTeamError> ex)
 {
@@ -17987,7 +17989,7 @@ catch (ApiException<MlbV3ScoresPlayersDetailsByTeamError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Player2](src/SportsDataIo/Models/Player2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerMlbApi](src/SportsDataIo/Models/PlayerMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3ScoresPlayersDetailsByTeamError](src/SportsDataIo/Errors/MlbV3ScoresPlayersDetailsByTeamError.cs)&gt;</code>
 
@@ -18000,7 +18002,7 @@ catch (ApiException<MlbV3ScoresPlayersDetailsByTeamError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Game6&gt;&gt; MlbV3ScoresSchedules(MlbV3ScoresSchedulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameMlbApi&gt;&gt; MlbV3ScoresSchedules(MlbV3ScoresSchedulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -18028,7 +18030,7 @@ try
         Format = Format.Json,
         Season = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Game6>
+    // TODO: Handle 'response' of type IReadOnlyList<GameMlbApi>
 }
 catch (ApiException<MlbV3ScoresSchedulesError> ex)
 {
@@ -18057,7 +18059,7 @@ catch (ApiException<MlbV3ScoresSchedulesError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Game6](src/SportsDataIo/Models/Game6.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameMlbApi](src/SportsDataIo/Models/GameMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3ScoresSchedulesError](src/SportsDataIo/Errors/MlbV3ScoresSchedulesError.cs)&gt;</code>
 
@@ -18070,7 +18072,7 @@ catch (ApiException<MlbV3ScoresSchedulesError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;ScheduleBasic2&gt;&gt; MlbV3ScoresSchedulesBasic(MlbV3ScoresSchedulesBasicRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;ScheduleBasicMlbApi&gt;&gt; MlbV3ScoresSchedulesBasic(MlbV3ScoresSchedulesBasicRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -18098,7 +18100,7 @@ try
         Format = Format.Json,
         Season = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<ScheduleBasic2>
+    // TODO: Handle 'response' of type IReadOnlyList<ScheduleBasicMlbApi>
 }
 catch (ApiException<MlbV3ScoresSchedulesBasicError> ex)
 {
@@ -18127,7 +18129,7 @@ catch (ApiException<MlbV3ScoresSchedulesBasicError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[ScheduleBasic2](src/SportsDataIo/Models/ScheduleBasic2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[ScheduleBasicMlbApi](src/SportsDataIo/Models/ScheduleBasicMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3ScoresSchedulesBasicError](src/SportsDataIo/Errors/MlbV3ScoresSchedulesBasicError.cs)&gt;</code>
 
@@ -18140,7 +18142,7 @@ catch (ApiException<MlbV3ScoresSchedulesBasicError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;Season1&gt; MlbV3ScoresSeasonCurrent(MlbV3ScoresSeasonCurrentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;SeasonMlbApi&gt; MlbV3ScoresSeasonCurrent(MlbV3ScoresSeasonCurrentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -18167,7 +18169,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type Season1
+    // TODO: Handle 'response' of type SeasonMlbApi
 }
 catch (ApiException<MlbV3ScoresSeasonCurrentError> ex)
 {
@@ -18196,7 +18198,7 @@ catch (ApiException<MlbV3ScoresSeasonCurrentError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[Season1](src/SportsDataIo/Models/Season1.cs)</code>
+**OnSuccess**: <code>[SeasonMlbApi](src/SportsDataIo/Models/SeasonMlbApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3ScoresSeasonCurrentError](src/SportsDataIo/Errors/MlbV3ScoresSeasonCurrentError.cs)&gt;</code>
 
@@ -18209,7 +18211,7 @@ catch (ApiException<MlbV3ScoresSeasonCurrentError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Stadium3&gt;&gt; MlbV3ScoresStadiums(MlbV3ScoresStadiumsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;StadiumMlbApi&gt;&gt; MlbV3ScoresStadiums(MlbV3ScoresStadiumsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -18236,7 +18238,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Stadium3>
+    // TODO: Handle 'response' of type IReadOnlyList<StadiumMlbApi>
 }
 catch (ApiException<MlbV3ScoresStadiumsError> ex)
 {
@@ -18265,7 +18267,7 @@ catch (ApiException<MlbV3ScoresStadiumsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Stadium3](src/SportsDataIo/Models/Stadium3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[StadiumMlbApi](src/SportsDataIo/Models/StadiumMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3ScoresStadiumsError](src/SportsDataIo/Errors/MlbV3ScoresStadiumsError.cs)&gt;</code>
 
@@ -18278,7 +18280,7 @@ catch (ApiException<MlbV3ScoresStadiumsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Standing2&gt;&gt; MlbV3ScoresStandings(MlbV3ScoresStandingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;StandingMlbApi&gt;&gt; MlbV3ScoresStandings(MlbV3ScoresStandingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -18306,7 +18308,7 @@ try
         Format = Format.Json,
         Season = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Standing2>
+    // TODO: Handle 'response' of type IReadOnlyList<StandingMlbApi>
 }
 catch (ApiException<MlbV3ScoresStandingsError> ex)
 {
@@ -18335,7 +18337,7 @@ catch (ApiException<MlbV3ScoresStandingsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Standing2](src/SportsDataIo/Models/Standing2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[StandingMlbApi](src/SportsDataIo/Models/StandingMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3ScoresStandingsError](src/SportsDataIo/Errors/MlbV3ScoresStandingsError.cs)&gt;</code>
 
@@ -18348,7 +18350,7 @@ catch (ApiException<MlbV3ScoresStandingsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamGame2&gt;&gt; MlbV3ScoresTeamGameLogsBySeason(MlbV3ScoresTeamGameLogsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamGameMlbApi&gt;&gt; MlbV3ScoresTeamGameLogsBySeason(MlbV3ScoresTeamGameLogsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -18378,7 +18380,7 @@ try
         Teamid = "some example string",
         Numberofgames = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<TeamGame2>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamGameMlbApi>
 }
 catch (ApiException<MlbV3ScoresTeamGameLogsBySeasonError> ex)
 {
@@ -18407,7 +18409,7 @@ catch (ApiException<MlbV3ScoresTeamGameLogsBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamGame2](src/SportsDataIo/Models/TeamGame2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamGameMlbApi](src/SportsDataIo/Models/TeamGameMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3ScoresTeamGameLogsBySeasonError](src/SportsDataIo/Errors/MlbV3ScoresTeamGameLogsBySeasonError.cs)&gt;</code>
 
@@ -18420,7 +18422,7 @@ catch (ApiException<MlbV3ScoresTeamGameLogsBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamGame2&gt;&gt; MlbV3ScoresTeamGameStatsByDateFinal(MlbV3ScoresTeamGameStatsByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamGameMlbApi&gt;&gt; MlbV3ScoresTeamGameStatsByDateFinal(MlbV3ScoresTeamGameStatsByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -18445,7 +18447,7 @@ try
 {
     var response = await client.MlbV3Scores.MlbV3ScoresTeamGameStatsByDateFinal(
         new MlbV3ScoresTeamGameStatsByDateFinalRequest { Format = Format.Json, Date = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<TeamGame2>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamGameMlbApi>
 }
 catch (ApiException<MlbV3ScoresTeamGameStatsByDateFinalError> ex)
 {
@@ -18474,7 +18476,7 @@ catch (ApiException<MlbV3ScoresTeamGameStatsByDateFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamGame2](src/SportsDataIo/Models/TeamGame2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamGameMlbApi](src/SportsDataIo/Models/TeamGameMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3ScoresTeamGameStatsByDateFinalError](src/SportsDataIo/Errors/MlbV3ScoresTeamGameStatsByDateFinalError.cs)&gt;</code>
 
@@ -18487,7 +18489,7 @@ catch (ApiException<MlbV3ScoresTeamGameStatsByDateFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamGame2&gt;&gt; MlbV3ScoresTeamGameStatsByDateLiveFinal(MlbV3ScoresTeamGameStatsByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamGameMlbApi&gt;&gt; MlbV3ScoresTeamGameStatsByDateLiveFinal(MlbV3ScoresTeamGameStatsByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -18512,7 +18514,7 @@ try
 {
     var response = await client.MlbV3Scores.MlbV3ScoresTeamGameStatsByDateLiveFinal(
         new MlbV3ScoresTeamGameStatsByDateLiveFinalRequest { Format = Format.Json, Date = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<TeamGame2>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamGameMlbApi>
 }
 catch (ApiException<MlbV3ScoresTeamGameStatsByDateLiveFinalError> ex)
 {
@@ -18541,7 +18543,7 @@ catch (ApiException<MlbV3ScoresTeamGameStatsByDateLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamGame2](src/SportsDataIo/Models/TeamGame2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamGameMlbApi](src/SportsDataIo/Models/TeamGameMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3ScoresTeamGameStatsByDateLiveFinalError](src/SportsDataIo/Errors/MlbV3ScoresTeamGameStatsByDateLiveFinalError.cs)&gt;</code>
 
@@ -18554,7 +18556,7 @@ catch (ApiException<MlbV3ScoresTeamGameStatsByDateLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Team2&gt;&gt; MlbV3ScoresTeamProfilesAll(MlbV3ScoresTeamProfilesAllRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamMlbApi&gt;&gt; MlbV3ScoresTeamProfilesAll(MlbV3ScoresTeamProfilesAllRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -18581,7 +18583,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Team2>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamMlbApi>
 }
 catch (ApiException<MlbV3ScoresTeamProfilesAllError> ex)
 {
@@ -18610,7 +18612,7 @@ catch (ApiException<MlbV3ScoresTeamProfilesAllError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Team2](src/SportsDataIo/Models/Team2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamMlbApi](src/SportsDataIo/Models/TeamMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3ScoresTeamProfilesAllError](src/SportsDataIo/Errors/MlbV3ScoresTeamProfilesAllError.cs)&gt;</code>
 
@@ -18623,7 +18625,7 @@ catch (ApiException<MlbV3ScoresTeamProfilesAllError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Team2&gt;&gt; MlbV3ScoresTeamProfilesByActive(MlbV3ScoresTeamProfilesByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamMlbApi&gt;&gt; MlbV3ScoresTeamProfilesByActive(MlbV3ScoresTeamProfilesByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -18650,7 +18652,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Team2>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamMlbApi>
 }
 catch (ApiException<MlbV3ScoresTeamProfilesByActiveError> ex)
 {
@@ -18679,7 +18681,7 @@ catch (ApiException<MlbV3ScoresTeamProfilesByActiveError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Team2](src/SportsDataIo/Models/Team2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamMlbApi](src/SportsDataIo/Models/TeamMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3ScoresTeamProfilesByActiveError](src/SportsDataIo/Errors/MlbV3ScoresTeamProfilesByActiveError.cs)&gt;</code>
 
@@ -18692,7 +18694,7 @@ catch (ApiException<MlbV3ScoresTeamProfilesByActiveError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Team2&gt;&gt; MlbV3ScoresTeamProfilesBySeason(MlbV3ScoresTeamProfilesBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamMlbApi&gt;&gt; MlbV3ScoresTeamProfilesBySeason(MlbV3ScoresTeamProfilesBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -18720,7 +18722,7 @@ try
         Format = Format.Json,
         Season = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Team2>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamMlbApi>
 }
 catch (ApiException<MlbV3ScoresTeamProfilesBySeasonError> ex)
 {
@@ -18749,7 +18751,7 @@ catch (ApiException<MlbV3ScoresTeamProfilesBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Team2](src/SportsDataIo/Models/Team2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamMlbApi](src/SportsDataIo/Models/TeamMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3ScoresTeamProfilesBySeasonError](src/SportsDataIo/Errors/MlbV3ScoresTeamProfilesBySeasonError.cs)&gt;</code>
 
@@ -18762,7 +18764,7 @@ catch (ApiException<MlbV3ScoresTeamProfilesBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamSeason2&gt;&gt; MlbV3ScoresTeamSeasonStats(MlbV3ScoresTeamSeasonStatsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamSeasonMlbApi&gt;&gt; MlbV3ScoresTeamSeasonStats(MlbV3ScoresTeamSeasonStatsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -18790,7 +18792,7 @@ try
         Format = Format.Json,
         Season = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<TeamSeason2>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamSeasonMlbApi>
 }
 catch (ApiException<MlbV3ScoresTeamSeasonStatsError> ex)
 {
@@ -18819,7 +18821,7 @@ catch (ApiException<MlbV3ScoresTeamSeasonStatsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamSeason2](src/SportsDataIo/Models/TeamSeason2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamSeasonMlbApi](src/SportsDataIo/Models/TeamSeasonMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3ScoresTeamSeasonStatsError](src/SportsDataIo/Errors/MlbV3ScoresTeamSeasonStatsError.cs)&gt;</code>
 
@@ -18832,7 +18834,7 @@ catch (ApiException<MlbV3ScoresTeamSeasonStatsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Transaction&gt;&gt; MlbV3ScoresTransactions(MlbV3ScoresTransactionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TransactionMlbApi&gt;&gt; MlbV3ScoresTransactions(MlbV3ScoresTransactionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -18860,7 +18862,7 @@ try
         Format = Format.Json,
         Date = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Transaction>
+    // TODO: Handle 'response' of type IReadOnlyList<TransactionMlbApi>
 }
 catch (ApiException<MlbV3ScoresTransactionsError> ex)
 {
@@ -18889,7 +18891,7 @@ catch (ApiException<MlbV3ScoresTransactionsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Transaction](src/SportsDataIo/Models/Transaction.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TransactionMlbApi](src/SportsDataIo/Models/TransactionMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3ScoresTransactionsError](src/SportsDataIo/Errors/MlbV3ScoresTransactionsError.cs)&gt;</code>
 
@@ -18906,7 +18908,7 @@ catch (ApiException<MlbV3ScoresTransactionsError> ex)
 > Source: [MlbV3Stats](src/SportsDataIo/Api/MlbV3Stats.cs)
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeason3&gt;&gt; MlbV3StatsBatterVsPitcherStats(MlbV3StatsBatterVsPitcherStatsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeasonMlbApi&gt;&gt; MlbV3StatsBatterVsPitcherStats(MlbV3StatsBatterVsPitcherStatsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -18935,7 +18937,7 @@ try
         Hitterid = "some example string",
         Pitcherid = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeason3>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeasonMlbApi>
 }
 catch (ApiException<MlbV3StatsBatterVsPitcherStatsError> ex)
 {
@@ -18964,7 +18966,7 @@ catch (ApiException<MlbV3StatsBatterVsPitcherStatsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeason3](src/SportsDataIo/Models/PlayerSeason3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeasonMlbApi](src/SportsDataIo/Models/PlayerSeasonMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3StatsBatterVsPitcherStatsError](src/SportsDataIo/Errors/MlbV3StatsBatterVsPitcherStatsError.cs)&gt;</code>
 
@@ -18977,7 +18979,7 @@ catch (ApiException<MlbV3StatsBatterVsPitcherStatsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BoxScore1&gt; MlbV3StatsBoxScoreFinal(MlbV3StatsBoxScoreFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;BoxScoreMlbApi&gt; MlbV3StatsBoxScoreFinal(MlbV3StatsBoxScoreFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -19005,7 +19007,7 @@ try
         Format = Format.Json,
         Gameid = "some example string",
     });
-    // TODO: Handle 'response' of type BoxScore1
+    // TODO: Handle 'response' of type BoxScoreMlbApi
 }
 catch (ApiException<MlbV3StatsBoxScoreFinalError> ex)
 {
@@ -19034,7 +19036,7 @@ catch (ApiException<MlbV3StatsBoxScoreFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BoxScore1](src/SportsDataIo/Models/BoxScore1.cs)</code>
+**OnSuccess**: <code>[BoxScoreMlbApi](src/SportsDataIo/Models/BoxScoreMlbApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3StatsBoxScoreFinalError](src/SportsDataIo/Errors/MlbV3StatsBoxScoreFinalError.cs)&gt;</code>
 
@@ -19047,7 +19049,7 @@ catch (ApiException<MlbV3StatsBoxScoreFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BoxScore1&gt; MlbV3StatsBoxScoreLiveFinal(MlbV3StatsBoxScoreLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;BoxScoreMlbApi&gt; MlbV3StatsBoxScoreLiveFinal(MlbV3StatsBoxScoreLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -19075,7 +19077,7 @@ try
         Format = Format.Json,
         Gameid = "some example string",
     });
-    // TODO: Handle 'response' of type BoxScore1
+    // TODO: Handle 'response' of type BoxScoreMlbApi
 }
 catch (ApiException<MlbV3StatsBoxScoreLiveFinalError> ex)
 {
@@ -19104,7 +19106,7 @@ catch (ApiException<MlbV3StatsBoxScoreLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BoxScore1](src/SportsDataIo/Models/BoxScore1.cs)</code>
+**OnSuccess**: <code>[BoxScoreMlbApi](src/SportsDataIo/Models/BoxScoreMlbApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3StatsBoxScoreLiveFinalError](src/SportsDataIo/Errors/MlbV3StatsBoxScoreLiveFinalError.cs)&gt;</code>
 
@@ -19117,7 +19119,7 @@ catch (ApiException<MlbV3StatsBoxScoreLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BoxScore1&gt;&gt; MlbV3StatsBoxScoresByDateFinal(MlbV3StatsBoxScoresByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BoxScoreMlbApi&gt;&gt; MlbV3StatsBoxScoresByDateFinal(MlbV3StatsBoxScoresByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -19145,7 +19147,7 @@ try
         Format = Format.Json,
         Date = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<BoxScore1>
+    // TODO: Handle 'response' of type IReadOnlyList<BoxScoreMlbApi>
 }
 catch (ApiException<MlbV3StatsBoxScoresByDateFinalError> ex)
 {
@@ -19174,7 +19176,7 @@ catch (ApiException<MlbV3StatsBoxScoresByDateFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore1](src/SportsDataIo/Models/BoxScore1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BoxScoreMlbApi](src/SportsDataIo/Models/BoxScoreMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3StatsBoxScoresByDateFinalError](src/SportsDataIo/Errors/MlbV3StatsBoxScoresByDateFinalError.cs)&gt;</code>
 
@@ -19187,7 +19189,7 @@ catch (ApiException<MlbV3StatsBoxScoresByDateFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BoxScore1&gt;&gt; MlbV3StatsBoxScoresByDateLiveFinal(MlbV3StatsBoxScoresByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BoxScoreMlbApi&gt;&gt; MlbV3StatsBoxScoresByDateLiveFinal(MlbV3StatsBoxScoresByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -19212,7 +19214,7 @@ try
 {
     var response = await client.MlbV3Stats.MlbV3StatsBoxScoresByDateLiveFinal(
         new MlbV3StatsBoxScoresByDateLiveFinalRequest { Format = Format.Json, Date = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<BoxScore1>
+    // TODO: Handle 'response' of type IReadOnlyList<BoxScoreMlbApi>
 }
 catch (ApiException<MlbV3StatsBoxScoresByDateLiveFinalError> ex)
 {
@@ -19241,7 +19243,7 @@ catch (ApiException<MlbV3StatsBoxScoresByDateLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore1](src/SportsDataIo/Models/BoxScore1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BoxScoreMlbApi](src/SportsDataIo/Models/BoxScoreMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3StatsBoxScoresByDateLiveFinalError](src/SportsDataIo/Errors/MlbV3StatsBoxScoresByDateLiveFinalError.cs)&gt;</code>
 
@@ -19254,7 +19256,7 @@ catch (ApiException<MlbV3StatsBoxScoresByDateLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BoxScore1&gt;&gt; MlbV3StatsBoxScoresDeltaByDate(MlbV3StatsBoxScoresDeltaByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BoxScoreMlbApi&gt;&gt; MlbV3StatsBoxScoresDeltaByDate(MlbV3StatsBoxScoresDeltaByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -19283,7 +19285,7 @@ try
         Date = "some example string",
         Minutes = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<BoxScore1>
+    // TODO: Handle 'response' of type IReadOnlyList<BoxScoreMlbApi>
 }
 catch (ApiException<MlbV3StatsBoxScoresDeltaByDateError> ex)
 {
@@ -19312,7 +19314,7 @@ catch (ApiException<MlbV3StatsBoxScoresDeltaByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore1](src/SportsDataIo/Models/BoxScore1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BoxScoreMlbApi](src/SportsDataIo/Models/BoxScoreMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3StatsBoxScoresDeltaByDateError](src/SportsDataIo/Errors/MlbV3StatsBoxScoresDeltaByDateError.cs)&gt;</code>
 
@@ -19325,7 +19327,7 @@ catch (ApiException<MlbV3StatsBoxScoresDeltaByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;FantasyGame2&gt;&gt; MlbV3StatsFantasyPointsByDate(MlbV3StatsFantasyPointsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;FantasyGameMlbApi&gt;&gt; MlbV3StatsFantasyPointsByDate(MlbV3StatsFantasyPointsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -19353,7 +19355,7 @@ try
         Format = Format.Json,
         Date = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<FantasyGame2>
+    // TODO: Handle 'response' of type IReadOnlyList<FantasyGameMlbApi>
 }
 catch (ApiException<MlbV3StatsFantasyPointsByDateError> ex)
 {
@@ -19382,7 +19384,7 @@ catch (ApiException<MlbV3StatsFantasyPointsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[FantasyGame2](src/SportsDataIo/Models/FantasyGame2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[FantasyGameMlbApi](src/SportsDataIo/Models/FantasyGameMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3StatsFantasyPointsByDateError](src/SportsDataIo/Errors/MlbV3StatsFantasyPointsByDateError.cs)&gt;</code>
 
@@ -19395,7 +19397,7 @@ catch (ApiException<MlbV3StatsFantasyPointsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerGame2&gt;&gt; MlbV3StatsPlayerGameLogsBySeason(MlbV3StatsPlayerGameLogsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerGameMlbApi&gt;&gt; MlbV3StatsPlayerGameLogsBySeason(MlbV3StatsPlayerGameLogsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -19425,7 +19427,7 @@ try
         Playerid = "some example string",
         Numberofgames = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerGame2>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerGameMlbApi>
 }
 catch (ApiException<MlbV3StatsPlayerGameLogsBySeasonError> ex)
 {
@@ -19454,7 +19456,7 @@ catch (ApiException<MlbV3StatsPlayerGameLogsBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGame2](src/SportsDataIo/Models/PlayerGame2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGameMlbApi](src/SportsDataIo/Models/PlayerGameMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3StatsPlayerGameLogsBySeasonError](src/SportsDataIo/Errors/MlbV3StatsPlayerGameLogsBySeasonError.cs)&gt;</code>
 
@@ -19467,7 +19469,7 @@ catch (ApiException<MlbV3StatsPlayerGameLogsBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerGame2&gt;&gt; MlbV3StatsPlayerGameStatsByDateFinal(MlbV3StatsPlayerGameStatsByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerGameMlbApi&gt;&gt; MlbV3StatsPlayerGameStatsByDateFinal(MlbV3StatsPlayerGameStatsByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -19492,7 +19494,7 @@ try
 {
     var response = await client.MlbV3Stats.MlbV3StatsPlayerGameStatsByDateFinal(
         new MlbV3StatsPlayerGameStatsByDateFinalRequest { Format = Format.Json, Date = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerGame2>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerGameMlbApi>
 }
 catch (ApiException<MlbV3StatsPlayerGameStatsByDateFinalError> ex)
 {
@@ -19521,7 +19523,7 @@ catch (ApiException<MlbV3StatsPlayerGameStatsByDateFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGame2](src/SportsDataIo/Models/PlayerGame2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGameMlbApi](src/SportsDataIo/Models/PlayerGameMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3StatsPlayerGameStatsByDateFinalError](src/SportsDataIo/Errors/MlbV3StatsPlayerGameStatsByDateFinalError.cs)&gt;</code>
 
@@ -19534,7 +19536,7 @@ catch (ApiException<MlbV3StatsPlayerGameStatsByDateFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerGame2&gt;&gt; MlbV3StatsPlayerGameStatsByDateLiveFinal(MlbV3StatsPlayerGameStatsByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerGameMlbApi&gt;&gt; MlbV3StatsPlayerGameStatsByDateLiveFinal(MlbV3StatsPlayerGameStatsByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -19559,7 +19561,7 @@ try
 {
     var response = await client.MlbV3Stats.MlbV3StatsPlayerGameStatsByDateLiveFinal(
         new MlbV3StatsPlayerGameStatsByDateLiveFinalRequest { Format = Format.Json, Date = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerGame2>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerGameMlbApi>
 }
 catch (ApiException<MlbV3StatsPlayerGameStatsByDateLiveFinalError> ex)
 {
@@ -19588,7 +19590,7 @@ catch (ApiException<MlbV3StatsPlayerGameStatsByDateLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGame2](src/SportsDataIo/Models/PlayerGame2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGameMlbApi](src/SportsDataIo/Models/PlayerGameMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3StatsPlayerGameStatsByDateLiveFinalError](src/SportsDataIo/Errors/MlbV3StatsPlayerGameStatsByDateLiveFinalError.cs)&gt;</code>
 
@@ -19601,7 +19603,7 @@ catch (ApiException<MlbV3StatsPlayerGameStatsByDateLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeason3&gt;&gt; MlbV3StatsPlayerSeasonSplitStats(MlbV3StatsPlayerSeasonSplitStatsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeasonMlbApi&gt;&gt; MlbV3StatsPlayerSeasonSplitStats(MlbV3StatsPlayerSeasonSplitStatsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -19630,7 +19632,7 @@ try
         Season = "some example string",
         Split = Split.L,
     });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeason3>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeasonMlbApi>
 }
 catch (ApiException<MlbV3StatsPlayerSeasonSplitStatsError> ex)
 {
@@ -19659,7 +19661,7 @@ catch (ApiException<MlbV3StatsPlayerSeasonSplitStatsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeason3](src/SportsDataIo/Models/PlayerSeason3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeasonMlbApi](src/SportsDataIo/Models/PlayerSeasonMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3StatsPlayerSeasonSplitStatsError](src/SportsDataIo/Errors/MlbV3StatsPlayerSeasonSplitStatsError.cs)&gt;</code>
 
@@ -19672,7 +19674,7 @@ catch (ApiException<MlbV3StatsPlayerSeasonSplitStatsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeason3&gt;&gt; MlbV3StatsPlayerSeasonStats(MlbV3StatsPlayerSeasonStatsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeasonMlbApi&gt;&gt; MlbV3StatsPlayerSeasonStats(MlbV3StatsPlayerSeasonStatsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -19700,7 +19702,7 @@ try
         Format = Format.Json,
         Season = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeason3>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeasonMlbApi>
 }
 catch (ApiException<MlbV3StatsPlayerSeasonStatsError> ex)
 {
@@ -19729,7 +19731,7 @@ catch (ApiException<MlbV3StatsPlayerSeasonStatsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeason3](src/SportsDataIo/Models/PlayerSeason3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeasonMlbApi](src/SportsDataIo/Models/PlayerSeasonMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3StatsPlayerSeasonStatsError](src/SportsDataIo/Errors/MlbV3StatsPlayerSeasonStatsError.cs)&gt;</code>
 
@@ -19742,7 +19744,7 @@ catch (ApiException<MlbV3StatsPlayerSeasonStatsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeason3&gt;&gt; MlbV3StatsPlayerSeasonStatsByAway(MlbV3StatsPlayerSeasonStatsByAwayRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeasonMlbApi&gt;&gt; MlbV3StatsPlayerSeasonStatsByAway(MlbV3StatsPlayerSeasonStatsByAwayRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -19767,7 +19769,7 @@ try
 {
     var response = await client.MlbV3Stats.MlbV3StatsPlayerSeasonStatsByAway(
         new MlbV3StatsPlayerSeasonStatsByAwayRequest { Format = Format.Json, Season = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeason3>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeasonMlbApi>
 }
 catch (ApiException<MlbV3StatsPlayerSeasonStatsByAwayError> ex)
 {
@@ -19796,7 +19798,7 @@ catch (ApiException<MlbV3StatsPlayerSeasonStatsByAwayError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeason3](src/SportsDataIo/Models/PlayerSeason3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeasonMlbApi](src/SportsDataIo/Models/PlayerSeasonMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3StatsPlayerSeasonStatsByAwayError](src/SportsDataIo/Errors/MlbV3StatsPlayerSeasonStatsByAwayError.cs)&gt;</code>
 
@@ -19809,7 +19811,7 @@ catch (ApiException<MlbV3StatsPlayerSeasonStatsByAwayError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeason3&gt;&gt; MlbV3StatsPlayerSeasonStatsByHome(MlbV3StatsPlayerSeasonStatsByHomeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeasonMlbApi&gt;&gt; MlbV3StatsPlayerSeasonStatsByHome(MlbV3StatsPlayerSeasonStatsByHomeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -19834,7 +19836,7 @@ try
 {
     var response = await client.MlbV3Stats.MlbV3StatsPlayerSeasonStatsByHome(
         new MlbV3StatsPlayerSeasonStatsByHomeRequest { Format = Format.Json, Season = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeason3>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeasonMlbApi>
 }
 catch (ApiException<MlbV3StatsPlayerSeasonStatsByHomeError> ex)
 {
@@ -19863,7 +19865,7 @@ catch (ApiException<MlbV3StatsPlayerSeasonStatsByHomeError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeason3](src/SportsDataIo/Models/PlayerSeason3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeasonMlbApi](src/SportsDataIo/Models/PlayerSeasonMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3StatsPlayerSeasonStatsByHomeError](src/SportsDataIo/Errors/MlbV3StatsPlayerSeasonStatsByHomeError.cs)&gt;</code>
 
@@ -19876,7 +19878,7 @@ catch (ApiException<MlbV3StatsPlayerSeasonStatsByHomeError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeason3&gt;&gt; MlbV3StatsPlayerSeasonStatsByTeam(MlbV3StatsPlayerSeasonStatsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeasonMlbApi&gt;&gt; MlbV3StatsPlayerSeasonStatsByTeam(MlbV3StatsPlayerSeasonStatsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -19906,7 +19908,7 @@ try
             Season = "some example string",
             Team = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeason3>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeasonMlbApi>
 }
 catch (ApiException<MlbV3StatsPlayerSeasonStatsByTeamError> ex)
 {
@@ -19935,7 +19937,7 @@ catch (ApiException<MlbV3StatsPlayerSeasonStatsByTeamError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeason3](src/SportsDataIo/Models/PlayerSeason3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeasonMlbApi](src/SportsDataIo/Models/PlayerSeasonMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3StatsPlayerSeasonStatsByTeamError](src/SportsDataIo/Errors/MlbV3StatsPlayerSeasonStatsByTeamError.cs)&gt;</code>
 
@@ -19948,7 +19950,7 @@ catch (ApiException<MlbV3StatsPlayerSeasonStatsByTeamError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeason3&gt;&gt; MlbV3StatsPlayerSeasonStatsSplitByTeam(MlbV3StatsPlayerSeasonStatsSplitByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeasonMlbApi&gt;&gt; MlbV3StatsPlayerSeasonStatsSplitByTeam(MlbV3StatsPlayerSeasonStatsSplitByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -19973,7 +19975,7 @@ try
 {
     var response = await client.MlbV3Stats.MlbV3StatsPlayerSeasonStatsSplitByTeam(
         new MlbV3StatsPlayerSeasonStatsSplitByTeamRequest { Format = Format.Json, Season = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeason3>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeasonMlbApi>
 }
 catch (ApiException<MlbV3StatsPlayerSeasonStatsSplitByTeamError> ex)
 {
@@ -20002,7 +20004,7 @@ catch (ApiException<MlbV3StatsPlayerSeasonStatsSplitByTeamError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeason3](src/SportsDataIo/Models/PlayerSeason3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeasonMlbApi](src/SportsDataIo/Models/PlayerSeasonMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3StatsPlayerSeasonStatsSplitByTeamError](src/SportsDataIo/Errors/MlbV3StatsPlayerSeasonStatsSplitByTeamError.cs)&gt;</code>
 
@@ -20015,7 +20017,7 @@ catch (ApiException<MlbV3StatsPlayerSeasonStatsSplitByTeamError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeason3&gt;&gt; MlbV3StatsTeamHittingVsStartingPitcher(MlbV3StatsTeamHittingVsStartingPitcherRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeasonMlbApi&gt;&gt; MlbV3StatsTeamHittingVsStartingPitcher(MlbV3StatsTeamHittingVsStartingPitcherRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -20045,7 +20047,7 @@ try
             Gameid = "some example string",
             Team = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeason3>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeasonMlbApi>
 }
 catch (ApiException<MlbV3StatsTeamHittingVsStartingPitcherError> ex)
 {
@@ -20074,7 +20076,7 @@ catch (ApiException<MlbV3StatsTeamHittingVsStartingPitcherError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeason3](src/SportsDataIo/Models/PlayerSeason3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeasonMlbApi](src/SportsDataIo/Models/PlayerSeasonMlbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MlbV3StatsTeamHittingVsStartingPitcherError](src/SportsDataIo/Errors/MlbV3StatsTeamHittingVsStartingPitcherError.cs)&gt;</code>
 
@@ -20091,7 +20093,7 @@ catch (ApiException<MlbV3StatsTeamHittingVsStartingPitcherError> ex)
 > Source: [MmaV3Odds](src/SportsDataIo/Api/MmaV3Odds.cs)
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent6&gt;&gt; MmaV3OddsBettingEventsByEvent(MmaV3OddsBettingEventsByEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEventMmaApi&gt;&gt; MmaV3OddsBettingEventsByEvent(MmaV3OddsBettingEventsByEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -20119,7 +20121,7 @@ try
         Format = Format.Json,
         EventId = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent6>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEventMmaApi>
 }
 catch (ApiException<MmaV3OddsBettingEventsByEventError> ex)
 {
@@ -20148,7 +20150,7 @@ catch (ApiException<MmaV3OddsBettingEventsByEventError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent6](src/SportsDataIo/Models/BettingEvent6.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEventMmaApi](src/SportsDataIo/Models/BettingEventMmaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MmaV3OddsBettingEventsByEventError](src/SportsDataIo/Errors/MmaV3OddsBettingEventsByEventError.cs)&gt;</code>
 
@@ -20161,7 +20163,7 @@ catch (ApiException<MmaV3OddsBettingEventsByEventError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent6&gt;&gt; MmaV3OddsBettingEventsUpcoming(MmaV3OddsBettingEventsUpcomingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEventMmaApi&gt;&gt; MmaV3OddsBettingEventsUpcoming(MmaV3OddsBettingEventsUpcomingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -20188,7 +20190,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent6>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEventMmaApi>
 }
 catch (ApiException<MmaV3OddsBettingEventsUpcomingError> ex)
 {
@@ -20217,7 +20219,7 @@ catch (ApiException<MmaV3OddsBettingEventsUpcomingError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent6](src/SportsDataIo/Models/BettingEvent6.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEventMmaApi](src/SportsDataIo/Models/BettingEventMmaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MmaV3OddsBettingEventsUpcomingError](src/SportsDataIo/Errors/MmaV3OddsBettingEventsUpcomingError.cs)&gt;</code>
 
@@ -20230,7 +20232,7 @@ catch (ApiException<MmaV3OddsBettingEventsUpcomingError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket4&gt;&gt; MmaV3OddsBettingFighterPropsByEvent(MmaV3OddsBettingFighterPropsByEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketMmaApi&gt;&gt; MmaV3OddsBettingFighterPropsByEvent(MmaV3OddsBettingFighterPropsByEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -20255,7 +20257,7 @@ try
 {
     var response = await client.MmaV3Odds.MmaV3OddsBettingFighterPropsByEvent(
         new MmaV3OddsBettingFighterPropsByEventRequest { Format = Format.Json, EventId = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket4>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketMmaApi>
 }
 catch (ApiException<MmaV3OddsBettingFighterPropsByEventError> ex)
 {
@@ -20284,7 +20286,7 @@ catch (ApiException<MmaV3OddsBettingFighterPropsByEventError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket4](src/SportsDataIo/Models/BettingMarket4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketMmaApi](src/SportsDataIo/Models/BettingMarketMmaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MmaV3OddsBettingFighterPropsByEventError](src/SportsDataIo/Errors/MmaV3OddsBettingFighterPropsByEventError.cs)&gt;</code>
 
@@ -20297,7 +20299,7 @@ catch (ApiException<MmaV3OddsBettingFighterPropsByEventError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BettingMarket4&gt; MmaV3OddsBettingMarket(MmaV3OddsBettingMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;BettingMarketMmaApi&gt; MmaV3OddsBettingMarket(MmaV3OddsBettingMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -20325,7 +20327,7 @@ try
         Format = Format.Json,
         MarketId = "some example string",
     });
-    // TODO: Handle 'response' of type BettingMarket4
+    // TODO: Handle 'response' of type BettingMarketMmaApi
 }
 catch (ApiException<MmaV3OddsBettingMarketError> ex)
 {
@@ -20354,7 +20356,7 @@ catch (ApiException<MmaV3OddsBettingMarketError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BettingMarket4](src/SportsDataIo/Models/BettingMarket4.cs)</code>
+**OnSuccess**: <code>[BettingMarketMmaApi](src/SportsDataIo/Models/BettingMarketMmaApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MmaV3OddsBettingMarketError](src/SportsDataIo/Errors/MmaV3OddsBettingMarketError.cs)&gt;</code>
 
@@ -20367,7 +20369,7 @@ catch (ApiException<MmaV3OddsBettingMarketError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket4&gt;&gt; MmaV3OddsBettingMarketsByEvent(MmaV3OddsBettingMarketsByEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketMmaApi&gt;&gt; MmaV3OddsBettingMarketsByEvent(MmaV3OddsBettingMarketsByEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -20395,7 +20397,7 @@ try
         Format = Format.Json,
         BettingEventId = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket4>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketMmaApi>
 }
 catch (ApiException<MmaV3OddsBettingMarketsByEventError> ex)
 {
@@ -20424,7 +20426,7 @@ catch (ApiException<MmaV3OddsBettingMarketsByEventError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket4](src/SportsDataIo/Models/BettingMarket4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketMmaApi](src/SportsDataIo/Models/BettingMarketMmaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MmaV3OddsBettingMarketsByEventError](src/SportsDataIo/Errors/MmaV3OddsBettingMarketsByEventError.cs)&gt;</code>
 
@@ -20437,7 +20439,7 @@ catch (ApiException<MmaV3OddsBettingMarketsByEventError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket4&gt;&gt; MmaV3OddsBettingMarketsByMarketType(MmaV3OddsBettingMarketsByMarketTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketMmaApi&gt;&gt; MmaV3OddsBettingMarketsByMarketType(MmaV3OddsBettingMarketsByMarketTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -20467,7 +20469,7 @@ try
             EventId = "some example string",
             MarketTypeId = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket4>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketMmaApi>
 }
 catch (ApiException<MmaV3OddsBettingMarketsByMarketTypeError> ex)
 {
@@ -20496,7 +20498,7 @@ catch (ApiException<MmaV3OddsBettingMarketsByMarketTypeError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket4](src/SportsDataIo/Models/BettingMarket4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketMmaApi](src/SportsDataIo/Models/BettingMarketMmaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MmaV3OddsBettingMarketsByMarketTypeError](src/SportsDataIo/Errors/MmaV3OddsBettingMarketsByMarketTypeError.cs)&gt;</code>
 
@@ -20509,7 +20511,7 @@ catch (ApiException<MmaV3OddsBettingMarketsByMarketTypeError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BettingEntityMetadataCollection4&gt; MmaV3OddsBettingMetadata(MmaV3OddsBettingMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;BettingEntityMetadataCollectionMmaApi&gt; MmaV3OddsBettingMetadata(MmaV3OddsBettingMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -20536,7 +20538,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type BettingEntityMetadataCollection4
+    // TODO: Handle 'response' of type BettingEntityMetadataCollectionMmaApi
 }
 catch (ApiException<MmaV3OddsBettingMetadataError> ex)
 {
@@ -20565,7 +20567,7 @@ catch (ApiException<MmaV3OddsBettingMetadataError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BettingEntityMetadataCollection4](src/SportsDataIo/Models/BettingEntityMetadataCollection4.cs)</code>
+**OnSuccess**: <code>[BettingEntityMetadataCollectionMmaApi](src/SportsDataIo/Models/BettingEntityMetadataCollectionMmaApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MmaV3OddsBettingMetadataError](src/SportsDataIo/Errors/MmaV3OddsBettingMetadataError.cs)&gt;</code>
 
@@ -20715,7 +20717,7 @@ catch (ApiException<MmaV3OddsEventFightOddsLineMovementError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Sportsbook&gt;&gt; MmaV3OddsSportsbooksByActive(MmaV3OddsSportsbooksByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;SportsbookWnbaApi&gt;&gt; MmaV3OddsSportsbooksByActive(MmaV3OddsSportsbooksByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -20742,7 +20744,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Sportsbook>
+    // TODO: Handle 'response' of type IReadOnlyList<SportsbookWnbaApi>
 }
 catch (ApiException<MmaV3OddsSportsbooksByActiveError> ex)
 {
@@ -20771,7 +20773,7 @@ catch (ApiException<MmaV3OddsSportsbooksByActiveError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Sportsbook](src/SportsDataIo/Models/Sportsbook.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[SportsbookWnbaApi](src/SportsDataIo/Models/SportsbookWnbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[MmaV3OddsSportsbooksByActiveError](src/SportsDataIo/Errors/MmaV3OddsSportsbooksByActiveError.cs)&gt;</code>
 
@@ -22240,7 +22242,7 @@ catch (ApiException<NascarV2RacesSchedulesError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Series1&gt;&gt; NascarV2SeriesSeries(NascarV2SeriesSeriesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;SeriesNascarApi&gt;&gt; NascarV2SeriesSeries(NascarV2SeriesSeriesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -22264,7 +22266,7 @@ Lists the different Series - the type of races administered by NASCAR - currentl
 try
 {
     var response = await client.NascarV2.NascarV2SeriesSeries(new NascarV2SeriesSeriesRequest { Format = Format.Json });
-    // TODO: Handle 'response' of type IReadOnlyList<Series1>
+    // TODO: Handle 'response' of type IReadOnlyList<SeriesNascarApi>
 }
 catch (ApiException<NascarV2SeriesSeriesError> ex)
 {
@@ -22293,7 +22295,7 @@ catch (ApiException<NascarV2SeriesSeriesError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Series1](src/SportsDataIo/Models/Series1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[SeriesNascarApi](src/SportsDataIo/Models/SeriesNascarApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NascarV2SeriesSeriesError](src/SportsDataIo/Errors/NascarV2SeriesSeriesError.cs)&gt;</code>
 
@@ -22380,7 +22382,7 @@ catch (ApiException<NascarV2TracksTracksError> ex)
 > Source: [NascarV3Odds](src/SportsDataIo/Api/NascarV3Odds.cs)
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent5&gt;&gt; NascarV3OddsBettingEventsByDate(NascarV3OddsBettingEventsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEventNascarApi&gt;&gt; NascarV3OddsBettingEventsByDate(NascarV3OddsBettingEventsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -22408,7 +22410,7 @@ try
         Format = Format.Json,
         Date = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent5>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEventNascarApi>
 }
 catch (ApiException<NascarV3OddsBettingEventsByDateError> ex)
 {
@@ -22437,7 +22439,7 @@ catch (ApiException<NascarV3OddsBettingEventsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent5](src/SportsDataIo/Models/BettingEvent5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEventNascarApi](src/SportsDataIo/Models/BettingEventNascarApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NascarV3OddsBettingEventsByDateError](src/SportsDataIo/Errors/NascarV3OddsBettingEventsByDateError.cs)&gt;</code>
 
@@ -22450,7 +22452,7 @@ catch (ApiException<NascarV3OddsBettingEventsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent5&gt;&gt; NascarV3OddsBettingEventsBySeason(NascarV3OddsBettingEventsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEventNascarApi&gt;&gt; NascarV3OddsBettingEventsBySeason(NascarV3OddsBettingEventsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -22475,7 +22477,7 @@ try
 {
     var response = await client.NascarV3Odds.NascarV3OddsBettingEventsBySeason(
         new NascarV3OddsBettingEventsBySeasonRequest { Format = Format.Json, Season = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent5>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEventNascarApi>
 }
 catch (ApiException<NascarV3OddsBettingEventsBySeasonError> ex)
 {
@@ -22504,7 +22506,7 @@ catch (ApiException<NascarV3OddsBettingEventsBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent5](src/SportsDataIo/Models/BettingEvent5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEventNascarApi](src/SportsDataIo/Models/BettingEventNascarApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NascarV3OddsBettingEventsBySeasonError](src/SportsDataIo/Errors/NascarV3OddsBettingEventsBySeasonError.cs)&gt;</code>
 
@@ -22517,7 +22519,7 @@ catch (ApiException<NascarV3OddsBettingEventsBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BettingMarket3&gt; NascarV3OddsBettingMarket(NascarV3OddsBettingMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;BettingMarketNascarApi&gt; NascarV3OddsBettingMarket(NascarV3OddsBettingMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -22545,7 +22547,7 @@ try
         Format = Format.Json,
         MarketId = "some example string",
     });
-    // TODO: Handle 'response' of type BettingMarket3
+    // TODO: Handle 'response' of type BettingMarketNascarApi
 }
 catch (ApiException<NascarV3OddsBettingMarketError> ex)
 {
@@ -22574,7 +22576,7 @@ catch (ApiException<NascarV3OddsBettingMarketError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BettingMarket3](src/SportsDataIo/Models/BettingMarket3.cs)</code>
+**OnSuccess**: <code>[BettingMarketNascarApi](src/SportsDataIo/Models/BettingMarketNascarApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NascarV3OddsBettingMarketError](src/SportsDataIo/Errors/NascarV3OddsBettingMarketError.cs)&gt;</code>
 
@@ -22587,7 +22589,7 @@ catch (ApiException<NascarV3OddsBettingMarketError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket3&gt;&gt; NascarV3OddsBettingMarketsByEvent(NascarV3OddsBettingMarketsByEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketNascarApi&gt;&gt; NascarV3OddsBettingMarketsByEvent(NascarV3OddsBettingMarketsByEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -22612,7 +22614,7 @@ try
 {
     var response = await client.NascarV3Odds.NascarV3OddsBettingMarketsByEvent(
         new NascarV3OddsBettingMarketsByEventRequest { Format = Format.Json, EventId = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket3>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketNascarApi>
 }
 catch (ApiException<NascarV3OddsBettingMarketsByEventError> ex)
 {
@@ -22641,7 +22643,7 @@ catch (ApiException<NascarV3OddsBettingMarketsByEventError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket3](src/SportsDataIo/Models/BettingMarket3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketNascarApi](src/SportsDataIo/Models/BettingMarketNascarApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NascarV3OddsBettingMarketsByEventError](src/SportsDataIo/Errors/NascarV3OddsBettingMarketsByEventError.cs)&gt;</code>
 
@@ -22654,7 +22656,7 @@ catch (ApiException<NascarV3OddsBettingMarketsByEventError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket3&gt;&gt; NascarV3OddsBettingMarketsByMarketType(NascarV3OddsBettingMarketsByMarketTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketNascarApi&gt;&gt; NascarV3OddsBettingMarketsByMarketType(NascarV3OddsBettingMarketsByMarketTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -22684,7 +22686,7 @@ try
             EventId = "some example string",
             MarketTypeId = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket3>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketNascarApi>
 }
 catch (ApiException<NascarV3OddsBettingMarketsByMarketTypeError> ex)
 {
@@ -22713,7 +22715,7 @@ catch (ApiException<NascarV3OddsBettingMarketsByMarketTypeError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket3](src/SportsDataIo/Models/BettingMarket3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketNascarApi](src/SportsDataIo/Models/BettingMarketNascarApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NascarV3OddsBettingMarketsByMarketTypeError](src/SportsDataIo/Errors/NascarV3OddsBettingMarketsByMarketTypeError.cs)&gt;</code>
 
@@ -22726,7 +22728,7 @@ catch (ApiException<NascarV3OddsBettingMarketsByMarketTypeError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket3&gt;&gt; NascarV3OddsBettingMarketsByRace(NascarV3OddsBettingMarketsByRaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketNascarApi&gt;&gt; NascarV3OddsBettingMarketsByRace(NascarV3OddsBettingMarketsByRaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -22751,7 +22753,7 @@ try
 {
     var response = await client.NascarV3Odds.NascarV3OddsBettingMarketsByRace(
         new NascarV3OddsBettingMarketsByRaceRequest { Format = Format.Json, RaceId = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket3>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketNascarApi>
 }
 catch (ApiException<NascarV3OddsBettingMarketsByRaceError> ex)
 {
@@ -22780,7 +22782,7 @@ catch (ApiException<NascarV3OddsBettingMarketsByRaceError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket3](src/SportsDataIo/Models/BettingMarket3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketNascarApi](src/SportsDataIo/Models/BettingMarketNascarApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NascarV3OddsBettingMarketsByRaceError](src/SportsDataIo/Errors/NascarV3OddsBettingMarketsByRaceError.cs)&gt;</code>
 
@@ -22793,7 +22795,7 @@ catch (ApiException<NascarV3OddsBettingMarketsByRaceError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BettingEntityMetadataCollection3&gt; NascarV3OddsBettingMetadata(NascarV3OddsBettingMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;BettingEntityMetadataCollectionNascarApi&gt; NascarV3OddsBettingMetadata(NascarV3OddsBettingMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -22820,7 +22822,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type BettingEntityMetadataCollection3
+    // TODO: Handle 'response' of type BettingEntityMetadataCollectionNascarApi
 }
 catch (ApiException<NascarV3OddsBettingMetadataError> ex)
 {
@@ -22849,7 +22851,7 @@ catch (ApiException<NascarV3OddsBettingMetadataError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BettingEntityMetadataCollection3](src/SportsDataIo/Models/BettingEntityMetadataCollection3.cs)</code>
+**OnSuccess**: <code>[BettingEntityMetadataCollectionNascarApi](src/SportsDataIo/Models/BettingEntityMetadataCollectionNascarApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NascarV3OddsBettingMetadataError](src/SportsDataIo/Errors/NascarV3OddsBettingMetadataError.cs)&gt;</code>
 
@@ -22999,7 +23001,7 @@ catch (ApiException<NascarV3OddsRaceOddsLineMovementError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Sportsbook&gt;&gt; NascarV3OddsSportsbooksByActive(NascarV3OddsSportsbooksByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;SportsbookCfbApi&gt;&gt; NascarV3OddsSportsbooksByActive(NascarV3OddsSportsbooksByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -23026,7 +23028,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Sportsbook>
+    // TODO: Handle 'response' of type IReadOnlyList<SportsbookCfbApi>
 }
 catch (ApiException<NascarV3OddsSportsbooksByActiveError> ex)
 {
@@ -23055,7 +23057,7 @@ catch (ApiException<NascarV3OddsSportsbooksByActiveError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Sportsbook](src/SportsDataIo/Models/Sportsbook.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[SportsbookCfbApi](src/SportsDataIo/Models/SportsbookCfbApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NascarV3OddsSportsbooksByActiveError](src/SportsDataIo/Errors/NascarV3OddsSportsbooksByActiveError.cs)&gt;</code>
 
@@ -23072,7 +23074,7 @@ catch (ApiException<NascarV3OddsSportsbooksByActiveError> ex)
 > Source: [NbaV3Headshots](src/SportsDataIo/Api/NbaV3Headshots.cs)
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Headshot&gt;&gt; NbaV3HeadshotsHeadshots(NbaV3HeadshotsHeadshotsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;HeadshotNbaApi&gt;&gt; NbaV3HeadshotsHeadshots(NbaV3HeadshotsHeadshotsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -23099,7 +23101,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Headshot>
+    // TODO: Handle 'response' of type IReadOnlyList<HeadshotNbaApi>
 }
 catch (ApiException<NbaV3HeadshotsHeadshotsError> ex)
 {
@@ -23128,7 +23130,7 @@ catch (ApiException<NbaV3HeadshotsHeadshotsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Headshot](src/SportsDataIo/Models/Headshot.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[HeadshotNbaApi](src/SportsDataIo/Models/HeadshotNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3HeadshotsHeadshotsError](src/SportsDataIo/Errors/NbaV3HeadshotsHeadshotsError.cs)&gt;</code>
 
@@ -23145,7 +23147,7 @@ catch (ApiException<NbaV3HeadshotsHeadshotsError> ex)
 > Source: [NbaV3Odds](src/SportsDataIo/Api/NbaV3Odds.cs)
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent1&gt;&gt; NbaV3OddsBettingEventsByDate(NbaV3OddsBettingEventsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEventNbaApi&gt;&gt; NbaV3OddsBettingEventsByDate(NbaV3OddsBettingEventsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -23173,7 +23175,7 @@ try
         Format = Format.Json,
         Date = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent1>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEventNbaApi>
 }
 catch (ApiException<NbaV3OddsBettingEventsByDateError> ex)
 {
@@ -23202,7 +23204,7 @@ catch (ApiException<NbaV3OddsBettingEventsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent1](src/SportsDataIo/Models/BettingEvent1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEventNbaApi](src/SportsDataIo/Models/BettingEventNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3OddsBettingEventsByDateError](src/SportsDataIo/Errors/NbaV3OddsBettingEventsByDateError.cs)&gt;</code>
 
@@ -23215,7 +23217,7 @@ catch (ApiException<NbaV3OddsBettingEventsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent1&gt;&gt; NbaV3OddsBettingEventsBySeason(NbaV3OddsBettingEventsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEventNbaApi&gt;&gt; NbaV3OddsBettingEventsBySeason(NbaV3OddsBettingEventsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -23243,7 +23245,7 @@ try
         Format = Format.Json,
         Season = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent1>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEventNbaApi>
 }
 catch (ApiException<NbaV3OddsBettingEventsBySeasonError> ex)
 {
@@ -23272,7 +23274,7 @@ catch (ApiException<NbaV3OddsBettingEventsBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent1](src/SportsDataIo/Models/BettingEvent1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEventNbaApi](src/SportsDataIo/Models/BettingEventNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3OddsBettingEventsBySeasonError](src/SportsDataIo/Errors/NbaV3OddsBettingEventsBySeasonError.cs)&gt;</code>
 
@@ -23285,7 +23287,7 @@ catch (ApiException<NbaV3OddsBettingEventsBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent1&gt;&gt; NbaV3OddsBettingFuturesBySeason(NbaV3OddsBettingFuturesBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEventNbaApi&gt;&gt; NbaV3OddsBettingFuturesBySeason(NbaV3OddsBettingFuturesBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -23313,7 +23315,7 @@ try
         Format = Format.Json,
         Season = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent1>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEventNbaApi>
 }
 catch (ApiException<NbaV3OddsBettingFuturesBySeasonError> ex)
 {
@@ -23342,7 +23344,7 @@ catch (ApiException<NbaV3OddsBettingFuturesBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent1](src/SportsDataIo/Models/BettingEvent1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEventNbaApi](src/SportsDataIo/Models/BettingEventNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3OddsBettingFuturesBySeasonError](src/SportsDataIo/Errors/NbaV3OddsBettingFuturesBySeasonError.cs)&gt;</code>
 
@@ -23355,7 +23357,7 @@ catch (ApiException<NbaV3OddsBettingFuturesBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent1&gt;&gt; NbaV3OddsBettingFuturesBySeasonSportsbookGroup(NbaV3OddsBettingFuturesBySeasonSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEventNbaApi&gt;&gt; NbaV3OddsBettingFuturesBySeasonSportsbookGroup(NbaV3OddsBettingFuturesBySeasonSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -23385,7 +23387,7 @@ try
             Season = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent1>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEventNbaApi>
 }
 catch (ApiException<NbaV3OddsBettingFuturesBySeasonSportsbookGroupError> ex)
 {
@@ -23414,7 +23416,7 @@ catch (ApiException<NbaV3OddsBettingFuturesBySeasonSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent1](src/SportsDataIo/Models/BettingEvent1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEventNbaApi](src/SportsDataIo/Models/BettingEventNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3OddsBettingFuturesBySeasonSportsbookGroupError](src/SportsDataIo/Errors/NbaV3OddsBettingFuturesBySeasonSportsbookGroupError.cs)&gt;</code>
 
@@ -23427,7 +23429,7 @@ catch (ApiException<NbaV3OddsBettingFuturesBySeasonSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BettingMarket&gt; NbaV3OddsBettingMarket(NbaV3OddsBettingMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;BettingMarketNbaApi&gt; NbaV3OddsBettingMarket(NbaV3OddsBettingMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -23455,7 +23457,7 @@ try
         Format = Format.Json,
         MarketId = "some example string",
     });
-    // TODO: Handle 'response' of type BettingMarket
+    // TODO: Handle 'response' of type BettingMarketNbaApi
 }
 catch (ApiException<NbaV3OddsBettingMarketError> ex)
 {
@@ -23484,7 +23486,7 @@ catch (ApiException<NbaV3OddsBettingMarketError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BettingMarket](src/SportsDataIo/Models/BettingMarket.cs)</code>
+**OnSuccess**: <code>[BettingMarketNbaApi](src/SportsDataIo/Models/BettingMarketNbaApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3OddsBettingMarketError](src/SportsDataIo/Errors/NbaV3OddsBettingMarketError.cs)&gt;</code>
 
@@ -23497,7 +23499,7 @@ catch (ApiException<NbaV3OddsBettingMarketError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BettingMarket&gt; NbaV3OddsBettingMarketSportsbookGroup(NbaV3OddsBettingMarketSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;BettingMarketNbaApi&gt; NbaV3OddsBettingMarketSportsbookGroup(NbaV3OddsBettingMarketSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -23527,7 +23529,7 @@ try
             MarketId = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type BettingMarket
+    // TODO: Handle 'response' of type BettingMarketNbaApi
 }
 catch (ApiException<NbaV3OddsBettingMarketSportsbookGroupError> ex)
 {
@@ -23556,7 +23558,7 @@ catch (ApiException<NbaV3OddsBettingMarketSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BettingMarket](src/SportsDataIo/Models/BettingMarket.cs)</code>
+**OnSuccess**: <code>[BettingMarketNbaApi](src/SportsDataIo/Models/BettingMarketNbaApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3OddsBettingMarketSportsbookGroupError](src/SportsDataIo/Errors/NbaV3OddsBettingMarketSportsbookGroupError.cs)&gt;</code>
 
@@ -23569,7 +23571,7 @@ catch (ApiException<NbaV3OddsBettingMarketSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket&gt;&gt; NbaV3OddsBettingMarketsByEvent(NbaV3OddsBettingMarketsByEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketNbaApi&gt;&gt; NbaV3OddsBettingMarketsByEvent(NbaV3OddsBettingMarketsByEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -23597,7 +23599,7 @@ try
         Format = Format.Json,
         EventId = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketNbaApi>
 }
 catch (ApiException<NbaV3OddsBettingMarketsByEventError> ex)
 {
@@ -23626,7 +23628,7 @@ catch (ApiException<NbaV3OddsBettingMarketsByEventError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket](src/SportsDataIo/Models/BettingMarket.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketNbaApi](src/SportsDataIo/Models/BettingMarketNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3OddsBettingMarketsByEventError](src/SportsDataIo/Errors/NbaV3OddsBettingMarketsByEventError.cs)&gt;</code>
 
@@ -23639,7 +23641,7 @@ catch (ApiException<NbaV3OddsBettingMarketsByEventError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket&gt;&gt; NbaV3OddsBettingMarketsByEventSportsbookGroup(NbaV3OddsBettingMarketsByEventSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketNbaApi&gt;&gt; NbaV3OddsBettingMarketsByEventSportsbookGroup(NbaV3OddsBettingMarketsByEventSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -23669,7 +23671,7 @@ try
             EventId = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketNbaApi>
 }
 catch (ApiException<NbaV3OddsBettingMarketsByEventSportsbookGroupError> ex)
 {
@@ -23698,7 +23700,7 @@ catch (ApiException<NbaV3OddsBettingMarketsByEventSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket](src/SportsDataIo/Models/BettingMarket.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketNbaApi](src/SportsDataIo/Models/BettingMarketNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3OddsBettingMarketsByEventSportsbookGroupError](src/SportsDataIo/Errors/NbaV3OddsBettingMarketsByEventSportsbookGroupError.cs)&gt;</code>
 
@@ -23711,7 +23713,7 @@ catch (ApiException<NbaV3OddsBettingMarketsByEventSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket&gt;&gt; NbaV3OddsBettingMarketsByGame(NbaV3OddsBettingMarketsByGameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketNbaApi&gt;&gt; NbaV3OddsBettingMarketsByGame(NbaV3OddsBettingMarketsByGameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -23739,7 +23741,7 @@ try
         Format = Format.Json,
         GameId = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketNbaApi>
 }
 catch (ApiException<NbaV3OddsBettingMarketsByGameError> ex)
 {
@@ -23768,7 +23770,7 @@ catch (ApiException<NbaV3OddsBettingMarketsByGameError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket](src/SportsDataIo/Models/BettingMarket.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketNbaApi](src/SportsDataIo/Models/BettingMarketNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3OddsBettingMarketsByGameError](src/SportsDataIo/Errors/NbaV3OddsBettingMarketsByGameError.cs)&gt;</code>
 
@@ -23781,7 +23783,7 @@ catch (ApiException<NbaV3OddsBettingMarketsByGameError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket&gt;&gt; NbaV3OddsBettingMarketsByGameSportsbookGroup(NbaV3OddsBettingMarketsByGameSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketNbaApi&gt;&gt; NbaV3OddsBettingMarketsByGameSportsbookGroup(NbaV3OddsBettingMarketsByGameSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -23811,7 +23813,7 @@ try
             GameId = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketNbaApi>
 }
 catch (ApiException<NbaV3OddsBettingMarketsByGameSportsbookGroupError> ex)
 {
@@ -23840,7 +23842,7 @@ catch (ApiException<NbaV3OddsBettingMarketsByGameSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket](src/SportsDataIo/Models/BettingMarket.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketNbaApi](src/SportsDataIo/Models/BettingMarketNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3OddsBettingMarketsByGameSportsbookGroupError](src/SportsDataIo/Errors/NbaV3OddsBettingMarketsByGameSportsbookGroupError.cs)&gt;</code>
 
@@ -23853,7 +23855,7 @@ catch (ApiException<NbaV3OddsBettingMarketsByGameSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket&gt;&gt; NbaV3OddsBettingMarketsByMarketType(NbaV3OddsBettingMarketsByMarketTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketNbaApi&gt;&gt; NbaV3OddsBettingMarketsByMarketType(NbaV3OddsBettingMarketsByMarketTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -23883,7 +23885,7 @@ try
             EventId = "some example string",
             MarketTypeId = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketNbaApi>
 }
 catch (ApiException<NbaV3OddsBettingMarketsByMarketTypeError> ex)
 {
@@ -23912,7 +23914,7 @@ catch (ApiException<NbaV3OddsBettingMarketsByMarketTypeError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket](src/SportsDataIo/Models/BettingMarket.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketNbaApi](src/SportsDataIo/Models/BettingMarketNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3OddsBettingMarketsByMarketTypeError](src/SportsDataIo/Errors/NbaV3OddsBettingMarketsByMarketTypeError.cs)&gt;</code>
 
@@ -23925,7 +23927,7 @@ catch (ApiException<NbaV3OddsBettingMarketsByMarketTypeError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket&gt;&gt; NbaV3OddsBettingMarketsByMarketTypeSportsbookGroup(NbaV3OddsBettingMarketsByMarketTypeSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketNbaApi&gt;&gt; NbaV3OddsBettingMarketsByMarketTypeSportsbookGroup(NbaV3OddsBettingMarketsByMarketTypeSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -23956,7 +23958,7 @@ try
             MarketTypeId = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketNbaApi>
 }
 catch (ApiException<NbaV3OddsBettingMarketsByMarketTypeSportsbookGroupError> ex)
 {
@@ -23985,7 +23987,7 @@ catch (ApiException<NbaV3OddsBettingMarketsByMarketTypeSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket](src/SportsDataIo/Models/BettingMarket.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketNbaApi](src/SportsDataIo/Models/BettingMarketNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3OddsBettingMarketsByMarketTypeSportsbookGroupError](src/SportsDataIo/Errors/NbaV3OddsBettingMarketsByMarketTypeSportsbookGroupError.cs)&gt;</code>
 
@@ -23998,7 +24000,7 @@ catch (ApiException<NbaV3OddsBettingMarketsByMarketTypeSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BettingEntityMetadataCollection&gt; NbaV3OddsBettingMetadata(NbaV3OddsBettingMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;BettingEntityMetadataCollectionNbaApi&gt; NbaV3OddsBettingMetadata(NbaV3OddsBettingMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -24025,7 +24027,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type BettingEntityMetadataCollection
+    // TODO: Handle 'response' of type BettingEntityMetadataCollectionNbaApi
 }
 catch (ApiException<NbaV3OddsBettingMetadataError> ex)
 {
@@ -24054,7 +24056,7 @@ catch (ApiException<NbaV3OddsBettingMetadataError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BettingEntityMetadataCollection](src/SportsDataIo/Models/BettingEntityMetadataCollection.cs)</code>
+**OnSuccess**: <code>[BettingEntityMetadataCollectionNbaApi](src/SportsDataIo/Models/BettingEntityMetadataCollectionNbaApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3OddsBettingMetadataError](src/SportsDataIo/Errors/NbaV3OddsBettingMetadataError.cs)&gt;</code>
 
@@ -24067,7 +24069,7 @@ catch (ApiException<NbaV3OddsBettingMetadataError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket&gt;&gt; NbaV3OddsBettingPlayerPropsByGame(NbaV3OddsBettingPlayerPropsByGameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketNbaApi&gt;&gt; NbaV3OddsBettingPlayerPropsByGame(NbaV3OddsBettingPlayerPropsByGameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -24095,7 +24097,7 @@ try
         Format = Format.Json,
         GameId = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketNbaApi>
 }
 catch (ApiException<NbaV3OddsBettingPlayerPropsByGameError> ex)
 {
@@ -24124,7 +24126,7 @@ catch (ApiException<NbaV3OddsBettingPlayerPropsByGameError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket](src/SportsDataIo/Models/BettingMarket.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketNbaApi](src/SportsDataIo/Models/BettingMarketNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3OddsBettingPlayerPropsByGameError](src/SportsDataIo/Errors/NbaV3OddsBettingPlayerPropsByGameError.cs)&gt;</code>
 
@@ -24137,7 +24139,7 @@ catch (ApiException<NbaV3OddsBettingPlayerPropsByGameError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket&gt;&gt; NbaV3OddsBettingPlayerPropsByGameSportsbookGroup(NbaV3OddsBettingPlayerPropsByGameSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketNbaApi&gt;&gt; NbaV3OddsBettingPlayerPropsByGameSportsbookGroup(NbaV3OddsBettingPlayerPropsByGameSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -24167,7 +24169,7 @@ try
             GameId = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketNbaApi>
 }
 catch (ApiException<NbaV3OddsBettingPlayerPropsByGameSportsbookGroupError> ex)
 {
@@ -24196,7 +24198,7 @@ catch (ApiException<NbaV3OddsBettingPlayerPropsByGameSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket](src/SportsDataIo/Models/BettingMarket.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketNbaApi](src/SportsDataIo/Models/BettingMarketNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3OddsBettingPlayerPropsByGameSportsbookGroupError](src/SportsDataIo/Errors/NbaV3OddsBettingPlayerPropsByGameSportsbookGroupError.cs)&gt;</code>
 
@@ -24209,7 +24211,7 @@ catch (ApiException<NbaV3OddsBettingPlayerPropsByGameSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BettingMarketResult&gt; NbaV3OddsBettingResultsByMarket(NbaV3OddsBettingResultsByMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;BettingMarketResultNbaApi&gt; NbaV3OddsBettingResultsByMarket(NbaV3OddsBettingResultsByMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -24237,7 +24239,7 @@ try
         Format = Format.Json,
         MarketId = "some example string",
     });
-    // TODO: Handle 'response' of type BettingMarketResult
+    // TODO: Handle 'response' of type BettingMarketResultNbaApi
 }
 catch (ApiException<NbaV3OddsBettingResultsByMarketError> ex)
 {
@@ -24266,7 +24268,7 @@ catch (ApiException<NbaV3OddsBettingResultsByMarketError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BettingMarketResult](src/SportsDataIo/Models/BettingMarketResult.cs)</code>
+**OnSuccess**: <code>[BettingMarketResultNbaApi](src/SportsDataIo/Models/BettingMarketResultNbaApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3OddsBettingResultsByMarketError](src/SportsDataIo/Errors/NbaV3OddsBettingResultsByMarketError.cs)&gt;</code>
 
@@ -24279,7 +24281,7 @@ catch (ApiException<NbaV3OddsBettingResultsByMarketError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BettingMarketResult&gt; NbaV3OddsBettingResultsByMarketSportsbookGroup(NbaV3OddsBettingResultsByMarketSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;BettingMarketResultNbaApi&gt; NbaV3OddsBettingResultsByMarketSportsbookGroup(NbaV3OddsBettingResultsByMarketSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -24309,7 +24311,7 @@ try
             MarketId = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type BettingMarketResult
+    // TODO: Handle 'response' of type BettingMarketResultNbaApi
 }
 catch (ApiException<NbaV3OddsBettingResultsByMarketSportsbookGroupError> ex)
 {
@@ -24338,7 +24340,7 @@ catch (ApiException<NbaV3OddsBettingResultsByMarketSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BettingMarketResult](src/SportsDataIo/Models/BettingMarketResult.cs)</code>
+**OnSuccess**: <code>[BettingMarketResultNbaApi](src/SportsDataIo/Models/BettingMarketResultNbaApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3OddsBettingResultsByMarketSportsbookGroupError](src/SportsDataIo/Errors/NbaV3OddsBettingResultsByMarketSportsbookGroupError.cs)&gt;</code>
 
@@ -24351,7 +24353,7 @@ catch (ApiException<NbaV3OddsBettingResultsByMarketSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BettingMarketSplit&gt; NbaV3OddsBettingSplitsByBettingMarket(NbaV3OddsBettingSplitsByBettingMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;BettingMarketSplitNbaApi&gt; NbaV3OddsBettingSplitsByBettingMarket(NbaV3OddsBettingSplitsByBettingMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -24376,7 +24378,7 @@ try
 {
     var response = await client.NbaV3Odds.NbaV3OddsBettingSplitsByBettingMarket(
         new NbaV3OddsBettingSplitsByBettingMarketRequest { Format = Format.Json, MarketId = "some example string" });
-    // TODO: Handle 'response' of type BettingMarketSplit
+    // TODO: Handle 'response' of type BettingMarketSplitNbaApi
 }
 catch (ApiException<NbaV3OddsBettingSplitsByBettingMarketError> ex)
 {
@@ -24405,7 +24407,7 @@ catch (ApiException<NbaV3OddsBettingSplitsByBettingMarketError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BettingMarketSplit](src/SportsDataIo/Models/BettingMarketSplit.cs)</code>
+**OnSuccess**: <code>[BettingMarketSplitNbaApi](src/SportsDataIo/Models/BettingMarketSplitNbaApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3OddsBettingSplitsByBettingMarketError](src/SportsDataIo/Errors/NbaV3OddsBettingSplitsByBettingMarketError.cs)&gt;</code>
 
@@ -24418,7 +24420,7 @@ catch (ApiException<NbaV3OddsBettingSplitsByBettingMarketError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;GameBettingSplit1&gt; NbaV3OddsBettingSplitsByGame(NbaV3OddsBettingSplitsByGameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;GameBettingSplitNbaApi&gt; NbaV3OddsBettingSplitsByGame(NbaV3OddsBettingSplitsByGameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -24446,7 +24448,7 @@ try
         Format = Format.Json,
         GameId = "some example string",
     });
-    // TODO: Handle 'response' of type GameBettingSplit1
+    // TODO: Handle 'response' of type GameBettingSplitNbaApi
 }
 catch (ApiException<NbaV3OddsBettingSplitsByGameError> ex)
 {
@@ -24475,7 +24477,7 @@ catch (ApiException<NbaV3OddsBettingSplitsByGameError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[GameBettingSplit1](src/SportsDataIo/Models/GameBettingSplit1.cs)</code>
+**OnSuccess**: <code>[GameBettingSplitNbaApi](src/SportsDataIo/Models/GameBettingSplitNbaApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3OddsBettingSplitsByGameError](src/SportsDataIo/Errors/NbaV3OddsBettingSplitsByGameError.cs)&gt;</code>
 
@@ -24488,7 +24490,7 @@ catch (ApiException<NbaV3OddsBettingSplitsByGameError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;MatchupTrends1&gt; NbaV3OddsBettingTrendsByMatchup(NbaV3OddsBettingTrendsByMatchupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;MatchupTrendsNbaApi&gt; NbaV3OddsBettingTrendsByMatchup(NbaV3OddsBettingTrendsByMatchupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -24517,7 +24519,7 @@ try
         Team = "some example string",
         Opponent = "some example string",
     });
-    // TODO: Handle 'response' of type MatchupTrends1
+    // TODO: Handle 'response' of type MatchupTrendsNbaApi
 }
 catch (ApiException<NbaV3OddsBettingTrendsByMatchupError> ex)
 {
@@ -24546,7 +24548,7 @@ catch (ApiException<NbaV3OddsBettingTrendsByMatchupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[MatchupTrends1](src/SportsDataIo/Models/MatchupTrends1.cs)</code>
+**OnSuccess**: <code>[MatchupTrendsNbaApi](src/SportsDataIo/Models/MatchupTrendsNbaApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3OddsBettingTrendsByMatchupError](src/SportsDataIo/Errors/NbaV3OddsBettingTrendsByMatchupError.cs)&gt;</code>
 
@@ -24559,7 +24561,7 @@ catch (ApiException<NbaV3OddsBettingTrendsByMatchupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;TeamTrends1&gt; NbaV3OddsBettingTrendsByTeam(NbaV3OddsBettingTrendsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;TeamTrendsNbaApi&gt; NbaV3OddsBettingTrendsByTeam(NbaV3OddsBettingTrendsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -24587,7 +24589,7 @@ try
         Format = Format.Json,
         Team = "some example string",
     });
-    // TODO: Handle 'response' of type TeamTrends1
+    // TODO: Handle 'response' of type TeamTrendsNbaApi
 }
 catch (ApiException<NbaV3OddsBettingTrendsByTeamError> ex)
 {
@@ -24616,7 +24618,7 @@ catch (ApiException<NbaV3OddsBettingTrendsByTeamError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[TeamTrends1](src/SportsDataIo/Models/TeamTrends1.cs)</code>
+**OnSuccess**: <code>[TeamTrendsNbaApi](src/SportsDataIo/Models/TeamTrendsNbaApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3OddsBettingTrendsByTeamError](src/SportsDataIo/Errors/NbaV3OddsBettingTrendsByTeamError.cs)&gt;</code>
 
@@ -24629,7 +24631,7 @@ catch (ApiException<NbaV3OddsBettingTrendsByTeamError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo1&gt;&gt; NbaV3OddsInGameOddsByDate(NbaV3OddsInGameOddsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoNbaApi&gt;&gt; NbaV3OddsInGameOddsByDate(NbaV3OddsInGameOddsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -24657,7 +24659,7 @@ try
         Format = Format.Json,
         Date = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo1>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoNbaApi>
 }
 catch (ApiException<NbaV3OddsInGameOddsByDateError> ex)
 {
@@ -24686,7 +24688,7 @@ catch (ApiException<NbaV3OddsInGameOddsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo1](src/SportsDataIo/Models/GameInfo1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoNbaApi](src/SportsDataIo/Models/GameInfoNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3OddsInGameOddsByDateError](src/SportsDataIo/Errors/NbaV3OddsInGameOddsByDateError.cs)&gt;</code>
 
@@ -24699,7 +24701,7 @@ catch (ApiException<NbaV3OddsInGameOddsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo1&gt;&gt; NbaV3OddsInGameOddsByDateSportsbookGroup(NbaV3OddsInGameOddsByDateSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoNbaApi&gt;&gt; NbaV3OddsInGameOddsByDateSportsbookGroup(NbaV3OddsInGameOddsByDateSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -24729,7 +24731,7 @@ try
             Date = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo1>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoNbaApi>
 }
 catch (ApiException<NbaV3OddsInGameOddsByDateSportsbookGroupError> ex)
 {
@@ -24758,7 +24760,7 @@ catch (ApiException<NbaV3OddsInGameOddsByDateSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo1](src/SportsDataIo/Models/GameInfo1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoNbaApi](src/SportsDataIo/Models/GameInfoNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3OddsInGameOddsByDateSportsbookGroupError](src/SportsDataIo/Errors/NbaV3OddsInGameOddsByDateSportsbookGroupError.cs)&gt;</code>
 
@@ -24771,7 +24773,7 @@ catch (ApiException<NbaV3OddsInGameOddsByDateSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo1&gt;&gt; NbaV3OddsInGameOddsLineMovement(NbaV3OddsInGameOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoNbaApi&gt;&gt; NbaV3OddsInGameOddsLineMovement(NbaV3OddsInGameOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -24799,7 +24801,7 @@ try
         Format = Format.Json,
         Gameid = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo1>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoNbaApi>
 }
 catch (ApiException<NbaV3OddsInGameOddsLineMovementError> ex)
 {
@@ -24828,7 +24830,7 @@ catch (ApiException<NbaV3OddsInGameOddsLineMovementError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo1](src/SportsDataIo/Models/GameInfo1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoNbaApi](src/SportsDataIo/Models/GameInfoNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3OddsInGameOddsLineMovementError](src/SportsDataIo/Errors/NbaV3OddsInGameOddsLineMovementError.cs)&gt;</code>
 
@@ -24841,7 +24843,7 @@ catch (ApiException<NbaV3OddsInGameOddsLineMovementError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo1&gt;&gt; NbaV3OddsInGameOddsLineMovementSportsbookGroup(NbaV3OddsInGameOddsLineMovementSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoNbaApi&gt;&gt; NbaV3OddsInGameOddsLineMovementSportsbookGroup(NbaV3OddsInGameOddsLineMovementSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -24871,7 +24873,7 @@ try
             Gameid = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo1>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoNbaApi>
 }
 catch (ApiException<NbaV3OddsInGameOddsLineMovementSportsbookGroupError> ex)
 {
@@ -24900,7 +24902,7 @@ catch (ApiException<NbaV3OddsInGameOddsLineMovementSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo1](src/SportsDataIo/Models/GameInfo1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoNbaApi](src/SportsDataIo/Models/GameInfoNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3OddsInGameOddsLineMovementSportsbookGroupError](src/SportsDataIo/Errors/NbaV3OddsInGameOddsLineMovementSportsbookGroupError.cs)&gt;</code>
 
@@ -24913,7 +24915,7 @@ catch (ApiException<NbaV3OddsInGameOddsLineMovementSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfoResult1&gt;&gt; NbaV3OddsInGameOddsLineMovementWithResultingSportsbookGroup(NbaV3OddsInGameOddsLineMovementWithResultingSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoResultNbaApi&gt;&gt; NbaV3OddsInGameOddsLineMovementWithResultingSportsbookGroup(NbaV3OddsInGameOddsLineMovementWithResultingSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -24943,7 +24945,7 @@ try
             Gameid = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfoResult1>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoResultNbaApi>
 }
 catch (ApiException<NbaV3OddsInGameOddsLineMovementWithResultingSportsbookGroupError> ex)
 {
@@ -24972,7 +24974,7 @@ catch (ApiException<NbaV3OddsInGameOddsLineMovementWithResultingSportsbookGroupE
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoResult1](src/SportsDataIo/Models/GameInfoResult1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoResultNbaApi](src/SportsDataIo/Models/GameInfoResultNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3OddsInGameOddsLineMovementWithResultingSportsbookGroupError](src/SportsDataIo/Errors/NbaV3OddsInGameOddsLineMovementWithResultingSportsbookGroupError.cs)&gt;</code>
 
@@ -24985,7 +24987,7 @@ catch (ApiException<NbaV3OddsInGameOddsLineMovementWithResultingSportsbookGroupE
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo1&gt;&gt; NbaV3OddsPeriodGameOddsByDate(NbaV3OddsPeriodGameOddsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoNbaApi&gt;&gt; NbaV3OddsPeriodGameOddsByDate(NbaV3OddsPeriodGameOddsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -25013,7 +25015,7 @@ try
         Format = Format.Json,
         Date = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo1>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoNbaApi>
 }
 catch (ApiException<NbaV3OddsPeriodGameOddsByDateError> ex)
 {
@@ -25042,7 +25044,7 @@ catch (ApiException<NbaV3OddsPeriodGameOddsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo1](src/SportsDataIo/Models/GameInfo1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoNbaApi](src/SportsDataIo/Models/GameInfoNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3OddsPeriodGameOddsByDateError](src/SportsDataIo/Errors/NbaV3OddsPeriodGameOddsByDateError.cs)&gt;</code>
 
@@ -25055,7 +25057,7 @@ catch (ApiException<NbaV3OddsPeriodGameOddsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo1&gt;&gt; NbaV3OddsPeriodGameOddsLineMovement(NbaV3OddsPeriodGameOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoNbaApi&gt;&gt; NbaV3OddsPeriodGameOddsLineMovement(NbaV3OddsPeriodGameOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -25080,7 +25082,7 @@ try
 {
     var response = await client.NbaV3Odds.NbaV3OddsPeriodGameOddsLineMovement(
         new NbaV3OddsPeriodGameOddsLineMovementRequest { Format = Format.Json, Gameid = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo1>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoNbaApi>
 }
 catch (ApiException<NbaV3OddsPeriodGameOddsLineMovementError> ex)
 {
@@ -25109,7 +25111,7 @@ catch (ApiException<NbaV3OddsPeriodGameOddsLineMovementError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo1](src/SportsDataIo/Models/GameInfo1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoNbaApi](src/SportsDataIo/Models/GameInfoNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3OddsPeriodGameOddsLineMovementError](src/SportsDataIo/Errors/NbaV3OddsPeriodGameOddsLineMovementError.cs)&gt;</code>
 
@@ -25122,7 +25124,7 @@ catch (ApiException<NbaV3OddsPeriodGameOddsLineMovementError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo1&gt;&gt; NbaV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroup(NbaV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoNbaApi&gt;&gt; NbaV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroup(NbaV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -25152,7 +25154,7 @@ try
             Date = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo1>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoNbaApi>
 }
 catch (ApiException<NbaV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError> ex)
 {
@@ -25181,7 +25183,7 @@ catch (ApiException<NbaV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError>
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo1](src/SportsDataIo/Models/GameInfo1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoNbaApi](src/SportsDataIo/Models/GameInfoNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError](src/SportsDataIo/Errors/NbaV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError.cs)&gt;</code>
 
@@ -25194,7 +25196,7 @@ catch (ApiException<NbaV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError>
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo1&gt;&gt; NbaV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup(NbaV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoNbaApi&gt;&gt; NbaV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup(NbaV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -25224,7 +25226,7 @@ try
             Gameid = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo1>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoNbaApi>
 }
 catch (ApiException<NbaV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError> ex)
 {
@@ -25253,7 +25255,7 @@ catch (ApiException<NbaV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo1](src/SportsDataIo/Models/GameInfo1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoNbaApi](src/SportsDataIo/Models/GameInfoNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError](src/SportsDataIo/Errors/NbaV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError.cs)&gt;</code>
 
@@ -25266,7 +25268,7 @@ catch (ApiException<NbaV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfoResult1&gt;&gt; NbaV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroup(NbaV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoResultNbaApi&gt;&gt; NbaV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroup(NbaV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -25296,7 +25298,7 @@ try
             Gameid = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfoResult1>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoResultNbaApi>
 }
 catch (ApiException<NbaV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError> ex)
 {
@@ -25325,7 +25327,7 @@ catch (ApiException<NbaV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSp
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoResult1](src/SportsDataIo/Models/GameInfoResult1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoResultNbaApi](src/SportsDataIo/Models/GameInfoResultNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError](src/SportsDataIo/Errors/NbaV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError.cs)&gt;</code>
 
@@ -25338,7 +25340,7 @@ catch (ApiException<NbaV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSp
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo1&gt;&gt; NbaV3OddsPreGameOddsByDate(NbaV3OddsPreGameOddsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoNbaApi&gt;&gt; NbaV3OddsPreGameOddsByDate(NbaV3OddsPreGameOddsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -25366,7 +25368,7 @@ try
         Format = Format.Json,
         Date = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo1>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoNbaApi>
 }
 catch (ApiException<NbaV3OddsPreGameOddsByDateError> ex)
 {
@@ -25395,7 +25397,7 @@ catch (ApiException<NbaV3OddsPreGameOddsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo1](src/SportsDataIo/Models/GameInfo1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoNbaApi](src/SportsDataIo/Models/GameInfoNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3OddsPreGameOddsByDateError](src/SportsDataIo/Errors/NbaV3OddsPreGameOddsByDateError.cs)&gt;</code>
 
@@ -25408,7 +25410,7 @@ catch (ApiException<NbaV3OddsPreGameOddsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo1&gt;&gt; NbaV3OddsPreGameOddsLineMovement(NbaV3OddsPreGameOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoNbaApi&gt;&gt; NbaV3OddsPreGameOddsLineMovement(NbaV3OddsPreGameOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -25436,7 +25438,7 @@ try
         Format = Format.Json,
         Gameid = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo1>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoNbaApi>
 }
 catch (ApiException<NbaV3OddsPreGameOddsLineMovementError> ex)
 {
@@ -25465,7 +25467,7 @@ catch (ApiException<NbaV3OddsPreGameOddsLineMovementError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo1](src/SportsDataIo/Models/GameInfo1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoNbaApi](src/SportsDataIo/Models/GameInfoNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3OddsPreGameOddsLineMovementError](src/SportsDataIo/Errors/NbaV3OddsPreGameOddsLineMovementError.cs)&gt;</code>
 
@@ -25478,7 +25480,7 @@ catch (ApiException<NbaV3OddsPreGameOddsLineMovementError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Sportsbook&gt;&gt; NbaV3OddsSportsbooksByActive(NbaV3OddsSportsbooksByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;SportsbookNbaApi&gt;&gt; NbaV3OddsSportsbooksByActive(NbaV3OddsSportsbooksByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -25505,7 +25507,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Sportsbook>
+    // TODO: Handle 'response' of type IReadOnlyList<SportsbookNbaApi>
 }
 catch (ApiException<NbaV3OddsSportsbooksByActiveError> ex)
 {
@@ -25534,7 +25536,7 @@ catch (ApiException<NbaV3OddsSportsbooksByActiveError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Sportsbook](src/SportsDataIo/Models/Sportsbook.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[SportsbookNbaApi](src/SportsDataIo/Models/SportsbookNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3OddsSportsbooksByActiveError](src/SportsDataIo/Errors/NbaV3OddsSportsbooksByActiveError.cs)&gt;</code>
 
@@ -25551,7 +25553,7 @@ catch (ApiException<NbaV3OddsSportsbooksByActiveError> ex)
 > Source: [NbaV3PlayByPlay](src/SportsDataIo/Api/NbaV3PlayByPlay.cs)
 
 <details>
-<summary><code>Task&lt;PlayByPlay1&gt; NbaV3PbpPlayByPlayFinal(NbaV3PbpPlayByPlayFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;PlayByPlayNbaApi&gt; NbaV3PbpPlayByPlayFinal(NbaV3PbpPlayByPlayFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -25579,7 +25581,7 @@ try
         Format = Format.Json,
         Gameid = "some example string",
     });
-    // TODO: Handle 'response' of type PlayByPlay1
+    // TODO: Handle 'response' of type PlayByPlayNbaApi
 }
 catch (ApiException<NbaV3PbpPlayByPlayFinalError> ex)
 {
@@ -25608,7 +25610,7 @@ catch (ApiException<NbaV3PbpPlayByPlayFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[PlayByPlay1](src/SportsDataIo/Models/PlayByPlay1.cs)</code>
+**OnSuccess**: <code>[PlayByPlayNbaApi](src/SportsDataIo/Models/PlayByPlayNbaApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3PbpPlayByPlayFinalError](src/SportsDataIo/Errors/NbaV3PbpPlayByPlayFinalError.cs)&gt;</code>
 
@@ -25621,7 +25623,7 @@ catch (ApiException<NbaV3PbpPlayByPlayFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;PlayByPlay1&gt; NbaV3PbpPlayByPlayLiveFinal(NbaV3PbpPlayByPlayLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;PlayByPlayNbaApi&gt; NbaV3PbpPlayByPlayLiveFinal(NbaV3PbpPlayByPlayLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -25649,7 +25651,7 @@ try
         Format = Format.Json,
         Gameid = "some example string",
     });
-    // TODO: Handle 'response' of type PlayByPlay1
+    // TODO: Handle 'response' of type PlayByPlayNbaApi
 }
 catch (ApiException<NbaV3PbpPlayByPlayLiveFinalError> ex)
 {
@@ -25678,7 +25680,7 @@ catch (ApiException<NbaV3PbpPlayByPlayLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[PlayByPlay1](src/SportsDataIo/Models/PlayByPlay1.cs)</code>
+**OnSuccess**: <code>[PlayByPlayNbaApi](src/SportsDataIo/Models/PlayByPlayNbaApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3PbpPlayByPlayLiveFinalError](src/SportsDataIo/Errors/NbaV3PbpPlayByPlayLiveFinalError.cs)&gt;</code>
 
@@ -25691,7 +25693,7 @@ catch (ApiException<NbaV3PbpPlayByPlayLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayByPlay1&gt;&gt; NbaV3PbpPlayByPlayDelta(NbaV3PbpPlayByPlayDeltaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayByPlayNbaApi&gt;&gt; NbaV3PbpPlayByPlayDelta(NbaV3PbpPlayByPlayDeltaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -25720,7 +25722,7 @@ try
         Date = "some example string",
         Minutes = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayByPlay1>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayByPlayNbaApi>
 }
 catch (ApiException<NbaV3PbpPlayByPlayDeltaError> ex)
 {
@@ -25749,7 +25751,7 @@ catch (ApiException<NbaV3PbpPlayByPlayDeltaError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayByPlay1](src/SportsDataIo/Models/PlayByPlay1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayByPlayNbaApi](src/SportsDataIo/Models/PlayByPlayNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3PbpPlayByPlayDeltaError](src/SportsDataIo/Errors/NbaV3PbpPlayByPlayDeltaError.cs)&gt;</code>
 
@@ -25766,7 +25768,7 @@ catch (ApiException<NbaV3PbpPlayByPlayDeltaError> ex)
 > Source: [NbaV3Projections](src/SportsDataIo/Api/NbaV3Projections.cs)
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;DfsSlate&gt;&gt; NbaV3ProjectionsDfsSlatesByDate(NbaV3ProjectionsDfsSlatesByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;DfsSlateNbaApi&gt;&gt; NbaV3ProjectionsDfsSlatesByDate(NbaV3ProjectionsDfsSlatesByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -25791,7 +25793,7 @@ try
 {
     var response = await client.NbaV3Projections.NbaV3ProjectionsDfsSlatesByDate(
         new NbaV3ProjectionsDfsSlatesByDateRequest { Format = Format.Json, Date = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<DfsSlate>
+    // TODO: Handle 'response' of type IReadOnlyList<DfsSlateNbaApi>
 }
 catch (ApiException<NbaV3ProjectionsDfsSlatesByDateError> ex)
 {
@@ -25820,7 +25822,7 @@ catch (ApiException<NbaV3ProjectionsDfsSlatesByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[DfsSlate](src/SportsDataIo/Models/DfsSlate.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[DfsSlateNbaApi](src/SportsDataIo/Models/DfsSlateNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3ProjectionsDfsSlatesByDateError](src/SportsDataIo/Errors/NbaV3ProjectionsDfsSlatesByDateError.cs)&gt;</code>
 
@@ -25833,7 +25835,7 @@ catch (ApiException<NbaV3ProjectionsDfsSlatesByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Player1&gt;&gt; NbaV3ProjectionsPlayerDetailsByInjured(NbaV3ProjectionsPlayerDetailsByInjuredRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerNbaApi&gt;&gt; NbaV3ProjectionsPlayerDetailsByInjured(NbaV3ProjectionsPlayerDetailsByInjuredRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -25858,7 +25860,7 @@ try
 {
     var response = await client.NbaV3Projections.NbaV3ProjectionsPlayerDetailsByInjured(
         new NbaV3ProjectionsPlayerDetailsByInjuredRequest { Format = Format.Json });
-    // TODO: Handle 'response' of type IReadOnlyList<Player1>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerNbaApi>
 }
 catch (ApiException<NbaV3ProjectionsPlayerDetailsByInjuredError> ex)
 {
@@ -25887,7 +25889,7 @@ catch (ApiException<NbaV3ProjectionsPlayerDetailsByInjuredError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Player1](src/SportsDataIo/Models/Player1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerNbaApi](src/SportsDataIo/Models/PlayerNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3ProjectionsPlayerDetailsByInjuredError](src/SportsDataIo/Errors/NbaV3ProjectionsPlayerDetailsByInjuredError.cs)&gt;</code>
 
@@ -25900,7 +25902,7 @@ catch (ApiException<NbaV3ProjectionsPlayerDetailsByInjuredError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerGameProjection1&gt;&gt; NbaV3ProjectionsProjectedPlayerGameStatsByDate(NbaV3ProjectionsProjectedPlayerGameStatsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerGameProjectionNbaApi&gt;&gt; NbaV3ProjectionsProjectedPlayerGameStatsByDate(NbaV3ProjectionsProjectedPlayerGameStatsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -25929,7 +25931,7 @@ try
             Format = Format.Json,
             Date = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerGameProjection1>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerGameProjectionNbaApi>
 }
 catch (ApiException<NbaV3ProjectionsProjectedPlayerGameStatsByDateError> ex)
 {
@@ -25958,7 +25960,7 @@ catch (ApiException<NbaV3ProjectionsProjectedPlayerGameStatsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGameProjection1](src/SportsDataIo/Models/PlayerGameProjection1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGameProjectionNbaApi](src/SportsDataIo/Models/PlayerGameProjectionNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3ProjectionsProjectedPlayerGameStatsByDateError](src/SportsDataIo/Errors/NbaV3ProjectionsProjectedPlayerGameStatsByDateError.cs)&gt;</code>
 
@@ -25971,7 +25973,7 @@ catch (ApiException<NbaV3ProjectionsProjectedPlayerGameStatsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeasonProjection1&gt;&gt; NbaV3ProjectionsProjectedPlayerSeasonStats(NbaV3ProjectionsProjectedPlayerSeasonStatsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeasonProjectionNbaApi&gt;&gt; NbaV3ProjectionsProjectedPlayerSeasonStats(NbaV3ProjectionsProjectedPlayerSeasonStatsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -25996,7 +25998,7 @@ try
 {
     var response = await client.NbaV3Projections.NbaV3ProjectionsProjectedPlayerSeasonStats(
         new NbaV3ProjectionsProjectedPlayerSeasonStatsRequest { Format = Format.Json, Season = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeasonProjection1>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeasonProjectionNbaApi>
 }
 catch (ApiException<NbaV3ProjectionsProjectedPlayerSeasonStatsError> ex)
 {
@@ -26025,7 +26027,7 @@ catch (ApiException<NbaV3ProjectionsProjectedPlayerSeasonStatsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeasonProjection1](src/SportsDataIo/Models/PlayerSeasonProjection1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeasonProjectionNbaApi](src/SportsDataIo/Models/PlayerSeasonProjectionNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3ProjectionsProjectedPlayerSeasonStatsError](src/SportsDataIo/Errors/NbaV3ProjectionsProjectedPlayerSeasonStatsError.cs)&gt;</code>
 
@@ -26038,7 +26040,7 @@ catch (ApiException<NbaV3ProjectionsProjectedPlayerSeasonStatsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeasonProjection1&gt;&gt; NbaV3ProjectionsProjectedPlayerSeasonStatsByTeam(NbaV3ProjectionsProjectedPlayerSeasonStatsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeasonProjectionNbaApi&gt;&gt; NbaV3ProjectionsProjectedPlayerSeasonStatsByTeam(NbaV3ProjectionsProjectedPlayerSeasonStatsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -26068,7 +26070,7 @@ try
             Season = "some example string",
             Team = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeasonProjection1>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeasonProjectionNbaApi>
 }
 catch (ApiException<NbaV3ProjectionsProjectedPlayerSeasonStatsByTeamError> ex)
 {
@@ -26097,7 +26099,7 @@ catch (ApiException<NbaV3ProjectionsProjectedPlayerSeasonStatsByTeamError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeasonProjection1](src/SportsDataIo/Models/PlayerSeasonProjection1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeasonProjectionNbaApi](src/SportsDataIo/Models/PlayerSeasonProjectionNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3ProjectionsProjectedPlayerSeasonStatsByTeamError](src/SportsDataIo/Errors/NbaV3ProjectionsProjectedPlayerSeasonStatsByTeamError.cs)&gt;</code>
 
@@ -26181,7 +26183,7 @@ catch (ApiException<NbaV3ProjectionsStartingLineupsByDateError> ex)
 > Source: [NbaV3RotoBallerPremiumNews](src/SportsDataIo/Api/NbaV3RotoBallerPremiumNews.cs)
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;News&gt;&gt; NbaV3NewsRotoballerPremiumNews(NbaV3NewsRotoballerPremiumNewsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;NewsNbaApi&gt;&gt; NbaV3NewsRotoballerPremiumNews(NbaV3NewsRotoballerPremiumNewsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -26206,7 +26208,7 @@ try
 {
     var response = await client.NbaV3RotoBallerPremiumNews.NbaV3NewsRotoballerPremiumNews(
         new NbaV3NewsRotoballerPremiumNewsRequest { Format = Format.Json });
-    // TODO: Handle 'response' of type IReadOnlyList<News>
+    // TODO: Handle 'response' of type IReadOnlyList<NewsNbaApi>
 }
 catch (ApiException<NbaV3NewsRotoballerPremiumNewsError> ex)
 {
@@ -26235,7 +26237,7 @@ catch (ApiException<NbaV3NewsRotoballerPremiumNewsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[News](src/SportsDataIo/Models/News.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[NewsNbaApi](src/SportsDataIo/Models/NewsNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3NewsRotoballerPremiumNewsError](src/SportsDataIo/Errors/NbaV3NewsRotoballerPremiumNewsError.cs)&gt;</code>
 
@@ -26248,7 +26250,7 @@ catch (ApiException<NbaV3NewsRotoballerPremiumNewsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;News&gt;&gt; NbaV3NewsRotoballerPremiumNewsByDate(NbaV3NewsRotoballerPremiumNewsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;NewsNbaApi&gt;&gt; NbaV3NewsRotoballerPremiumNewsByDate(NbaV3NewsRotoballerPremiumNewsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -26273,7 +26275,7 @@ try
 {
     var response = await client.NbaV3RotoBallerPremiumNews.NbaV3NewsRotoballerPremiumNewsByDate(
         new NbaV3NewsRotoballerPremiumNewsByDateRequest { Format = Format.Json, Date = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<News>
+    // TODO: Handle 'response' of type IReadOnlyList<NewsNbaApi>
 }
 catch (ApiException<NbaV3NewsRotoballerPremiumNewsByDateError> ex)
 {
@@ -26302,7 +26304,7 @@ catch (ApiException<NbaV3NewsRotoballerPremiumNewsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[News](src/SportsDataIo/Models/News.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[NewsNbaApi](src/SportsDataIo/Models/NewsNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3NewsRotoballerPremiumNewsByDateError](src/SportsDataIo/Errors/NbaV3NewsRotoballerPremiumNewsByDateError.cs)&gt;</code>
 
@@ -26388,7 +26390,7 @@ catch (ApiException<NbaV3ScoresAreGamesInProgressError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamDepthChart1&gt;&gt; NbaV3ScoresDepthCharts(NbaV3ScoresDepthChartsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamDepthChartNbaApi&gt;&gt; NbaV3ScoresDepthCharts(NbaV3ScoresDepthChartsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -26415,7 +26417,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type IReadOnlyList<TeamDepthChart1>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamDepthChartNbaApi>
 }
 catch (ApiException<NbaV3ScoresDepthChartsError> ex)
 {
@@ -26444,7 +26446,7 @@ catch (ApiException<NbaV3ScoresDepthChartsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamDepthChart1](src/SportsDataIo/Models/TeamDepthChart1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamDepthChartNbaApi](src/SportsDataIo/Models/TeamDepthChartNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3ScoresDepthChartsError](src/SportsDataIo/Errors/NbaV3ScoresDepthChartsError.cs)&gt;</code>
 
@@ -26597,7 +26599,7 @@ catch (ApiException<NbaV3ScoresGamesByDateLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;ScoreBasic1&gt;&gt; NbaV3ScoresGamesBasicByDateFinal(NbaV3ScoresGamesBasicByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;ScoreBasicNbaApi&gt;&gt; NbaV3ScoresGamesBasicByDateFinal(NbaV3ScoresGamesBasicByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -26625,7 +26627,7 @@ try
         Format = Format.Json,
         Date = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<ScoreBasic1>
+    // TODO: Handle 'response' of type IReadOnlyList<ScoreBasicNbaApi>
 }
 catch (ApiException<NbaV3ScoresGamesBasicByDateFinalError> ex)
 {
@@ -26654,7 +26656,7 @@ catch (ApiException<NbaV3ScoresGamesBasicByDateFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[ScoreBasic1](src/SportsDataIo/Models/ScoreBasic1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[ScoreBasicNbaApi](src/SportsDataIo/Models/ScoreBasicNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3ScoresGamesBasicByDateFinalError](src/SportsDataIo/Errors/NbaV3ScoresGamesBasicByDateFinalError.cs)&gt;</code>
 
@@ -26667,7 +26669,7 @@ catch (ApiException<NbaV3ScoresGamesBasicByDateFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;ScoreBasic1&gt;&gt; NbaV3ScoresGamesBasicByDateLiveFinal(NbaV3ScoresGamesBasicByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;ScoreBasicNbaApi&gt;&gt; NbaV3ScoresGamesBasicByDateLiveFinal(NbaV3ScoresGamesBasicByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -26692,7 +26694,7 @@ try
 {
     var response = await client.NbaV3Scores.NbaV3ScoresGamesBasicByDateLiveFinal(
         new NbaV3ScoresGamesBasicByDateLiveFinalRequest { Format = Format.Json, Date = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<ScoreBasic1>
+    // TODO: Handle 'response' of type IReadOnlyList<ScoreBasicNbaApi>
 }
 catch (ApiException<NbaV3ScoresGamesBasicByDateLiveFinalError> ex)
 {
@@ -26721,7 +26723,7 @@ catch (ApiException<NbaV3ScoresGamesBasicByDateLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[ScoreBasic1](src/SportsDataIo/Models/ScoreBasic1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[ScoreBasicNbaApi](src/SportsDataIo/Models/ScoreBasicNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3ScoresGamesBasicByDateLiveFinalError](src/SportsDataIo/Errors/NbaV3ScoresGamesBasicByDateLiveFinalError.cs)&gt;</code>
 
@@ -26734,7 +26736,7 @@ catch (ApiException<NbaV3ScoresGamesBasicByDateLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;News&gt;&gt; NbaV3ScoresNews(NbaV3ScoresNewsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;NewsNbaApi&gt;&gt; NbaV3ScoresNews(NbaV3ScoresNewsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -26758,7 +26760,7 @@ Basic RotoBaller news feed, with limited stories available - usually 0-1 stories
 try
 {
     var response = await client.NbaV3Scores.NbaV3ScoresNews(new NbaV3ScoresNewsRequest { Format = Format.Json });
-    // TODO: Handle 'response' of type IReadOnlyList<News>
+    // TODO: Handle 'response' of type IReadOnlyList<NewsNbaApi>
 }
 catch (ApiException<NbaV3ScoresNewsError> ex)
 {
@@ -26787,7 +26789,7 @@ catch (ApiException<NbaV3ScoresNewsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[News](src/SportsDataIo/Models/News.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[NewsNbaApi](src/SportsDataIo/Models/NewsNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3ScoresNewsError](src/SportsDataIo/Errors/NbaV3ScoresNewsError.cs)&gt;</code>
 
@@ -26800,7 +26802,7 @@ catch (ApiException<NbaV3ScoresNewsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;News&gt;&gt; NbaV3ScoresNewsByDate(NbaV3ScoresNewsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;NewsNbaApi&gt;&gt; NbaV3ScoresNewsByDate(NbaV3ScoresNewsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -26828,7 +26830,7 @@ try
         Format = Format.Json,
         Date = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<News>
+    // TODO: Handle 'response' of type IReadOnlyList<NewsNbaApi>
 }
 catch (ApiException<NbaV3ScoresNewsByDateError> ex)
 {
@@ -26857,7 +26859,7 @@ catch (ApiException<NbaV3ScoresNewsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[News](src/SportsDataIo/Models/News.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[NewsNbaApi](src/SportsDataIo/Models/NewsNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3ScoresNewsByDateError](src/SportsDataIo/Errors/NbaV3ScoresNewsByDateError.cs)&gt;</code>
 
@@ -26870,7 +26872,7 @@ catch (ApiException<NbaV3ScoresNewsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Player1&gt;&gt; NbaV3ScoresPlayerDetailsByActive(NbaV3ScoresPlayerDetailsByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerNbaApi&gt;&gt; NbaV3ScoresPlayerDetailsByActive(NbaV3ScoresPlayerDetailsByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -26897,7 +26899,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Player1>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerNbaApi>
 }
 catch (ApiException<NbaV3ScoresPlayerDetailsByActiveError> ex)
 {
@@ -26926,7 +26928,7 @@ catch (ApiException<NbaV3ScoresPlayerDetailsByActiveError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Player1](src/SportsDataIo/Models/Player1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerNbaApi](src/SportsDataIo/Models/PlayerNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3ScoresPlayerDetailsByActiveError](src/SportsDataIo/Errors/NbaV3ScoresPlayerDetailsByActiveError.cs)&gt;</code>
 
@@ -26939,7 +26941,7 @@ catch (ApiException<NbaV3ScoresPlayerDetailsByActiveError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Player1&gt;&gt; NbaV3ScoresPlayerDetailsByFreeAgent(NbaV3ScoresPlayerDetailsByFreeAgentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerNbaApi&gt;&gt; NbaV3ScoresPlayerDetailsByFreeAgent(NbaV3ScoresPlayerDetailsByFreeAgentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -26964,7 +26966,7 @@ try
 {
     var response = await client.NbaV3Scores.NbaV3ScoresPlayerDetailsByFreeAgent(
         new NbaV3ScoresPlayerDetailsByFreeAgentRequest { Format = Format.Json });
-    // TODO: Handle 'response' of type IReadOnlyList<Player1>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerNbaApi>
 }
 catch (ApiException<NbaV3ScoresPlayerDetailsByFreeAgentError> ex)
 {
@@ -26993,7 +26995,7 @@ catch (ApiException<NbaV3ScoresPlayerDetailsByFreeAgentError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Player1](src/SportsDataIo/Models/Player1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerNbaApi](src/SportsDataIo/Models/PlayerNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3ScoresPlayerDetailsByFreeAgentError](src/SportsDataIo/Errors/NbaV3ScoresPlayerDetailsByFreeAgentError.cs)&gt;</code>
 
@@ -27006,7 +27008,7 @@ catch (ApiException<NbaV3ScoresPlayerDetailsByFreeAgentError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Player1&gt;&gt; NbaV3ScoresPlayerDetailsByTeam(NbaV3ScoresPlayerDetailsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerNbaApi&gt;&gt; NbaV3ScoresPlayerDetailsByTeam(NbaV3ScoresPlayerDetailsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -27034,7 +27036,7 @@ try
         Format = Format.Json,
         Team = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Player1>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerNbaApi>
 }
 catch (ApiException<NbaV3ScoresPlayerDetailsByTeamError> ex)
 {
@@ -27063,7 +27065,7 @@ catch (ApiException<NbaV3ScoresPlayerDetailsByTeamError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Player1](src/SportsDataIo/Models/Player1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerNbaApi](src/SportsDataIo/Models/PlayerNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3ScoresPlayerDetailsByTeamError](src/SportsDataIo/Errors/NbaV3ScoresPlayerDetailsByTeamError.cs)&gt;</code>
 
@@ -27076,7 +27078,7 @@ catch (ApiException<NbaV3ScoresPlayerDetailsByTeamError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerBasic1&gt;&gt; NbaV3ScoresPlayerProfilesByActive(NbaV3ScoresPlayerProfilesByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerBasicNbaApi&gt;&gt; NbaV3ScoresPlayerProfilesByActive(NbaV3ScoresPlayerProfilesByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -27101,7 +27103,7 @@ try
 {
     var response = await client.NbaV3Scores.NbaV3ScoresPlayerProfilesByActive(
         new NbaV3ScoresPlayerProfilesByActiveRequest { Format = Format.Json });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerBasic1>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerBasicNbaApi>
 }
 catch (ApiException<NbaV3ScoresPlayerProfilesByActiveError> ex)
 {
@@ -27130,7 +27132,7 @@ catch (ApiException<NbaV3ScoresPlayerProfilesByActiveError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerBasic1](src/SportsDataIo/Models/PlayerBasic1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerBasicNbaApi](src/SportsDataIo/Models/PlayerBasicNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3ScoresPlayerProfilesByActiveError](src/SportsDataIo/Errors/NbaV3ScoresPlayerProfilesByActiveError.cs)&gt;</code>
 
@@ -27143,7 +27145,7 @@ catch (ApiException<NbaV3ScoresPlayerProfilesByActiveError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerBasic1&gt;&gt; NbaV3ScoresPlayerProfilesByFreeAgent(NbaV3ScoresPlayerProfilesByFreeAgentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerBasicNbaApi&gt;&gt; NbaV3ScoresPlayerProfilesByFreeAgent(NbaV3ScoresPlayerProfilesByFreeAgentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -27168,7 +27170,7 @@ try
 {
     var response = await client.NbaV3Scores.NbaV3ScoresPlayerProfilesByFreeAgent(
         new NbaV3ScoresPlayerProfilesByFreeAgentRequest { Format = Format.Json });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerBasic1>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerBasicNbaApi>
 }
 catch (ApiException<NbaV3ScoresPlayerProfilesByFreeAgentError> ex)
 {
@@ -27197,7 +27199,7 @@ catch (ApiException<NbaV3ScoresPlayerProfilesByFreeAgentError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerBasic1](src/SportsDataIo/Models/PlayerBasic1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerBasicNbaApi](src/SportsDataIo/Models/PlayerBasicNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3ScoresPlayerProfilesByFreeAgentError](src/SportsDataIo/Errors/NbaV3ScoresPlayerProfilesByFreeAgentError.cs)&gt;</code>
 
@@ -27210,7 +27212,7 @@ catch (ApiException<NbaV3ScoresPlayerProfilesByFreeAgentError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerBasic1&gt;&gt; NbaV3ScoresPlayersProfilesByTeam(NbaV3ScoresPlayersProfilesByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerBasicNbaApi&gt;&gt; NbaV3ScoresPlayersProfilesByTeam(NbaV3ScoresPlayersProfilesByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -27238,7 +27240,7 @@ try
         Format = Format.Json,
         Team = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerBasic1>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerBasicNbaApi>
 }
 catch (ApiException<NbaV3ScoresPlayersProfilesByTeamError> ex)
 {
@@ -27267,7 +27269,7 @@ catch (ApiException<NbaV3ScoresPlayersProfilesByTeamError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerBasic1](src/SportsDataIo/Models/PlayerBasic1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerBasicNbaApi](src/SportsDataIo/Models/PlayerBasicNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3ScoresPlayersProfilesByTeamError](src/SportsDataIo/Errors/NbaV3ScoresPlayersProfilesByTeamError.cs)&gt;</code>
 
@@ -27280,7 +27282,7 @@ catch (ApiException<NbaV3ScoresPlayersProfilesByTeamError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Referee1&gt;&gt; NbaV3ScoresReferees(NbaV3ScoresRefereesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;RefereeNbaApi&gt;&gt; NbaV3ScoresReferees(NbaV3ScoresRefereesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -27307,7 +27309,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Referee1>
+    // TODO: Handle 'response' of type IReadOnlyList<RefereeNbaApi>
 }
 catch (ApiException<NbaV3ScoresRefereesError> ex)
 {
@@ -27336,7 +27338,7 @@ catch (ApiException<NbaV3ScoresRefereesError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Referee1](src/SportsDataIo/Models/Referee1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[RefereeNbaApi](src/SportsDataIo/Models/RefereeNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3ScoresRefereesError](src/SportsDataIo/Errors/NbaV3ScoresRefereesError.cs)&gt;</code>
 
@@ -27419,7 +27421,7 @@ catch (ApiException<NbaV3ScoresSchedulesError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;ScheduleBasic1&gt;&gt; NbaV3ScoresSchedulesBasic(NbaV3ScoresSchedulesBasicRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;ScheduleBasicNbaApi&gt;&gt; NbaV3ScoresSchedulesBasic(NbaV3ScoresSchedulesBasicRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -27447,7 +27449,7 @@ try
         Format = Format.Json,
         Season = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<ScheduleBasic1>
+    // TODO: Handle 'response' of type IReadOnlyList<ScheduleBasicNbaApi>
 }
 catch (ApiException<NbaV3ScoresSchedulesBasicError> ex)
 {
@@ -27476,7 +27478,7 @@ catch (ApiException<NbaV3ScoresSchedulesBasicError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[ScheduleBasic1](src/SportsDataIo/Models/ScheduleBasic1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[ScheduleBasicNbaApi](src/SportsDataIo/Models/ScheduleBasicNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3ScoresSchedulesBasicError](src/SportsDataIo/Errors/NbaV3ScoresSchedulesBasicError.cs)&gt;</code>
 
@@ -27558,7 +27560,7 @@ catch (ApiException<NbaV3ScoresSeasonCurrentError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Stadium1&gt;&gt; NbaV3ScoresStadiums(NbaV3ScoresStadiumsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;StadiumNbaApi&gt;&gt; NbaV3ScoresStadiums(NbaV3ScoresStadiumsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -27585,7 +27587,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Stadium1>
+    // TODO: Handle 'response' of type IReadOnlyList<StadiumNbaApi>
 }
 catch (ApiException<NbaV3ScoresStadiumsError> ex)
 {
@@ -27614,7 +27616,7 @@ catch (ApiException<NbaV3ScoresStadiumsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Stadium1](src/SportsDataIo/Models/Stadium1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[StadiumNbaApi](src/SportsDataIo/Models/StadiumNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3ScoresStadiumsError](src/SportsDataIo/Errors/NbaV3ScoresStadiumsError.cs)&gt;</code>
 
@@ -27627,7 +27629,7 @@ catch (ApiException<NbaV3ScoresStadiumsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Standing1&gt;&gt; NbaV3ScoresStandings(NbaV3ScoresStandingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;StandingNbaApi&gt;&gt; NbaV3ScoresStandings(NbaV3ScoresStandingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -27655,7 +27657,7 @@ try
         Format = Format.Json,
         Season = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Standing1>
+    // TODO: Handle 'response' of type IReadOnlyList<StandingNbaApi>
 }
 catch (ApiException<NbaV3ScoresStandingsError> ex)
 {
@@ -27684,7 +27686,7 @@ catch (ApiException<NbaV3ScoresStandingsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Standing1](src/SportsDataIo/Models/Standing1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[StandingNbaApi](src/SportsDataIo/Models/StandingNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3ScoresStandingsError](src/SportsDataIo/Errors/NbaV3ScoresStandingsError.cs)&gt;</code>
 
@@ -27697,7 +27699,7 @@ catch (ApiException<NbaV3ScoresStandingsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamGame1&gt;&gt; NbaV3ScoresTeamGameLogsBySeason(NbaV3ScoresTeamGameLogsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamGameNbaApi&gt;&gt; NbaV3ScoresTeamGameLogsBySeason(NbaV3ScoresTeamGameLogsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -27727,7 +27729,7 @@ try
         Teamid = "some example string",
         Numberofgames = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<TeamGame1>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamGameNbaApi>
 }
 catch (ApiException<NbaV3ScoresTeamGameLogsBySeasonError> ex)
 {
@@ -27756,7 +27758,7 @@ catch (ApiException<NbaV3ScoresTeamGameLogsBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamGame1](src/SportsDataIo/Models/TeamGame1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamGameNbaApi](src/SportsDataIo/Models/TeamGameNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3ScoresTeamGameLogsBySeasonError](src/SportsDataIo/Errors/NbaV3ScoresTeamGameLogsBySeasonError.cs)&gt;</code>
 
@@ -27769,7 +27771,7 @@ catch (ApiException<NbaV3ScoresTeamGameLogsBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamGame1&gt;&gt; NbaV3ScoresTeamGameStatsByDateLiveFinal(NbaV3ScoresTeamGameStatsByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamGameNbaApi&gt;&gt; NbaV3ScoresTeamGameStatsByDateLiveFinal(NbaV3ScoresTeamGameStatsByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -27794,7 +27796,7 @@ try
 {
     var response = await client.NbaV3Scores.NbaV3ScoresTeamGameStatsByDateLiveFinal(
         new NbaV3ScoresTeamGameStatsByDateLiveFinalRequest { Format = Format.Json, Date = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<TeamGame1>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamGameNbaApi>
 }
 catch (ApiException<NbaV3ScoresTeamGameStatsByDateLiveFinalError> ex)
 {
@@ -27823,7 +27825,7 @@ catch (ApiException<NbaV3ScoresTeamGameStatsByDateLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamGame1](src/SportsDataIo/Models/TeamGame1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamGameNbaApi](src/SportsDataIo/Models/TeamGameNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3ScoresTeamGameStatsByDateLiveFinalError](src/SportsDataIo/Errors/NbaV3ScoresTeamGameStatsByDateLiveFinalError.cs)&gt;</code>
 
@@ -27836,7 +27838,7 @@ catch (ApiException<NbaV3ScoresTeamGameStatsByDateLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Team1&gt;&gt; NbaV3ScoresTeamProfilesAll(NbaV3ScoresTeamProfilesAllRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamNbaApi&gt;&gt; NbaV3ScoresTeamProfilesAll(NbaV3ScoresTeamProfilesAllRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -27863,7 +27865,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Team1>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamNbaApi>
 }
 catch (ApiException<NbaV3ScoresTeamProfilesAllError> ex)
 {
@@ -27892,7 +27894,7 @@ catch (ApiException<NbaV3ScoresTeamProfilesAllError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Team1](src/SportsDataIo/Models/Team1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamNbaApi](src/SportsDataIo/Models/TeamNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3ScoresTeamProfilesAllError](src/SportsDataIo/Errors/NbaV3ScoresTeamProfilesAllError.cs)&gt;</code>
 
@@ -27905,7 +27907,7 @@ catch (ApiException<NbaV3ScoresTeamProfilesAllError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Team1&gt;&gt; NbaV3ScoresTeamProfilesByActive(NbaV3ScoresTeamProfilesByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamNbaApi&gt;&gt; NbaV3ScoresTeamProfilesByActive(NbaV3ScoresTeamProfilesByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -27932,7 +27934,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Team1>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamNbaApi>
 }
 catch (ApiException<NbaV3ScoresTeamProfilesByActiveError> ex)
 {
@@ -27961,7 +27963,7 @@ catch (ApiException<NbaV3ScoresTeamProfilesByActiveError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Team1](src/SportsDataIo/Models/Team1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamNbaApi](src/SportsDataIo/Models/TeamNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3ScoresTeamProfilesByActiveError](src/SportsDataIo/Errors/NbaV3ScoresTeamProfilesByActiveError.cs)&gt;</code>
 
@@ -27974,7 +27976,7 @@ catch (ApiException<NbaV3ScoresTeamProfilesByActiveError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Team1&gt;&gt; NbaV3ScoresTeamProfilesBySeason(NbaV3ScoresTeamProfilesBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamNbaApi&gt;&gt; NbaV3ScoresTeamProfilesBySeason(NbaV3ScoresTeamProfilesBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -28002,7 +28004,7 @@ try
         Format = Format.Json,
         Season = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Team1>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamNbaApi>
 }
 catch (ApiException<NbaV3ScoresTeamProfilesBySeasonError> ex)
 {
@@ -28031,7 +28033,7 @@ catch (ApiException<NbaV3ScoresTeamProfilesBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Team1](src/SportsDataIo/Models/Team1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamNbaApi](src/SportsDataIo/Models/TeamNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3ScoresTeamProfilesBySeasonError](src/SportsDataIo/Errors/NbaV3ScoresTeamProfilesBySeasonError.cs)&gt;</code>
 
@@ -28044,7 +28046,7 @@ catch (ApiException<NbaV3ScoresTeamProfilesBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamSeason1&gt;&gt; NbaV3ScoresTeamSeasonStats(NbaV3ScoresTeamSeasonStatsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamSeasonNbaApi&gt;&gt; NbaV3ScoresTeamSeasonStats(NbaV3ScoresTeamSeasonStatsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -28072,7 +28074,7 @@ try
         Format = Format.Json,
         Season = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<TeamSeason1>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamSeasonNbaApi>
 }
 catch (ApiException<NbaV3ScoresTeamSeasonStatsError> ex)
 {
@@ -28101,7 +28103,7 @@ catch (ApiException<NbaV3ScoresTeamSeasonStatsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamSeason1](src/SportsDataIo/Models/TeamSeason1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamSeasonNbaApi](src/SportsDataIo/Models/TeamSeasonNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3ScoresTeamSeasonStatsError](src/SportsDataIo/Errors/NbaV3ScoresTeamSeasonStatsError.cs)&gt;</code>
 
@@ -28114,7 +28116,7 @@ catch (ApiException<NbaV3ScoresTeamSeasonStatsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Transaction&gt;&gt; NbaV3ScoresTransactions(NbaV3ScoresTransactionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TransactionNbaApi&gt;&gt; NbaV3ScoresTransactions(NbaV3ScoresTransactionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -28142,7 +28144,7 @@ try
         Format = Format.Json,
         Date = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Transaction>
+    // TODO: Handle 'response' of type IReadOnlyList<TransactionNbaApi>
 }
 catch (ApiException<NbaV3ScoresTransactionsError> ex)
 {
@@ -28171,7 +28173,7 @@ catch (ApiException<NbaV3ScoresTransactionsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Transaction](src/SportsDataIo/Models/Transaction.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TransactionNbaApi](src/SportsDataIo/Models/TransactionNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3ScoresTransactionsError](src/SportsDataIo/Errors/NbaV3ScoresTransactionsError.cs)&gt;</code>
 
@@ -28188,7 +28190,7 @@ catch (ApiException<NbaV3ScoresTransactionsError> ex)
 > Source: [NbaV3Stats](src/SportsDataIo/Api/NbaV3Stats.cs)
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerInfo&gt;&gt; NbaV3StatsAllStars(NbaV3StatsAllStarsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerInfoNbaApi&gt;&gt; NbaV3StatsAllStars(NbaV3StatsAllStarsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -28216,7 +28218,7 @@ try
         Format = Format.Json,
         Season = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerInfo>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerInfoNbaApi>
 }
 catch (ApiException<NbaV3StatsAllStarsError> ex)
 {
@@ -28245,7 +28247,7 @@ catch (ApiException<NbaV3StatsAllStarsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerInfo](src/SportsDataIo/Models/PlayerInfo.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerInfoNbaApi](src/SportsDataIo/Models/PlayerInfoNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3StatsAllStarsError](src/SportsDataIo/Errors/NbaV3StatsAllStarsError.cs)&gt;</code>
 
@@ -28606,7 +28608,7 @@ catch (ApiException<NbaV3StatsBoxScoresDeltaByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;FantasyGame1&gt;&gt; NbaV3StatsFantasyPointsByDate(NbaV3StatsFantasyPointsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;FantasyGameNbaApi&gt;&gt; NbaV3StatsFantasyPointsByDate(NbaV3StatsFantasyPointsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -28634,7 +28636,7 @@ try
         Format = Format.Json,
         Date = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<FantasyGame1>
+    // TODO: Handle 'response' of type IReadOnlyList<FantasyGameNbaApi>
 }
 catch (ApiException<NbaV3StatsFantasyPointsByDateError> ex)
 {
@@ -28663,7 +28665,7 @@ catch (ApiException<NbaV3StatsFantasyPointsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[FantasyGame1](src/SportsDataIo/Models/FantasyGame1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[FantasyGameNbaApi](src/SportsDataIo/Models/FantasyGameNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3StatsFantasyPointsByDateError](src/SportsDataIo/Errors/NbaV3StatsFantasyPointsByDateError.cs)&gt;</code>
 
@@ -28676,7 +28678,7 @@ catch (ApiException<NbaV3StatsFantasyPointsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerGame1&gt;&gt; NbaV3StatsPlayerGameLogsBySeason(NbaV3StatsPlayerGameLogsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerGameNbaApi&gt;&gt; NbaV3StatsPlayerGameLogsBySeason(NbaV3StatsPlayerGameLogsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -28706,7 +28708,7 @@ try
         Playerid = "some example string",
         Numberofgames = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerGame1>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerGameNbaApi>
 }
 catch (ApiException<NbaV3StatsPlayerGameLogsBySeasonError> ex)
 {
@@ -28735,7 +28737,7 @@ catch (ApiException<NbaV3StatsPlayerGameLogsBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGame1](src/SportsDataIo/Models/PlayerGame1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGameNbaApi](src/SportsDataIo/Models/PlayerGameNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3StatsPlayerGameLogsBySeasonError](src/SportsDataIo/Errors/NbaV3StatsPlayerGameLogsBySeasonError.cs)&gt;</code>
 
@@ -28748,7 +28750,7 @@ catch (ApiException<NbaV3StatsPlayerGameLogsBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerGame1&gt;&gt; NbaV3StatsPlayerGameStatsByDateFinal(NbaV3StatsPlayerGameStatsByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerGameNbaApi&gt;&gt; NbaV3StatsPlayerGameStatsByDateFinal(NbaV3StatsPlayerGameStatsByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -28773,7 +28775,7 @@ try
 {
     var response = await client.NbaV3Stats.NbaV3StatsPlayerGameStatsByDateFinal(
         new NbaV3StatsPlayerGameStatsByDateFinalRequest { Format = Format.Json, Date = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerGame1>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerGameNbaApi>
 }
 catch (ApiException<NbaV3StatsPlayerGameStatsByDateFinalError> ex)
 {
@@ -28802,7 +28804,7 @@ catch (ApiException<NbaV3StatsPlayerGameStatsByDateFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGame1](src/SportsDataIo/Models/PlayerGame1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGameNbaApi](src/SportsDataIo/Models/PlayerGameNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3StatsPlayerGameStatsByDateFinalError](src/SportsDataIo/Errors/NbaV3StatsPlayerGameStatsByDateFinalError.cs)&gt;</code>
 
@@ -28815,7 +28817,7 @@ catch (ApiException<NbaV3StatsPlayerGameStatsByDateFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerGame1&gt;&gt; NbaV3StatsPlayerGameStatsByDateLiveFinal(NbaV3StatsPlayerGameStatsByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerGameNbaApi&gt;&gt; NbaV3StatsPlayerGameStatsByDateLiveFinal(NbaV3StatsPlayerGameStatsByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -28840,7 +28842,7 @@ try
 {
     var response = await client.NbaV3Stats.NbaV3StatsPlayerGameStatsByDateLiveFinal(
         new NbaV3StatsPlayerGameStatsByDateLiveFinalRequest { Format = Format.Json, Date = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerGame1>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerGameNbaApi>
 }
 catch (ApiException<NbaV3StatsPlayerGameStatsByDateLiveFinalError> ex)
 {
@@ -28869,7 +28871,7 @@ catch (ApiException<NbaV3StatsPlayerGameStatsByDateLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGame1](src/SportsDataIo/Models/PlayerGame1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGameNbaApi](src/SportsDataIo/Models/PlayerGameNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3StatsPlayerGameStatsByDateLiveFinalError](src/SportsDataIo/Errors/NbaV3StatsPlayerGameStatsByDateLiveFinalError.cs)&gt;</code>
 
@@ -28882,7 +28884,7 @@ catch (ApiException<NbaV3StatsPlayerGameStatsByDateLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeason1&gt;&gt; NbaV3StatsPlayerSeasonStats(NbaV3StatsPlayerSeasonStatsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeasonNbaApi&gt;&gt; NbaV3StatsPlayerSeasonStats(NbaV3StatsPlayerSeasonStatsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -28910,7 +28912,7 @@ try
         Format = Format.Json,
         Season = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeason1>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeasonNbaApi>
 }
 catch (ApiException<NbaV3StatsPlayerSeasonStatsError> ex)
 {
@@ -28939,7 +28941,7 @@ catch (ApiException<NbaV3StatsPlayerSeasonStatsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeason1](src/SportsDataIo/Models/PlayerSeason1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeasonNbaApi](src/SportsDataIo/Models/PlayerSeasonNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3StatsPlayerSeasonStatsError](src/SportsDataIo/Errors/NbaV3StatsPlayerSeasonStatsError.cs)&gt;</code>
 
@@ -28952,7 +28954,7 @@ catch (ApiException<NbaV3StatsPlayerSeasonStatsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeason1&gt;&gt; NbaV3StatsPlayerSeasonStatsByTeam(NbaV3StatsPlayerSeasonStatsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeasonNbaApi&gt;&gt; NbaV3StatsPlayerSeasonStatsByTeam(NbaV3StatsPlayerSeasonStatsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -28982,7 +28984,7 @@ try
             Season = "some example string",
             Team = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeason1>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeasonNbaApi>
 }
 catch (ApiException<NbaV3StatsPlayerSeasonStatsByTeamError> ex)
 {
@@ -29011,7 +29013,7 @@ catch (ApiException<NbaV3StatsPlayerSeasonStatsByTeamError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeason1](src/SportsDataIo/Models/PlayerSeason1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeasonNbaApi](src/SportsDataIo/Models/PlayerSeasonNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3StatsPlayerSeasonStatsByTeamError](src/SportsDataIo/Errors/NbaV3StatsPlayerSeasonStatsByTeamError.cs)&gt;</code>
 
@@ -29024,7 +29026,7 @@ catch (ApiException<NbaV3StatsPlayerSeasonStatsByTeamError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamGame1&gt;&gt; NbaV3StatsTeamGameStatsByDateFinal(NbaV3StatsTeamGameStatsByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamGameNbaApi&gt;&gt; NbaV3StatsTeamGameStatsByDateFinal(NbaV3StatsTeamGameStatsByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -29049,7 +29051,7 @@ try
 {
     var response = await client.NbaV3Stats.NbaV3StatsTeamGameStatsByDateFinal(
         new NbaV3StatsTeamGameStatsByDateFinalRequest { Format = Format.Json, Date = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<TeamGame1>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamGameNbaApi>
 }
 catch (ApiException<NbaV3StatsTeamGameStatsByDateFinalError> ex)
 {
@@ -29078,7 +29080,7 @@ catch (ApiException<NbaV3StatsTeamGameStatsByDateFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamGame1](src/SportsDataIo/Models/TeamGame1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamGameNbaApi](src/SportsDataIo/Models/TeamGameNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3StatsTeamGameStatsByDateFinalError](src/SportsDataIo/Errors/NbaV3StatsTeamGameStatsByDateFinalError.cs)&gt;</code>
 
@@ -29091,7 +29093,7 @@ catch (ApiException<NbaV3StatsTeamGameStatsByDateFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamSeason1&gt;&gt; NbaV3StatsTeamStatsAllowedByPosition(NbaV3StatsTeamStatsAllowedByPositionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamSeasonNbaApi&gt;&gt; NbaV3StatsTeamStatsAllowedByPosition(NbaV3StatsTeamStatsAllowedByPositionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -29116,7 +29118,7 @@ try
 {
     var response = await client.NbaV3Stats.NbaV3StatsTeamStatsAllowedByPosition(
         new NbaV3StatsTeamStatsAllowedByPositionRequest { Format = Format.Json, Season = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<TeamSeason1>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamSeasonNbaApi>
 }
 catch (ApiException<NbaV3StatsTeamStatsAllowedByPositionError> ex)
 {
@@ -29145,7 +29147,7 @@ catch (ApiException<NbaV3StatsTeamStatsAllowedByPositionError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamSeason1](src/SportsDataIo/Models/TeamSeason1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamSeasonNbaApi](src/SportsDataIo/Models/TeamSeasonNbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NbaV3StatsTeamStatsAllowedByPositionError](src/SportsDataIo/Errors/NbaV3StatsTeamStatsAllowedByPositionError.cs)&gt;</code>
 
@@ -38686,7 +38688,7 @@ catch (ApiException<NflV3StatsTeamGameStatsByGameFinalError> ex)
 > Source: [NhlV3Headshots](src/SportsDataIo/Api/NhlV3Headshots.cs)
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Headshot&gt;&gt; NhlV3HeadshotsHeadshots(NhlV3HeadshotsHeadshotsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;HeadshotNhlApi&gt;&gt; NhlV3HeadshotsHeadshots(NhlV3HeadshotsHeadshotsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -38713,7 +38715,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Headshot>
+    // TODO: Handle 'response' of type IReadOnlyList<HeadshotNhlApi>
 }
 catch (ApiException<NhlV3HeadshotsHeadshotsError> ex)
 {
@@ -38742,7 +38744,7 @@ catch (ApiException<NhlV3HeadshotsHeadshotsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Headshot](src/SportsDataIo/Models/Headshot.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[HeadshotNhlApi](src/SportsDataIo/Models/HeadshotNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3HeadshotsHeadshotsError](src/SportsDataIo/Errors/NhlV3HeadshotsHeadshotsError.cs)&gt;</code>
 
@@ -38759,7 +38761,7 @@ catch (ApiException<NhlV3HeadshotsHeadshotsError> ex)
 > Source: [NhlV3Odds](src/SportsDataIo/Api/NhlV3Odds.cs)
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent1&gt;&gt; NhlV3OddsBettingEventsByDate(NhlV3OddsBettingEventsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEventNhlApi&gt;&gt; NhlV3OddsBettingEventsByDate(NhlV3OddsBettingEventsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -38787,7 +38789,7 @@ try
         Format = Format.Json,
         Date = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent1>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEventNhlApi>
 }
 catch (ApiException<NhlV3OddsBettingEventsByDateError> ex)
 {
@@ -38816,7 +38818,7 @@ catch (ApiException<NhlV3OddsBettingEventsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent1](src/SportsDataIo/Models/BettingEvent1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEventNhlApi](src/SportsDataIo/Models/BettingEventNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3OddsBettingEventsByDateError](src/SportsDataIo/Errors/NhlV3OddsBettingEventsByDateError.cs)&gt;</code>
 
@@ -38829,7 +38831,7 @@ catch (ApiException<NhlV3OddsBettingEventsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent1&gt;&gt; NhlV3OddsBettingEventsBySeason(NhlV3OddsBettingEventsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEventNhlApi&gt;&gt; NhlV3OddsBettingEventsBySeason(NhlV3OddsBettingEventsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -38857,7 +38859,7 @@ try
         Format = Format.Json,
         Season = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent1>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEventNhlApi>
 }
 catch (ApiException<NhlV3OddsBettingEventsBySeasonError> ex)
 {
@@ -38886,7 +38888,7 @@ catch (ApiException<NhlV3OddsBettingEventsBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent1](src/SportsDataIo/Models/BettingEvent1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEventNhlApi](src/SportsDataIo/Models/BettingEventNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3OddsBettingEventsBySeasonError](src/SportsDataIo/Errors/NhlV3OddsBettingEventsBySeasonError.cs)&gt;</code>
 
@@ -38899,7 +38901,7 @@ catch (ApiException<NhlV3OddsBettingEventsBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent1&gt;&gt; NhlV3OddsBettingFuturesBySeason(NhlV3OddsBettingFuturesBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEventNhlApi&gt;&gt; NhlV3OddsBettingFuturesBySeason(NhlV3OddsBettingFuturesBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -38927,7 +38929,7 @@ try
         Format = Format.Json,
         Season = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent1>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEventNhlApi>
 }
 catch (ApiException<NhlV3OddsBettingFuturesBySeasonError> ex)
 {
@@ -38956,7 +38958,7 @@ catch (ApiException<NhlV3OddsBettingFuturesBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent1](src/SportsDataIo/Models/BettingEvent1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEventNhlApi](src/SportsDataIo/Models/BettingEventNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3OddsBettingFuturesBySeasonError](src/SportsDataIo/Errors/NhlV3OddsBettingFuturesBySeasonError.cs)&gt;</code>
 
@@ -38969,7 +38971,7 @@ catch (ApiException<NhlV3OddsBettingFuturesBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent1&gt;&gt; NhlV3OddsBettingFuturesBySeasonSportsbookGroup(NhlV3OddsBettingFuturesBySeasonSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEventNhlApi&gt;&gt; NhlV3OddsBettingFuturesBySeasonSportsbookGroup(NhlV3OddsBettingFuturesBySeasonSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -38999,7 +39001,7 @@ try
             Season = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent1>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEventNhlApi>
 }
 catch (ApiException<NhlV3OddsBettingFuturesBySeasonSportsbookGroupError> ex)
 {
@@ -39028,7 +39030,7 @@ catch (ApiException<NhlV3OddsBettingFuturesBySeasonSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent1](src/SportsDataIo/Models/BettingEvent1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEventNhlApi](src/SportsDataIo/Models/BettingEventNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3OddsBettingFuturesBySeasonSportsbookGroupError](src/SportsDataIo/Errors/NhlV3OddsBettingFuturesBySeasonSportsbookGroupError.cs)&gt;</code>
 
@@ -39041,7 +39043,7 @@ catch (ApiException<NhlV3OddsBettingFuturesBySeasonSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BettingMarket&gt; NhlV3OddsBettingMarket(NhlV3OddsBettingMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;BettingMarketNhlApi&gt; NhlV3OddsBettingMarket(NhlV3OddsBettingMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -39069,7 +39071,7 @@ try
         Format = Format.Json,
         MarketId = "some example string",
     });
-    // TODO: Handle 'response' of type BettingMarket
+    // TODO: Handle 'response' of type BettingMarketNhlApi
 }
 catch (ApiException<NhlV3OddsBettingMarketError> ex)
 {
@@ -39098,7 +39100,7 @@ catch (ApiException<NhlV3OddsBettingMarketError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BettingMarket](src/SportsDataIo/Models/BettingMarket.cs)</code>
+**OnSuccess**: <code>[BettingMarketNhlApi](src/SportsDataIo/Models/BettingMarketNhlApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3OddsBettingMarketError](src/SportsDataIo/Errors/NhlV3OddsBettingMarketError.cs)&gt;</code>
 
@@ -39111,7 +39113,7 @@ catch (ApiException<NhlV3OddsBettingMarketError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BettingMarket&gt; NhlV3OddsBettingMarketSportsbookGroup(NhlV3OddsBettingMarketSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;BettingMarketNhlApi&gt; NhlV3OddsBettingMarketSportsbookGroup(NhlV3OddsBettingMarketSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -39141,7 +39143,7 @@ try
             MarketId = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type BettingMarket
+    // TODO: Handle 'response' of type BettingMarketNhlApi
 }
 catch (ApiException<NhlV3OddsBettingMarketSportsbookGroupError> ex)
 {
@@ -39170,7 +39172,7 @@ catch (ApiException<NhlV3OddsBettingMarketSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BettingMarket](src/SportsDataIo/Models/BettingMarket.cs)</code>
+**OnSuccess**: <code>[BettingMarketNhlApi](src/SportsDataIo/Models/BettingMarketNhlApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3OddsBettingMarketSportsbookGroupError](src/SportsDataIo/Errors/NhlV3OddsBettingMarketSportsbookGroupError.cs)&gt;</code>
 
@@ -39183,7 +39185,7 @@ catch (ApiException<NhlV3OddsBettingMarketSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket&gt;&gt; NhlV3OddsBettingMarketsByEvent(NhlV3OddsBettingMarketsByEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketNhlApi&gt;&gt; NhlV3OddsBettingMarketsByEvent(NhlV3OddsBettingMarketsByEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -39211,7 +39213,7 @@ try
         Format = Format.Json,
         EventId = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketNhlApi>
 }
 catch (ApiException<NhlV3OddsBettingMarketsByEventError> ex)
 {
@@ -39240,7 +39242,7 @@ catch (ApiException<NhlV3OddsBettingMarketsByEventError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket](src/SportsDataIo/Models/BettingMarket.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketNhlApi](src/SportsDataIo/Models/BettingMarketNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3OddsBettingMarketsByEventError](src/SportsDataIo/Errors/NhlV3OddsBettingMarketsByEventError.cs)&gt;</code>
 
@@ -39253,7 +39255,7 @@ catch (ApiException<NhlV3OddsBettingMarketsByEventError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket&gt;&gt; NhlV3OddsBettingMarketsByEventSportsbookGroup(NhlV3OddsBettingMarketsByEventSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketNhlApi&gt;&gt; NhlV3OddsBettingMarketsByEventSportsbookGroup(NhlV3OddsBettingMarketsByEventSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -39283,7 +39285,7 @@ try
             EventId = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketNhlApi>
 }
 catch (ApiException<NhlV3OddsBettingMarketsByEventSportsbookGroupError> ex)
 {
@@ -39312,7 +39314,7 @@ catch (ApiException<NhlV3OddsBettingMarketsByEventSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket](src/SportsDataIo/Models/BettingMarket.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketNhlApi](src/SportsDataIo/Models/BettingMarketNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3OddsBettingMarketsByEventSportsbookGroupError](src/SportsDataIo/Errors/NhlV3OddsBettingMarketsByEventSportsbookGroupError.cs)&gt;</code>
 
@@ -39325,7 +39327,7 @@ catch (ApiException<NhlV3OddsBettingMarketsByEventSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket&gt;&gt; NhlV3OddsBettingMarketsByGame(NhlV3OddsBettingMarketsByGameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketNhlApi&gt;&gt; NhlV3OddsBettingMarketsByGame(NhlV3OddsBettingMarketsByGameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -39353,7 +39355,7 @@ try
         Format = Format.Json,
         GameId = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketNhlApi>
 }
 catch (ApiException<NhlV3OddsBettingMarketsByGameError> ex)
 {
@@ -39382,7 +39384,7 @@ catch (ApiException<NhlV3OddsBettingMarketsByGameError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket](src/SportsDataIo/Models/BettingMarket.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketNhlApi](src/SportsDataIo/Models/BettingMarketNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3OddsBettingMarketsByGameError](src/SportsDataIo/Errors/NhlV3OddsBettingMarketsByGameError.cs)&gt;</code>
 
@@ -39395,7 +39397,7 @@ catch (ApiException<NhlV3OddsBettingMarketsByGameError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket&gt;&gt; NhlV3OddsBettingMarketsByGameSportsbookGroup(NhlV3OddsBettingMarketsByGameSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketNhlApi&gt;&gt; NhlV3OddsBettingMarketsByGameSportsbookGroup(NhlV3OddsBettingMarketsByGameSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -39425,7 +39427,7 @@ try
             GameId = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketNhlApi>
 }
 catch (ApiException<NhlV3OddsBettingMarketsByGameSportsbookGroupError> ex)
 {
@@ -39454,7 +39456,7 @@ catch (ApiException<NhlV3OddsBettingMarketsByGameSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket](src/SportsDataIo/Models/BettingMarket.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketNhlApi](src/SportsDataIo/Models/BettingMarketNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3OddsBettingMarketsByGameSportsbookGroupError](src/SportsDataIo/Errors/NhlV3OddsBettingMarketsByGameSportsbookGroupError.cs)&gt;</code>
 
@@ -39467,7 +39469,7 @@ catch (ApiException<NhlV3OddsBettingMarketsByGameSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket&gt;&gt; NhlV3OddsBettingMarketsByMarketType(NhlV3OddsBettingMarketsByMarketTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketNhlApi&gt;&gt; NhlV3OddsBettingMarketsByMarketType(NhlV3OddsBettingMarketsByMarketTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -39497,7 +39499,7 @@ try
             EventId = "some example string",
             MarketTypeId = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketNhlApi>
 }
 catch (ApiException<NhlV3OddsBettingMarketsByMarketTypeError> ex)
 {
@@ -39526,7 +39528,7 @@ catch (ApiException<NhlV3OddsBettingMarketsByMarketTypeError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket](src/SportsDataIo/Models/BettingMarket.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketNhlApi](src/SportsDataIo/Models/BettingMarketNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3OddsBettingMarketsByMarketTypeError](src/SportsDataIo/Errors/NhlV3OddsBettingMarketsByMarketTypeError.cs)&gt;</code>
 
@@ -39539,7 +39541,7 @@ catch (ApiException<NhlV3OddsBettingMarketsByMarketTypeError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket&gt;&gt; NhlV3OddsBettingMarketsByMarketTypeSportsbookGroup(NhlV3OddsBettingMarketsByMarketTypeSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketNhlApi&gt;&gt; NhlV3OddsBettingMarketsByMarketTypeSportsbookGroup(NhlV3OddsBettingMarketsByMarketTypeSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -39570,7 +39572,7 @@ try
             MarketTypeId = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketNhlApi>
 }
 catch (ApiException<NhlV3OddsBettingMarketsByMarketTypeSportsbookGroupError> ex)
 {
@@ -39599,7 +39601,7 @@ catch (ApiException<NhlV3OddsBettingMarketsByMarketTypeSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket](src/SportsDataIo/Models/BettingMarket.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketNhlApi](src/SportsDataIo/Models/BettingMarketNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3OddsBettingMarketsByMarketTypeSportsbookGroupError](src/SportsDataIo/Errors/NhlV3OddsBettingMarketsByMarketTypeSportsbookGroupError.cs)&gt;</code>
 
@@ -39612,7 +39614,7 @@ catch (ApiException<NhlV3OddsBettingMarketsByMarketTypeSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BettingEntityMetadataCollection&gt; NhlV3OddsBettingMetadata(NhlV3OddsBettingMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;BettingEntityMetadataCollectionNhlApi&gt; NhlV3OddsBettingMetadata(NhlV3OddsBettingMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -39639,7 +39641,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type BettingEntityMetadataCollection
+    // TODO: Handle 'response' of type BettingEntityMetadataCollectionNhlApi
 }
 catch (ApiException<NhlV3OddsBettingMetadataError> ex)
 {
@@ -39668,7 +39670,7 @@ catch (ApiException<NhlV3OddsBettingMetadataError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BettingEntityMetadataCollection](src/SportsDataIo/Models/BettingEntityMetadataCollection.cs)</code>
+**OnSuccess**: <code>[BettingEntityMetadataCollectionNhlApi](src/SportsDataIo/Models/BettingEntityMetadataCollectionNhlApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3OddsBettingMetadataError](src/SportsDataIo/Errors/NhlV3OddsBettingMetadataError.cs)&gt;</code>
 
@@ -39681,7 +39683,7 @@ catch (ApiException<NhlV3OddsBettingMetadataError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket&gt;&gt; NhlV3OddsBettingPlayerPropsByGame(NhlV3OddsBettingPlayerPropsByGameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketNhlApi&gt;&gt; NhlV3OddsBettingPlayerPropsByGame(NhlV3OddsBettingPlayerPropsByGameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -39709,7 +39711,7 @@ try
         Format = Format.Json,
         GameId = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketNhlApi>
 }
 catch (ApiException<NhlV3OddsBettingPlayerPropsByGameError> ex)
 {
@@ -39738,7 +39740,7 @@ catch (ApiException<NhlV3OddsBettingPlayerPropsByGameError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket](src/SportsDataIo/Models/BettingMarket.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketNhlApi](src/SportsDataIo/Models/BettingMarketNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3OddsBettingPlayerPropsByGameError](src/SportsDataIo/Errors/NhlV3OddsBettingPlayerPropsByGameError.cs)&gt;</code>
 
@@ -39751,7 +39753,7 @@ catch (ApiException<NhlV3OddsBettingPlayerPropsByGameError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket&gt;&gt; NhlV3OddsBettingPlayerPropsByGameSportsbookGroup(NhlV3OddsBettingPlayerPropsByGameSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketNhlApi&gt;&gt; NhlV3OddsBettingPlayerPropsByGameSportsbookGroup(NhlV3OddsBettingPlayerPropsByGameSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -39781,7 +39783,7 @@ try
             GameId = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketNhlApi>
 }
 catch (ApiException<NhlV3OddsBettingPlayerPropsByGameSportsbookGroupError> ex)
 {
@@ -39810,7 +39812,7 @@ catch (ApiException<NhlV3OddsBettingPlayerPropsByGameSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket](src/SportsDataIo/Models/BettingMarket.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketNhlApi](src/SportsDataIo/Models/BettingMarketNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3OddsBettingPlayerPropsByGameSportsbookGroupError](src/SportsDataIo/Errors/NhlV3OddsBettingPlayerPropsByGameSportsbookGroupError.cs)&gt;</code>
 
@@ -39823,7 +39825,7 @@ catch (ApiException<NhlV3OddsBettingPlayerPropsByGameSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BettingMarketResult&gt; NhlV3OddsBettingResultsByMarket(NhlV3OddsBettingResultsByMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;BettingMarketResultNhlApi&gt; NhlV3OddsBettingResultsByMarket(NhlV3OddsBettingResultsByMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -39851,7 +39853,7 @@ try
         Format = Format.Json,
         MarketId = "some example string",
     });
-    // TODO: Handle 'response' of type BettingMarketResult
+    // TODO: Handle 'response' of type BettingMarketResultNhlApi
 }
 catch (ApiException<NhlV3OddsBettingResultsByMarketError> ex)
 {
@@ -39880,7 +39882,7 @@ catch (ApiException<NhlV3OddsBettingResultsByMarketError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BettingMarketResult](src/SportsDataIo/Models/BettingMarketResult.cs)</code>
+**OnSuccess**: <code>[BettingMarketResultNhlApi](src/SportsDataIo/Models/BettingMarketResultNhlApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3OddsBettingResultsByMarketError](src/SportsDataIo/Errors/NhlV3OddsBettingResultsByMarketError.cs)&gt;</code>
 
@@ -39893,7 +39895,7 @@ catch (ApiException<NhlV3OddsBettingResultsByMarketError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BettingMarketResult&gt; NhlV3OddsBettingResultsByMarketSportsbookGroup(NhlV3OddsBettingResultsByMarketSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;BettingMarketResultNhlApi&gt; NhlV3OddsBettingResultsByMarketSportsbookGroup(NhlV3OddsBettingResultsByMarketSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -39923,7 +39925,7 @@ try
             MarketId = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type BettingMarketResult
+    // TODO: Handle 'response' of type BettingMarketResultNhlApi
 }
 catch (ApiException<NhlV3OddsBettingResultsByMarketSportsbookGroupError> ex)
 {
@@ -39952,7 +39954,7 @@ catch (ApiException<NhlV3OddsBettingResultsByMarketSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BettingMarketResult](src/SportsDataIo/Models/BettingMarketResult.cs)</code>
+**OnSuccess**: <code>[BettingMarketResultNhlApi](src/SportsDataIo/Models/BettingMarketResultNhlApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3OddsBettingResultsByMarketSportsbookGroupError](src/SportsDataIo/Errors/NhlV3OddsBettingResultsByMarketSportsbookGroupError.cs)&gt;</code>
 
@@ -39965,7 +39967,7 @@ catch (ApiException<NhlV3OddsBettingResultsByMarketSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BettingMarketSplit&gt; NhlV3OddsBettingSplitsByBettingMarket(NhlV3OddsBettingSplitsByBettingMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;BettingMarketSplitNhlApi&gt; NhlV3OddsBettingSplitsByBettingMarket(NhlV3OddsBettingSplitsByBettingMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -39990,7 +39992,7 @@ try
 {
     var response = await client.NhlV3Odds.NhlV3OddsBettingSplitsByBettingMarket(
         new NhlV3OddsBettingSplitsByBettingMarketRequest { Format = Format.Json, MarketId = "some example string" });
-    // TODO: Handle 'response' of type BettingMarketSplit
+    // TODO: Handle 'response' of type BettingMarketSplitNhlApi
 }
 catch (ApiException<NhlV3OddsBettingSplitsByBettingMarketError> ex)
 {
@@ -40019,7 +40021,7 @@ catch (ApiException<NhlV3OddsBettingSplitsByBettingMarketError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BettingMarketSplit](src/SportsDataIo/Models/BettingMarketSplit.cs)</code>
+**OnSuccess**: <code>[BettingMarketSplitNhlApi](src/SportsDataIo/Models/BettingMarketSplitNhlApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3OddsBettingSplitsByBettingMarketError](src/SportsDataIo/Errors/NhlV3OddsBettingSplitsByBettingMarketError.cs)&gt;</code>
 
@@ -40032,7 +40034,7 @@ catch (ApiException<NhlV3OddsBettingSplitsByBettingMarketError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;GameBettingSplit1&gt; NhlV3OddsBettingSplitsByGame(NhlV3OddsBettingSplitsByGameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;GameBettingSplitNhlApi&gt; NhlV3OddsBettingSplitsByGame(NhlV3OddsBettingSplitsByGameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -40060,7 +40062,7 @@ try
         Format = Format.Json,
         GameId = "some example string",
     });
-    // TODO: Handle 'response' of type GameBettingSplit1
+    // TODO: Handle 'response' of type GameBettingSplitNhlApi
 }
 catch (ApiException<NhlV3OddsBettingSplitsByGameError> ex)
 {
@@ -40089,7 +40091,7 @@ catch (ApiException<NhlV3OddsBettingSplitsByGameError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[GameBettingSplit1](src/SportsDataIo/Models/GameBettingSplit1.cs)</code>
+**OnSuccess**: <code>[GameBettingSplitNhlApi](src/SportsDataIo/Models/GameBettingSplitNhlApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3OddsBettingSplitsByGameError](src/SportsDataIo/Errors/NhlV3OddsBettingSplitsByGameError.cs)&gt;</code>
 
@@ -40102,7 +40104,7 @@ catch (ApiException<NhlV3OddsBettingSplitsByGameError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;MatchupTrends3&gt; NhlV3OddsBettingTrendsByMatchup(NhlV3OddsBettingTrendsByMatchupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;MatchupTrendsNhlApi&gt; NhlV3OddsBettingTrendsByMatchup(NhlV3OddsBettingTrendsByMatchupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -40131,7 +40133,7 @@ try
         Team = "some example string",
         Opponent = "some example string",
     });
-    // TODO: Handle 'response' of type MatchupTrends3
+    // TODO: Handle 'response' of type MatchupTrendsNhlApi
 }
 catch (ApiException<NhlV3OddsBettingTrendsByMatchupError> ex)
 {
@@ -40160,7 +40162,7 @@ catch (ApiException<NhlV3OddsBettingTrendsByMatchupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[MatchupTrends3](src/SportsDataIo/Models/MatchupTrends3.cs)</code>
+**OnSuccess**: <code>[MatchupTrendsNhlApi](src/SportsDataIo/Models/MatchupTrendsNhlApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3OddsBettingTrendsByMatchupError](src/SportsDataIo/Errors/NhlV3OddsBettingTrendsByMatchupError.cs)&gt;</code>
 
@@ -40173,7 +40175,7 @@ catch (ApiException<NhlV3OddsBettingTrendsByMatchupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;TeamTrends1&gt; NhlV3OddsBettingTrendsByTeam(NhlV3OddsBettingTrendsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;TeamTrendsNhlApi&gt; NhlV3OddsBettingTrendsByTeam(NhlV3OddsBettingTrendsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -40201,7 +40203,7 @@ try
         Format = Format.Json,
         Team = "some example string",
     });
-    // TODO: Handle 'response' of type TeamTrends1
+    // TODO: Handle 'response' of type TeamTrendsNhlApi
 }
 catch (ApiException<NhlV3OddsBettingTrendsByTeamError> ex)
 {
@@ -40230,7 +40232,7 @@ catch (ApiException<NhlV3OddsBettingTrendsByTeamError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[TeamTrends1](src/SportsDataIo/Models/TeamTrends1.cs)</code>
+**OnSuccess**: <code>[TeamTrendsNhlApi](src/SportsDataIo/Models/TeamTrendsNhlApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3OddsBettingTrendsByTeamError](src/SportsDataIo/Errors/NhlV3OddsBettingTrendsByTeamError.cs)&gt;</code>
 
@@ -40243,7 +40245,7 @@ catch (ApiException<NhlV3OddsBettingTrendsByTeamError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo3&gt;&gt; NhlV3OddsInGameOddsByDate(NhlV3OddsInGameOddsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoNhlApi&gt;&gt; NhlV3OddsInGameOddsByDate(NhlV3OddsInGameOddsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -40271,7 +40273,7 @@ try
         Format = Format.Json,
         Date = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo3>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoNhlApi>
 }
 catch (ApiException<NhlV3OddsInGameOddsByDateError> ex)
 {
@@ -40300,7 +40302,7 @@ catch (ApiException<NhlV3OddsInGameOddsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo3](src/SportsDataIo/Models/GameInfo3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoNhlApi](src/SportsDataIo/Models/GameInfoNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3OddsInGameOddsByDateError](src/SportsDataIo/Errors/NhlV3OddsInGameOddsByDateError.cs)&gt;</code>
 
@@ -40313,7 +40315,7 @@ catch (ApiException<NhlV3OddsInGameOddsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo3&gt;&gt; NhlV3OddsInGameOddsByDateSportsbookGroup(NhlV3OddsInGameOddsByDateSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoNhlApi&gt;&gt; NhlV3OddsInGameOddsByDateSportsbookGroup(NhlV3OddsInGameOddsByDateSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -40343,7 +40345,7 @@ try
             Date = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo3>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoNhlApi>
 }
 catch (ApiException<NhlV3OddsInGameOddsByDateSportsbookGroupError> ex)
 {
@@ -40372,7 +40374,7 @@ catch (ApiException<NhlV3OddsInGameOddsByDateSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo3](src/SportsDataIo/Models/GameInfo3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoNhlApi](src/SportsDataIo/Models/GameInfoNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3OddsInGameOddsByDateSportsbookGroupError](src/SportsDataIo/Errors/NhlV3OddsInGameOddsByDateSportsbookGroupError.cs)&gt;</code>
 
@@ -40385,7 +40387,7 @@ catch (ApiException<NhlV3OddsInGameOddsByDateSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo3&gt;&gt; NhlV3OddsInGameOddsLineMovement(NhlV3OddsInGameOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoNhlApi&gt;&gt; NhlV3OddsInGameOddsLineMovement(NhlV3OddsInGameOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -40413,7 +40415,7 @@ try
         Format = Format.Json,
         Gameid = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo3>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoNhlApi>
 }
 catch (ApiException<NhlV3OddsInGameOddsLineMovementError> ex)
 {
@@ -40442,7 +40444,7 @@ catch (ApiException<NhlV3OddsInGameOddsLineMovementError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo3](src/SportsDataIo/Models/GameInfo3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoNhlApi](src/SportsDataIo/Models/GameInfoNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3OddsInGameOddsLineMovementError](src/SportsDataIo/Errors/NhlV3OddsInGameOddsLineMovementError.cs)&gt;</code>
 
@@ -40455,7 +40457,7 @@ catch (ApiException<NhlV3OddsInGameOddsLineMovementError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo3&gt;&gt; NhlV3OddsInGameOddsLineMovementSportsbookGroup(NhlV3OddsInGameOddsLineMovementSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoNhlApi&gt;&gt; NhlV3OddsInGameOddsLineMovementSportsbookGroup(NhlV3OddsInGameOddsLineMovementSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -40485,7 +40487,7 @@ try
             Gameid = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo3>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoNhlApi>
 }
 catch (ApiException<NhlV3OddsInGameOddsLineMovementSportsbookGroupError> ex)
 {
@@ -40514,7 +40516,7 @@ catch (ApiException<NhlV3OddsInGameOddsLineMovementSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo3](src/SportsDataIo/Models/GameInfo3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoNhlApi](src/SportsDataIo/Models/GameInfoNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3OddsInGameOddsLineMovementSportsbookGroupError](src/SportsDataIo/Errors/NhlV3OddsInGameOddsLineMovementSportsbookGroupError.cs)&gt;</code>
 
@@ -40527,7 +40529,7 @@ catch (ApiException<NhlV3OddsInGameOddsLineMovementSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfoResult3&gt;&gt; NhlV3OddsInGameOddsLineMovementWithResultingSportsbookGroup(NhlV3OddsInGameOddsLineMovementWithResultingSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoResultNhlApi&gt;&gt; NhlV3OddsInGameOddsLineMovementWithResultingSportsbookGroup(NhlV3OddsInGameOddsLineMovementWithResultingSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -40557,7 +40559,7 @@ try
             Gameid = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfoResult3>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoResultNhlApi>
 }
 catch (ApiException<NhlV3OddsInGameOddsLineMovementWithResultingSportsbookGroupError> ex)
 {
@@ -40586,7 +40588,7 @@ catch (ApiException<NhlV3OddsInGameOddsLineMovementWithResultingSportsbookGroupE
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoResult3](src/SportsDataIo/Models/GameInfoResult3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoResultNhlApi](src/SportsDataIo/Models/GameInfoResultNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3OddsInGameOddsLineMovementWithResultingSportsbookGroupError](src/SportsDataIo/Errors/NhlV3OddsInGameOddsLineMovementWithResultingSportsbookGroupError.cs)&gt;</code>
 
@@ -40599,7 +40601,7 @@ catch (ApiException<NhlV3OddsInGameOddsLineMovementWithResultingSportsbookGroupE
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo3&gt;&gt; NhlV3OddsPeriodGameOddsByDate(NhlV3OddsPeriodGameOddsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoNhlApi&gt;&gt; NhlV3OddsPeriodGameOddsByDate(NhlV3OddsPeriodGameOddsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -40627,7 +40629,7 @@ try
         Format = Format.Json,
         Date = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo3>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoNhlApi>
 }
 catch (ApiException<NhlV3OddsPeriodGameOddsByDateError> ex)
 {
@@ -40656,7 +40658,7 @@ catch (ApiException<NhlV3OddsPeriodGameOddsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo3](src/SportsDataIo/Models/GameInfo3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoNhlApi](src/SportsDataIo/Models/GameInfoNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3OddsPeriodGameOddsByDateError](src/SportsDataIo/Errors/NhlV3OddsPeriodGameOddsByDateError.cs)&gt;</code>
 
@@ -40669,7 +40671,7 @@ catch (ApiException<NhlV3OddsPeriodGameOddsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo3&gt;&gt; NhlV3OddsPeriodGameOddsLineMovement(NhlV3OddsPeriodGameOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoNhlApi&gt;&gt; NhlV3OddsPeriodGameOddsLineMovement(NhlV3OddsPeriodGameOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -40694,7 +40696,7 @@ try
 {
     var response = await client.NhlV3Odds.NhlV3OddsPeriodGameOddsLineMovement(
         new NhlV3OddsPeriodGameOddsLineMovementRequest { Format = Format.Json, Gameid = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo3>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoNhlApi>
 }
 catch (ApiException<NhlV3OddsPeriodGameOddsLineMovementError> ex)
 {
@@ -40723,7 +40725,7 @@ catch (ApiException<NhlV3OddsPeriodGameOddsLineMovementError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo3](src/SportsDataIo/Models/GameInfo3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoNhlApi](src/SportsDataIo/Models/GameInfoNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3OddsPeriodGameOddsLineMovementError](src/SportsDataIo/Errors/NhlV3OddsPeriodGameOddsLineMovementError.cs)&gt;</code>
 
@@ -40736,7 +40738,7 @@ catch (ApiException<NhlV3OddsPeriodGameOddsLineMovementError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo3&gt;&gt; NhlV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroup(NhlV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoNhlApi&gt;&gt; NhlV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroup(NhlV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -40766,7 +40768,7 @@ try
             Date = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo3>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoNhlApi>
 }
 catch (ApiException<NhlV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError> ex)
 {
@@ -40795,7 +40797,7 @@ catch (ApiException<NhlV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError>
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo3](src/SportsDataIo/Models/GameInfo3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoNhlApi](src/SportsDataIo/Models/GameInfoNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError](src/SportsDataIo/Errors/NhlV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError.cs)&gt;</code>
 
@@ -40808,7 +40810,7 @@ catch (ApiException<NhlV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError>
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo3&gt;&gt; NhlV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup(NhlV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoNhlApi&gt;&gt; NhlV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup(NhlV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -40838,7 +40840,7 @@ try
             Gameid = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo3>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoNhlApi>
 }
 catch (ApiException<NhlV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError> ex)
 {
@@ -40867,7 +40869,7 @@ catch (ApiException<NhlV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo3](src/SportsDataIo/Models/GameInfo3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoNhlApi](src/SportsDataIo/Models/GameInfoNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError](src/SportsDataIo/Errors/NhlV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError.cs)&gt;</code>
 
@@ -40880,7 +40882,7 @@ catch (ApiException<NhlV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfoResult3&gt;&gt; NhlV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroup(NhlV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoResultNhlApi&gt;&gt; NhlV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroup(NhlV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -40910,7 +40912,7 @@ try
             Gameid = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfoResult3>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoResultNhlApi>
 }
 catch (ApiException<NhlV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError> ex)
 {
@@ -40939,7 +40941,7 @@ catch (ApiException<NhlV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSp
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoResult3](src/SportsDataIo/Models/GameInfoResult3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoResultNhlApi](src/SportsDataIo/Models/GameInfoResultNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError](src/SportsDataIo/Errors/NhlV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError.cs)&gt;</code>
 
@@ -40952,7 +40954,7 @@ catch (ApiException<NhlV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSp
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo3&gt;&gt; NhlV3OddsPreGameOddsByDate(NhlV3OddsPreGameOddsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoNhlApi&gt;&gt; NhlV3OddsPreGameOddsByDate(NhlV3OddsPreGameOddsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -40980,7 +40982,7 @@ try
         Format = Format.Json,
         Date = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo3>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoNhlApi>
 }
 catch (ApiException<NhlV3OddsPreGameOddsByDateError> ex)
 {
@@ -41009,7 +41011,7 @@ catch (ApiException<NhlV3OddsPreGameOddsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo3](src/SportsDataIo/Models/GameInfo3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoNhlApi](src/SportsDataIo/Models/GameInfoNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3OddsPreGameOddsByDateError](src/SportsDataIo/Errors/NhlV3OddsPreGameOddsByDateError.cs)&gt;</code>
 
@@ -41022,7 +41024,7 @@ catch (ApiException<NhlV3OddsPreGameOddsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo3&gt;&gt; NhlV3OddsPreGameOddsLineMovement(NhlV3OddsPreGameOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoNhlApi&gt;&gt; NhlV3OddsPreGameOddsLineMovement(NhlV3OddsPreGameOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -41050,7 +41052,7 @@ try
         Format = Format.Json,
         Gameid = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo3>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoNhlApi>
 }
 catch (ApiException<NhlV3OddsPreGameOddsLineMovementError> ex)
 {
@@ -41079,7 +41081,7 @@ catch (ApiException<NhlV3OddsPreGameOddsLineMovementError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo3](src/SportsDataIo/Models/GameInfo3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoNhlApi](src/SportsDataIo/Models/GameInfoNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3OddsPreGameOddsLineMovementError](src/SportsDataIo/Errors/NhlV3OddsPreGameOddsLineMovementError.cs)&gt;</code>
 
@@ -41092,7 +41094,7 @@ catch (ApiException<NhlV3OddsPreGameOddsLineMovementError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Sportsbook&gt;&gt; NhlV3OddsSportsbooksByActive(NhlV3OddsSportsbooksByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;SportsbookNhlApi&gt;&gt; NhlV3OddsSportsbooksByActive(NhlV3OddsSportsbooksByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -41119,7 +41121,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Sportsbook>
+    // TODO: Handle 'response' of type IReadOnlyList<SportsbookNhlApi>
 }
 catch (ApiException<NhlV3OddsSportsbooksByActiveError> ex)
 {
@@ -41148,7 +41150,7 @@ catch (ApiException<NhlV3OddsSportsbooksByActiveError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Sportsbook](src/SportsDataIo/Models/Sportsbook.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[SportsbookNhlApi](src/SportsDataIo/Models/SportsbookNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3OddsSportsbooksByActiveError](src/SportsDataIo/Errors/NhlV3OddsSportsbooksByActiveError.cs)&gt;</code>
 
@@ -41165,7 +41167,7 @@ catch (ApiException<NhlV3OddsSportsbooksByActiveError> ex)
 > Source: [NhlV3PlayByPlay](src/SportsDataIo/Api/NhlV3PlayByPlay.cs)
 
 <details>
-<summary><code>Task&lt;PlayByPlay3&gt; NhlV3PbpPlayByPlayFinal(NhlV3PbpPlayByPlayFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;PlayByPlayNhlApi&gt; NhlV3PbpPlayByPlayFinal(NhlV3PbpPlayByPlayFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -41193,7 +41195,7 @@ try
         Format = Format.Json,
         Gameid = "some example string",
     });
-    // TODO: Handle 'response' of type PlayByPlay3
+    // TODO: Handle 'response' of type PlayByPlayNhlApi
 }
 catch (ApiException<NhlV3PbpPlayByPlayFinalError> ex)
 {
@@ -41222,7 +41224,7 @@ catch (ApiException<NhlV3PbpPlayByPlayFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[PlayByPlay3](src/SportsDataIo/Models/PlayByPlay3.cs)</code>
+**OnSuccess**: <code>[PlayByPlayNhlApi](src/SportsDataIo/Models/PlayByPlayNhlApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3PbpPlayByPlayFinalError](src/SportsDataIo/Errors/NhlV3PbpPlayByPlayFinalError.cs)&gt;</code>
 
@@ -41235,7 +41237,7 @@ catch (ApiException<NhlV3PbpPlayByPlayFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;PlayByPlay3&gt; NhlV3PbpPlayByPlayLiveFinal(NhlV3PbpPlayByPlayLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;PlayByPlayNhlApi&gt; NhlV3PbpPlayByPlayLiveFinal(NhlV3PbpPlayByPlayLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -41263,7 +41265,7 @@ try
         Format = Format.Json,
         Gameid = "some example string",
     });
-    // TODO: Handle 'response' of type PlayByPlay3
+    // TODO: Handle 'response' of type PlayByPlayNhlApi
 }
 catch (ApiException<NhlV3PbpPlayByPlayLiveFinalError> ex)
 {
@@ -41292,7 +41294,7 @@ catch (ApiException<NhlV3PbpPlayByPlayLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[PlayByPlay3](src/SportsDataIo/Models/PlayByPlay3.cs)</code>
+**OnSuccess**: <code>[PlayByPlayNhlApi](src/SportsDataIo/Models/PlayByPlayNhlApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3PbpPlayByPlayLiveFinalError](src/SportsDataIo/Errors/NhlV3PbpPlayByPlayLiveFinalError.cs)&gt;</code>
 
@@ -41305,7 +41307,7 @@ catch (ApiException<NhlV3PbpPlayByPlayLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayByPlay3&gt;&gt; NhlV3PbpPlayByPlayDelta(NhlV3PbpPlayByPlayDeltaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayByPlayNhlApi&gt;&gt; NhlV3PbpPlayByPlayDelta(NhlV3PbpPlayByPlayDeltaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -41334,7 +41336,7 @@ try
         Date = "some example string",
         Minutes = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayByPlay3>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayByPlayNhlApi>
 }
 catch (ApiException<NhlV3PbpPlayByPlayDeltaError> ex)
 {
@@ -41363,7 +41365,7 @@ catch (ApiException<NhlV3PbpPlayByPlayDeltaError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayByPlay3](src/SportsDataIo/Models/PlayByPlay3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayByPlayNhlApi](src/SportsDataIo/Models/PlayByPlayNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3PbpPlayByPlayDeltaError](src/SportsDataIo/Errors/NhlV3PbpPlayByPlayDeltaError.cs)&gt;</code>
 
@@ -41380,7 +41382,7 @@ catch (ApiException<NhlV3PbpPlayByPlayDeltaError> ex)
 > Source: [NhlV3Projections](src/SportsDataIo/Api/NhlV3Projections.cs)
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;DfsSlate&gt;&gt; NhlV3ProjectionsDfsSlatesByDate(NhlV3ProjectionsDfsSlatesByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;DfsSlateNhlApi&gt;&gt; NhlV3ProjectionsDfsSlatesByDate(NhlV3ProjectionsDfsSlatesByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -41405,7 +41407,7 @@ try
 {
     var response = await client.NhlV3Projections.NhlV3ProjectionsDfsSlatesByDate(
         new NhlV3ProjectionsDfsSlatesByDateRequest { Format = Format.Json, Date = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<DfsSlate>
+    // TODO: Handle 'response' of type IReadOnlyList<DfsSlateNhlApi>
 }
 catch (ApiException<NhlV3ProjectionsDfsSlatesByDateError> ex)
 {
@@ -41434,7 +41436,7 @@ catch (ApiException<NhlV3ProjectionsDfsSlatesByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[DfsSlate](src/SportsDataIo/Models/DfsSlate.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[DfsSlateNhlApi](src/SportsDataIo/Models/DfsSlateNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3ProjectionsDfsSlatesByDateError](src/SportsDataIo/Errors/NhlV3ProjectionsDfsSlatesByDateError.cs)&gt;</code>
 
@@ -41447,7 +41449,7 @@ catch (ApiException<NhlV3ProjectionsDfsSlatesByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Player3&gt;&gt; NhlV3ProjectionsPlayerDetailsByInjured(NhlV3ProjectionsPlayerDetailsByInjuredRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerNhlApi&gt;&gt; NhlV3ProjectionsPlayerDetailsByInjured(NhlV3ProjectionsPlayerDetailsByInjuredRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -41472,7 +41474,7 @@ try
 {
     var response = await client.NhlV3Projections.NhlV3ProjectionsPlayerDetailsByInjured(
         new NhlV3ProjectionsPlayerDetailsByInjuredRequest { Format = Format.Json });
-    // TODO: Handle 'response' of type IReadOnlyList<Player3>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerNhlApi>
 }
 catch (ApiException<NhlV3ProjectionsPlayerDetailsByInjuredError> ex)
 {
@@ -41501,7 +41503,7 @@ catch (ApiException<NhlV3ProjectionsPlayerDetailsByInjuredError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Player3](src/SportsDataIo/Models/Player3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerNhlApi](src/SportsDataIo/Models/PlayerNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3ProjectionsPlayerDetailsByInjuredError](src/SportsDataIo/Errors/NhlV3ProjectionsPlayerDetailsByInjuredError.cs)&gt;</code>
 
@@ -41514,7 +41516,7 @@ catch (ApiException<NhlV3ProjectionsPlayerDetailsByInjuredError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerGameProjection3&gt;&gt; NhlV3ProjectionsProjectedPlayerGameStatsByDate(NhlV3ProjectionsProjectedPlayerGameStatsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerGameProjectionNhlApi&gt;&gt; NhlV3ProjectionsProjectedPlayerGameStatsByDate(NhlV3ProjectionsProjectedPlayerGameStatsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -41543,7 +41545,7 @@ try
             Format = Format.Json,
             Date = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerGameProjection3>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerGameProjectionNhlApi>
 }
 catch (ApiException<NhlV3ProjectionsProjectedPlayerGameStatsByDateError> ex)
 {
@@ -41572,7 +41574,7 @@ catch (ApiException<NhlV3ProjectionsProjectedPlayerGameStatsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGameProjection3](src/SportsDataIo/Models/PlayerGameProjection3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGameProjectionNhlApi](src/SportsDataIo/Models/PlayerGameProjectionNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3ProjectionsProjectedPlayerGameStatsByDateError](src/SportsDataIo/Errors/NhlV3ProjectionsProjectedPlayerGameStatsByDateError.cs)&gt;</code>
 
@@ -41656,7 +41658,7 @@ catch (ApiException<NhlV3ProjectionsStartingGoaltendersByDateError> ex)
 > Source: [NhlV3RotoBallerPremiumNews](src/SportsDataIo/Api/NhlV3RotoBallerPremiumNews.cs)
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;News1&gt;&gt; NhlV3NewsRotoballerPremiumNews(NhlV3NewsRotoballerPremiumNewsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;NewsNhlApi&gt;&gt; NhlV3NewsRotoballerPremiumNews(NhlV3NewsRotoballerPremiumNewsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -41681,7 +41683,7 @@ try
 {
     var response = await client.NhlV3RotoBallerPremiumNews.NhlV3NewsRotoballerPremiumNews(
         new NhlV3NewsRotoballerPremiumNewsRequest { Format = Format.Json });
-    // TODO: Handle 'response' of type IReadOnlyList<News1>
+    // TODO: Handle 'response' of type IReadOnlyList<NewsNhlApi>
 }
 catch (ApiException<NhlV3NewsRotoballerPremiumNewsError> ex)
 {
@@ -41710,7 +41712,7 @@ catch (ApiException<NhlV3NewsRotoballerPremiumNewsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[News1](src/SportsDataIo/Models/News1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[NewsNhlApi](src/SportsDataIo/Models/NewsNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3NewsRotoballerPremiumNewsError](src/SportsDataIo/Errors/NhlV3NewsRotoballerPremiumNewsError.cs)&gt;</code>
 
@@ -41723,7 +41725,7 @@ catch (ApiException<NhlV3NewsRotoballerPremiumNewsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;News1&gt;&gt; NhlV3NewsRotoballerPremiumNewsByDate(NhlV3NewsRotoballerPremiumNewsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;NewsNhlApi&gt;&gt; NhlV3NewsRotoballerPremiumNewsByDate(NhlV3NewsRotoballerPremiumNewsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -41748,7 +41750,7 @@ try
 {
     var response = await client.NhlV3RotoBallerPremiumNews.NhlV3NewsRotoballerPremiumNewsByDate(
         new NhlV3NewsRotoballerPremiumNewsByDateRequest { Format = Format.Json, Date = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<News1>
+    // TODO: Handle 'response' of type IReadOnlyList<NewsNhlApi>
 }
 catch (ApiException<NhlV3NewsRotoballerPremiumNewsByDateError> ex)
 {
@@ -41777,7 +41779,7 @@ catch (ApiException<NhlV3NewsRotoballerPremiumNewsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[News1](src/SportsDataIo/Models/News1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[NewsNhlApi](src/SportsDataIo/Models/NewsNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3NewsRotoballerPremiumNewsByDateError](src/SportsDataIo/Errors/NhlV3NewsRotoballerPremiumNewsByDateError.cs)&gt;</code>
 
@@ -41932,7 +41934,7 @@ catch (ApiException<NhlV3ScoresDepthChartsGoaliesError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Game7&gt;&gt; NhlV3ScoresGamesByDateFinal(NhlV3ScoresGamesByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameNhlApi&gt;&gt; NhlV3ScoresGamesByDateFinal(NhlV3ScoresGamesByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -41960,7 +41962,7 @@ try
         Format = Format.Json,
         Date = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Game7>
+    // TODO: Handle 'response' of type IReadOnlyList<GameNhlApi>
 }
 catch (ApiException<NhlV3ScoresGamesByDateFinalError> ex)
 {
@@ -41989,7 +41991,7 @@ catch (ApiException<NhlV3ScoresGamesByDateFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Game7](src/SportsDataIo/Models/Game7.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameNhlApi](src/SportsDataIo/Models/GameNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3ScoresGamesByDateFinalError](src/SportsDataIo/Errors/NhlV3ScoresGamesByDateFinalError.cs)&gt;</code>
 
@@ -42002,7 +42004,7 @@ catch (ApiException<NhlV3ScoresGamesByDateFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Game7&gt;&gt; NhlV3ScoresGamesByDateLiveFinal(NhlV3ScoresGamesByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameNhlApi&gt;&gt; NhlV3ScoresGamesByDateLiveFinal(NhlV3ScoresGamesByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -42030,7 +42032,7 @@ try
         Format = Format.Json,
         Date = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Game7>
+    // TODO: Handle 'response' of type IReadOnlyList<GameNhlApi>
 }
 catch (ApiException<NhlV3ScoresGamesByDateLiveFinalError> ex)
 {
@@ -42059,7 +42061,7 @@ catch (ApiException<NhlV3ScoresGamesByDateLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Game7](src/SportsDataIo/Models/Game7.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameNhlApi](src/SportsDataIo/Models/GameNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3ScoresGamesByDateLiveFinalError](src/SportsDataIo/Errors/NhlV3ScoresGamesByDateLiveFinalError.cs)&gt;</code>
 
@@ -42072,7 +42074,7 @@ catch (ApiException<NhlV3ScoresGamesByDateLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;ScoreBasic3&gt;&gt; NhlV3ScoresGamesBasicByDateFinal(NhlV3ScoresGamesBasicByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;ScoreBasicNhlApi&gt;&gt; NhlV3ScoresGamesBasicByDateFinal(NhlV3ScoresGamesBasicByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -42100,7 +42102,7 @@ try
         Format = Format.Json,
         Date = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<ScoreBasic3>
+    // TODO: Handle 'response' of type IReadOnlyList<ScoreBasicNhlApi>
 }
 catch (ApiException<NhlV3ScoresGamesBasicByDateFinalError> ex)
 {
@@ -42129,7 +42131,7 @@ catch (ApiException<NhlV3ScoresGamesBasicByDateFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[ScoreBasic3](src/SportsDataIo/Models/ScoreBasic3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[ScoreBasicNhlApi](src/SportsDataIo/Models/ScoreBasicNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3ScoresGamesBasicByDateFinalError](src/SportsDataIo/Errors/NhlV3ScoresGamesBasicByDateFinalError.cs)&gt;</code>
 
@@ -42142,7 +42144,7 @@ catch (ApiException<NhlV3ScoresGamesBasicByDateFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;ScoreBasic3&gt;&gt; NhlV3ScoresGamesBasicByDateLiveFinal(NhlV3ScoresGamesBasicByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;ScoreBasicNhlApi&gt;&gt; NhlV3ScoresGamesBasicByDateLiveFinal(NhlV3ScoresGamesBasicByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -42167,7 +42169,7 @@ try
 {
     var response = await client.NhlV3Scores.NhlV3ScoresGamesBasicByDateLiveFinal(
         new NhlV3ScoresGamesBasicByDateLiveFinalRequest { Format = Format.Json, Date = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<ScoreBasic3>
+    // TODO: Handle 'response' of type IReadOnlyList<ScoreBasicNhlApi>
 }
 catch (ApiException<NhlV3ScoresGamesBasicByDateLiveFinalError> ex)
 {
@@ -42196,7 +42198,7 @@ catch (ApiException<NhlV3ScoresGamesBasicByDateLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[ScoreBasic3](src/SportsDataIo/Models/ScoreBasic3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[ScoreBasicNhlApi](src/SportsDataIo/Models/ScoreBasicNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3ScoresGamesBasicByDateLiveFinalError](src/SportsDataIo/Errors/NhlV3ScoresGamesBasicByDateLiveFinalError.cs)&gt;</code>
 
@@ -42209,7 +42211,7 @@ catch (ApiException<NhlV3ScoresGamesBasicByDateLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;News1&gt;&gt; NhlV3ScoresNews(NhlV3ScoresNewsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;NewsNhlApi&gt;&gt; NhlV3ScoresNews(NhlV3ScoresNewsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -42233,7 +42235,7 @@ Basic RotoBaller news feed, with limited stories available.
 try
 {
     var response = await client.NhlV3Scores.NhlV3ScoresNews(new NhlV3ScoresNewsRequest { Format = Format.Json });
-    // TODO: Handle 'response' of type IReadOnlyList<News1>
+    // TODO: Handle 'response' of type IReadOnlyList<NewsNhlApi>
 }
 catch (ApiException<NhlV3ScoresNewsError> ex)
 {
@@ -42262,7 +42264,7 @@ catch (ApiException<NhlV3ScoresNewsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[News1](src/SportsDataIo/Models/News1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[NewsNhlApi](src/SportsDataIo/Models/NewsNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3ScoresNewsError](src/SportsDataIo/Errors/NhlV3ScoresNewsError.cs)&gt;</code>
 
@@ -42275,7 +42277,7 @@ catch (ApiException<NhlV3ScoresNewsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;News1&gt;&gt; NhlV3ScoresNewsByDate(NhlV3ScoresNewsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;NewsNhlApi&gt;&gt; NhlV3ScoresNewsByDate(NhlV3ScoresNewsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -42303,7 +42305,7 @@ try
         Format = Format.Json,
         Date = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<News1>
+    // TODO: Handle 'response' of type IReadOnlyList<NewsNhlApi>
 }
 catch (ApiException<NhlV3ScoresNewsByDateError> ex)
 {
@@ -42332,7 +42334,7 @@ catch (ApiException<NhlV3ScoresNewsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[News1](src/SportsDataIo/Models/News1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[NewsNhlApi](src/SportsDataIo/Models/NewsNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3ScoresNewsByDateError](src/SportsDataIo/Errors/NhlV3ScoresNewsByDateError.cs)&gt;</code>
 
@@ -42345,7 +42347,7 @@ catch (ApiException<NhlV3ScoresNewsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Player3&gt;&gt; NhlV3ScoresPlayerDetailsByActive(NhlV3ScoresPlayerDetailsByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerNhlApi&gt;&gt; NhlV3ScoresPlayerDetailsByActive(NhlV3ScoresPlayerDetailsByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -42372,7 +42374,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Player3>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerNhlApi>
 }
 catch (ApiException<NhlV3ScoresPlayerDetailsByActiveError> ex)
 {
@@ -42401,7 +42403,7 @@ catch (ApiException<NhlV3ScoresPlayerDetailsByActiveError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Player3](src/SportsDataIo/Models/Player3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerNhlApi](src/SportsDataIo/Models/PlayerNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3ScoresPlayerDetailsByActiveError](src/SportsDataIo/Errors/NhlV3ScoresPlayerDetailsByActiveError.cs)&gt;</code>
 
@@ -42414,7 +42416,7 @@ catch (ApiException<NhlV3ScoresPlayerDetailsByActiveError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerBasic3&gt;&gt; NhlV3ScoresPlayerDetailsByActive2(NhlV3ScoresPlayerDetailsByActive2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerBasicNhlApi&gt;&gt; NhlV3ScoresPlayerDetailsByActive2(NhlV3ScoresPlayerDetailsByActive2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -42439,7 +42441,7 @@ try
 {
     var response = await client.NhlV3Scores.NhlV3ScoresPlayerDetailsByActive2(
         new NhlV3ScoresPlayerDetailsByActive2Request { Format = Format.Json });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerBasic3>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerBasicNhlApi>
 }
 catch (ApiException<NhlV3ScoresPlayerDetailsByActive2Error> ex)
 {
@@ -42468,7 +42470,7 @@ catch (ApiException<NhlV3ScoresPlayerDetailsByActive2Error> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerBasic3](src/SportsDataIo/Models/PlayerBasic3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerBasicNhlApi](src/SportsDataIo/Models/PlayerBasicNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3ScoresPlayerDetailsByActive2Error](src/SportsDataIo/Errors/NhlV3ScoresPlayerDetailsByActive2Error.cs)&gt;</code>
 
@@ -42481,7 +42483,7 @@ catch (ApiException<NhlV3ScoresPlayerDetailsByActive2Error> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Player3&gt;&gt; NhlV3ScoresPlayerDetailsByFreeAgents(NhlV3ScoresPlayerDetailsByFreeAgentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerNhlApi&gt;&gt; NhlV3ScoresPlayerDetailsByFreeAgents(NhlV3ScoresPlayerDetailsByFreeAgentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -42506,7 +42508,7 @@ try
 {
     var response = await client.NhlV3Scores.NhlV3ScoresPlayerDetailsByFreeAgents(
         new NhlV3ScoresPlayerDetailsByFreeAgentsRequest { Format = Format.Json });
-    // TODO: Handle 'response' of type IReadOnlyList<Player3>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerNhlApi>
 }
 catch (ApiException<NhlV3ScoresPlayerDetailsByFreeAgentsError> ex)
 {
@@ -42535,7 +42537,7 @@ catch (ApiException<NhlV3ScoresPlayerDetailsByFreeAgentsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Player3](src/SportsDataIo/Models/Player3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerNhlApi](src/SportsDataIo/Models/PlayerNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3ScoresPlayerDetailsByFreeAgentsError](src/SportsDataIo/Errors/NhlV3ScoresPlayerDetailsByFreeAgentsError.cs)&gt;</code>
 
@@ -42548,7 +42550,7 @@ catch (ApiException<NhlV3ScoresPlayerDetailsByFreeAgentsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerBasic3&gt;&gt; NhlV3ScoresPlayerDetailsByFreeAgents2(NhlV3ScoresPlayerDetailsByFreeAgents2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerBasicNhlApi&gt;&gt; NhlV3ScoresPlayerDetailsByFreeAgents2(NhlV3ScoresPlayerDetailsByFreeAgents2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -42573,7 +42575,7 @@ try
 {
     var response = await client.NhlV3Scores.NhlV3ScoresPlayerDetailsByFreeAgents2(
         new NhlV3ScoresPlayerDetailsByFreeAgents2Request { Format = Format.Json });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerBasic3>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerBasicNhlApi>
 }
 catch (ApiException<NhlV3ScoresPlayerDetailsByFreeAgents2Error> ex)
 {
@@ -42602,7 +42604,7 @@ catch (ApiException<NhlV3ScoresPlayerDetailsByFreeAgents2Error> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerBasic3](src/SportsDataIo/Models/PlayerBasic3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerBasicNhlApi](src/SportsDataIo/Models/PlayerBasicNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3ScoresPlayerDetailsByFreeAgents2Error](src/SportsDataIo/Errors/NhlV3ScoresPlayerDetailsByFreeAgents2Error.cs)&gt;</code>
 
@@ -42615,7 +42617,7 @@ catch (ApiException<NhlV3ScoresPlayerDetailsByFreeAgents2Error> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Player3&gt;&gt; NhlV3ScoresPlayersDetailsByTeam(NhlV3ScoresPlayersDetailsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerNhlApi&gt;&gt; NhlV3ScoresPlayersDetailsByTeam(NhlV3ScoresPlayersDetailsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -42643,7 +42645,7 @@ try
         Format = Format.Json,
         Team = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Player3>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerNhlApi>
 }
 catch (ApiException<NhlV3ScoresPlayersDetailsByTeamError> ex)
 {
@@ -42672,7 +42674,7 @@ catch (ApiException<NhlV3ScoresPlayersDetailsByTeamError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Player3](src/SportsDataIo/Models/Player3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerNhlApi](src/SportsDataIo/Models/PlayerNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3ScoresPlayersDetailsByTeamError](src/SportsDataIo/Errors/NhlV3ScoresPlayersDetailsByTeamError.cs)&gt;</code>
 
@@ -42685,7 +42687,7 @@ catch (ApiException<NhlV3ScoresPlayersDetailsByTeamError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerBasic3&gt;&gt; NhlV3ScoresPlayersProfilesByTeam(NhlV3ScoresPlayersProfilesByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerBasicNhlApi&gt;&gt; NhlV3ScoresPlayersProfilesByTeam(NhlV3ScoresPlayersProfilesByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -42713,7 +42715,7 @@ try
         Format = Format.Json,
         Team = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerBasic3>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerBasicNhlApi>
 }
 catch (ApiException<NhlV3ScoresPlayersProfilesByTeamError> ex)
 {
@@ -42742,7 +42744,7 @@ catch (ApiException<NhlV3ScoresPlayersProfilesByTeamError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerBasic3](src/SportsDataIo/Models/PlayerBasic3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerBasicNhlApi](src/SportsDataIo/Models/PlayerBasicNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3ScoresPlayersProfilesByTeamError](src/SportsDataIo/Errors/NhlV3ScoresPlayersProfilesByTeamError.cs)&gt;</code>
 
@@ -42755,7 +42757,7 @@ catch (ApiException<NhlV3ScoresPlayersProfilesByTeamError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Referee1&gt;&gt; NhlV3ScoresReferees(NhlV3ScoresRefereesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;RefereeNhlApi&gt;&gt; NhlV3ScoresReferees(NhlV3ScoresRefereesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -42782,7 +42784,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Referee1>
+    // TODO: Handle 'response' of type IReadOnlyList<RefereeNhlApi>
 }
 catch (ApiException<NhlV3ScoresRefereesError> ex)
 {
@@ -42811,7 +42813,7 @@ catch (ApiException<NhlV3ScoresRefereesError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Referee1](src/SportsDataIo/Models/Referee1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[RefereeNhlApi](src/SportsDataIo/Models/RefereeNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3ScoresRefereesError](src/SportsDataIo/Errors/NhlV3ScoresRefereesError.cs)&gt;</code>
 
@@ -42824,7 +42826,7 @@ catch (ApiException<NhlV3ScoresRefereesError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Game7&gt;&gt; NhlV3ScoresSchedules(NhlV3ScoresSchedulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameNhlApi&gt;&gt; NhlV3ScoresSchedules(NhlV3ScoresSchedulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -42852,7 +42854,7 @@ try
         Format = Format.Json,
         Season = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Game7>
+    // TODO: Handle 'response' of type IReadOnlyList<GameNhlApi>
 }
 catch (ApiException<NhlV3ScoresSchedulesError> ex)
 {
@@ -42881,7 +42883,7 @@ catch (ApiException<NhlV3ScoresSchedulesError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Game7](src/SportsDataIo/Models/Game7.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameNhlApi](src/SportsDataIo/Models/GameNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3ScoresSchedulesError](src/SportsDataIo/Errors/NhlV3ScoresSchedulesError.cs)&gt;</code>
 
@@ -42894,7 +42896,7 @@ catch (ApiException<NhlV3ScoresSchedulesError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;ScheduleBasic3&gt;&gt; NhlV3ScoresSchedulesBasic(NhlV3ScoresSchedulesBasicRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;ScheduleBasicNhlApi&gt;&gt; NhlV3ScoresSchedulesBasic(NhlV3ScoresSchedulesBasicRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -42922,7 +42924,7 @@ try
         Format = Format.Json,
         Season = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<ScheduleBasic3>
+    // TODO: Handle 'response' of type IReadOnlyList<ScheduleBasicNhlApi>
 }
 catch (ApiException<NhlV3ScoresSchedulesBasicError> ex)
 {
@@ -42951,7 +42953,7 @@ catch (ApiException<NhlV3ScoresSchedulesBasicError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[ScheduleBasic3](src/SportsDataIo/Models/ScheduleBasic3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[ScheduleBasicNhlApi](src/SportsDataIo/Models/ScheduleBasicNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3ScoresSchedulesBasicError](src/SportsDataIo/Errors/NhlV3ScoresSchedulesBasicError.cs)&gt;</code>
 
@@ -42964,7 +42966,7 @@ catch (ApiException<NhlV3ScoresSchedulesBasicError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;Season&gt; NhlV3ScoresSeasonCurrent(NhlV3ScoresSeasonCurrentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;SeasonNhlApi&gt; NhlV3ScoresSeasonCurrent(NhlV3ScoresSeasonCurrentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -42991,7 +42993,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type Season
+    // TODO: Handle 'response' of type SeasonNhlApi
 }
 catch (ApiException<NhlV3ScoresSeasonCurrentError> ex)
 {
@@ -43020,7 +43022,7 @@ catch (ApiException<NhlV3ScoresSeasonCurrentError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[Season](src/SportsDataIo/Models/Season.cs)</code>
+**OnSuccess**: <code>[SeasonNhlApi](src/SportsDataIo/Models/SeasonNhlApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3ScoresSeasonCurrentError](src/SportsDataIo/Errors/NhlV3ScoresSeasonCurrentError.cs)&gt;</code>
 
@@ -43033,7 +43035,7 @@ catch (ApiException<NhlV3ScoresSeasonCurrentError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Stadium1&gt;&gt; NhlV3ScoresStadiums(NhlV3ScoresStadiumsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;StadiumNhlApi&gt;&gt; NhlV3ScoresStadiums(NhlV3ScoresStadiumsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -43060,7 +43062,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Stadium1>
+    // TODO: Handle 'response' of type IReadOnlyList<StadiumNhlApi>
 }
 catch (ApiException<NhlV3ScoresStadiumsError> ex)
 {
@@ -43089,7 +43091,7 @@ catch (ApiException<NhlV3ScoresStadiumsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Stadium1](src/SportsDataIo/Models/Stadium1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[StadiumNhlApi](src/SportsDataIo/Models/StadiumNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3ScoresStadiumsError](src/SportsDataIo/Errors/NhlV3ScoresStadiumsError.cs)&gt;</code>
 
@@ -43102,7 +43104,7 @@ catch (ApiException<NhlV3ScoresStadiumsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Standing3&gt;&gt; NhlV3ScoresStandings(NhlV3ScoresStandingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;StandingNhlApi&gt;&gt; NhlV3ScoresStandings(NhlV3ScoresStandingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -43130,7 +43132,7 @@ try
         Format = Format.Json,
         Season = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Standing3>
+    // TODO: Handle 'response' of type IReadOnlyList<StandingNhlApi>
 }
 catch (ApiException<NhlV3ScoresStandingsError> ex)
 {
@@ -43159,7 +43161,7 @@ catch (ApiException<NhlV3ScoresStandingsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Standing3](src/SportsDataIo/Models/Standing3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[StandingNhlApi](src/SportsDataIo/Models/StandingNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3ScoresStandingsError](src/SportsDataIo/Errors/NhlV3ScoresStandingsError.cs)&gt;</code>
 
@@ -43172,7 +43174,7 @@ catch (ApiException<NhlV3ScoresStandingsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamGame3&gt;&gt; NhlV3ScoresTeamGameLogsBySeason(NhlV3ScoresTeamGameLogsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamGameNhlApi&gt;&gt; NhlV3ScoresTeamGameLogsBySeason(NhlV3ScoresTeamGameLogsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -43202,7 +43204,7 @@ try
         Teamid = "some example string",
         Numberofgames = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<TeamGame3>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamGameNhlApi>
 }
 catch (ApiException<NhlV3ScoresTeamGameLogsBySeasonError> ex)
 {
@@ -43231,7 +43233,7 @@ catch (ApiException<NhlV3ScoresTeamGameLogsBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamGame3](src/SportsDataIo/Models/TeamGame3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamGameNhlApi](src/SportsDataIo/Models/TeamGameNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3ScoresTeamGameLogsBySeasonError](src/SportsDataIo/Errors/NhlV3ScoresTeamGameLogsBySeasonError.cs)&gt;</code>
 
@@ -43244,7 +43246,7 @@ catch (ApiException<NhlV3ScoresTeamGameLogsBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamGame3&gt;&gt; NhlV3ScoresTeamGameStatsByDateLiveFinal(NhlV3ScoresTeamGameStatsByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamGameNhlApi&gt;&gt; NhlV3ScoresTeamGameStatsByDateLiveFinal(NhlV3ScoresTeamGameStatsByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -43269,7 +43271,7 @@ try
 {
     var response = await client.NhlV3Scores.NhlV3ScoresTeamGameStatsByDateLiveFinal(
         new NhlV3ScoresTeamGameStatsByDateLiveFinalRequest { Format = Format.Json, Date = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<TeamGame3>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamGameNhlApi>
 }
 catch (ApiException<NhlV3ScoresTeamGameStatsByDateLiveFinalError> ex)
 {
@@ -43298,7 +43300,7 @@ catch (ApiException<NhlV3ScoresTeamGameStatsByDateLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamGame3](src/SportsDataIo/Models/TeamGame3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamGameNhlApi](src/SportsDataIo/Models/TeamGameNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3ScoresTeamGameStatsByDateLiveFinalError](src/SportsDataIo/Errors/NhlV3ScoresTeamGameStatsByDateLiveFinalError.cs)&gt;</code>
 
@@ -43311,7 +43313,7 @@ catch (ApiException<NhlV3ScoresTeamGameStatsByDateLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Team3&gt;&gt; NhlV3ScoresTeamProfilesAll(NhlV3ScoresTeamProfilesAllRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamNhlApi&gt;&gt; NhlV3ScoresTeamProfilesAll(NhlV3ScoresTeamProfilesAllRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -43338,7 +43340,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Team3>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamNhlApi>
 }
 catch (ApiException<NhlV3ScoresTeamProfilesAllError> ex)
 {
@@ -43367,7 +43369,7 @@ catch (ApiException<NhlV3ScoresTeamProfilesAllError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Team3](src/SportsDataIo/Models/Team3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamNhlApi](src/SportsDataIo/Models/TeamNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3ScoresTeamProfilesAllError](src/SportsDataIo/Errors/NhlV3ScoresTeamProfilesAllError.cs)&gt;</code>
 
@@ -43380,7 +43382,7 @@ catch (ApiException<NhlV3ScoresTeamProfilesAllError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Team3&gt;&gt; NhlV3ScoresTeamProfilesByActive(NhlV3ScoresTeamProfilesByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamNhlApi&gt;&gt; NhlV3ScoresTeamProfilesByActive(NhlV3ScoresTeamProfilesByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -43407,7 +43409,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Team3>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamNhlApi>
 }
 catch (ApiException<NhlV3ScoresTeamProfilesByActiveError> ex)
 {
@@ -43436,7 +43438,7 @@ catch (ApiException<NhlV3ScoresTeamProfilesByActiveError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Team3](src/SportsDataIo/Models/Team3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamNhlApi](src/SportsDataIo/Models/TeamNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3ScoresTeamProfilesByActiveError](src/SportsDataIo/Errors/NhlV3ScoresTeamProfilesByActiveError.cs)&gt;</code>
 
@@ -43449,7 +43451,7 @@ catch (ApiException<NhlV3ScoresTeamProfilesByActiveError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Team3&gt;&gt; NhlV3ScoresTeamProfilesBySeason(NhlV3ScoresTeamProfilesBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamNhlApi&gt;&gt; NhlV3ScoresTeamProfilesBySeason(NhlV3ScoresTeamProfilesBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -43477,7 +43479,7 @@ try
         Format = Format.Json,
         Season = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Team3>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamNhlApi>
 }
 catch (ApiException<NhlV3ScoresTeamProfilesBySeasonError> ex)
 {
@@ -43506,7 +43508,7 @@ catch (ApiException<NhlV3ScoresTeamProfilesBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Team3](src/SportsDataIo/Models/Team3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamNhlApi](src/SportsDataIo/Models/TeamNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3ScoresTeamProfilesBySeasonError](src/SportsDataIo/Errors/NhlV3ScoresTeamProfilesBySeasonError.cs)&gt;</code>
 
@@ -43519,7 +43521,7 @@ catch (ApiException<NhlV3ScoresTeamProfilesBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamSeason3&gt;&gt; NhlV3ScoresTeamSeasonStats(NhlV3ScoresTeamSeasonStatsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamSeasonNhlApi&gt;&gt; NhlV3ScoresTeamSeasonStats(NhlV3ScoresTeamSeasonStatsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -43547,7 +43549,7 @@ try
         Format = Format.Json,
         Season = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<TeamSeason3>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamSeasonNhlApi>
 }
 catch (ApiException<NhlV3ScoresTeamSeasonStatsError> ex)
 {
@@ -43576,7 +43578,7 @@ catch (ApiException<NhlV3ScoresTeamSeasonStatsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamSeason3](src/SportsDataIo/Models/TeamSeason3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamSeasonNhlApi](src/SportsDataIo/Models/TeamSeasonNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3ScoresTeamSeasonStatsError](src/SportsDataIo/Errors/NhlV3ScoresTeamSeasonStatsError.cs)&gt;</code>
 
@@ -43589,7 +43591,7 @@ catch (ApiException<NhlV3ScoresTeamSeasonStatsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Transaction&gt;&gt; NhlV3ScoresTransactions(NhlV3ScoresTransactionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TransactionNhlApi&gt;&gt; NhlV3ScoresTransactions(NhlV3ScoresTransactionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -43617,7 +43619,7 @@ try
         Format = Format.Json,
         Date = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Transaction>
+    // TODO: Handle 'response' of type IReadOnlyList<TransactionNhlApi>
 }
 catch (ApiException<NhlV3ScoresTransactionsError> ex)
 {
@@ -43646,7 +43648,7 @@ catch (ApiException<NhlV3ScoresTransactionsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Transaction](src/SportsDataIo/Models/Transaction.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TransactionNhlApi](src/SportsDataIo/Models/TransactionNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3ScoresTransactionsError](src/SportsDataIo/Errors/NhlV3ScoresTransactionsError.cs)&gt;</code>
 
@@ -43663,7 +43665,7 @@ catch (ApiException<NhlV3ScoresTransactionsError> ex)
 > Source: [NhlV3Stats](src/SportsDataIo/Api/NhlV3Stats.cs)
 
 <details>
-<summary><code>Task&lt;BoxScore2&gt; NhlV3StatsBoxScoreFinal(NhlV3StatsBoxScoreFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;BoxScoreNhlApi&gt; NhlV3StatsBoxScoreFinal(NhlV3StatsBoxScoreFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -43691,7 +43693,7 @@ try
         Format = Format.Json,
         Gameid = "some example string",
     });
-    // TODO: Handle 'response' of type BoxScore2
+    // TODO: Handle 'response' of type BoxScoreNhlApi
 }
 catch (ApiException<NhlV3StatsBoxScoreFinalError> ex)
 {
@@ -43720,7 +43722,7 @@ catch (ApiException<NhlV3StatsBoxScoreFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BoxScore2](src/SportsDataIo/Models/BoxScore2.cs)</code>
+**OnSuccess**: <code>[BoxScoreNhlApi](src/SportsDataIo/Models/BoxScoreNhlApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3StatsBoxScoreFinalError](src/SportsDataIo/Errors/NhlV3StatsBoxScoreFinalError.cs)&gt;</code>
 
@@ -43733,7 +43735,7 @@ catch (ApiException<NhlV3StatsBoxScoreFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BoxScore2&gt; NhlV3StatsBoxScoreLiveFinal(NhlV3StatsBoxScoreLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;BoxScoreNhlApi&gt; NhlV3StatsBoxScoreLiveFinal(NhlV3StatsBoxScoreLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -43761,7 +43763,7 @@ try
         Format = Format.Json,
         Gameid = "some example string",
     });
-    // TODO: Handle 'response' of type BoxScore2
+    // TODO: Handle 'response' of type BoxScoreNhlApi
 }
 catch (ApiException<NhlV3StatsBoxScoreLiveFinalError> ex)
 {
@@ -43790,7 +43792,7 @@ catch (ApiException<NhlV3StatsBoxScoreLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BoxScore2](src/SportsDataIo/Models/BoxScore2.cs)</code>
+**OnSuccess**: <code>[BoxScoreNhlApi](src/SportsDataIo/Models/BoxScoreNhlApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3StatsBoxScoreLiveFinalError](src/SportsDataIo/Errors/NhlV3StatsBoxScoreLiveFinalError.cs)&gt;</code>
 
@@ -43803,7 +43805,7 @@ catch (ApiException<NhlV3StatsBoxScoreLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BoxScore2&gt;&gt; NhlV3StatsBoxScoresByDateFinal(NhlV3StatsBoxScoresByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BoxScoreNhlApi&gt;&gt; NhlV3StatsBoxScoresByDateFinal(NhlV3StatsBoxScoresByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -43831,7 +43833,7 @@ try
         Format = Format.Json,
         Date = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<BoxScore2>
+    // TODO: Handle 'response' of type IReadOnlyList<BoxScoreNhlApi>
 }
 catch (ApiException<NhlV3StatsBoxScoresByDateFinalError> ex)
 {
@@ -43860,7 +43862,7 @@ catch (ApiException<NhlV3StatsBoxScoresByDateFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore2](src/SportsDataIo/Models/BoxScore2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BoxScoreNhlApi](src/SportsDataIo/Models/BoxScoreNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3StatsBoxScoresByDateFinalError](src/SportsDataIo/Errors/NhlV3StatsBoxScoresByDateFinalError.cs)&gt;</code>
 
@@ -43873,7 +43875,7 @@ catch (ApiException<NhlV3StatsBoxScoresByDateFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BoxScore2&gt;&gt; NhlV3StatsBoxScoresByDateLiveFinal(NhlV3StatsBoxScoresByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BoxScoreNhlApi&gt;&gt; NhlV3StatsBoxScoresByDateLiveFinal(NhlV3StatsBoxScoresByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -43898,7 +43900,7 @@ try
 {
     var response = await client.NhlV3Stats.NhlV3StatsBoxScoresByDateLiveFinal(
         new NhlV3StatsBoxScoresByDateLiveFinalRequest { Format = Format.Json, Date = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<BoxScore2>
+    // TODO: Handle 'response' of type IReadOnlyList<BoxScoreNhlApi>
 }
 catch (ApiException<NhlV3StatsBoxScoresByDateLiveFinalError> ex)
 {
@@ -43927,7 +43929,7 @@ catch (ApiException<NhlV3StatsBoxScoresByDateLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore2](src/SportsDataIo/Models/BoxScore2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BoxScoreNhlApi](src/SportsDataIo/Models/BoxScoreNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3StatsBoxScoresByDateLiveFinalError](src/SportsDataIo/Errors/NhlV3StatsBoxScoresByDateLiveFinalError.cs)&gt;</code>
 
@@ -43940,7 +43942,7 @@ catch (ApiException<NhlV3StatsBoxScoresByDateLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BoxScore2&gt;&gt; NhlV3StatsBoxScoresDeltaByDate(NhlV3StatsBoxScoresDeltaByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BoxScoreNhlApi&gt;&gt; NhlV3StatsBoxScoresDeltaByDate(NhlV3StatsBoxScoresDeltaByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -43969,7 +43971,7 @@ try
         Date = "some example string",
         Minutes = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<BoxScore2>
+    // TODO: Handle 'response' of type IReadOnlyList<BoxScoreNhlApi>
 }
 catch (ApiException<NhlV3StatsBoxScoresDeltaByDateError> ex)
 {
@@ -43998,7 +44000,7 @@ catch (ApiException<NhlV3StatsBoxScoresDeltaByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore2](src/SportsDataIo/Models/BoxScore2.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BoxScoreNhlApi](src/SportsDataIo/Models/BoxScoreNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3StatsBoxScoresDeltaByDateError](src/SportsDataIo/Errors/NhlV3StatsBoxScoresDeltaByDateError.cs)&gt;</code>
 
@@ -44011,7 +44013,7 @@ catch (ApiException<NhlV3StatsBoxScoresDeltaByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;FantasyGame3&gt;&gt; NhlV3StatsFantasyPointsByDate(NhlV3StatsFantasyPointsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;FantasyGameNhlApi&gt;&gt; NhlV3StatsFantasyPointsByDate(NhlV3StatsFantasyPointsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -44039,7 +44041,7 @@ try
         Format = Format.Json,
         Date = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<FantasyGame3>
+    // TODO: Handle 'response' of type IReadOnlyList<FantasyGameNhlApi>
 }
 catch (ApiException<NhlV3StatsFantasyPointsByDateError> ex)
 {
@@ -44068,7 +44070,7 @@ catch (ApiException<NhlV3StatsFantasyPointsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[FantasyGame3](src/SportsDataIo/Models/FantasyGame3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[FantasyGameNhlApi](src/SportsDataIo/Models/FantasyGameNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3StatsFantasyPointsByDateError](src/SportsDataIo/Errors/NhlV3StatsFantasyPointsByDateError.cs)&gt;</code>
 
@@ -44148,7 +44150,7 @@ catch (ApiException<NhlV3StatsLineCombinationsBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerGame3&gt;&gt; NhlV3StatsPlayerGameLogsBySeason(NhlV3StatsPlayerGameLogsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerGameNhlApi&gt;&gt; NhlV3StatsPlayerGameLogsBySeason(NhlV3StatsPlayerGameLogsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -44178,7 +44180,7 @@ try
         Playerid = "some example string",
         Numberofgames = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerGame3>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerGameNhlApi>
 }
 catch (ApiException<NhlV3StatsPlayerGameLogsBySeasonError> ex)
 {
@@ -44207,7 +44209,7 @@ catch (ApiException<NhlV3StatsPlayerGameLogsBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGame3](src/SportsDataIo/Models/PlayerGame3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGameNhlApi](src/SportsDataIo/Models/PlayerGameNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3StatsPlayerGameLogsBySeasonError](src/SportsDataIo/Errors/NhlV3StatsPlayerGameLogsBySeasonError.cs)&gt;</code>
 
@@ -44220,7 +44222,7 @@ catch (ApiException<NhlV3StatsPlayerGameLogsBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerGame3&gt;&gt; NhlV3StatsPlayerGameStatsByDateFinal(NhlV3StatsPlayerGameStatsByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerGameNhlApi&gt;&gt; NhlV3StatsPlayerGameStatsByDateFinal(NhlV3StatsPlayerGameStatsByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -44245,7 +44247,7 @@ try
 {
     var response = await client.NhlV3Stats.NhlV3StatsPlayerGameStatsByDateFinal(
         new NhlV3StatsPlayerGameStatsByDateFinalRequest { Format = Format.Json, Date = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerGame3>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerGameNhlApi>
 }
 catch (ApiException<NhlV3StatsPlayerGameStatsByDateFinalError> ex)
 {
@@ -44274,7 +44276,7 @@ catch (ApiException<NhlV3StatsPlayerGameStatsByDateFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGame3](src/SportsDataIo/Models/PlayerGame3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGameNhlApi](src/SportsDataIo/Models/PlayerGameNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3StatsPlayerGameStatsByDateFinalError](src/SportsDataIo/Errors/NhlV3StatsPlayerGameStatsByDateFinalError.cs)&gt;</code>
 
@@ -44287,7 +44289,7 @@ catch (ApiException<NhlV3StatsPlayerGameStatsByDateFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerGame3&gt;&gt; NhlV3StatsPlayerGameStatsByDateLiveFinal(NhlV3StatsPlayerGameStatsByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerGameNhlApi&gt;&gt; NhlV3StatsPlayerGameStatsByDateLiveFinal(NhlV3StatsPlayerGameStatsByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -44312,7 +44314,7 @@ try
 {
     var response = await client.NhlV3Stats.NhlV3StatsPlayerGameStatsByDateLiveFinal(
         new NhlV3StatsPlayerGameStatsByDateLiveFinalRequest { Format = Format.Json, Date = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerGame3>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerGameNhlApi>
 }
 catch (ApiException<NhlV3StatsPlayerGameStatsByDateLiveFinalError> ex)
 {
@@ -44341,7 +44343,7 @@ catch (ApiException<NhlV3StatsPlayerGameStatsByDateLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGame3](src/SportsDataIo/Models/PlayerGame3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGameNhlApi](src/SportsDataIo/Models/PlayerGameNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3StatsPlayerGameStatsByDateLiveFinalError](src/SportsDataIo/Errors/NhlV3StatsPlayerGameStatsByDateLiveFinalError.cs)&gt;</code>
 
@@ -44354,7 +44356,7 @@ catch (ApiException<NhlV3StatsPlayerGameStatsByDateLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeason4&gt;&gt; NhlV3StatsPlayerSeasonStats(NhlV3StatsPlayerSeasonStatsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeasonNhlApi&gt;&gt; NhlV3StatsPlayerSeasonStats(NhlV3StatsPlayerSeasonStatsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -44382,7 +44384,7 @@ try
         Format = Format.Json,
         Season = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeason4>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeasonNhlApi>
 }
 catch (ApiException<NhlV3StatsPlayerSeasonStatsError> ex)
 {
@@ -44411,7 +44413,7 @@ catch (ApiException<NhlV3StatsPlayerSeasonStatsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeason4](src/SportsDataIo/Models/PlayerSeason4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeasonNhlApi](src/SportsDataIo/Models/PlayerSeasonNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3StatsPlayerSeasonStatsError](src/SportsDataIo/Errors/NhlV3StatsPlayerSeasonStatsError.cs)&gt;</code>
 
@@ -44424,7 +44426,7 @@ catch (ApiException<NhlV3StatsPlayerSeasonStatsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeason4&gt;&gt; NhlV3StatsPlayerSeasonStatsByTeam(NhlV3StatsPlayerSeasonStatsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeasonNhlApi&gt;&gt; NhlV3StatsPlayerSeasonStatsByTeam(NhlV3StatsPlayerSeasonStatsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -44454,7 +44456,7 @@ try
             Season = "some example string",
             Team = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeason4>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeasonNhlApi>
 }
 catch (ApiException<NhlV3StatsPlayerSeasonStatsByTeamError> ex)
 {
@@ -44483,7 +44485,7 @@ catch (ApiException<NhlV3StatsPlayerSeasonStatsByTeamError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeason4](src/SportsDataIo/Models/PlayerSeason4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeasonNhlApi](src/SportsDataIo/Models/PlayerSeasonNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3StatsPlayerSeasonStatsByTeamError](src/SportsDataIo/Errors/NhlV3StatsPlayerSeasonStatsByTeamError.cs)&gt;</code>
 
@@ -44496,7 +44498,7 @@ catch (ApiException<NhlV3StatsPlayerSeasonStatsByTeamError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamGame3&gt;&gt; NhlV3StatsTeamGameStatsByDateFinal(NhlV3StatsTeamGameStatsByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamGameNhlApi&gt;&gt; NhlV3StatsTeamGameStatsByDateFinal(NhlV3StatsTeamGameStatsByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -44521,7 +44523,7 @@ try
 {
     var response = await client.NhlV3Stats.NhlV3StatsTeamGameStatsByDateFinal(
         new NhlV3StatsTeamGameStatsByDateFinalRequest { Format = Format.Json, Date = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<TeamGame3>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamGameNhlApi>
 }
 catch (ApiException<NhlV3StatsTeamGameStatsByDateFinalError> ex)
 {
@@ -44550,7 +44552,7 @@ catch (ApiException<NhlV3StatsTeamGameStatsByDateFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamGame3](src/SportsDataIo/Models/TeamGame3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamGameNhlApi](src/SportsDataIo/Models/TeamGameNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3StatsTeamGameStatsByDateFinalError](src/SportsDataIo/Errors/NhlV3StatsTeamGameStatsByDateFinalError.cs)&gt;</code>
 
@@ -44563,7 +44565,7 @@ catch (ApiException<NhlV3StatsTeamGameStatsByDateFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamSeason3&gt;&gt; NhlV3StatsTeamStatsAllowedByPosition(NhlV3StatsTeamStatsAllowedByPositionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamSeasonNhlApi&gt;&gt; NhlV3StatsTeamStatsAllowedByPosition(NhlV3StatsTeamStatsAllowedByPositionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -44588,7 +44590,7 @@ try
 {
     var response = await client.NhlV3Stats.NhlV3StatsTeamStatsAllowedByPosition(
         new NhlV3StatsTeamStatsAllowedByPositionRequest { Format = Format.Json, Season = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<TeamSeason3>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamSeasonNhlApi>
 }
 catch (ApiException<NhlV3StatsTeamStatsAllowedByPositionError> ex)
 {
@@ -44617,7 +44619,7 @@ catch (ApiException<NhlV3StatsTeamStatsAllowedByPositionError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamSeason3](src/SportsDataIo/Models/TeamSeason3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamSeasonNhlApi](src/SportsDataIo/Models/TeamSeasonNhlApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[NhlV3StatsTeamStatsAllowedByPositionError](src/SportsDataIo/Errors/NhlV3StatsTeamStatsAllowedByPositionError.cs)&gt;</code>
 
@@ -44634,7 +44636,7 @@ catch (ApiException<NhlV3StatsTeamStatsAllowedByPositionError> ex)
 > Source: [SoccerV4Headshots](src/SportsDataIo/Api/SoccerV4Headshots.cs)
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Headshot&gt;&gt; SoccerV4HeadshotsHeadshots(SoccerV4HeadshotsHeadshotsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;HeadshotSoccerApi&gt;&gt; SoccerV4HeadshotsHeadshots(SoccerV4HeadshotsHeadshotsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -44661,7 +44663,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Headshot>
+    // TODO: Handle 'response' of type IReadOnlyList<HeadshotSoccerApi>
 }
 catch (ApiException<SoccerV4HeadshotsHeadshotsError> ex)
 {
@@ -44690,7 +44692,7 @@ catch (ApiException<SoccerV4HeadshotsHeadshotsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Headshot](src/SportsDataIo/Models/Headshot.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[HeadshotSoccerApi](src/SportsDataIo/Models/HeadshotSoccerApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[SoccerV4HeadshotsHeadshotsError](src/SportsDataIo/Errors/SoccerV4HeadshotsHeadshotsError.cs)&gt;</code>
 
@@ -44707,7 +44709,7 @@ catch (ApiException<SoccerV4HeadshotsHeadshotsError> ex)
 > Source: [SoccerV4Odds](src/SportsDataIo/Api/SoccerV4Odds.cs)
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent3&gt;&gt; SoccerV4OddsBettingEventsByDate(SoccerV4OddsBettingEventsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEventSoccerApi&gt;&gt; SoccerV4OddsBettingEventsByDate(SoccerV4OddsBettingEventsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -44736,7 +44738,7 @@ try
         Competition = "some example string",
         Date = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent3>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEventSoccerApi>
 }
 catch (ApiException<SoccerV4OddsBettingEventsByDateError> ex)
 {
@@ -44765,7 +44767,7 @@ catch (ApiException<SoccerV4OddsBettingEventsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent3](src/SportsDataIo/Models/BettingEvent3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEventSoccerApi](src/SportsDataIo/Models/BettingEventSoccerApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[SoccerV4OddsBettingEventsByDateError](src/SportsDataIo/Errors/SoccerV4OddsBettingEventsByDateError.cs)&gt;</code>
 
@@ -44778,7 +44780,7 @@ catch (ApiException<SoccerV4OddsBettingEventsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent3&gt;&gt; SoccerV4OddsBettingEventsBySeason(SoccerV4OddsBettingEventsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEventSoccerApi&gt;&gt; SoccerV4OddsBettingEventsBySeason(SoccerV4OddsBettingEventsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -44808,7 +44810,7 @@ try
             Competition = "some example string",
             Season = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent3>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEventSoccerApi>
 }
 catch (ApiException<SoccerV4OddsBettingEventsBySeasonError> ex)
 {
@@ -44837,7 +44839,7 @@ catch (ApiException<SoccerV4OddsBettingEventsBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent3](src/SportsDataIo/Models/BettingEvent3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEventSoccerApi](src/SportsDataIo/Models/BettingEventSoccerApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[SoccerV4OddsBettingEventsBySeasonError](src/SportsDataIo/Errors/SoccerV4OddsBettingEventsBySeasonError.cs)&gt;</code>
 
@@ -44850,7 +44852,7 @@ catch (ApiException<SoccerV4OddsBettingEventsBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent3&gt;&gt; SoccerV4OddsBettingFuturesBySeason(SoccerV4OddsBettingFuturesBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEventSoccerApi&gt;&gt; SoccerV4OddsBettingFuturesBySeason(SoccerV4OddsBettingFuturesBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -44880,7 +44882,7 @@ try
             Competition = "some example string",
             Season = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent3>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEventSoccerApi>
 }
 catch (ApiException<SoccerV4OddsBettingFuturesBySeasonError> ex)
 {
@@ -44909,7 +44911,7 @@ catch (ApiException<SoccerV4OddsBettingFuturesBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent3](src/SportsDataIo/Models/BettingEvent3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEventSoccerApi](src/SportsDataIo/Models/BettingEventSoccerApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[SoccerV4OddsBettingFuturesBySeasonError](src/SportsDataIo/Errors/SoccerV4OddsBettingFuturesBySeasonError.cs)&gt;</code>
 
@@ -44922,7 +44924,7 @@ catch (ApiException<SoccerV4OddsBettingFuturesBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent3&gt;&gt; SoccerV4OddsBettingFuturesBySeasonSportsbookGroup(SoccerV4OddsBettingFuturesBySeasonSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEventSoccerApi&gt;&gt; SoccerV4OddsBettingFuturesBySeasonSportsbookGroup(SoccerV4OddsBettingFuturesBySeasonSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -44953,7 +44955,7 @@ try
             Season = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent3>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEventSoccerApi>
 }
 catch (ApiException<SoccerV4OddsBettingFuturesBySeasonSportsbookGroupError> ex)
 {
@@ -44982,7 +44984,7 @@ catch (ApiException<SoccerV4OddsBettingFuturesBySeasonSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent3](src/SportsDataIo/Models/BettingEvent3.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEventSoccerApi](src/SportsDataIo/Models/BettingEventSoccerApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[SoccerV4OddsBettingFuturesBySeasonSportsbookGroupError](src/SportsDataIo/Errors/SoccerV4OddsBettingFuturesBySeasonSportsbookGroupError.cs)&gt;</code>
 
@@ -44995,7 +44997,7 @@ catch (ApiException<SoccerV4OddsBettingFuturesBySeasonSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BettingMarket1&gt; SoccerV4OddsBettingMarket(SoccerV4OddsBettingMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;BettingMarketSoccerApi&gt; SoccerV4OddsBettingMarket(SoccerV4OddsBettingMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -45024,7 +45026,7 @@ try
         Competition = "some example string",
         MarketId = "some example string",
     });
-    // TODO: Handle 'response' of type BettingMarket1
+    // TODO: Handle 'response' of type BettingMarketSoccerApi
 }
 catch (ApiException<SoccerV4OddsBettingMarketError> ex)
 {
@@ -45053,7 +45055,7 @@ catch (ApiException<SoccerV4OddsBettingMarketError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BettingMarket1](src/SportsDataIo/Models/BettingMarket1.cs)</code>
+**OnSuccess**: <code>[BettingMarketSoccerApi](src/SportsDataIo/Models/BettingMarketSoccerApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[SoccerV4OddsBettingMarketError](src/SportsDataIo/Errors/SoccerV4OddsBettingMarketError.cs)&gt;</code>
 
@@ -45066,7 +45068,7 @@ catch (ApiException<SoccerV4OddsBettingMarketError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BettingMarket1&gt; SoccerV4OddsBettingMarketSportsbookGroup(SoccerV4OddsBettingMarketSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;BettingMarketSoccerApi&gt; SoccerV4OddsBettingMarketSportsbookGroup(SoccerV4OddsBettingMarketSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -45097,7 +45099,7 @@ try
             MarketId = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type BettingMarket1
+    // TODO: Handle 'response' of type BettingMarketSoccerApi
 }
 catch (ApiException<SoccerV4OddsBettingMarketSportsbookGroupError> ex)
 {
@@ -45126,7 +45128,7 @@ catch (ApiException<SoccerV4OddsBettingMarketSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BettingMarket1](src/SportsDataIo/Models/BettingMarket1.cs)</code>
+**OnSuccess**: <code>[BettingMarketSoccerApi](src/SportsDataIo/Models/BettingMarketSoccerApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[SoccerV4OddsBettingMarketSportsbookGroupError](src/SportsDataIo/Errors/SoccerV4OddsBettingMarketSportsbookGroupError.cs)&gt;</code>
 
@@ -45139,7 +45141,7 @@ catch (ApiException<SoccerV4OddsBettingMarketSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket1&gt;&gt; SoccerV4OddsBettingMarketsByEvent(SoccerV4OddsBettingMarketsByEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketSoccerApi&gt;&gt; SoccerV4OddsBettingMarketsByEvent(SoccerV4OddsBettingMarketsByEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -45169,7 +45171,7 @@ try
             Competition = "some example string",
             EventId = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket1>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketSoccerApi>
 }
 catch (ApiException<SoccerV4OddsBettingMarketsByEventError> ex)
 {
@@ -45198,7 +45200,7 @@ catch (ApiException<SoccerV4OddsBettingMarketsByEventError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket1](src/SportsDataIo/Models/BettingMarket1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketSoccerApi](src/SportsDataIo/Models/BettingMarketSoccerApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[SoccerV4OddsBettingMarketsByEventError](src/SportsDataIo/Errors/SoccerV4OddsBettingMarketsByEventError.cs)&gt;</code>
 
@@ -45211,7 +45213,7 @@ catch (ApiException<SoccerV4OddsBettingMarketsByEventError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket1&gt;&gt; SoccerV4OddsBettingMarketsByEventSportsbookGroup(SoccerV4OddsBettingMarketsByEventSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketSoccerApi&gt;&gt; SoccerV4OddsBettingMarketsByEventSportsbookGroup(SoccerV4OddsBettingMarketsByEventSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -45242,7 +45244,7 @@ try
             EventId = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket1>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketSoccerApi>
 }
 catch (ApiException<SoccerV4OddsBettingMarketsByEventSportsbookGroupError> ex)
 {
@@ -45271,7 +45273,7 @@ catch (ApiException<SoccerV4OddsBettingMarketsByEventSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket1](src/SportsDataIo/Models/BettingMarket1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketSoccerApi](src/SportsDataIo/Models/BettingMarketSoccerApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[SoccerV4OddsBettingMarketsByEventSportsbookGroupError](src/SportsDataIo/Errors/SoccerV4OddsBettingMarketsByEventSportsbookGroupError.cs)&gt;</code>
 
@@ -45284,7 +45286,7 @@ catch (ApiException<SoccerV4OddsBettingMarketsByEventSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket1&gt;&gt; SoccerV4OddsBettingMarketsByGame(SoccerV4OddsBettingMarketsByGameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketSoccerApi&gt;&gt; SoccerV4OddsBettingMarketsByGame(SoccerV4OddsBettingMarketsByGameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -45314,7 +45316,7 @@ try
             Competition = "some example string",
             Gameid = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket1>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketSoccerApi>
 }
 catch (ApiException<SoccerV4OddsBettingMarketsByGameError> ex)
 {
@@ -45343,7 +45345,7 @@ catch (ApiException<SoccerV4OddsBettingMarketsByGameError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket1](src/SportsDataIo/Models/BettingMarket1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketSoccerApi](src/SportsDataIo/Models/BettingMarketSoccerApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[SoccerV4OddsBettingMarketsByGameError](src/SportsDataIo/Errors/SoccerV4OddsBettingMarketsByGameError.cs)&gt;</code>
 
@@ -45356,7 +45358,7 @@ catch (ApiException<SoccerV4OddsBettingMarketsByGameError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket1&gt;&gt; SoccerV4OddsBettingMarketsByGameSportsbookGroup(SoccerV4OddsBettingMarketsByGameSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketSoccerApi&gt;&gt; SoccerV4OddsBettingMarketsByGameSportsbookGroup(SoccerV4OddsBettingMarketsByGameSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -45387,7 +45389,7 @@ try
             Gameid = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket1>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketSoccerApi>
 }
 catch (ApiException<SoccerV4OddsBettingMarketsByGameSportsbookGroupError> ex)
 {
@@ -45416,7 +45418,7 @@ catch (ApiException<SoccerV4OddsBettingMarketsByGameSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket1](src/SportsDataIo/Models/BettingMarket1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketSoccerApi](src/SportsDataIo/Models/BettingMarketSoccerApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[SoccerV4OddsBettingMarketsByGameSportsbookGroupError](src/SportsDataIo/Errors/SoccerV4OddsBettingMarketsByGameSportsbookGroupError.cs)&gt;</code>
 
@@ -45429,7 +45431,7 @@ catch (ApiException<SoccerV4OddsBettingMarketsByGameSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket1&gt;&gt; SoccerV4OddsBettingMarketsByMarketType(SoccerV4OddsBettingMarketsByMarketTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketSoccerApi&gt;&gt; SoccerV4OddsBettingMarketsByMarketType(SoccerV4OddsBettingMarketsByMarketTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -45460,7 +45462,7 @@ try
             EventId = "some example string",
             MarketTypeId = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket1>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketSoccerApi>
 }
 catch (ApiException<SoccerV4OddsBettingMarketsByMarketTypeError> ex)
 {
@@ -45489,7 +45491,7 @@ catch (ApiException<SoccerV4OddsBettingMarketsByMarketTypeError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket1](src/SportsDataIo/Models/BettingMarket1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketSoccerApi](src/SportsDataIo/Models/BettingMarketSoccerApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[SoccerV4OddsBettingMarketsByMarketTypeError](src/SportsDataIo/Errors/SoccerV4OddsBettingMarketsByMarketTypeError.cs)&gt;</code>
 
@@ -45502,7 +45504,7 @@ catch (ApiException<SoccerV4OddsBettingMarketsByMarketTypeError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket1&gt;&gt; SoccerV4OddsBettingMarketsByMarketTypeSportsbookGroup(SoccerV4OddsBettingMarketsByMarketTypeSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketSoccerApi&gt;&gt; SoccerV4OddsBettingMarketsByMarketTypeSportsbookGroup(SoccerV4OddsBettingMarketsByMarketTypeSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -45534,7 +45536,7 @@ try
             MarketTypeId = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket1>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketSoccerApi>
 }
 catch (ApiException<SoccerV4OddsBettingMarketsByMarketTypeSportsbookGroupError> ex)
 {
@@ -45563,7 +45565,7 @@ catch (ApiException<SoccerV4OddsBettingMarketsByMarketTypeSportsbookGroupError> 
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket1](src/SportsDataIo/Models/BettingMarket1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketSoccerApi](src/SportsDataIo/Models/BettingMarketSoccerApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[SoccerV4OddsBettingMarketsByMarketTypeSportsbookGroupError](src/SportsDataIo/Errors/SoccerV4OddsBettingMarketsByMarketTypeSportsbookGroupError.cs)&gt;</code>
 
@@ -45576,7 +45578,7 @@ catch (ApiException<SoccerV4OddsBettingMarketsByMarketTypeSportsbookGroupError> 
 </details>
 
 <details>
-<summary><code>Task&lt;BettingEntityMetadataCollection1&gt; SoccerV4OddsBettingMetadata(SoccerV4OddsBettingMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;BettingEntityMetadataCollectionSoccerApi&gt; SoccerV4OddsBettingMetadata(SoccerV4OddsBettingMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -45603,7 +45605,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type BettingEntityMetadataCollection1
+    // TODO: Handle 'response' of type BettingEntityMetadataCollectionSoccerApi
 }
 catch (ApiException<SoccerV4OddsBettingMetadataError> ex)
 {
@@ -45632,7 +45634,7 @@ catch (ApiException<SoccerV4OddsBettingMetadataError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BettingEntityMetadataCollection1](src/SportsDataIo/Models/BettingEntityMetadataCollection1.cs)</code>
+**OnSuccess**: <code>[BettingEntityMetadataCollectionSoccerApi](src/SportsDataIo/Models/BettingEntityMetadataCollectionSoccerApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[SoccerV4OddsBettingMetadataError](src/SportsDataIo/Errors/SoccerV4OddsBettingMetadataError.cs)&gt;</code>
 
@@ -45645,7 +45647,7 @@ catch (ApiException<SoccerV4OddsBettingMetadataError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket1&gt;&gt; SoccerV4OddsBettingPlayerPropsByGame(SoccerV4OddsBettingPlayerPropsByGameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketSoccerApi&gt;&gt; SoccerV4OddsBettingPlayerPropsByGame(SoccerV4OddsBettingPlayerPropsByGameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -45675,7 +45677,7 @@ try
             Competition = "some example string",
             GameId = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket1>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketSoccerApi>
 }
 catch (ApiException<SoccerV4OddsBettingPlayerPropsByGameError> ex)
 {
@@ -45704,7 +45706,7 @@ catch (ApiException<SoccerV4OddsBettingPlayerPropsByGameError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket1](src/SportsDataIo/Models/BettingMarket1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketSoccerApi](src/SportsDataIo/Models/BettingMarketSoccerApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[SoccerV4OddsBettingPlayerPropsByGameError](src/SportsDataIo/Errors/SoccerV4OddsBettingPlayerPropsByGameError.cs)&gt;</code>
 
@@ -45717,7 +45719,7 @@ catch (ApiException<SoccerV4OddsBettingPlayerPropsByGameError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket1&gt;&gt; SoccerV4OddsBettingPlayerPropsByGameSportsbookGroup(SoccerV4OddsBettingPlayerPropsByGameSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketSoccerApi&gt;&gt; SoccerV4OddsBettingPlayerPropsByGameSportsbookGroup(SoccerV4OddsBettingPlayerPropsByGameSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -45748,7 +45750,7 @@ try
             GameId = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket1>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketSoccerApi>
 }
 catch (ApiException<SoccerV4OddsBettingPlayerPropsByGameSportsbookGroupError> ex)
 {
@@ -45777,7 +45779,7 @@ catch (ApiException<SoccerV4OddsBettingPlayerPropsByGameSportsbookGroupError> ex
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket1](src/SportsDataIo/Models/BettingMarket1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketSoccerApi](src/SportsDataIo/Models/BettingMarketSoccerApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[SoccerV4OddsBettingPlayerPropsByGameSportsbookGroupError](src/SportsDataIo/Errors/SoccerV4OddsBettingPlayerPropsByGameSportsbookGroupError.cs)&gt;</code>
 
@@ -45790,7 +45792,7 @@ catch (ApiException<SoccerV4OddsBettingPlayerPropsByGameSportsbookGroupError> ex
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo7&gt;&gt; SoccerV4OddsInGameOddsByDate(SoccerV4OddsInGameOddsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoSoccerApi&gt;&gt; SoccerV4OddsInGameOddsByDate(SoccerV4OddsInGameOddsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -45819,7 +45821,7 @@ try
         Competition = "some example string",
         Date = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo7>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoSoccerApi>
 }
 catch (ApiException<SoccerV4OddsInGameOddsByDateError> ex)
 {
@@ -45848,7 +45850,7 @@ catch (ApiException<SoccerV4OddsInGameOddsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo7](src/SportsDataIo/Models/GameInfo7.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoSoccerApi](src/SportsDataIo/Models/GameInfoSoccerApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[SoccerV4OddsInGameOddsByDateError](src/SportsDataIo/Errors/SoccerV4OddsInGameOddsByDateError.cs)&gt;</code>
 
@@ -45861,7 +45863,7 @@ catch (ApiException<SoccerV4OddsInGameOddsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo7&gt;&gt; SoccerV4OddsInGameOddsByDateSportsbookGroup(SoccerV4OddsInGameOddsByDateSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoSoccerApi&gt;&gt; SoccerV4OddsInGameOddsByDateSportsbookGroup(SoccerV4OddsInGameOddsByDateSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -45892,7 +45894,7 @@ try
             Date = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo7>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoSoccerApi>
 }
 catch (ApiException<SoccerV4OddsInGameOddsByDateSportsbookGroupError> ex)
 {
@@ -45921,7 +45923,7 @@ catch (ApiException<SoccerV4OddsInGameOddsByDateSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo7](src/SportsDataIo/Models/GameInfo7.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoSoccerApi](src/SportsDataIo/Models/GameInfoSoccerApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[SoccerV4OddsInGameOddsByDateSportsbookGroupError](src/SportsDataIo/Errors/SoccerV4OddsInGameOddsByDateSportsbookGroupError.cs)&gt;</code>
 
@@ -45934,7 +45936,7 @@ catch (ApiException<SoccerV4OddsInGameOddsByDateSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo7&gt;&gt; SoccerV4OddsInGameOddsLineMovement(SoccerV4OddsInGameOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoSoccerApi&gt;&gt; SoccerV4OddsInGameOddsLineMovement(SoccerV4OddsInGameOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -45964,7 +45966,7 @@ try
             Competition = "some example string",
             Gameid = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo7>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoSoccerApi>
 }
 catch (ApiException<SoccerV4OddsInGameOddsLineMovementError> ex)
 {
@@ -45993,7 +45995,7 @@ catch (ApiException<SoccerV4OddsInGameOddsLineMovementError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo7](src/SportsDataIo/Models/GameInfo7.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoSoccerApi](src/SportsDataIo/Models/GameInfoSoccerApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[SoccerV4OddsInGameOddsLineMovementError](src/SportsDataIo/Errors/SoccerV4OddsInGameOddsLineMovementError.cs)&gt;</code>
 
@@ -46006,7 +46008,7 @@ catch (ApiException<SoccerV4OddsInGameOddsLineMovementError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo7&gt;&gt; SoccerV4OddsInGameOddsLineMovementSportsbookGroup(SoccerV4OddsInGameOddsLineMovementSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoSoccerApi&gt;&gt; SoccerV4OddsInGameOddsLineMovementSportsbookGroup(SoccerV4OddsInGameOddsLineMovementSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -46037,7 +46039,7 @@ try
             Gameid = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo7>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoSoccerApi>
 }
 catch (ApiException<SoccerV4OddsInGameOddsLineMovementSportsbookGroupError> ex)
 {
@@ -46066,7 +46068,7 @@ catch (ApiException<SoccerV4OddsInGameOddsLineMovementSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo7](src/SportsDataIo/Models/GameInfo7.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoSoccerApi](src/SportsDataIo/Models/GameInfoSoccerApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[SoccerV4OddsInGameOddsLineMovementSportsbookGroupError](src/SportsDataIo/Errors/SoccerV4OddsInGameOddsLineMovementSportsbookGroupError.cs)&gt;</code>
 
@@ -46079,7 +46081,7 @@ catch (ApiException<SoccerV4OddsInGameOddsLineMovementSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfoResult6&gt;&gt; SoccerV4OddsInGameOddsLineMovementWithResultingSportsbookGroup(SoccerV4OddsInGameOddsLineMovementWithResultingSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoResultSoccerApi&gt;&gt; SoccerV4OddsInGameOddsLineMovementWithResultingSportsbookGroup(SoccerV4OddsInGameOddsLineMovementWithResultingSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -46110,7 +46112,7 @@ try
             Gameid = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfoResult6>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoResultSoccerApi>
 }
 catch (ApiException<SoccerV4OddsInGameOddsLineMovementWithResultingSportsbookGroupError> ex)
 {
@@ -46139,7 +46141,7 @@ catch (ApiException<SoccerV4OddsInGameOddsLineMovementWithResultingSportsbookGro
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoResult6](src/SportsDataIo/Models/GameInfoResult6.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoResultSoccerApi](src/SportsDataIo/Models/GameInfoResultSoccerApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[SoccerV4OddsInGameOddsLineMovementWithResultingSportsbookGroupError](src/SportsDataIo/Errors/SoccerV4OddsInGameOddsLineMovementWithResultingSportsbookGroupError.cs)&gt;</code>
 
@@ -46152,7 +46154,7 @@ catch (ApiException<SoccerV4OddsInGameOddsLineMovementWithResultingSportsbookGro
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo7&gt;&gt; SoccerV4OddsPeriodGameOddsByDate(SoccerV4OddsPeriodGameOddsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoSoccerApi&gt;&gt; SoccerV4OddsPeriodGameOddsByDate(SoccerV4OddsPeriodGameOddsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -46182,7 +46184,7 @@ try
             Competition = "some example string",
             Date = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo7>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoSoccerApi>
 }
 catch (ApiException<SoccerV4OddsPeriodGameOddsByDateError> ex)
 {
@@ -46211,7 +46213,7 @@ catch (ApiException<SoccerV4OddsPeriodGameOddsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo7](src/SportsDataIo/Models/GameInfo7.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoSoccerApi](src/SportsDataIo/Models/GameInfoSoccerApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[SoccerV4OddsPeriodGameOddsByDateError](src/SportsDataIo/Errors/SoccerV4OddsPeriodGameOddsByDateError.cs)&gt;</code>
 
@@ -46224,7 +46226,7 @@ catch (ApiException<SoccerV4OddsPeriodGameOddsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo7&gt;&gt; SoccerV4OddsPeriodGameOddsLineMovement(SoccerV4OddsPeriodGameOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoSoccerApi&gt;&gt; SoccerV4OddsPeriodGameOddsLineMovement(SoccerV4OddsPeriodGameOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -46254,7 +46256,7 @@ try
             Competition = "some example string",
             Gameid = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo7>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoSoccerApi>
 }
 catch (ApiException<SoccerV4OddsPeriodGameOddsLineMovementError> ex)
 {
@@ -46283,7 +46285,7 @@ catch (ApiException<SoccerV4OddsPeriodGameOddsLineMovementError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo7](src/SportsDataIo/Models/GameInfo7.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoSoccerApi](src/SportsDataIo/Models/GameInfoSoccerApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[SoccerV4OddsPeriodGameOddsLineMovementError](src/SportsDataIo/Errors/SoccerV4OddsPeriodGameOddsLineMovementError.cs)&gt;</code>
 
@@ -46296,7 +46298,7 @@ catch (ApiException<SoccerV4OddsPeriodGameOddsLineMovementError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo7&gt;&gt; SoccerV4OddsPreGameAndPeriodGameOddsByDateSportsbookGroup(SoccerV4OddsPreGameAndPeriodGameOddsByDateSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoSoccerApi&gt;&gt; SoccerV4OddsPreGameAndPeriodGameOddsByDateSportsbookGroup(SoccerV4OddsPreGameAndPeriodGameOddsByDateSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -46327,7 +46329,7 @@ try
             Date = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo7>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoSoccerApi>
 }
 catch (ApiException<SoccerV4OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError> ex)
 {
@@ -46356,7 +46358,7 @@ catch (ApiException<SoccerV4OddsPreGameAndPeriodGameOddsByDateSportsbookGroupErr
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo7](src/SportsDataIo/Models/GameInfo7.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoSoccerApi](src/SportsDataIo/Models/GameInfoSoccerApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[SoccerV4OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError](src/SportsDataIo/Errors/SoccerV4OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError.cs)&gt;</code>
 
@@ -46369,7 +46371,7 @@ catch (ApiException<SoccerV4OddsPreGameAndPeriodGameOddsByDateSportsbookGroupErr
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo7&gt;&gt; SoccerV4OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup(SoccerV4OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoSoccerApi&gt;&gt; SoccerV4OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup(SoccerV4OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -46400,7 +46402,7 @@ try
             Gameid = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo7>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoSoccerApi>
 }
 catch (ApiException<SoccerV4OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError> ex)
 {
@@ -46429,7 +46431,7 @@ catch (ApiException<SoccerV4OddsPreGameAndPeriodGameOddsLineMovementSportsbookGr
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo7](src/SportsDataIo/Models/GameInfo7.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoSoccerApi](src/SportsDataIo/Models/GameInfoSoccerApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[SoccerV4OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError](src/SportsDataIo/Errors/SoccerV4OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError.cs)&gt;</code>
 
@@ -46442,7 +46444,7 @@ catch (ApiException<SoccerV4OddsPreGameAndPeriodGameOddsLineMovementSportsbookGr
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfoResult6&gt;&gt; SoccerV4OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroup(SoccerV4OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoResultSoccerApi&gt;&gt; SoccerV4OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroup(SoccerV4OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -46473,7 +46475,7 @@ try
             Gameid = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfoResult6>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoResultSoccerApi>
 }
 catch (ApiException<SoccerV4OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError> ex)
 {
@@ -46502,7 +46504,7 @@ catch (ApiException<SoccerV4OddsPreGameAndPeriodGameOddsLineMovementWithResultin
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoResult6](src/SportsDataIo/Models/GameInfoResult6.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoResultSoccerApi](src/SportsDataIo/Models/GameInfoResultSoccerApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[SoccerV4OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError](src/SportsDataIo/Errors/SoccerV4OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError.cs)&gt;</code>
 
@@ -46515,7 +46517,7 @@ catch (ApiException<SoccerV4OddsPreGameAndPeriodGameOddsLineMovementWithResultin
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo7&gt;&gt; SoccerV4OddsPreGameOddsByDate(SoccerV4OddsPreGameOddsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoSoccerApi&gt;&gt; SoccerV4OddsPreGameOddsByDate(SoccerV4OddsPreGameOddsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -46544,7 +46546,7 @@ try
         Competition = "some example string",
         Date = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo7>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoSoccerApi>
 }
 catch (ApiException<SoccerV4OddsPreGameOddsByDateError> ex)
 {
@@ -46573,7 +46575,7 @@ catch (ApiException<SoccerV4OddsPreGameOddsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo7](src/SportsDataIo/Models/GameInfo7.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoSoccerApi](src/SportsDataIo/Models/GameInfoSoccerApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[SoccerV4OddsPreGameOddsByDateError](src/SportsDataIo/Errors/SoccerV4OddsPreGameOddsByDateError.cs)&gt;</code>
 
@@ -46586,7 +46588,7 @@ catch (ApiException<SoccerV4OddsPreGameOddsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo7&gt;&gt; SoccerV4OddsPreGameOddsLineMovement(SoccerV4OddsPreGameOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoSoccerApi&gt;&gt; SoccerV4OddsPreGameOddsLineMovement(SoccerV4OddsPreGameOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -46616,7 +46618,7 @@ try
             Competition = "some example string",
             Gameid = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo7>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoSoccerApi>
 }
 catch (ApiException<SoccerV4OddsPreGameOddsLineMovementError> ex)
 {
@@ -46645,7 +46647,7 @@ catch (ApiException<SoccerV4OddsPreGameOddsLineMovementError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo7](src/SportsDataIo/Models/GameInfo7.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoSoccerApi](src/SportsDataIo/Models/GameInfoSoccerApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[SoccerV4OddsPreGameOddsLineMovementError](src/SportsDataIo/Errors/SoccerV4OddsPreGameOddsLineMovementError.cs)&gt;</code>
 
@@ -46658,7 +46660,7 @@ catch (ApiException<SoccerV4OddsPreGameOddsLineMovementError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Sportsbook&gt;&gt; SoccerV4OddsSportsbooksByActive(SoccerV4OddsSportsbooksByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;SportsbookWnbaApi&gt;&gt; SoccerV4OddsSportsbooksByActive(SoccerV4OddsSportsbooksByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -46685,7 +46687,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Sportsbook>
+    // TODO: Handle 'response' of type IReadOnlyList<SportsbookWnbaApi>
 }
 catch (ApiException<SoccerV4OddsSportsbooksByActiveError> ex)
 {
@@ -46714,7 +46716,7 @@ catch (ApiException<SoccerV4OddsSportsbooksByActiveError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Sportsbook](src/SportsDataIo/Models/Sportsbook.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[SportsbookWnbaApi](src/SportsDataIo/Models/SportsbookWnbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[SoccerV4OddsSportsbooksByActiveError](src/SportsDataIo/Errors/SoccerV4OddsSportsbooksByActiveError.cs)&gt;</code>
 
@@ -46731,7 +46733,7 @@ catch (ApiException<SoccerV4OddsSportsbooksByActiveError> ex)
 > Source: [SoccerV4Projections](src/SportsDataIo/Api/SoccerV4Projections.cs)
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;DfsSlate1&gt;&gt; SoccerV4ProjectionsDfsSlatesByDate(SoccerV4ProjectionsDfsSlatesByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;DfsSlateSoccerApi&gt;&gt; SoccerV4ProjectionsDfsSlatesByDate(SoccerV4ProjectionsDfsSlatesByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -46761,7 +46763,7 @@ try
             Competition = "some example string",
             Date = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<DfsSlate1>
+    // TODO: Handle 'response' of type IReadOnlyList<DfsSlateSoccerApi>
 }
 catch (ApiException<SoccerV4ProjectionsDfsSlatesByDateError> ex)
 {
@@ -46790,7 +46792,7 @@ catch (ApiException<SoccerV4ProjectionsDfsSlatesByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[DfsSlate1](src/SportsDataIo/Models/DfsSlate1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[DfsSlateSoccerApi](src/SportsDataIo/Models/DfsSlateSoccerApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[SoccerV4ProjectionsDfsSlatesByDateError](src/SportsDataIo/Errors/SoccerV4ProjectionsDfsSlatesByDateError.cs)&gt;</code>
 
@@ -46803,7 +46805,7 @@ catch (ApiException<SoccerV4ProjectionsDfsSlatesByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Player7&gt;&gt; SoccerV4ProjectionsPlayerDetailsByInjured(SoccerV4ProjectionsPlayerDetailsByInjuredRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerSoccerApi&gt;&gt; SoccerV4ProjectionsPlayerDetailsByInjured(SoccerV4ProjectionsPlayerDetailsByInjuredRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -46832,7 +46834,7 @@ try
             Format = Format.Json,
             Competition = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<Player7>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerSoccerApi>
 }
 catch (ApiException<SoccerV4ProjectionsPlayerDetailsByInjuredError> ex)
 {
@@ -46861,7 +46863,7 @@ catch (ApiException<SoccerV4ProjectionsPlayerDetailsByInjuredError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Player7](src/SportsDataIo/Models/Player7.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSoccerApi](src/SportsDataIo/Models/PlayerSoccerApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[SoccerV4ProjectionsPlayerDetailsByInjuredError](src/SportsDataIo/Errors/SoccerV4ProjectionsPlayerDetailsByInjuredError.cs)&gt;</code>
 
@@ -46874,7 +46876,7 @@ catch (ApiException<SoccerV4ProjectionsPlayerDetailsByInjuredError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerGameProjection4&gt;&gt; SoccerV4ProjectionsProjectedPlayerGameStatsByDate(SoccerV4ProjectionsProjectedPlayerGameStatsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerGameProjectionSoccerApi&gt;&gt; SoccerV4ProjectionsProjectedPlayerGameStatsByDate(SoccerV4ProjectionsProjectedPlayerGameStatsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -46904,7 +46906,7 @@ try
             Competition = "some example string",
             Date = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerGameProjection4>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerGameProjectionSoccerApi>
 }
 catch (ApiException<SoccerV4ProjectionsProjectedPlayerGameStatsByDateError> ex)
 {
@@ -46933,7 +46935,7 @@ catch (ApiException<SoccerV4ProjectionsProjectedPlayerGameStatsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGameProjection4](src/SportsDataIo/Models/PlayerGameProjection4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGameProjectionSoccerApi](src/SportsDataIo/Models/PlayerGameProjectionSoccerApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[SoccerV4ProjectionsProjectedPlayerGameStatsByDateError](src/SportsDataIo/Errors/SoccerV4ProjectionsProjectedPlayerGameStatsByDateError.cs)&gt;</code>
 
@@ -46946,7 +46948,7 @@ catch (ApiException<SoccerV4ProjectionsProjectedPlayerGameStatsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;DfsSlate1&gt;&gt; SoccerV4ProjectionsUpcomingDfsSlatesByCompetition(SoccerV4ProjectionsUpcomingDfsSlatesByCompetitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;DfsSlateSoccerApi&gt;&gt; SoccerV4ProjectionsUpcomingDfsSlatesByCompetition(SoccerV4ProjectionsUpcomingDfsSlatesByCompetitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -46975,7 +46977,7 @@ try
             Format = Format.Json,
             Competition = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<DfsSlate1>
+    // TODO: Handle 'response' of type IReadOnlyList<DfsSlateSoccerApi>
 }
 catch (ApiException<SoccerV4ProjectionsUpcomingDfsSlatesByCompetitionError> ex)
 {
@@ -47004,7 +47006,7 @@ catch (ApiException<SoccerV4ProjectionsUpcomingDfsSlatesByCompetitionError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[DfsSlate1](src/SportsDataIo/Models/DfsSlate1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[DfsSlateSoccerApi](src/SportsDataIo/Models/DfsSlateSoccerApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[SoccerV4ProjectionsUpcomingDfsSlatesByCompetitionError](src/SportsDataIo/Errors/SoccerV4ProjectionsUpcomingDfsSlatesByCompetitionError.cs)&gt;</code>
 
@@ -47228,7 +47230,7 @@ catch (ApiException<SoccerV4ScoresGamesByCompetitionLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Game17&gt;&gt; SoccerV4ScoresGamesByDateFinal(SoccerV4ScoresGamesByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameSoccerApi&gt;&gt; SoccerV4ScoresGamesByDateFinal(SoccerV4ScoresGamesByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -47257,7 +47259,7 @@ try
         Competition = "some example string",
         Date = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Game17>
+    // TODO: Handle 'response' of type IReadOnlyList<GameSoccerApi>
 }
 catch (ApiException<SoccerV4ScoresGamesByDateFinalError> ex)
 {
@@ -47286,7 +47288,7 @@ catch (ApiException<SoccerV4ScoresGamesByDateFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Game17](src/SportsDataIo/Models/Game17.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameSoccerApi](src/SportsDataIo/Models/GameSoccerApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[SoccerV4ScoresGamesByDateFinalError](src/SportsDataIo/Errors/SoccerV4ScoresGamesByDateFinalError.cs)&gt;</code>
 
@@ -47299,7 +47301,7 @@ catch (ApiException<SoccerV4ScoresGamesByDateFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Game17&gt;&gt; SoccerV4ScoresGamesByDateLiveFinal(SoccerV4ScoresGamesByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameSoccerApi&gt;&gt; SoccerV4ScoresGamesByDateLiveFinal(SoccerV4ScoresGamesByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -47329,7 +47331,7 @@ try
             Competition = "some example string",
             Date = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<Game17>
+    // TODO: Handle 'response' of type IReadOnlyList<GameSoccerApi>
 }
 catch (ApiException<SoccerV4ScoresGamesByDateLiveFinalError> ex)
 {
@@ -47358,7 +47360,7 @@ catch (ApiException<SoccerV4ScoresGamesByDateLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Game17](src/SportsDataIo/Models/Game17.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameSoccerApi](src/SportsDataIo/Models/GameSoccerApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[SoccerV4ScoresGamesByDateLiveFinalError](src/SportsDataIo/Errors/SoccerV4ScoresGamesByDateLiveFinalError.cs)&gt;</code>
 
@@ -47371,7 +47373,7 @@ catch (ApiException<SoccerV4ScoresGamesByDateLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;ScoreBasic7&gt;&gt; SoccerV4ScoresGamesBasicByDateFinal(SoccerV4ScoresGamesBasicByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;ScoreBasicSoccerApi&gt;&gt; SoccerV4ScoresGamesBasicByDateFinal(SoccerV4ScoresGamesBasicByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -47401,7 +47403,7 @@ try
             Competition = "some example string",
             Date = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<ScoreBasic7>
+    // TODO: Handle 'response' of type IReadOnlyList<ScoreBasicSoccerApi>
 }
 catch (ApiException<SoccerV4ScoresGamesBasicByDateFinalError> ex)
 {
@@ -47430,7 +47432,7 @@ catch (ApiException<SoccerV4ScoresGamesBasicByDateFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[ScoreBasic7](src/SportsDataIo/Models/ScoreBasic7.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[ScoreBasicSoccerApi](src/SportsDataIo/Models/ScoreBasicSoccerApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[SoccerV4ScoresGamesBasicByDateFinalError](src/SportsDataIo/Errors/SoccerV4ScoresGamesBasicByDateFinalError.cs)&gt;</code>
 
@@ -47443,7 +47445,7 @@ catch (ApiException<SoccerV4ScoresGamesBasicByDateFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;ScoreBasic7&gt;&gt; SoccerV4ScoresGamesBasicByDateLiveFinal(SoccerV4ScoresGamesBasicByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;ScoreBasicSoccerApi&gt;&gt; SoccerV4ScoresGamesBasicByDateLiveFinal(SoccerV4ScoresGamesBasicByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -47473,7 +47475,7 @@ try
             Competition = "some example string",
             Date = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<ScoreBasic7>
+    // TODO: Handle 'response' of type IReadOnlyList<ScoreBasicSoccerApi>
 }
 catch (ApiException<SoccerV4ScoresGamesBasicByDateLiveFinalError> ex)
 {
@@ -47502,7 +47504,7 @@ catch (ApiException<SoccerV4ScoresGamesBasicByDateLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[ScoreBasic7](src/SportsDataIo/Models/ScoreBasic7.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[ScoreBasicSoccerApi](src/SportsDataIo/Models/ScoreBasicSoccerApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[SoccerV4ScoresGamesBasicByDateLiveFinalError](src/SportsDataIo/Errors/SoccerV4ScoresGamesBasicByDateLiveFinalError.cs)&gt;</code>
 
@@ -47793,7 +47795,7 @@ catch (ApiException<SoccerV4ScoresMembershipsHistoricalByTeamError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Player7&gt;&gt; SoccerV4ScoresPlayerDetailsByTeam(SoccerV4ScoresPlayerDetailsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerSoccerApi&gt;&gt; SoccerV4ScoresPlayerDetailsByTeam(SoccerV4ScoresPlayerDetailsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -47823,7 +47825,7 @@ try
             Competition = "some example string",
             Teamid = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<Player7>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerSoccerApi>
 }
 catch (ApiException<SoccerV4ScoresPlayerDetailsByTeamError> ex)
 {
@@ -47852,7 +47854,7 @@ catch (ApiException<SoccerV4ScoresPlayerDetailsByTeamError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Player7](src/SportsDataIo/Models/Player7.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSoccerApi](src/SportsDataIo/Models/PlayerSoccerApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[SoccerV4ScoresPlayerDetailsByTeamError](src/SportsDataIo/Errors/SoccerV4ScoresPlayerDetailsByTeamError.cs)&gt;</code>
 
@@ -47865,7 +47867,7 @@ catch (ApiException<SoccerV4ScoresPlayerDetailsByTeamError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerBasic6&gt;&gt; SoccerV4ScoresPlayerProfilesByTeam(SoccerV4ScoresPlayerProfilesByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerBasicSoccerApi&gt;&gt; SoccerV4ScoresPlayerProfilesByTeam(SoccerV4ScoresPlayerProfilesByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -47895,7 +47897,7 @@ try
             Competition = "some example string",
             Teamid = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerBasic6>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerBasicSoccerApi>
 }
 catch (ApiException<SoccerV4ScoresPlayerProfilesByTeamError> ex)
 {
@@ -47924,7 +47926,7 @@ catch (ApiException<SoccerV4ScoresPlayerProfilesByTeamError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerBasic6](src/SportsDataIo/Models/PlayerBasic6.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerBasicSoccerApi](src/SportsDataIo/Models/PlayerBasicSoccerApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[SoccerV4ScoresPlayerProfilesByTeamError](src/SportsDataIo/Errors/SoccerV4ScoresPlayerProfilesByTeamError.cs)&gt;</code>
 
@@ -48008,7 +48010,7 @@ catch (ApiException<SoccerV4ScoresSchedulesError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;ScheduleBasic7&gt;&gt; SoccerV4ScoresSchedulesBasic(SoccerV4ScoresSchedulesBasicRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;ScheduleBasicSoccerApi&gt;&gt; SoccerV4ScoresSchedulesBasic(SoccerV4ScoresSchedulesBasicRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -48037,7 +48039,7 @@ try
         Competition = "some example string",
         Season = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<ScheduleBasic7>
+    // TODO: Handle 'response' of type IReadOnlyList<ScheduleBasicSoccerApi>
 }
 catch (ApiException<SoccerV4ScoresSchedulesBasicError> ex)
 {
@@ -48066,7 +48068,7 @@ catch (ApiException<SoccerV4ScoresSchedulesBasicError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[ScheduleBasic7](src/SportsDataIo/Models/ScheduleBasic7.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[ScheduleBasicSoccerApi](src/SportsDataIo/Models/ScheduleBasicSoccerApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[SoccerV4ScoresSchedulesBasicError](src/SportsDataIo/Errors/SoccerV4ScoresSchedulesBasicError.cs)&gt;</code>
 
@@ -48150,7 +48152,7 @@ catch (ApiException<SoccerV4ScoresStandingsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamGame7&gt;&gt; SoccerV4ScoresTeamGameStatsByDateLiveFinal(SoccerV4ScoresTeamGameStatsByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamGameSoccerApi&gt;&gt; SoccerV4ScoresTeamGameStatsByDateLiveFinal(SoccerV4ScoresTeamGameStatsByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -48180,7 +48182,7 @@ try
             Competition = "some example string",
             Date = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<TeamGame7>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamGameSoccerApi>
 }
 catch (ApiException<SoccerV4ScoresTeamGameStatsByDateLiveFinalError> ex)
 {
@@ -48209,7 +48211,7 @@ catch (ApiException<SoccerV4ScoresTeamGameStatsByDateLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamGame7](src/SportsDataIo/Models/TeamGame7.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamGameSoccerApi](src/SportsDataIo/Models/TeamGameSoccerApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[SoccerV4ScoresTeamGameStatsByDateLiveFinalError](src/SportsDataIo/Errors/SoccerV4ScoresTeamGameStatsByDateLiveFinalError.cs)&gt;</code>
 
@@ -48222,7 +48224,7 @@ catch (ApiException<SoccerV4ScoresTeamGameStatsByDateLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Team8&gt;&gt; SoccerV4ScoresTeamProfilesByCompetition(SoccerV4ScoresTeamProfilesByCompetitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamSoccerApi&gt;&gt; SoccerV4ScoresTeamProfilesByCompetition(SoccerV4ScoresTeamProfilesByCompetitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -48251,7 +48253,7 @@ try
             Format = Format.Json,
             Competition = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<Team8>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamSoccerApi>
 }
 catch (ApiException<SoccerV4ScoresTeamProfilesByCompetitionError> ex)
 {
@@ -48280,7 +48282,7 @@ catch (ApiException<SoccerV4ScoresTeamProfilesByCompetitionError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Team8](src/SportsDataIo/Models/Team8.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamSoccerApi](src/SportsDataIo/Models/TeamSoccerApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[SoccerV4ScoresTeamProfilesByCompetitionError](src/SportsDataIo/Errors/SoccerV4ScoresTeamProfilesByCompetitionError.cs)&gt;</code>
 
@@ -48509,7 +48511,7 @@ catch (ApiException<SoccerV4ScoresVenuesError> ex)
 > Source: [SoccerV4Stats](src/SportsDataIo/Api/SoccerV4Stats.cs)
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BoxScore6&gt;&gt; SoccerV4StatsBoxScoreFinal(SoccerV4StatsBoxScoreFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BoxScoreSoccerApi&gt;&gt; SoccerV4StatsBoxScoreFinal(SoccerV4StatsBoxScoreFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -48538,7 +48540,7 @@ try
         Competition = "some example string",
         Gameid = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<BoxScore6>
+    // TODO: Handle 'response' of type IReadOnlyList<BoxScoreSoccerApi>
 }
 catch (ApiException<SoccerV4StatsBoxScoreFinalError> ex)
 {
@@ -48567,7 +48569,7 @@ catch (ApiException<SoccerV4StatsBoxScoreFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore6](src/SportsDataIo/Models/BoxScore6.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BoxScoreSoccerApi](src/SportsDataIo/Models/BoxScoreSoccerApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[SoccerV4StatsBoxScoreFinalError](src/SportsDataIo/Errors/SoccerV4StatsBoxScoreFinalError.cs)&gt;</code>
 
@@ -48580,7 +48582,7 @@ catch (ApiException<SoccerV4StatsBoxScoreFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BoxScore6&gt;&gt; SoccerV4StatsBoxScoreLiveFinal(SoccerV4StatsBoxScoreLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BoxScoreSoccerApi&gt;&gt; SoccerV4StatsBoxScoreLiveFinal(SoccerV4StatsBoxScoreLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -48609,7 +48611,7 @@ try
         Competition = "some example string",
         Gameid = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<BoxScore6>
+    // TODO: Handle 'response' of type IReadOnlyList<BoxScoreSoccerApi>
 }
 catch (ApiException<SoccerV4StatsBoxScoreLiveFinalError> ex)
 {
@@ -48638,7 +48640,7 @@ catch (ApiException<SoccerV4StatsBoxScoreLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore6](src/SportsDataIo/Models/BoxScore6.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BoxScoreSoccerApi](src/SportsDataIo/Models/BoxScoreSoccerApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[SoccerV4StatsBoxScoreLiveFinalError](src/SportsDataIo/Errors/SoccerV4StatsBoxScoreLiveFinalError.cs)&gt;</code>
 
@@ -48651,7 +48653,7 @@ catch (ApiException<SoccerV4StatsBoxScoreLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BoxScore6&gt;&gt; SoccerV4StatsBoxScoresByDateFinal(SoccerV4StatsBoxScoresByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BoxScoreSoccerApi&gt;&gt; SoccerV4StatsBoxScoresByDateFinal(SoccerV4StatsBoxScoresByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -48681,7 +48683,7 @@ try
             Competition = "some example string",
             Date = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<BoxScore6>
+    // TODO: Handle 'response' of type IReadOnlyList<BoxScoreSoccerApi>
 }
 catch (ApiException<SoccerV4StatsBoxScoresByDateFinalError> ex)
 {
@@ -48710,7 +48712,7 @@ catch (ApiException<SoccerV4StatsBoxScoresByDateFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore6](src/SportsDataIo/Models/BoxScore6.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BoxScoreSoccerApi](src/SportsDataIo/Models/BoxScoreSoccerApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[SoccerV4StatsBoxScoresByDateFinalError](src/SportsDataIo/Errors/SoccerV4StatsBoxScoresByDateFinalError.cs)&gt;</code>
 
@@ -48723,7 +48725,7 @@ catch (ApiException<SoccerV4StatsBoxScoresByDateFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BoxScore6&gt;&gt; SoccerV4StatsBoxScoresByDateLiveFinal(SoccerV4StatsBoxScoresByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BoxScoreSoccerApi&gt;&gt; SoccerV4StatsBoxScoresByDateLiveFinal(SoccerV4StatsBoxScoresByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -48753,7 +48755,7 @@ try
             Competition = "some example string",
             Date = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<BoxScore6>
+    // TODO: Handle 'response' of type IReadOnlyList<BoxScoreSoccerApi>
 }
 catch (ApiException<SoccerV4StatsBoxScoresByDateLiveFinalError> ex)
 {
@@ -48782,7 +48784,7 @@ catch (ApiException<SoccerV4StatsBoxScoresByDateLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore6](src/SportsDataIo/Models/BoxScore6.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BoxScoreSoccerApi](src/SportsDataIo/Models/BoxScoreSoccerApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[SoccerV4StatsBoxScoresByDateLiveFinalError](src/SportsDataIo/Errors/SoccerV4StatsBoxScoresByDateLiveFinalError.cs)&gt;</code>
 
@@ -48795,7 +48797,7 @@ catch (ApiException<SoccerV4StatsBoxScoresByDateLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BoxScore6&gt;&gt; SoccerV4StatsBoxScoresDeltaByDate(SoccerV4StatsBoxScoresDeltaByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BoxScoreSoccerApi&gt;&gt; SoccerV4StatsBoxScoresDeltaByDate(SoccerV4StatsBoxScoresDeltaByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -48826,7 +48828,7 @@ try
             Date = "some example string",
             Minutes = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<BoxScore6>
+    // TODO: Handle 'response' of type IReadOnlyList<BoxScoreSoccerApi>
 }
 catch (ApiException<SoccerV4StatsBoxScoresDeltaByDateError> ex)
 {
@@ -48855,7 +48857,7 @@ catch (ApiException<SoccerV4StatsBoxScoresDeltaByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore6](src/SportsDataIo/Models/BoxScore6.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BoxScoreSoccerApi](src/SportsDataIo/Models/BoxScoreSoccerApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[SoccerV4StatsBoxScoresDeltaByDateError](src/SportsDataIo/Errors/SoccerV4StatsBoxScoresDeltaByDateError.cs)&gt;</code>
 
@@ -48868,7 +48870,7 @@ catch (ApiException<SoccerV4StatsBoxScoresDeltaByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;FantasyGame4&gt;&gt; SoccerV4StatsFantasyPointsByDate(SoccerV4StatsFantasyPointsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;FantasyGameSoccerApi&gt;&gt; SoccerV4StatsFantasyPointsByDate(SoccerV4StatsFantasyPointsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -48898,7 +48900,7 @@ try
             Competition = "some example string",
             Date = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<FantasyGame4>
+    // TODO: Handle 'response' of type IReadOnlyList<FantasyGameSoccerApi>
 }
 catch (ApiException<SoccerV4StatsFantasyPointsByDateError> ex)
 {
@@ -48927,7 +48929,7 @@ catch (ApiException<SoccerV4StatsFantasyPointsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[FantasyGame4](src/SportsDataIo/Models/FantasyGame4.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[FantasyGameSoccerApi](src/SportsDataIo/Models/FantasyGameSoccerApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[SoccerV4StatsFantasyPointsByDateError](src/SportsDataIo/Errors/SoccerV4StatsFantasyPointsByDateError.cs)&gt;</code>
 
@@ -49011,7 +49013,7 @@ catch (ApiException<SoccerV4StatsLineupsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerGame7&gt;&gt; SoccerV4StatsPlayerGameStatsByDateFinal(SoccerV4StatsPlayerGameStatsByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerGameSoccerApi&gt;&gt; SoccerV4StatsPlayerGameStatsByDateFinal(SoccerV4StatsPlayerGameStatsByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -49041,7 +49043,7 @@ try
             Competition = "some example string",
             Date = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerGame7>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerGameSoccerApi>
 }
 catch (ApiException<SoccerV4StatsPlayerGameStatsByDateFinalError> ex)
 {
@@ -49070,7 +49072,7 @@ catch (ApiException<SoccerV4StatsPlayerGameStatsByDateFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGame7](src/SportsDataIo/Models/PlayerGame7.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGameSoccerApi](src/SportsDataIo/Models/PlayerGameSoccerApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[SoccerV4StatsPlayerGameStatsByDateFinalError](src/SportsDataIo/Errors/SoccerV4StatsPlayerGameStatsByDateFinalError.cs)&gt;</code>
 
@@ -49083,7 +49085,7 @@ catch (ApiException<SoccerV4StatsPlayerGameStatsByDateFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerGame7&gt;&gt; SoccerV4StatsPlayerGameStatsByDateLiveFinal(SoccerV4StatsPlayerGameStatsByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerGameSoccerApi&gt;&gt; SoccerV4StatsPlayerGameStatsByDateLiveFinal(SoccerV4StatsPlayerGameStatsByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -49113,7 +49115,7 @@ try
             Competition = "some example string",
             Date = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerGame7>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerGameSoccerApi>
 }
 catch (ApiException<SoccerV4StatsPlayerGameStatsByDateLiveFinalError> ex)
 {
@@ -49142,7 +49144,7 @@ catch (ApiException<SoccerV4StatsPlayerGameStatsByDateLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGame7](src/SportsDataIo/Models/PlayerGame7.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerGameSoccerApi](src/SportsDataIo/Models/PlayerGameSoccerApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[SoccerV4StatsPlayerGameStatsByDateLiveFinalError](src/SportsDataIo/Errors/SoccerV4StatsPlayerGameStatsByDateLiveFinalError.cs)&gt;</code>
 
@@ -49226,7 +49228,7 @@ catch (ApiException<SoccerV4StatsPlayerSeasonStatsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamGame7&gt;&gt; SoccerV4StatsTeamGameStatsByDateFinal(SoccerV4StatsTeamGameStatsByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamGameSoccerApi&gt;&gt; SoccerV4StatsTeamGameStatsByDateFinal(SoccerV4StatsTeamGameStatsByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -49256,7 +49258,7 @@ try
             Competition = "some example string",
             Date = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<TeamGame7>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamGameSoccerApi>
 }
 catch (ApiException<SoccerV4StatsTeamGameStatsByDateFinalError> ex)
 {
@@ -49285,7 +49287,7 @@ catch (ApiException<SoccerV4StatsTeamGameStatsByDateFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamGame7](src/SportsDataIo/Models/TeamGame7.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamGameSoccerApi](src/SportsDataIo/Models/TeamGameSoccerApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[SoccerV4StatsTeamGameStatsByDateFinalError](src/SportsDataIo/Errors/SoccerV4StatsTeamGameStatsByDateFinalError.cs)&gt;</code>
 
@@ -49371,7 +49373,7 @@ catch (ApiException<WnbaV3ScoresAreGamesInProgressError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent1&gt;&gt; WnbaV3ScoresBettingEventsByDate(WnbaV3ScoresBettingEventsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEventWnbaApi&gt;&gt; WnbaV3ScoresBettingEventsByDate(WnbaV3ScoresBettingEventsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -49399,7 +49401,7 @@ try
         Format = Format.Json,
         Date = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent1>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEventWnbaApi>
 }
 catch (ApiException<WnbaV3ScoresBettingEventsByDateError> ex)
 {
@@ -49428,7 +49430,7 @@ catch (ApiException<WnbaV3ScoresBettingEventsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent1](src/SportsDataIo/Models/BettingEvent1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEventWnbaApi](src/SportsDataIo/Models/BettingEventWnbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[WnbaV3ScoresBettingEventsByDateError](src/SportsDataIo/Errors/WnbaV3ScoresBettingEventsByDateError.cs)&gt;</code>
 
@@ -49441,7 +49443,7 @@ catch (ApiException<WnbaV3ScoresBettingEventsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent1&gt;&gt; WnbaV3ScoresBettingEventsBySeason(WnbaV3ScoresBettingEventsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEventWnbaApi&gt;&gt; WnbaV3ScoresBettingEventsBySeason(WnbaV3ScoresBettingEventsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -49466,7 +49468,7 @@ try
 {
     var response = await client.WnbaV3Scores.WnbaV3ScoresBettingEventsBySeason(
         new WnbaV3ScoresBettingEventsBySeasonRequest { Format = Format.Json, Season = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent1>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEventWnbaApi>
 }
 catch (ApiException<WnbaV3ScoresBettingEventsBySeasonError> ex)
 {
@@ -49495,7 +49497,7 @@ catch (ApiException<WnbaV3ScoresBettingEventsBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent1](src/SportsDataIo/Models/BettingEvent1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEventWnbaApi](src/SportsDataIo/Models/BettingEventWnbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[WnbaV3ScoresBettingEventsBySeasonError](src/SportsDataIo/Errors/WnbaV3ScoresBettingEventsBySeasonError.cs)&gt;</code>
 
@@ -49508,7 +49510,7 @@ catch (ApiException<WnbaV3ScoresBettingEventsBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent1&gt;&gt; WnbaV3ScoresBettingFuturesBySeason(WnbaV3ScoresBettingFuturesBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEventWnbaApi&gt;&gt; WnbaV3ScoresBettingFuturesBySeason(WnbaV3ScoresBettingFuturesBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -49533,7 +49535,7 @@ try
 {
     var response = await client.WnbaV3Scores.WnbaV3ScoresBettingFuturesBySeason(
         new WnbaV3ScoresBettingFuturesBySeasonRequest { Format = Format.Json, Season = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent1>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEventWnbaApi>
 }
 catch (ApiException<WnbaV3ScoresBettingFuturesBySeasonError> ex)
 {
@@ -49562,7 +49564,7 @@ catch (ApiException<WnbaV3ScoresBettingFuturesBySeasonError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent1](src/SportsDataIo/Models/BettingEvent1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEventWnbaApi](src/SportsDataIo/Models/BettingEventWnbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[WnbaV3ScoresBettingFuturesBySeasonError](src/SportsDataIo/Errors/WnbaV3ScoresBettingFuturesBySeasonError.cs)&gt;</code>
 
@@ -49575,7 +49577,7 @@ catch (ApiException<WnbaV3ScoresBettingFuturesBySeasonError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingEvent1&gt;&gt; WnbaV3ScoresBettingFuturesBySeasonSportsbookGroup(WnbaV3ScoresBettingFuturesBySeasonSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingEventWnbaApi&gt;&gt; WnbaV3ScoresBettingFuturesBySeasonSportsbookGroup(WnbaV3ScoresBettingFuturesBySeasonSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -49605,7 +49607,7 @@ try
             Season = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingEvent1>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingEventWnbaApi>
 }
 catch (ApiException<WnbaV3ScoresBettingFuturesBySeasonSportsbookGroupError> ex)
 {
@@ -49634,7 +49636,7 @@ catch (ApiException<WnbaV3ScoresBettingFuturesBySeasonSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingEvent1](src/SportsDataIo/Models/BettingEvent1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingEventWnbaApi](src/SportsDataIo/Models/BettingEventWnbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[WnbaV3ScoresBettingFuturesBySeasonSportsbookGroupError](src/SportsDataIo/Errors/WnbaV3ScoresBettingFuturesBySeasonSportsbookGroupError.cs)&gt;</code>
 
@@ -49647,7 +49649,7 @@ catch (ApiException<WnbaV3ScoresBettingFuturesBySeasonSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BettingMarket&gt; WnbaV3ScoresBettingMarket(WnbaV3ScoresBettingMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;BettingMarketWnbaApi&gt; WnbaV3ScoresBettingMarket(WnbaV3ScoresBettingMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -49675,7 +49677,7 @@ try
         Format = Format.Json,
         MarketId = "some example string",
     });
-    // TODO: Handle 'response' of type BettingMarket
+    // TODO: Handle 'response' of type BettingMarketWnbaApi
 }
 catch (ApiException<WnbaV3ScoresBettingMarketError> ex)
 {
@@ -49704,7 +49706,7 @@ catch (ApiException<WnbaV3ScoresBettingMarketError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BettingMarket](src/SportsDataIo/Models/BettingMarket.cs)</code>
+**OnSuccess**: <code>[BettingMarketWnbaApi](src/SportsDataIo/Models/BettingMarketWnbaApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[WnbaV3ScoresBettingMarketError](src/SportsDataIo/Errors/WnbaV3ScoresBettingMarketError.cs)&gt;</code>
 
@@ -49717,7 +49719,7 @@ catch (ApiException<WnbaV3ScoresBettingMarketError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BettingMarket&gt; WnbaV3ScoresBettingMarketSportsbookGroup(WnbaV3ScoresBettingMarketSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;BettingMarketWnbaApi&gt; WnbaV3ScoresBettingMarketSportsbookGroup(WnbaV3ScoresBettingMarketSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -49747,7 +49749,7 @@ try
             MarketId = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type BettingMarket
+    // TODO: Handle 'response' of type BettingMarketWnbaApi
 }
 catch (ApiException<WnbaV3ScoresBettingMarketSportsbookGroupError> ex)
 {
@@ -49776,7 +49778,7 @@ catch (ApiException<WnbaV3ScoresBettingMarketSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BettingMarket](src/SportsDataIo/Models/BettingMarket.cs)</code>
+**OnSuccess**: <code>[BettingMarketWnbaApi](src/SportsDataIo/Models/BettingMarketWnbaApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[WnbaV3ScoresBettingMarketSportsbookGroupError](src/SportsDataIo/Errors/WnbaV3ScoresBettingMarketSportsbookGroupError.cs)&gt;</code>
 
@@ -49789,7 +49791,7 @@ catch (ApiException<WnbaV3ScoresBettingMarketSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket&gt;&gt; WnbaV3ScoresBettingMarketsByEvent(WnbaV3ScoresBettingMarketsByEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketWnbaApi&gt;&gt; WnbaV3ScoresBettingMarketsByEvent(WnbaV3ScoresBettingMarketsByEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -49814,7 +49816,7 @@ try
 {
     var response = await client.WnbaV3Scores.WnbaV3ScoresBettingMarketsByEvent(
         new WnbaV3ScoresBettingMarketsByEventRequest { Format = Format.Json, EventId = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketWnbaApi>
 }
 catch (ApiException<WnbaV3ScoresBettingMarketsByEventError> ex)
 {
@@ -49843,7 +49845,7 @@ catch (ApiException<WnbaV3ScoresBettingMarketsByEventError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket](src/SportsDataIo/Models/BettingMarket.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketWnbaApi](src/SportsDataIo/Models/BettingMarketWnbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[WnbaV3ScoresBettingMarketsByEventError](src/SportsDataIo/Errors/WnbaV3ScoresBettingMarketsByEventError.cs)&gt;</code>
 
@@ -49856,7 +49858,7 @@ catch (ApiException<WnbaV3ScoresBettingMarketsByEventError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket&gt;&gt; WnbaV3ScoresBettingMarketsByEventSportsbookGroup(WnbaV3ScoresBettingMarketsByEventSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketWnbaApi&gt;&gt; WnbaV3ScoresBettingMarketsByEventSportsbookGroup(WnbaV3ScoresBettingMarketsByEventSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -49886,7 +49888,7 @@ try
             EventId = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketWnbaApi>
 }
 catch (ApiException<WnbaV3ScoresBettingMarketsByEventSportsbookGroupError> ex)
 {
@@ -49915,7 +49917,7 @@ catch (ApiException<WnbaV3ScoresBettingMarketsByEventSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket](src/SportsDataIo/Models/BettingMarket.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketWnbaApi](src/SportsDataIo/Models/BettingMarketWnbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[WnbaV3ScoresBettingMarketsByEventSportsbookGroupError](src/SportsDataIo/Errors/WnbaV3ScoresBettingMarketsByEventSportsbookGroupError.cs)&gt;</code>
 
@@ -49928,7 +49930,7 @@ catch (ApiException<WnbaV3ScoresBettingMarketsByEventSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket&gt;&gt; WnbaV3ScoresBettingMarketsByGame(WnbaV3ScoresBettingMarketsByGameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketWnbaApi&gt;&gt; WnbaV3ScoresBettingMarketsByGame(WnbaV3ScoresBettingMarketsByGameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -49953,7 +49955,7 @@ try
 {
     var response = await client.WnbaV3Scores.WnbaV3ScoresBettingMarketsByGame(
         new WnbaV3ScoresBettingMarketsByGameRequest { Format = Format.Json, GameId = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketWnbaApi>
 }
 catch (ApiException<WnbaV3ScoresBettingMarketsByGameError> ex)
 {
@@ -49982,7 +49984,7 @@ catch (ApiException<WnbaV3ScoresBettingMarketsByGameError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket](src/SportsDataIo/Models/BettingMarket.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketWnbaApi](src/SportsDataIo/Models/BettingMarketWnbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[WnbaV3ScoresBettingMarketsByGameError](src/SportsDataIo/Errors/WnbaV3ScoresBettingMarketsByGameError.cs)&gt;</code>
 
@@ -49995,7 +49997,7 @@ catch (ApiException<WnbaV3ScoresBettingMarketsByGameError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket&gt;&gt; WnbaV3ScoresBettingMarketsByGameSportsbookGroup(WnbaV3ScoresBettingMarketsByGameSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketWnbaApi&gt;&gt; WnbaV3ScoresBettingMarketsByGameSportsbookGroup(WnbaV3ScoresBettingMarketsByGameSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -50025,7 +50027,7 @@ try
             GameId = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketWnbaApi>
 }
 catch (ApiException<WnbaV3ScoresBettingMarketsByGameSportsbookGroupError> ex)
 {
@@ -50054,7 +50056,7 @@ catch (ApiException<WnbaV3ScoresBettingMarketsByGameSportsbookGroupError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket](src/SportsDataIo/Models/BettingMarket.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketWnbaApi](src/SportsDataIo/Models/BettingMarketWnbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[WnbaV3ScoresBettingMarketsByGameSportsbookGroupError](src/SportsDataIo/Errors/WnbaV3ScoresBettingMarketsByGameSportsbookGroupError.cs)&gt;</code>
 
@@ -50067,7 +50069,7 @@ catch (ApiException<WnbaV3ScoresBettingMarketsByGameSportsbookGroupError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket&gt;&gt; WnbaV3ScoresBettingMarketsByMarketType(WnbaV3ScoresBettingMarketsByMarketTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketWnbaApi&gt;&gt; WnbaV3ScoresBettingMarketsByMarketType(WnbaV3ScoresBettingMarketsByMarketTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -50097,7 +50099,7 @@ try
             EventId = "some example string",
             MarketTypeId = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketWnbaApi>
 }
 catch (ApiException<WnbaV3ScoresBettingMarketsByMarketTypeError> ex)
 {
@@ -50126,7 +50128,7 @@ catch (ApiException<WnbaV3ScoresBettingMarketsByMarketTypeError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket](src/SportsDataIo/Models/BettingMarket.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketWnbaApi](src/SportsDataIo/Models/BettingMarketWnbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[WnbaV3ScoresBettingMarketsByMarketTypeError](src/SportsDataIo/Errors/WnbaV3ScoresBettingMarketsByMarketTypeError.cs)&gt;</code>
 
@@ -50139,7 +50141,7 @@ catch (ApiException<WnbaV3ScoresBettingMarketsByMarketTypeError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket&gt;&gt; WnbaV3ScoresBettingMarketsByMarketTypeSportsbookGroup(WnbaV3ScoresBettingMarketsByMarketTypeSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketWnbaApi&gt;&gt; WnbaV3ScoresBettingMarketsByMarketTypeSportsbookGroup(WnbaV3ScoresBettingMarketsByMarketTypeSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -50170,7 +50172,7 @@ try
             MarketTypeId = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketWnbaApi>
 }
 catch (ApiException<WnbaV3ScoresBettingMarketsByMarketTypeSportsbookGroupError> ex)
 {
@@ -50199,7 +50201,7 @@ catch (ApiException<WnbaV3ScoresBettingMarketsByMarketTypeSportsbookGroupError> 
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket](src/SportsDataIo/Models/BettingMarket.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketWnbaApi](src/SportsDataIo/Models/BettingMarketWnbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[WnbaV3ScoresBettingMarketsByMarketTypeSportsbookGroupError](src/SportsDataIo/Errors/WnbaV3ScoresBettingMarketsByMarketTypeSportsbookGroupError.cs)&gt;</code>
 
@@ -50212,7 +50214,7 @@ catch (ApiException<WnbaV3ScoresBettingMarketsByMarketTypeSportsbookGroupError> 
 </details>
 
 <details>
-<summary><code>Task&lt;BettingEntityMetadataCollection&gt; WnbaV3ScoresBettingMetadata(WnbaV3ScoresBettingMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;BettingEntityMetadataCollectionWnbaApi&gt; WnbaV3ScoresBettingMetadata(WnbaV3ScoresBettingMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -50239,7 +50241,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type BettingEntityMetadataCollection
+    // TODO: Handle 'response' of type BettingEntityMetadataCollectionWnbaApi
 }
 catch (ApiException<WnbaV3ScoresBettingMetadataError> ex)
 {
@@ -50268,7 +50270,7 @@ catch (ApiException<WnbaV3ScoresBettingMetadataError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BettingEntityMetadataCollection](src/SportsDataIo/Models/BettingEntityMetadataCollection.cs)</code>
+**OnSuccess**: <code>[BettingEntityMetadataCollectionWnbaApi](src/SportsDataIo/Models/BettingEntityMetadataCollectionWnbaApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[WnbaV3ScoresBettingMetadataError](src/SportsDataIo/Errors/WnbaV3ScoresBettingMetadataError.cs)&gt;</code>
 
@@ -50281,7 +50283,7 @@ catch (ApiException<WnbaV3ScoresBettingMetadataError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket&gt;&gt; WnbaV3ScoresBettingPlayerPropsByGame(WnbaV3ScoresBettingPlayerPropsByGameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketWnbaApi&gt;&gt; WnbaV3ScoresBettingPlayerPropsByGame(WnbaV3ScoresBettingPlayerPropsByGameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -50306,7 +50308,7 @@ try
 {
     var response = await client.WnbaV3Scores.WnbaV3ScoresBettingPlayerPropsByGame(
         new WnbaV3ScoresBettingPlayerPropsByGameRequest { Format = Format.Json, GameId = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketWnbaApi>
 }
 catch (ApiException<WnbaV3ScoresBettingPlayerPropsByGameError> ex)
 {
@@ -50335,7 +50337,7 @@ catch (ApiException<WnbaV3ScoresBettingPlayerPropsByGameError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket](src/SportsDataIo/Models/BettingMarket.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketWnbaApi](src/SportsDataIo/Models/BettingMarketWnbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[WnbaV3ScoresBettingPlayerPropsByGameError](src/SportsDataIo/Errors/WnbaV3ScoresBettingPlayerPropsByGameError.cs)&gt;</code>
 
@@ -50348,7 +50350,7 @@ catch (ApiException<WnbaV3ScoresBettingPlayerPropsByGameError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BettingMarket&gt;&gt; WnbaV3ScoresBettingPlayerPropsByGameSportsbookGroup(WnbaV3ScoresBettingPlayerPropsByGameSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BettingMarketWnbaApi&gt;&gt; WnbaV3ScoresBettingPlayerPropsByGameSportsbookGroup(WnbaV3ScoresBettingPlayerPropsByGameSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -50378,7 +50380,7 @@ try
             GameId = "some example string",
             Sportsbookgroup = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<BettingMarket>
+    // TODO: Handle 'response' of type IReadOnlyList<BettingMarketWnbaApi>
 }
 catch (ApiException<WnbaV3ScoresBettingPlayerPropsByGameSportsbookGroupError> ex)
 {
@@ -50407,7 +50409,7 @@ catch (ApiException<WnbaV3ScoresBettingPlayerPropsByGameSportsbookGroupError> ex
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarket](src/SportsDataIo/Models/BettingMarket.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BettingMarketWnbaApi](src/SportsDataIo/Models/BettingMarketWnbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[WnbaV3ScoresBettingPlayerPropsByGameSportsbookGroupError](src/SportsDataIo/Errors/WnbaV3ScoresBettingPlayerPropsByGameSportsbookGroupError.cs)&gt;</code>
 
@@ -50420,7 +50422,7 @@ catch (ApiException<WnbaV3ScoresBettingPlayerPropsByGameSportsbookGroupError> ex
 </details>
 
 <details>
-<summary><code>Task&lt;BoxScore5&gt; WnbaV3ScoresBoxScoreFinal(WnbaV3ScoresBoxScoreFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;BoxScoreWnbaApi&gt; WnbaV3ScoresBoxScoreFinal(WnbaV3ScoresBoxScoreFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -50448,7 +50450,7 @@ try
         Format = Format.Json,
         Gameid = "some example string",
     });
-    // TODO: Handle 'response' of type BoxScore5
+    // TODO: Handle 'response' of type BoxScoreWnbaApi
 }
 catch (ApiException<WnbaV3ScoresBoxScoreFinalError> ex)
 {
@@ -50477,7 +50479,7 @@ catch (ApiException<WnbaV3ScoresBoxScoreFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BoxScore5](src/SportsDataIo/Models/BoxScore5.cs)</code>
+**OnSuccess**: <code>[BoxScoreWnbaApi](src/SportsDataIo/Models/BoxScoreWnbaApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[WnbaV3ScoresBoxScoreFinalError](src/SportsDataIo/Errors/WnbaV3ScoresBoxScoreFinalError.cs)&gt;</code>
 
@@ -50490,7 +50492,7 @@ catch (ApiException<WnbaV3ScoresBoxScoreFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BoxScore5&gt; WnbaV3ScoresBoxScoreLiveFinal(WnbaV3ScoresBoxScoreLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;BoxScoreWnbaApi&gt; WnbaV3ScoresBoxScoreLiveFinal(WnbaV3ScoresBoxScoreLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -50518,7 +50520,7 @@ try
         Format = Format.Json,
         Gameid = "some example string",
     });
-    // TODO: Handle 'response' of type BoxScore5
+    // TODO: Handle 'response' of type BoxScoreWnbaApi
 }
 catch (ApiException<WnbaV3ScoresBoxScoreLiveFinalError> ex)
 {
@@ -50547,7 +50549,7 @@ catch (ApiException<WnbaV3ScoresBoxScoreLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BoxScore5](src/SportsDataIo/Models/BoxScore5.cs)</code>
+**OnSuccess**: <code>[BoxScoreWnbaApi](src/SportsDataIo/Models/BoxScoreWnbaApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[WnbaV3ScoresBoxScoreLiveFinalError](src/SportsDataIo/Errors/WnbaV3ScoresBoxScoreLiveFinalError.cs)&gt;</code>
 
@@ -50560,7 +50562,7 @@ catch (ApiException<WnbaV3ScoresBoxScoreLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BoxScore5&gt;&gt; WnbaV3ScoresBoxScoresByDateFinal(WnbaV3ScoresBoxScoresByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BoxScoreWnbaApi&gt;&gt; WnbaV3ScoresBoxScoresByDateFinal(WnbaV3ScoresBoxScoresByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -50585,7 +50587,7 @@ try
 {
     var response = await client.WnbaV3Scores.WnbaV3ScoresBoxScoresByDateFinal(
         new WnbaV3ScoresBoxScoresByDateFinalRequest { Format = Format.Json, Date = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<BoxScore5>
+    // TODO: Handle 'response' of type IReadOnlyList<BoxScoreWnbaApi>
 }
 catch (ApiException<WnbaV3ScoresBoxScoresByDateFinalError> ex)
 {
@@ -50614,7 +50616,7 @@ catch (ApiException<WnbaV3ScoresBoxScoresByDateFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore5](src/SportsDataIo/Models/BoxScore5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BoxScoreWnbaApi](src/SportsDataIo/Models/BoxScoreWnbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[WnbaV3ScoresBoxScoresByDateFinalError](src/SportsDataIo/Errors/WnbaV3ScoresBoxScoresByDateFinalError.cs)&gt;</code>
 
@@ -50627,7 +50629,7 @@ catch (ApiException<WnbaV3ScoresBoxScoresByDateFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;BoxScore5&gt;&gt; WnbaV3ScoresBoxScoresByDateLiveFinal(WnbaV3ScoresBoxScoresByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;BoxScoreWnbaApi&gt;&gt; WnbaV3ScoresBoxScoresByDateLiveFinal(WnbaV3ScoresBoxScoresByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -50652,7 +50654,7 @@ try
 {
     var response = await client.WnbaV3Scores.WnbaV3ScoresBoxScoresByDateLiveFinal(
         new WnbaV3ScoresBoxScoresByDateLiveFinalRequest { Format = Format.Json, Date = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<BoxScore5>
+    // TODO: Handle 'response' of type IReadOnlyList<BoxScoreWnbaApi>
 }
 catch (ApiException<WnbaV3ScoresBoxScoresByDateLiveFinalError> ex)
 {
@@ -50681,7 +50683,7 @@ catch (ApiException<WnbaV3ScoresBoxScoresByDateLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[BoxScore5](src/SportsDataIo/Models/BoxScore5.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[BoxScoreWnbaApi](src/SportsDataIo/Models/BoxScoreWnbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[WnbaV3ScoresBoxScoresByDateLiveFinalError](src/SportsDataIo/Errors/WnbaV3ScoresBoxScoresByDateLiveFinalError.cs)&gt;</code>
 
@@ -50694,7 +50696,7 @@ catch (ApiException<WnbaV3ScoresBoxScoresByDateLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Game10&gt;&gt; WnbaV3ScoresGamesByDateFinal(WnbaV3ScoresGamesByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameWnbaApi&gt;&gt; WnbaV3ScoresGamesByDateFinal(WnbaV3ScoresGamesByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -50722,7 +50724,7 @@ try
         Format = Format.Json,
         Date = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Game10>
+    // TODO: Handle 'response' of type IReadOnlyList<GameWnbaApi>
 }
 catch (ApiException<WnbaV3ScoresGamesByDateFinalError> ex)
 {
@@ -50751,7 +50753,7 @@ catch (ApiException<WnbaV3ScoresGamesByDateFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Game10](src/SportsDataIo/Models/Game10.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameWnbaApi](src/SportsDataIo/Models/GameWnbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[WnbaV3ScoresGamesByDateFinalError](src/SportsDataIo/Errors/WnbaV3ScoresGamesByDateFinalError.cs)&gt;</code>
 
@@ -50764,7 +50766,7 @@ catch (ApiException<WnbaV3ScoresGamesByDateFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Game10&gt;&gt; WnbaV3ScoresGamesByDateLiveFinal(WnbaV3ScoresGamesByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameWnbaApi&gt;&gt; WnbaV3ScoresGamesByDateLiveFinal(WnbaV3ScoresGamesByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -50789,7 +50791,7 @@ try
 {
     var response = await client.WnbaV3Scores.WnbaV3ScoresGamesByDateLiveFinal(
         new WnbaV3ScoresGamesByDateLiveFinalRequest { Format = Format.Json, Date = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<Game10>
+    // TODO: Handle 'response' of type IReadOnlyList<GameWnbaApi>
 }
 catch (ApiException<WnbaV3ScoresGamesByDateLiveFinalError> ex)
 {
@@ -50818,7 +50820,7 @@ catch (ApiException<WnbaV3ScoresGamesByDateLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Game10](src/SportsDataIo/Models/Game10.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameWnbaApi](src/SportsDataIo/Models/GameWnbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[WnbaV3ScoresGamesByDateLiveFinalError](src/SportsDataIo/Errors/WnbaV3ScoresGamesByDateLiveFinalError.cs)&gt;</code>
 
@@ -50831,7 +50833,7 @@ catch (ApiException<WnbaV3ScoresGamesByDateLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;ScoreBasic6&gt;&gt; WnbaV3ScoresGamesBasicByDateFinal(WnbaV3ScoresGamesBasicByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;ScoreBasicWnbaApi&gt;&gt; WnbaV3ScoresGamesBasicByDateFinal(WnbaV3ScoresGamesBasicByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -50856,7 +50858,7 @@ try
 {
     var response = await client.WnbaV3Scores.WnbaV3ScoresGamesBasicByDateFinal(
         new WnbaV3ScoresGamesBasicByDateFinalRequest { Format = Format.Json, Date = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<ScoreBasic6>
+    // TODO: Handle 'response' of type IReadOnlyList<ScoreBasicWnbaApi>
 }
 catch (ApiException<WnbaV3ScoresGamesBasicByDateFinalError> ex)
 {
@@ -50885,7 +50887,7 @@ catch (ApiException<WnbaV3ScoresGamesBasicByDateFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[ScoreBasic6](src/SportsDataIo/Models/ScoreBasic6.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[ScoreBasicWnbaApi](src/SportsDataIo/Models/ScoreBasicWnbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[WnbaV3ScoresGamesBasicByDateFinalError](src/SportsDataIo/Errors/WnbaV3ScoresGamesBasicByDateFinalError.cs)&gt;</code>
 
@@ -50898,7 +50900,7 @@ catch (ApiException<WnbaV3ScoresGamesBasicByDateFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;ScoreBasic6&gt;&gt; WnbaV3ScoresGamesBasicByDateLiveFinal(WnbaV3ScoresGamesBasicByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;ScoreBasicWnbaApi&gt;&gt; WnbaV3ScoresGamesBasicByDateLiveFinal(WnbaV3ScoresGamesBasicByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -50923,7 +50925,7 @@ try
 {
     var response = await client.WnbaV3Scores.WnbaV3ScoresGamesBasicByDateLiveFinal(
         new WnbaV3ScoresGamesBasicByDateLiveFinalRequest { Format = Format.Json, Date = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<ScoreBasic6>
+    // TODO: Handle 'response' of type IReadOnlyList<ScoreBasicWnbaApi>
 }
 catch (ApiException<WnbaV3ScoresGamesBasicByDateLiveFinalError> ex)
 {
@@ -50952,7 +50954,7 @@ catch (ApiException<WnbaV3ScoresGamesBasicByDateLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[ScoreBasic6](src/SportsDataIo/Models/ScoreBasic6.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[ScoreBasicWnbaApi](src/SportsDataIo/Models/ScoreBasicWnbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[WnbaV3ScoresGamesBasicByDateLiveFinalError](src/SportsDataIo/Errors/WnbaV3ScoresGamesBasicByDateLiveFinalError.cs)&gt;</code>
 
@@ -50965,7 +50967,7 @@ catch (ApiException<WnbaV3ScoresGamesBasicByDateLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Player6&gt;&gt; WnbaV3ScoresPlayerDetailsByActive(WnbaV3ScoresPlayerDetailsByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerWnbaApi&gt;&gt; WnbaV3ScoresPlayerDetailsByActive(WnbaV3ScoresPlayerDetailsByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -50990,7 +50992,7 @@ try
 {
     var response = await client.WnbaV3Scores.WnbaV3ScoresPlayerDetailsByActive(
         new WnbaV3ScoresPlayerDetailsByActiveRequest { Format = Format.Json });
-    // TODO: Handle 'response' of type IReadOnlyList<Player6>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerWnbaApi>
 }
 catch (ApiException<WnbaV3ScoresPlayerDetailsByActiveError> ex)
 {
@@ -51019,7 +51021,7 @@ catch (ApiException<WnbaV3ScoresPlayerDetailsByActiveError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Player6](src/SportsDataIo/Models/Player6.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerWnbaApi](src/SportsDataIo/Models/PlayerWnbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[WnbaV3ScoresPlayerDetailsByActiveError](src/SportsDataIo/Errors/WnbaV3ScoresPlayerDetailsByActiveError.cs)&gt;</code>
 
@@ -51032,7 +51034,7 @@ catch (ApiException<WnbaV3ScoresPlayerDetailsByActiveError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Player6&gt;&gt; WnbaV3ScoresPlayerDetailsByTeam(WnbaV3ScoresPlayerDetailsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerWnbaApi&gt;&gt; WnbaV3ScoresPlayerDetailsByTeam(WnbaV3ScoresPlayerDetailsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -51060,7 +51062,7 @@ try
         Format = Format.Json,
         Team = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Player6>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerWnbaApi>
 }
 catch (ApiException<WnbaV3ScoresPlayerDetailsByTeamError> ex)
 {
@@ -51089,7 +51091,7 @@ catch (ApiException<WnbaV3ScoresPlayerDetailsByTeamError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Player6](src/SportsDataIo/Models/Player6.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerWnbaApi](src/SportsDataIo/Models/PlayerWnbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[WnbaV3ScoresPlayerDetailsByTeamError](src/SportsDataIo/Errors/WnbaV3ScoresPlayerDetailsByTeamError.cs)&gt;</code>
 
@@ -51102,7 +51104,7 @@ catch (ApiException<WnbaV3ScoresPlayerDetailsByTeamError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeason7&gt;&gt; WnbaV3ScoresPlayerSeasonStats(WnbaV3ScoresPlayerSeasonStatsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeasonWnbaApi&gt;&gt; WnbaV3ScoresPlayerSeasonStats(WnbaV3ScoresPlayerSeasonStatsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -51130,7 +51132,7 @@ try
         Format = Format.Json,
         Season = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeason7>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeasonWnbaApi>
 }
 catch (ApiException<WnbaV3ScoresPlayerSeasonStatsError> ex)
 {
@@ -51159,7 +51161,7 @@ catch (ApiException<WnbaV3ScoresPlayerSeasonStatsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeason7](src/SportsDataIo/Models/PlayerSeason7.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeasonWnbaApi](src/SportsDataIo/Models/PlayerSeasonWnbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[WnbaV3ScoresPlayerSeasonStatsError](src/SportsDataIo/Errors/WnbaV3ScoresPlayerSeasonStatsError.cs)&gt;</code>
 
@@ -51172,7 +51174,7 @@ catch (ApiException<WnbaV3ScoresPlayerSeasonStatsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeason7&gt;&gt; WnbaV3ScoresPlayerSeasonStatsByTeam(WnbaV3ScoresPlayerSeasonStatsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;PlayerSeasonWnbaApi&gt;&gt; WnbaV3ScoresPlayerSeasonStatsByTeam(WnbaV3ScoresPlayerSeasonStatsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -51202,7 +51204,7 @@ try
             Season = "some example string",
             Team = "some example string",
         });
-    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeason7>
+    // TODO: Handle 'response' of type IReadOnlyList<PlayerSeasonWnbaApi>
 }
 catch (ApiException<WnbaV3ScoresPlayerSeasonStatsByTeamError> ex)
 {
@@ -51231,7 +51233,7 @@ catch (ApiException<WnbaV3ScoresPlayerSeasonStatsByTeamError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeason7](src/SportsDataIo/Models/PlayerSeason7.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[PlayerSeasonWnbaApi](src/SportsDataIo/Models/PlayerSeasonWnbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[WnbaV3ScoresPlayerSeasonStatsByTeamError](src/SportsDataIo/Errors/WnbaV3ScoresPlayerSeasonStatsByTeamError.cs)&gt;</code>
 
@@ -51244,7 +51246,7 @@ catch (ApiException<WnbaV3ScoresPlayerSeasonStatsByTeamError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo6&gt;&gt; WnbaV3ScoresPreGameOddsByDate(WnbaV3ScoresPreGameOddsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoWnbaApi&gt;&gt; WnbaV3ScoresPreGameOddsByDate(WnbaV3ScoresPreGameOddsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -51272,7 +51274,7 @@ try
         Format = Format.Json,
         Date = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo6>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoWnbaApi>
 }
 catch (ApiException<WnbaV3ScoresPreGameOddsByDateError> ex)
 {
@@ -51301,7 +51303,7 @@ catch (ApiException<WnbaV3ScoresPreGameOddsByDateError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo6](src/SportsDataIo/Models/GameInfo6.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoWnbaApi](src/SportsDataIo/Models/GameInfoWnbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[WnbaV3ScoresPreGameOddsByDateError](src/SportsDataIo/Errors/WnbaV3ScoresPreGameOddsByDateError.cs)&gt;</code>
 
@@ -51314,7 +51316,7 @@ catch (ApiException<WnbaV3ScoresPreGameOddsByDateError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;GameInfo6&gt;&gt; WnbaV3ScoresPreGameOddsLineMovement(WnbaV3ScoresPreGameOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameInfoWnbaApi&gt;&gt; WnbaV3ScoresPreGameOddsLineMovement(WnbaV3ScoresPreGameOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -51339,7 +51341,7 @@ try
 {
     var response = await client.WnbaV3Scores.WnbaV3ScoresPreGameOddsLineMovement(
         new WnbaV3ScoresPreGameOddsLineMovementRequest { Format = Format.Json, Gameid = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<GameInfo6>
+    // TODO: Handle 'response' of type IReadOnlyList<GameInfoWnbaApi>
 }
 catch (ApiException<WnbaV3ScoresPreGameOddsLineMovementError> ex)
 {
@@ -51368,7 +51370,7 @@ catch (ApiException<WnbaV3ScoresPreGameOddsLineMovementError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[GameInfo6](src/SportsDataIo/Models/GameInfo6.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameInfoWnbaApi](src/SportsDataIo/Models/GameInfoWnbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[WnbaV3ScoresPreGameOddsLineMovementError](src/SportsDataIo/Errors/WnbaV3ScoresPreGameOddsLineMovementError.cs)&gt;</code>
 
@@ -51381,7 +51383,7 @@ catch (ApiException<WnbaV3ScoresPreGameOddsLineMovementError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Game10&gt;&gt; WnbaV3ScoresSchedules(WnbaV3ScoresSchedulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;GameWnbaApi&gt;&gt; WnbaV3ScoresSchedules(WnbaV3ScoresSchedulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -51409,7 +51411,7 @@ try
         Format = Format.Json,
         Season = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Game10>
+    // TODO: Handle 'response' of type IReadOnlyList<GameWnbaApi>
 }
 catch (ApiException<WnbaV3ScoresSchedulesError> ex)
 {
@@ -51438,7 +51440,7 @@ catch (ApiException<WnbaV3ScoresSchedulesError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Game10](src/SportsDataIo/Models/Game10.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[GameWnbaApi](src/SportsDataIo/Models/GameWnbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[WnbaV3ScoresSchedulesError](src/SportsDataIo/Errors/WnbaV3ScoresSchedulesError.cs)&gt;</code>
 
@@ -51521,7 +51523,7 @@ catch (ApiException<WnbaV3ScoresSchedulesBasicError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;Season4&gt; WnbaV3ScoresSeasonCurrent(WnbaV3ScoresSeasonCurrentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;SeasonWnbaApi&gt; WnbaV3ScoresSeasonCurrent(WnbaV3ScoresSeasonCurrentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -51548,7 +51550,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type Season4
+    // TODO: Handle 'response' of type SeasonWnbaApi
 }
 catch (ApiException<WnbaV3ScoresSeasonCurrentError> ex)
 {
@@ -51577,7 +51579,7 @@ catch (ApiException<WnbaV3ScoresSeasonCurrentError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[Season4](src/SportsDataIo/Models/Season4.cs)</code>
+**OnSuccess**: <code>[SeasonWnbaApi](src/SportsDataIo/Models/SeasonWnbaApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[WnbaV3ScoresSeasonCurrentError](src/SportsDataIo/Errors/WnbaV3ScoresSeasonCurrentError.cs)&gt;</code>
 
@@ -51590,7 +51592,7 @@ catch (ApiException<WnbaV3ScoresSeasonCurrentError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Sportsbook&gt;&gt; WnbaV3ScoresSportsbooksByActive(WnbaV3ScoresSportsbooksByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;SportsbookWnbaApi&gt;&gt; WnbaV3ScoresSportsbooksByActive(WnbaV3ScoresSportsbooksByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -51617,7 +51619,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Sportsbook>
+    // TODO: Handle 'response' of type IReadOnlyList<SportsbookWnbaApi>
 }
 catch (ApiException<WnbaV3ScoresSportsbooksByActiveError> ex)
 {
@@ -51646,7 +51648,7 @@ catch (ApiException<WnbaV3ScoresSportsbooksByActiveError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Sportsbook](src/SportsDataIo/Models/Sportsbook.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[SportsbookWnbaApi](src/SportsDataIo/Models/SportsbookWnbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[WnbaV3ScoresSportsbooksByActiveError](src/SportsDataIo/Errors/WnbaV3ScoresSportsbooksByActiveError.cs)&gt;</code>
 
@@ -51659,7 +51661,7 @@ catch (ApiException<WnbaV3ScoresSportsbooksByActiveError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Stadium6&gt;&gt; WnbaV3ScoresStadiums(WnbaV3ScoresStadiumsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;StadiumWnbaApi&gt;&gt; WnbaV3ScoresStadiums(WnbaV3ScoresStadiumsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -51686,7 +51688,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Stadium6>
+    // TODO: Handle 'response' of type IReadOnlyList<StadiumWnbaApi>
 }
 catch (ApiException<WnbaV3ScoresStadiumsError> ex)
 {
@@ -51715,7 +51717,7 @@ catch (ApiException<WnbaV3ScoresStadiumsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Stadium6](src/SportsDataIo/Models/Stadium6.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[StadiumWnbaApi](src/SportsDataIo/Models/StadiumWnbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[WnbaV3ScoresStadiumsError](src/SportsDataIo/Errors/WnbaV3ScoresStadiumsError.cs)&gt;</code>
 
@@ -51797,7 +51799,7 @@ catch (ApiException<WnbaV3ScoresStandingsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamGame6&gt;&gt; WnbaV3ScoresTeamGameStatsByDateFinal(WnbaV3ScoresTeamGameStatsByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamGameWnbaApi&gt;&gt; WnbaV3ScoresTeamGameStatsByDateFinal(WnbaV3ScoresTeamGameStatsByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -51822,7 +51824,7 @@ try
 {
     var response = await client.WnbaV3Scores.WnbaV3ScoresTeamGameStatsByDateFinal(
         new WnbaV3ScoresTeamGameStatsByDateFinalRequest { Format = Format.Json, Date = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<TeamGame6>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamGameWnbaApi>
 }
 catch (ApiException<WnbaV3ScoresTeamGameStatsByDateFinalError> ex)
 {
@@ -51851,7 +51853,7 @@ catch (ApiException<WnbaV3ScoresTeamGameStatsByDateFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamGame6](src/SportsDataIo/Models/TeamGame6.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamGameWnbaApi](src/SportsDataIo/Models/TeamGameWnbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[WnbaV3ScoresTeamGameStatsByDateFinalError](src/SportsDataIo/Errors/WnbaV3ScoresTeamGameStatsByDateFinalError.cs)&gt;</code>
 
@@ -51864,7 +51866,7 @@ catch (ApiException<WnbaV3ScoresTeamGameStatsByDateFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamGame6&gt;&gt; WnbaV3ScoresTeamGameStatsByDateLiveFinal(WnbaV3ScoresTeamGameStatsByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamGameWnbaApi&gt;&gt; WnbaV3ScoresTeamGameStatsByDateLiveFinal(WnbaV3ScoresTeamGameStatsByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -51889,7 +51891,7 @@ try
 {
     var response = await client.WnbaV3Scores.WnbaV3ScoresTeamGameStatsByDateLiveFinal(
         new WnbaV3ScoresTeamGameStatsByDateLiveFinalRequest { Format = Format.Json, Date = "some example string" });
-    // TODO: Handle 'response' of type IReadOnlyList<TeamGame6>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamGameWnbaApi>
 }
 catch (ApiException<WnbaV3ScoresTeamGameStatsByDateLiveFinalError> ex)
 {
@@ -51918,7 +51920,7 @@ catch (ApiException<WnbaV3ScoresTeamGameStatsByDateLiveFinalError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamGame6](src/SportsDataIo/Models/TeamGame6.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamGameWnbaApi](src/SportsDataIo/Models/TeamGameWnbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[WnbaV3ScoresTeamGameStatsByDateLiveFinalError](src/SportsDataIo/Errors/WnbaV3ScoresTeamGameStatsByDateLiveFinalError.cs)&gt;</code>
 
@@ -51931,7 +51933,7 @@ catch (ApiException<WnbaV3ScoresTeamGameStatsByDateLiveFinalError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Team6&gt;&gt; WnbaV3ScoresTeamProfilesAll(WnbaV3ScoresTeamProfilesAllRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamWnbaApi&gt;&gt; WnbaV3ScoresTeamProfilesAll(WnbaV3ScoresTeamProfilesAllRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -51958,7 +51960,7 @@ try
     {
         Format = Format.Json,
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Team6>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamWnbaApi>
 }
 catch (ApiException<WnbaV3ScoresTeamProfilesAllError> ex)
 {
@@ -51987,7 +51989,7 @@ catch (ApiException<WnbaV3ScoresTeamProfilesAllError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Team6](src/SportsDataIo/Models/Team6.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamWnbaApi](src/SportsDataIo/Models/TeamWnbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[WnbaV3ScoresTeamProfilesAllError](src/SportsDataIo/Errors/WnbaV3ScoresTeamProfilesAllError.cs)&gt;</code>
 
@@ -52000,7 +52002,7 @@ catch (ApiException<WnbaV3ScoresTeamProfilesAllError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;TeamSeason6&gt;&gt; WnbaV3ScoresTeamSeasonStats(WnbaV3ScoresTeamSeasonStatsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;TeamSeasonWnbaApi&gt;&gt; WnbaV3ScoresTeamSeasonStats(WnbaV3ScoresTeamSeasonStatsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -52028,7 +52030,7 @@ try
         Format = Format.Json,
         Season = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<TeamSeason6>
+    // TODO: Handle 'response' of type IReadOnlyList<TeamSeasonWnbaApi>
 }
 catch (ApiException<WnbaV3ScoresTeamSeasonStatsError> ex)
 {
@@ -52057,7 +52059,7 @@ catch (ApiException<WnbaV3ScoresTeamSeasonStatsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[TeamSeason6](src/SportsDataIo/Models/TeamSeason6.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[TeamSeasonWnbaApi](src/SportsDataIo/Models/TeamSeasonWnbaApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/SportsDataIo/Core/Exceptions/ApiException.cs)&lt;[WnbaV3ScoresTeamSeasonStatsError](src/SportsDataIo/Errors/WnbaV3ScoresTeamSeasonStatsError.cs)&gt;</code>
 

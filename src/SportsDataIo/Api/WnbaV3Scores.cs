@@ -31,7 +31,7 @@ public sealed class WnbaV3Scores
     /// Are Games In Progress
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="bool"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="WnbaV3ScoresAreGamesInProgressError"/> when the server returns an error response.</exception>
@@ -50,7 +50,7 @@ public sealed class WnbaV3Scores
             EmptyBody.Instance,
             JsonResponse.Create<bool>(),
             WnbaV3ScoresAreGamesInProgressError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -58,14 +58,14 @@ public sealed class WnbaV3Scores
     /// Betting Events - by Date
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingEvent1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingEventWnbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="WnbaV3ScoresBettingEventsByDateError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// The list of current BettingEvents for the given date. Events in this include market information but no outcomes will be included here. Intended to allow both visibility to Events in order to match up Events -&gt; Games via the included GameID (where applicable) as well as provide a list of MarketIDs which are included in the given event.
     /// </remarks>
-    public Task<IReadOnlyList<BettingEvent1>> WnbaV3ScoresBettingEventsByDate(WnbaV3ScoresBettingEventsByDateRequest request,
+    public Task<IReadOnlyList<BettingEventWnbaApi>> WnbaV3ScoresBettingEventsByDate(WnbaV3ScoresBettingEventsByDateRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -75,9 +75,9 @@ public sealed class WnbaV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingEvent1>>(),
+            JsonResponse.Create<IReadOnlyList<BettingEventWnbaApi>>(),
             WnbaV3ScoresBettingEventsByDateError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -85,14 +85,14 @@ public sealed class WnbaV3Scores
     /// Betting Events - by Season
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingEvent1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingEventWnbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="WnbaV3ScoresBettingEventsBySeasonError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the full list of BetttingEvents for the given season. Intended for those who need to tie BettingEventIDs to GameIDs.
     /// </remarks>
-    public Task<IReadOnlyList<BettingEvent1>> WnbaV3ScoresBettingEventsBySeason(WnbaV3ScoresBettingEventsBySeasonRequest request,
+    public Task<IReadOnlyList<BettingEventWnbaApi>> WnbaV3ScoresBettingEventsBySeason(WnbaV3ScoresBettingEventsBySeasonRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -102,9 +102,9 @@ public sealed class WnbaV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingEvent1>>(),
+            JsonResponse.Create<IReadOnlyList<BettingEventWnbaApi>>(),
             WnbaV3ScoresBettingEventsBySeasonError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -112,14 +112,14 @@ public sealed class WnbaV3Scores
     /// Betting Futures - by Season
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingEvent1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingEventWnbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="WnbaV3ScoresBettingFuturesBySeasonError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns available Futures outcomes for the given season. Does not include line movement.
     /// </remarks>
-    public Task<IReadOnlyList<BettingEvent1>> WnbaV3ScoresBettingFuturesBySeason(WnbaV3ScoresBettingFuturesBySeasonRequest request,
+    public Task<IReadOnlyList<BettingEventWnbaApi>> WnbaV3ScoresBettingFuturesBySeason(WnbaV3ScoresBettingFuturesBySeasonRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -129,9 +129,9 @@ public sealed class WnbaV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingEvent1>>(),
+            JsonResponse.Create<IReadOnlyList<BettingEventWnbaApi>>(),
             WnbaV3ScoresBettingFuturesBySeasonError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -139,14 +139,14 @@ public sealed class WnbaV3Scores
     /// Betting Futures - by Season [Sportsbook Group]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingEvent1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingEventWnbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="WnbaV3ScoresBettingFuturesBySeasonSportsbookGroupError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns available Futures markets for the given season. Does not include line movement. A Sportsbook Group must be specified as a URL parameter.
     /// </remarks>
-    public Task<IReadOnlyList<BettingEvent1>> WnbaV3ScoresBettingFuturesBySeasonSportsbookGroup(WnbaV3ScoresBettingFuturesBySeasonSportsbookGroupRequest request,
+    public Task<IReadOnlyList<BettingEventWnbaApi>> WnbaV3ScoresBettingFuturesBySeasonSportsbookGroup(WnbaV3ScoresBettingFuturesBySeasonSportsbookGroupRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -160,9 +160,9 @@ public sealed class WnbaV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingEvent1>>(),
+            JsonResponse.Create<IReadOnlyList<BettingEventWnbaApi>>(),
             WnbaV3ScoresBettingFuturesBySeasonSportsbookGroupError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -170,14 +170,14 @@ public sealed class WnbaV3Scores
     /// Betting Market
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="BettingMarket"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="BettingMarketWnbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="WnbaV3ScoresBettingMarketError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns full line movement for a given BettingMarket. Due to the sheer size of the output and the level of detail, it is intended for historical data purposes and not for the most up-to-the-second lines.
     /// </remarks>
-    public Task<BettingMarket> WnbaV3ScoresBettingMarket(WnbaV3ScoresBettingMarketRequest request,
+    public Task<BettingMarketWnbaApi> WnbaV3ScoresBettingMarket(WnbaV3ScoresBettingMarketRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -187,9 +187,9 @@ public sealed class WnbaV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<BettingMarket>(),
+            JsonResponse.Create<BettingMarketWnbaApi>(),
             WnbaV3ScoresBettingMarketError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -197,14 +197,14 @@ public sealed class WnbaV3Scores
     /// Betting Market [Sportsbook Group]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="BettingMarket"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="BettingMarketWnbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="WnbaV3ScoresBettingMarketSportsbookGroupError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns full line movement for a given BettingMarket. Due to the sheer size of the output and the level of detail, it is intended for historical data purposes and not for the most up-to-the-second lines. A Sportsbook Group must be specified as a URL parameter.
     /// </remarks>
-    public Task<BettingMarket> WnbaV3ScoresBettingMarketSportsbookGroup(WnbaV3ScoresBettingMarketSportsbookGroupRequest request,
+    public Task<BettingMarketWnbaApi> WnbaV3ScoresBettingMarketSportsbookGroup(WnbaV3ScoresBettingMarketSportsbookGroupRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -218,9 +218,9 @@ public sealed class WnbaV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<BettingMarket>(),
+            JsonResponse.Create<BettingMarketWnbaApi>(),
             WnbaV3ScoresBettingMarketSportsbookGroupError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -228,14 +228,14 @@ public sealed class WnbaV3Scores
     /// Betting Markets - by Event
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarket"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarketWnbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="WnbaV3ScoresBettingMarketsByEventError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the markets of all available types (e.g. Player Props, Team Props) and available outcomes for a given BettingEventID.
     /// </remarks>
-    public Task<IReadOnlyList<BettingMarket>> WnbaV3ScoresBettingMarketsByEvent(WnbaV3ScoresBettingMarketsByEventRequest request,
+    public Task<IReadOnlyList<BettingMarketWnbaApi>> WnbaV3ScoresBettingMarketsByEvent(WnbaV3ScoresBettingMarketsByEventRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -245,9 +245,9 @@ public sealed class WnbaV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingMarket>>(),
+            JsonResponse.Create<IReadOnlyList<BettingMarketWnbaApi>>(),
             WnbaV3ScoresBettingMarketsByEventError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -255,14 +255,14 @@ public sealed class WnbaV3Scores
     /// Betting Markets - by Event [Sportsbook Group]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarket"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarketWnbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="WnbaV3ScoresBettingMarketsByEventSportsbookGroupError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the markets and available outcomes for a given BettingEventID.
     /// </remarks>
-    public Task<IReadOnlyList<BettingMarket>> WnbaV3ScoresBettingMarketsByEventSportsbookGroup(WnbaV3ScoresBettingMarketsByEventSportsbookGroupRequest request,
+    public Task<IReadOnlyList<BettingMarketWnbaApi>> WnbaV3ScoresBettingMarketsByEventSportsbookGroup(WnbaV3ScoresBettingMarketsByEventSportsbookGroupRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -276,9 +276,9 @@ public sealed class WnbaV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingMarket>>(),
+            JsonResponse.Create<IReadOnlyList<BettingMarketWnbaApi>>(),
             WnbaV3ScoresBettingMarketsByEventSportsbookGroupError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -286,14 +286,14 @@ public sealed class WnbaV3Scores
     /// Betting Markets - by Game
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarket"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarketWnbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="WnbaV3ScoresBettingMarketsByGameError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the markets of all available types (e.g. Player Props, Team Props) and available outcomes for a given GameID.
     /// </remarks>
-    public Task<IReadOnlyList<BettingMarket>> WnbaV3ScoresBettingMarketsByGame(WnbaV3ScoresBettingMarketsByGameRequest request,
+    public Task<IReadOnlyList<BettingMarketWnbaApi>> WnbaV3ScoresBettingMarketsByGame(WnbaV3ScoresBettingMarketsByGameRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -303,9 +303,9 @@ public sealed class WnbaV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingMarket>>(),
+            JsonResponse.Create<IReadOnlyList<BettingMarketWnbaApi>>(),
             WnbaV3ScoresBettingMarketsByGameError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -313,14 +313,14 @@ public sealed class WnbaV3Scores
     /// Betting Markets - by Game [Sportsbook Group]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarket"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarketWnbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="WnbaV3ScoresBettingMarketsByGameSportsbookGroupError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the markets of all available types (e.g. Player Props, Team Props) and available outcomes for a given GameID. A Sportsbook Group must be specified as a URL parameter.
     /// </remarks>
-    public Task<IReadOnlyList<BettingMarket>> WnbaV3ScoresBettingMarketsByGameSportsbookGroup(WnbaV3ScoresBettingMarketsByGameSportsbookGroupRequest request,
+    public Task<IReadOnlyList<BettingMarketWnbaApi>> WnbaV3ScoresBettingMarketsByGameSportsbookGroup(WnbaV3ScoresBettingMarketsByGameSportsbookGroupRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -334,9 +334,9 @@ public sealed class WnbaV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingMarket>>(),
+            JsonResponse.Create<IReadOnlyList<BettingMarketWnbaApi>>(),
             WnbaV3ScoresBettingMarketsByGameSportsbookGroupError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -344,14 +344,14 @@ public sealed class WnbaV3Scores
     /// Betting Markets - by Market Type
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarket"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarketWnbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="WnbaV3ScoresBettingMarketsByMarketTypeError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns Markets and available outcomes for a given event and market type requested. A lighter call than by BettingEventID as it only includes markets tagged with the specific MarketType, a full list of which is available for each sport in its Betting Metadata endpoint.
     /// </remarks>
-    public Task<IReadOnlyList<BettingMarket>> WnbaV3ScoresBettingMarketsByMarketType(WnbaV3ScoresBettingMarketsByMarketTypeRequest request,
+    public Task<IReadOnlyList<BettingMarketWnbaApi>> WnbaV3ScoresBettingMarketsByMarketType(WnbaV3ScoresBettingMarketsByMarketTypeRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -365,9 +365,9 @@ public sealed class WnbaV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingMarket>>(),
+            JsonResponse.Create<IReadOnlyList<BettingMarketWnbaApi>>(),
             WnbaV3ScoresBettingMarketsByMarketTypeError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -375,14 +375,14 @@ public sealed class WnbaV3Scores
     /// Betting Markets - by Market Type [Sportsbook Group]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarket"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarketWnbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="WnbaV3ScoresBettingMarketsByMarketTypeSportsbookGroupError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns Markets and available outcomes for a given event and market type requested. A lighter call than by BettingEventID as it only includes markets tagged with the specific MarketType, a full list of which is available for each sport in its Betting Metadata endpoint. A Sportsbook Group must be specified as a URL parameter.
     /// </remarks>
-    public Task<IReadOnlyList<BettingMarket>> WnbaV3ScoresBettingMarketsByMarketTypeSportsbookGroup(WnbaV3ScoresBettingMarketsByMarketTypeSportsbookGroupRequest request,
+    public Task<IReadOnlyList<BettingMarketWnbaApi>> WnbaV3ScoresBettingMarketsByMarketTypeSportsbookGroup(WnbaV3ScoresBettingMarketsByMarketTypeSportsbookGroupRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -398,9 +398,9 @@ public sealed class WnbaV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingMarket>>(),
+            JsonResponse.Create<IReadOnlyList<BettingMarketWnbaApi>>(),
             WnbaV3ScoresBettingMarketsByMarketTypeSportsbookGroupError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -408,14 +408,14 @@ public sealed class WnbaV3Scores
     /// Betting Metadata
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="BettingEntityMetadataCollection"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="BettingEntityMetadataCollectionWnbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="WnbaV3ScoresBettingMetadataError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the list of MarketTypes, BetTypes, PeriodTypes, OutcomeTypes, and ResultTypes to map the IDs to descriptive names.
     /// </remarks>
-    public Task<BettingEntityMetadataCollection> WnbaV3ScoresBettingMetadata(WnbaV3ScoresBettingMetadataRequest request,
+    public Task<BettingEntityMetadataCollectionWnbaApi> WnbaV3ScoresBettingMetadata(WnbaV3ScoresBettingMetadataRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -425,9 +425,9 @@ public sealed class WnbaV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<BettingEntityMetadataCollection>(),
+            JsonResponse.Create<BettingEntityMetadataCollectionWnbaApi>(),
             WnbaV3ScoresBettingMetadataError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -435,14 +435,14 @@ public sealed class WnbaV3Scores
     /// Betting Player Props - by Game
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarket"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarketWnbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="WnbaV3ScoresBettingPlayerPropsByGameError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// This works in the same way as Betting Markets by Market Type but is prefiltered to the Player Props type only. Ideal if your application will only ever require Player Props, but if you also want Team Props etc. it is recommended to use the by Market Type endpoint.
     /// </remarks>
-    public Task<IReadOnlyList<BettingMarket>> WnbaV3ScoresBettingPlayerPropsByGame(WnbaV3ScoresBettingPlayerPropsByGameRequest request,
+    public Task<IReadOnlyList<BettingMarketWnbaApi>> WnbaV3ScoresBettingPlayerPropsByGame(WnbaV3ScoresBettingPlayerPropsByGameRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -452,9 +452,9 @@ public sealed class WnbaV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingMarket>>(),
+            JsonResponse.Create<IReadOnlyList<BettingMarketWnbaApi>>(),
             WnbaV3ScoresBettingPlayerPropsByGameError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -462,14 +462,14 @@ public sealed class WnbaV3Scores
     /// Betting Player Props - by Game [Sportsbook Group]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarket"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarketWnbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="WnbaV3ScoresBettingPlayerPropsByGameSportsbookGroupError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// This works in the same way as Betting Markets by Market Type but is prefiltered to the Player Props type only. Ideal if your application will only ever require Player Props, but if you also want Team Props etc. it is recommended to use the by Market Type endpoint. A Sportsbook Group must be specified as a URL parameter.
     /// </remarks>
-    public Task<IReadOnlyList<BettingMarket>> WnbaV3ScoresBettingPlayerPropsByGameSportsbookGroup(WnbaV3ScoresBettingPlayerPropsByGameSportsbookGroupRequest request,
+    public Task<IReadOnlyList<BettingMarketWnbaApi>> WnbaV3ScoresBettingPlayerPropsByGameSportsbookGroup(WnbaV3ScoresBettingPlayerPropsByGameSportsbookGroupRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -483,9 +483,9 @@ public sealed class WnbaV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingMarket>>(),
+            JsonResponse.Create<IReadOnlyList<BettingMarketWnbaApi>>(),
             WnbaV3ScoresBettingPlayerPropsByGameSportsbookGroupError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -493,14 +493,14 @@ public sealed class WnbaV3Scores
     /// Box Score [Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="BoxScore5"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="BoxScoreWnbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="WnbaV3ScoresBoxScoreFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full statistical information for a specified game, down to the team and player stat level, delivered after the game is complete.
     /// </remarks>
-    public Task<BoxScore5> WnbaV3ScoresBoxScoreFinal(WnbaV3ScoresBoxScoreFinalRequest request,
+    public Task<BoxScoreWnbaApi> WnbaV3ScoresBoxScoreFinal(WnbaV3ScoresBoxScoreFinalRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -510,9 +510,9 @@ public sealed class WnbaV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<BoxScore5>(),
+            JsonResponse.Create<BoxScoreWnbaApi>(),
             WnbaV3ScoresBoxScoreFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -520,14 +520,14 @@ public sealed class WnbaV3Scores
     /// Box Score [Live &amp; Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="BoxScore5"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="BoxScoreWnbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="WnbaV3ScoresBoxScoreLiveFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full statistical information for a specified game, down to the team and player stat level, delivered live during the game, called per individual game.
     /// </remarks>
-    public Task<BoxScore5> WnbaV3ScoresBoxScoreLiveFinal(WnbaV3ScoresBoxScoreLiveFinalRequest request,
+    public Task<BoxScoreWnbaApi> WnbaV3ScoresBoxScoreLiveFinal(WnbaV3ScoresBoxScoreLiveFinalRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -537,9 +537,9 @@ public sealed class WnbaV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<BoxScore5>(),
+            JsonResponse.Create<BoxScoreWnbaApi>(),
             WnbaV3ScoresBoxScoreLiveFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -547,14 +547,14 @@ public sealed class WnbaV3Scores
     /// Box Scores - by Date [Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BoxScore5"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BoxScoreWnbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="WnbaV3ScoresBoxScoresByDateFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full statistical information for a specified date for each game that took place, down to the team and player stat level, delivered after the game is complete.
     /// </remarks>
-    public Task<IReadOnlyList<BoxScore5>> WnbaV3ScoresBoxScoresByDateFinal(WnbaV3ScoresBoxScoresByDateFinalRequest request,
+    public Task<IReadOnlyList<BoxScoreWnbaApi>> WnbaV3ScoresBoxScoresByDateFinal(WnbaV3ScoresBoxScoresByDateFinalRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -564,9 +564,9 @@ public sealed class WnbaV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BoxScore5>>(),
+            JsonResponse.Create<IReadOnlyList<BoxScoreWnbaApi>>(),
             WnbaV3ScoresBoxScoresByDateFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -574,14 +574,14 @@ public sealed class WnbaV3Scores
     /// Box Scores - by Date [Live &amp; Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BoxScore5"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BoxScoreWnbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="WnbaV3ScoresBoxScoresByDateLiveFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full statistical information for a specified game, down to the team and player stat level, delivered live during the games, called for all games on a given date.
     /// </remarks>
-    public Task<IReadOnlyList<BoxScore5>> WnbaV3ScoresBoxScoresByDateLiveFinal(WnbaV3ScoresBoxScoresByDateLiveFinalRequest request,
+    public Task<IReadOnlyList<BoxScoreWnbaApi>> WnbaV3ScoresBoxScoresByDateLiveFinal(WnbaV3ScoresBoxScoresByDateLiveFinalRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -591,9 +591,9 @@ public sealed class WnbaV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BoxScore5>>(),
+            JsonResponse.Create<IReadOnlyList<BoxScoreWnbaApi>>(),
             WnbaV3ScoresBoxScoresByDateLiveFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -601,14 +601,14 @@ public sealed class WnbaV3Scores
     /// Games - by Date [Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Game10"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameWnbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="WnbaV3ScoresGamesByDateFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full scores and gameday info, as well as all of the quarter scores and full-time score, delivered as the game ends.
     /// </remarks>
-    public Task<IReadOnlyList<Game10>> WnbaV3ScoresGamesByDateFinal(WnbaV3ScoresGamesByDateFinalRequest request,
+    public Task<IReadOnlyList<GameWnbaApi>> WnbaV3ScoresGamesByDateFinal(WnbaV3ScoresGamesByDateFinalRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -618,9 +618,9 @@ public sealed class WnbaV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Game10>>(),
+            JsonResponse.Create<IReadOnlyList<GameWnbaApi>>(),
             WnbaV3ScoresGamesByDateFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -628,14 +628,14 @@ public sealed class WnbaV3Scores
     /// Games - by Date [Live &amp; Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Game10"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameWnbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="WnbaV3ScoresGamesByDateLiveFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full scores and gameday info delivered live and post-game. Live data includes half and score info. Gameday info includes TV channel etc
     /// </remarks>
-    public Task<IReadOnlyList<Game10>> WnbaV3ScoresGamesByDateLiveFinal(WnbaV3ScoresGamesByDateLiveFinalRequest request,
+    public Task<IReadOnlyList<GameWnbaApi>> WnbaV3ScoresGamesByDateLiveFinal(WnbaV3ScoresGamesByDateLiveFinalRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -645,9 +645,9 @@ public sealed class WnbaV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Game10>>(),
+            JsonResponse.Create<IReadOnlyList<GameWnbaApi>>(),
             WnbaV3ScoresGamesByDateLiveFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -655,14 +655,14 @@ public sealed class WnbaV3Scores
     /// Games (Basic) - by Date [Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ScoreBasic6"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ScoreBasicWnbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="WnbaV3ScoresGamesBasicByDateFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// A slimmed-down score endpoint, giving just the quarter scores and final score, for simple applications.
     /// </remarks>
-    public Task<IReadOnlyList<ScoreBasic6>> WnbaV3ScoresGamesBasicByDateFinal(WnbaV3ScoresGamesBasicByDateFinalRequest request,
+    public Task<IReadOnlyList<ScoreBasicWnbaApi>> WnbaV3ScoresGamesBasicByDateFinal(WnbaV3ScoresGamesBasicByDateFinalRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -672,9 +672,9 @@ public sealed class WnbaV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<ScoreBasic6>>(),
+            JsonResponse.Create<IReadOnlyList<ScoreBasicWnbaApi>>(),
             WnbaV3ScoresGamesBasicByDateFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -682,14 +682,14 @@ public sealed class WnbaV3Scores
     /// Games (Basic) - by Date [Live &amp; Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ScoreBasic6"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ScoreBasicWnbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="WnbaV3ScoresGamesBasicByDateLiveFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// A slimmed-down score endpoint, giving just the quarter scores and full gane score, for simple applications, updated live.
     /// </remarks>
-    public Task<IReadOnlyList<ScoreBasic6>> WnbaV3ScoresGamesBasicByDateLiveFinal(WnbaV3ScoresGamesBasicByDateLiveFinalRequest request,
+    public Task<IReadOnlyList<ScoreBasicWnbaApi>> WnbaV3ScoresGamesBasicByDateLiveFinal(WnbaV3ScoresGamesBasicByDateLiveFinalRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -699,9 +699,9 @@ public sealed class WnbaV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<ScoreBasic6>>(),
+            JsonResponse.Create<IReadOnlyList<ScoreBasicWnbaApi>>(),
             WnbaV3ScoresGamesBasicByDateLiveFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -709,14 +709,14 @@ public sealed class WnbaV3Scores
     /// Player Details - by Active
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Player6"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerWnbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="WnbaV3ScoresPlayerDetailsByActiveError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full player bio and details, including injury notes, for all active players.
     /// </remarks>
-    public Task<IReadOnlyList<Player6>> WnbaV3ScoresPlayerDetailsByActive(WnbaV3ScoresPlayerDetailsByActiveRequest request,
+    public Task<IReadOnlyList<PlayerWnbaApi>> WnbaV3ScoresPlayerDetailsByActive(WnbaV3ScoresPlayerDetailsByActiveRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -726,9 +726,9 @@ public sealed class WnbaV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Player6>>(),
+            JsonResponse.Create<IReadOnlyList<PlayerWnbaApi>>(),
             WnbaV3ScoresPlayerDetailsByActiveError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -736,14 +736,14 @@ public sealed class WnbaV3Scores
     /// Player Details - by Team
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Player6"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerWnbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="WnbaV3ScoresPlayerDetailsByTeamError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full player bio and details, including injury notes, for all available players by team.
     /// </remarks>
-    public Task<IReadOnlyList<Player6>> WnbaV3ScoresPlayerDetailsByTeam(WnbaV3ScoresPlayerDetailsByTeamRequest request,
+    public Task<IReadOnlyList<PlayerWnbaApi>> WnbaV3ScoresPlayerDetailsByTeam(WnbaV3ScoresPlayerDetailsByTeamRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -753,9 +753,9 @@ public sealed class WnbaV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Player6>>(),
+            JsonResponse.Create<IReadOnlyList<PlayerWnbaApi>>(),
             WnbaV3ScoresPlayerDetailsByTeamError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -763,14 +763,14 @@ public sealed class WnbaV3Scores
     /// Player Season Stats
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerSeason7"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerSeasonWnbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="WnbaV3ScoresPlayerSeasonStatsError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns all season-long stats (i.e. the season total, not each individual game record) for all players for a given season.
     /// </remarks>
-    public Task<IReadOnlyList<PlayerSeason7>> WnbaV3ScoresPlayerSeasonStats(WnbaV3ScoresPlayerSeasonStatsRequest request,
+    public Task<IReadOnlyList<PlayerSeasonWnbaApi>> WnbaV3ScoresPlayerSeasonStats(WnbaV3ScoresPlayerSeasonStatsRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -780,9 +780,9 @@ public sealed class WnbaV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<PlayerSeason7>>(),
+            JsonResponse.Create<IReadOnlyList<PlayerSeasonWnbaApi>>(),
             WnbaV3ScoresPlayerSeasonStatsError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -790,14 +790,14 @@ public sealed class WnbaV3Scores
     /// Player Season Stats - by Team
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerSeason7"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerSeasonWnbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="WnbaV3ScoresPlayerSeasonStatsByTeamError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns all season-long stats (i.e. the season total, not each individual game record) for all players for a given season on a given team.
     /// </remarks>
-    public Task<IReadOnlyList<PlayerSeason7>> WnbaV3ScoresPlayerSeasonStatsByTeam(WnbaV3ScoresPlayerSeasonStatsByTeamRequest request,
+    public Task<IReadOnlyList<PlayerSeasonWnbaApi>> WnbaV3ScoresPlayerSeasonStatsByTeam(WnbaV3ScoresPlayerSeasonStatsByTeamRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -811,9 +811,9 @@ public sealed class WnbaV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<PlayerSeason7>>(),
+            JsonResponse.Create<IReadOnlyList<PlayerSeasonWnbaApi>>(),
             WnbaV3ScoresPlayerSeasonStatsByTeamError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -821,14 +821,14 @@ public sealed class WnbaV3Scores
     /// Pre-Game Odds - by Date
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo6"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfoWnbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="WnbaV3ScoresPreGameOddsByDateError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns full game odds (spread, moneyline, total) for games on a given date. Only returns the most recently seen odds, not inclusive of line movement.
     /// </remarks>
-    public Task<IReadOnlyList<GameInfo6>> WnbaV3ScoresPreGameOddsByDate(WnbaV3ScoresPreGameOddsByDateRequest request,
+    public Task<IReadOnlyList<GameInfoWnbaApi>> WnbaV3ScoresPreGameOddsByDate(WnbaV3ScoresPreGameOddsByDateRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -838,9 +838,9 @@ public sealed class WnbaV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<GameInfo6>>(),
+            JsonResponse.Create<IReadOnlyList<GameInfoWnbaApi>>(),
             WnbaV3ScoresPreGameOddsByDateError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -848,14 +848,14 @@ public sealed class WnbaV3Scores
     /// Pre-Game Odds Line Movement
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo6"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfoWnbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="WnbaV3ScoresPreGameOddsLineMovementError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the full-game odds (spread, moneyline, total) for games on a given date. Returns the full line movement for the given game. This endpoint has a longer cache as it is meant for historical data/line movement rather than the most up to the second line.
     /// </remarks>
-    public Task<IReadOnlyList<GameInfo6>> WnbaV3ScoresPreGameOddsLineMovement(WnbaV3ScoresPreGameOddsLineMovementRequest request,
+    public Task<IReadOnlyList<GameInfoWnbaApi>> WnbaV3ScoresPreGameOddsLineMovement(WnbaV3ScoresPreGameOddsLineMovementRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -865,9 +865,9 @@ public sealed class WnbaV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<GameInfo6>>(),
+            JsonResponse.Create<IReadOnlyList<GameInfoWnbaApi>>(),
             WnbaV3ScoresPreGameOddsLineMovementError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -875,14 +875,14 @@ public sealed class WnbaV3Scores
     /// Schedules
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Game10"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameWnbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="WnbaV3ScoresSchedulesError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Home and away teams, date and time, season type and week etc. are included. Also includes gameday information. This includes full stadium information (capacity, lat/long, surface etc.), top-line betting information (spread, moneyline, total), and broadcast information.
     /// </remarks>
-    public Task<IReadOnlyList<Game10>> WnbaV3ScoresSchedules(WnbaV3ScoresSchedulesRequest request,
+    public Task<IReadOnlyList<GameWnbaApi>> WnbaV3ScoresSchedules(WnbaV3ScoresSchedulesRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -892,9 +892,9 @@ public sealed class WnbaV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Game10>>(),
+            JsonResponse.Create<IReadOnlyList<GameWnbaApi>>(),
             WnbaV3ScoresSchedulesError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -902,7 +902,7 @@ public sealed class WnbaV3Scores
     /// Schedules (Basic)
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="SchedulesBasic"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="WnbaV3ScoresSchedulesBasicError"/> when the server returns an error response.</exception>
@@ -921,7 +921,7 @@ public sealed class WnbaV3Scores
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<SchedulesBasic>>(),
             WnbaV3ScoresSchedulesBasicError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -929,14 +929,14 @@ public sealed class WnbaV3Scores
     /// Season - Current
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="Season4"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="SeasonWnbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="WnbaV3ScoresSeasonCurrentError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Year of the current season. This value changes at the start of the new league year. For leagues that run over two years, this is the year the season starts, not ends.
     /// </remarks>
-    public Task<Season4> WnbaV3ScoresSeasonCurrent(WnbaV3ScoresSeasonCurrentRequest request,
+    public Task<SeasonWnbaApi> WnbaV3ScoresSeasonCurrent(WnbaV3ScoresSeasonCurrentRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -946,9 +946,9 @@ public sealed class WnbaV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<Season4>(),
+            JsonResponse.Create<SeasonWnbaApi>(),
             WnbaV3ScoresSeasonCurrentError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -956,14 +956,14 @@ public sealed class WnbaV3Scores
     /// Sportsbooks - by Active
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Sportsbook"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="SportsbookWnbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="WnbaV3ScoresSportsbooksByActiveError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// A list of all available sportsbooks with their associated unique IDs.
     /// </remarks>
-    public Task<IReadOnlyList<Sportsbook>> WnbaV3ScoresSportsbooksByActive(WnbaV3ScoresSportsbooksByActiveRequest request,
+    public Task<IReadOnlyList<SportsbookWnbaApi>> WnbaV3ScoresSportsbooksByActive(WnbaV3ScoresSportsbooksByActiveRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -973,9 +973,9 @@ public sealed class WnbaV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Sportsbook>>(),
+            JsonResponse.Create<IReadOnlyList<SportsbookWnbaApi>>(),
             WnbaV3ScoresSportsbooksByActiveError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -983,14 +983,14 @@ public sealed class WnbaV3Scores
     /// Stadiums
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Stadium6"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="StadiumWnbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="WnbaV3ScoresStadiumsError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns all stadiums in the league with capacity, surface, latitude/longitude, city and state (and where applicable country.)
     /// </remarks>
-    public Task<IReadOnlyList<Stadium6>> WnbaV3ScoresStadiums(WnbaV3ScoresStadiumsRequest request,
+    public Task<IReadOnlyList<StadiumWnbaApi>> WnbaV3ScoresStadiums(WnbaV3ScoresStadiumsRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -1000,9 +1000,9 @@ public sealed class WnbaV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Stadium6>>(),
+            JsonResponse.Create<IReadOnlyList<StadiumWnbaApi>>(),
             WnbaV3ScoresStadiumsError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -1010,7 +1010,7 @@ public sealed class WnbaV3Scores
     /// Standings
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="WnbaV3ScoresStandingsError"/> when the server returns an error response.</exception>
@@ -1029,7 +1029,7 @@ public sealed class WnbaV3Scores
             EmptyBody.Instance,
             VoidResponse.Instance,
             WnbaV3ScoresStandingsError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -1037,14 +1037,14 @@ public sealed class WnbaV3Scores
     /// Team Game Stats - by Date [Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamGame6"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamGameWnbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="WnbaV3ScoresTeamGameStatsByDateFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the box score statistical record team-wide (aggregated from all players) for a games on a given date, delivered as each game concludes.
     /// </remarks>
-    public Task<IReadOnlyList<TeamGame6>> WnbaV3ScoresTeamGameStatsByDateFinal(WnbaV3ScoresTeamGameStatsByDateFinalRequest request,
+    public Task<IReadOnlyList<TeamGameWnbaApi>> WnbaV3ScoresTeamGameStatsByDateFinal(WnbaV3ScoresTeamGameStatsByDateFinalRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -1054,9 +1054,9 @@ public sealed class WnbaV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<TeamGame6>>(),
+            JsonResponse.Create<IReadOnlyList<TeamGameWnbaApi>>(),
             WnbaV3ScoresTeamGameStatsByDateFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -1064,14 +1064,14 @@ public sealed class WnbaV3Scores
     /// Team Game Stats - by Date [Live &amp; Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamGame6"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamGameWnbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="WnbaV3ScoresTeamGameStatsByDateLiveFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the box score statistical record team-wide (aggregated from all players) for all games on a given date, both live and post-game.
     /// </remarks>
-    public Task<IReadOnlyList<TeamGame6>> WnbaV3ScoresTeamGameStatsByDateLiveFinal(WnbaV3ScoresTeamGameStatsByDateLiveFinalRequest request,
+    public Task<IReadOnlyList<TeamGameWnbaApi>> WnbaV3ScoresTeamGameStatsByDateLiveFinal(WnbaV3ScoresTeamGameStatsByDateLiveFinalRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -1081,9 +1081,9 @@ public sealed class WnbaV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<TeamGame6>>(),
+            JsonResponse.Create<IReadOnlyList<TeamGameWnbaApi>>(),
             WnbaV3ScoresTeamGameStatsByDateLiveFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -1091,14 +1091,14 @@ public sealed class WnbaV3Scores
     /// Team Profiles - All
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Team6"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamWnbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="WnbaV3ScoresTeamProfilesAllError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full team information: team name and city, conference and division, and colors. Also contains basic fantasy info such as IDs as well as full stadium data. This endpoint returns all teams regardless of current active status.
     /// </remarks>
-    public Task<IReadOnlyList<Team6>> WnbaV3ScoresTeamProfilesAll(WnbaV3ScoresTeamProfilesAllRequest request,
+    public Task<IReadOnlyList<TeamWnbaApi>> WnbaV3ScoresTeamProfilesAll(WnbaV3ScoresTeamProfilesAllRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -1108,9 +1108,9 @@ public sealed class WnbaV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Team6>>(),
+            JsonResponse.Create<IReadOnlyList<TeamWnbaApi>>(),
             WnbaV3ScoresTeamProfilesAllError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -1118,14 +1118,14 @@ public sealed class WnbaV3Scores
     /// Team Season Stats
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamSeason6"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamSeasonWnbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="WnbaV3ScoresTeamSeasonStatsError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns all season-long stats (i.e. the season total, not each individual game record) for all teams (aggregated from all players) for a given season.
     /// </remarks>
-    public Task<IReadOnlyList<TeamSeason6>> WnbaV3ScoresTeamSeasonStats(WnbaV3ScoresTeamSeasonStatsRequest request,
+    public Task<IReadOnlyList<TeamSeasonWnbaApi>> WnbaV3ScoresTeamSeasonStats(WnbaV3ScoresTeamSeasonStatsRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -1135,9 +1135,9 @@ public sealed class WnbaV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<TeamSeason6>>(),
+            JsonResponse.Create<IReadOnlyList<TeamSeasonWnbaApi>>(),
             WnbaV3ScoresTeamSeasonStatsError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 }

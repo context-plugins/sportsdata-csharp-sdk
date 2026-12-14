@@ -5,7 +5,7 @@ using SportsDataIo.Core.Enum;
 namespace SportsDataIo.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<Playerstoinclude>))]
-public sealed record Playerstoinclude : OpenStringEnum<Playerstoinclude>
+public sealed class Playerstoinclude : OpenStringEnum<Playerstoinclude>
 {
     private Playerstoinclude(string value) : base(value)
     {

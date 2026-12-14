@@ -3,9 +3,6 @@ using SportsDataIo.Core.Models;
 
 namespace SportsDataIo.Models;
 
-/// <summary>
-/// Contains relevant series data for postseason series only - HomeTeamWins; AwayTeamWins; GameNumber; and MaxLength, Contains relevant series data for playoff series only - HomeTeamWins, AwayTeamWins, GameNumber, and MaxLength, Contains relevant series data for playoff series only - HomeTeamWins, AwayTeamWins, GameNumber, and MaxLength
-/// </summary>
 public record Series
 {
     /// <summary>

@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using SportsDataIo.Core.Extensions;
 using SportsDataIo.Core.Models;
 
 namespace SportsDataIo.Models;
@@ -183,4 +185,74 @@ public record BettingEvent
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(BettingEvent? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return BettingEventId.ValueEquals(other.BettingEventId)
+            && Name.ValueEquals(other.Name)
+            && Season.ValueEquals(other.Season)
+            && BettingEventTypeId.ValueEquals(other.BettingEventTypeId)
+            && BettingEventType.ValueEquals(other.BettingEventType)
+            && StartDate.ValueEquals(other.StartDate)
+            && Created.ValueEquals(other.Created)
+            && Updated.ValueEquals(other.Updated)
+            && ScoreId.ValueEquals(other.ScoreId)
+            && GlobalScoreId.ValueEquals(other.GlobalScoreId)
+            && GameStatus.ValueEquals(other.GameStatus)
+            && Quarter.ValueEquals(other.Quarter)
+            && AwayTeam.ValueEquals(other.AwayTeam)
+            && HomeTeam.ValueEquals(other.HomeTeam)
+            && AwayTeamId.ValueEquals(other.AwayTeamId)
+            && HomeTeamId.ValueEquals(other.HomeTeamId)
+            && GlobalAwayTeamId.ValueEquals(other.GlobalAwayTeamId)
+            && GlobalHomeTeamId.ValueEquals(other.GlobalHomeTeamId)
+            && AwayTeamScore.ValueEquals(other.AwayTeamScore)
+            && HomeTeamScore.ValueEquals(other.HomeTeamScore)
+            && TotalScore.ValueEquals(other.TotalScore)
+            && AwayRotationNumber.ValueEquals(other.AwayRotationNumber)
+            && HomeRotationNumber.ValueEquals(other.HomeRotationNumber)
+            && BettingMarkets.ValueEquals(other.BettingMarkets)
+            && GameStartTime.ValueEquals(other.GameStartTime)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(BettingEventId);
+        hash.AddValue(Name);
+        hash.AddValue(Season);
+        hash.AddValue(BettingEventTypeId);
+        hash.AddValue(BettingEventType);
+        hash.AddValue(StartDate);
+        hash.AddValue(Created);
+        hash.AddValue(Updated);
+        hash.AddValue(ScoreId);
+        hash.AddValue(GlobalScoreId);
+        hash.AddValue(GameStatus);
+        hash.AddValue(Quarter);
+        hash.AddValue(AwayTeam);
+        hash.AddValue(HomeTeam);
+        hash.AddValue(AwayTeamId);
+        hash.AddValue(HomeTeamId);
+        hash.AddValue(GlobalAwayTeamId);
+        hash.AddValue(GlobalHomeTeamId);
+        hash.AddValue(AwayTeamScore);
+        hash.AddValue(HomeTeamScore);
+        hash.AddValue(TotalScore);
+        hash.AddValue(AwayRotationNumber);
+        hash.AddValue(HomeRotationNumber);
+        hash.AddValue(BettingMarkets);
+        hash.AddValue(GameStartTime);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

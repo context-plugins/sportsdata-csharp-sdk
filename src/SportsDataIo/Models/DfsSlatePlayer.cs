@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using SportsDataIo.Core.Extensions;
 using SportsDataIo.Core.Models;
 
 namespace SportsDataIo.Models;
@@ -113,4 +115,54 @@ public record DfsSlatePlayer
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(DfsSlatePlayer? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return SlatePlayerId.ValueEquals(other.SlatePlayerId)
+            && SlateId.ValueEquals(other.SlateId)
+            && SlateGameId.ValueEquals(other.SlateGameId)
+            && PlayerId.ValueEquals(other.PlayerId)
+            && PlayerGameProjectionStatId.ValueEquals(other.PlayerGameProjectionStatId)
+            && FantasyDefenseProjectionStatId.ValueEquals(other.FantasyDefenseProjectionStatId)
+            && OperatorPlayerId.ValueEquals(other.OperatorPlayerId)
+            && OperatorSlatePlayerId.ValueEquals(other.OperatorSlatePlayerId)
+            && OperatorPlayerName.ValueEquals(other.OperatorPlayerName)
+            && OperatorPosition.ValueEquals(other.OperatorPosition)
+            && OperatorRosterSlots.ValueEquals(other.OperatorRosterSlots)
+            && OperatorSalary.ValueEquals(other.OperatorSalary)
+            && Team.ValueEquals(other.Team)
+            && TeamId.ValueEquals(other.TeamId)
+            && RemovedByOperator.ValueEquals(other.RemovedByOperator)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(SlatePlayerId);
+        hash.AddValue(SlateId);
+        hash.AddValue(SlateGameId);
+        hash.AddValue(PlayerId);
+        hash.AddValue(PlayerGameProjectionStatId);
+        hash.AddValue(FantasyDefenseProjectionStatId);
+        hash.AddValue(OperatorPlayerId);
+        hash.AddValue(OperatorSlatePlayerId);
+        hash.AddValue(OperatorPlayerName);
+        hash.AddValue(OperatorPosition);
+        hash.AddValue(OperatorRosterSlots);
+        hash.AddValue(OperatorSalary);
+        hash.AddValue(Team);
+        hash.AddValue(TeamId);
+        hash.AddValue(RemovedByOperator);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

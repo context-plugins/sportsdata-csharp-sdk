@@ -13,7 +13,7 @@ Accessor: `client.NflV3Projections` · Source: `src/SportsDataIo/Api/NflV3Projec
   - required: `SlateId`
 - **Returns**: `DfsSlateWithOwnershipProjection`
 - **Error**: `ApiException<NflV3ProjectionsDfsSlateOwnershipProjectionsBySlateError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -29,7 +29,7 @@ Accessor: `client.NflV3Projections` · Source: `src/SportsDataIo/Api/NflV3Projec
 - **Signature**: `NflV3ProjectionsDfsSlateOwnershipProjectionsUpcoming(NflV3ProjectionsDfsSlateOwnershipProjectionsUpcomingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<DfsSlateWithOwnershipProjection>`
 - **Error**: `ApiException<NflV3ProjectionsDfsSlateOwnershipProjectionsUpcomingError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -46,7 +46,7 @@ Accessor: `client.NflV3Projections` · Source: `src/SportsDataIo/Api/NflV3Projec
   - required: `Date`
 - **Returns**: `IReadOnlyList<DfsSlate>`
 - **Error**: `ApiException<NflV3ProjectionsDfsSlatesByDateError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -63,7 +63,7 @@ Accessor: `client.NflV3Projections` · Source: `src/SportsDataIo/Api/NflV3Projec
   - required: `Season`, `Week`
 - **Returns**: `IReadOnlyList<DfsSlate>`
 - **Error**: `ApiException<NflV3ProjectionsDfsSlatesByWeekError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -80,7 +80,7 @@ Accessor: `client.NflV3Projections` · Source: `src/SportsDataIo/Api/NflV3Projec
   - required: `Season`, `Week`, `Team`
 - **Returns**: `IReadOnlyList<PlayerGameProjection>`
 - **Error**: `ApiException<NflV3ProjectionsIdpProjectedPlayerGameStatsByTeamError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -97,7 +97,7 @@ Accessor: `client.NflV3Projections` · Source: `src/SportsDataIo/Api/NflV3Projec
   - required: `Season`, `Week`
 - **Returns**: `IReadOnlyList<PlayerGameProjection>`
 - **Error**: `ApiException<NflV3ProjectionsIdpProjectedPlayerGameStatsByWeekError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -113,7 +113,7 @@ Accessor: `client.NflV3Projections` · Source: `src/SportsDataIo/Api/NflV3Projec
 - **Signature**: `NflV3ProjectionsPlayerDetailsByInjured(NflV3ProjectionsPlayerDetailsByInjuredRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<Player>`
 - **Error**: `ApiException<NflV3ProjectionsPlayerDetailsByInjuredError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -130,7 +130,7 @@ Accessor: `client.NflV3Projections` · Source: `src/SportsDataIo/Api/NflV3Projec
   - required: `Season`, `Week`
 - **Returns**: `IReadOnlyList<FantasyDefenseGameProjection>`
 - **Error**: `ApiException<NflV3ProjectionsProjectedFantasyDefenseGameStatsWithDfsSalariesError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -147,7 +147,7 @@ Accessor: `client.NflV3Projections` · Source: `src/SportsDataIo/Api/NflV3Projec
   - required: `Season`
 - **Returns**: `IReadOnlyList<FantasyDefenseSeasonProjection>`
 - **Error**: `ApiException<NflV3ProjectionsProjectedFantasyDefenseSeasonStatsWithAdpError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -164,7 +164,7 @@ Accessor: `client.NflV3Projections` · Source: `src/SportsDataIo/Api/NflV3Projec
   - required: `Season`, `Week`, `Team`
 - **Returns**: `IReadOnlyList<PlayerGameProjection>`
 - **Error**: `ApiException<NflV3ProjectionsProjectedPlayerGameStatsByTeamError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -181,7 +181,7 @@ Accessor: `client.NflV3Projections` · Source: `src/SportsDataIo/Api/NflV3Projec
   - required: `Season`, `Week`
 - **Returns**: `IReadOnlyList<PlayerGameProjection>`
 - **Error**: `ApiException<NflV3ProjectionsProjectedPlayerGameStatsByWeekError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -198,7 +198,7 @@ Accessor: `client.NflV3Projections` · Source: `src/SportsDataIo/Api/NflV3Projec
   - required: `Season`
 - **Returns**: `IReadOnlyList<PlayerSeasonProjection>`
 - **Error**: `ApiException<NflV3ProjectionsProjectedPlayerSeasonStatsWithAdpError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -215,7 +215,7 @@ Accessor: `client.NflV3Projections` · Source: `src/SportsDataIo/Api/NflV3Projec
   - required: `Season`, `Team`
 - **Returns**: `IReadOnlyList<PlayerSeasonProjection>`
 - **Error**: `ApiException<NflV3ProjectionsProjectedPlayerSeasonStatsWithAdpByTeamError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |

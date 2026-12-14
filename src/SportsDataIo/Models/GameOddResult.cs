@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using SportsDataIo.Core.Extensions;
 using SportsDataIo.Core.Models;
 
 namespace SportsDataIo.Models;
@@ -148,4 +150,64 @@ public record GameOddResult
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(GameOddResult? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return GameOddId.ValueEquals(other.GameOddId)
+            && Sportsbook.ValueEquals(other.Sportsbook)
+            && ScoreId.ValueEquals(other.ScoreId)
+            && Created.ValueEquals(other.Created)
+            && Updated.ValueEquals(other.Updated)
+            && HomeMoneyLine.ValueEquals(other.HomeMoneyLine)
+            && AwayMoneyLine.ValueEquals(other.AwayMoneyLine)
+            && DrawMoneyLine.ValueEquals(other.DrawMoneyLine)
+            && HomePointSpread.ValueEquals(other.HomePointSpread)
+            && AwayPointSpread.ValueEquals(other.AwayPointSpread)
+            && HomePointSpreadPayout.ValueEquals(other.HomePointSpreadPayout)
+            && AwayPointSpreadPayout.ValueEquals(other.AwayPointSpreadPayout)
+            && OverUnder.ValueEquals(other.OverUnder)
+            && OverPayout.ValueEquals(other.OverPayout)
+            && UnderPayout.ValueEquals(other.UnderPayout)
+            && SportsbookId.ValueEquals(other.SportsbookId)
+            && OddType.ValueEquals(other.OddType)
+            && SportsbookUrl.ValueEquals(other.SportsbookUrl)
+            && GameId.ValueEquals(other.GameId)
+            && GameOddOutcomeResults.ValueEquals(other.GameOddOutcomeResults)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(GameOddId);
+        hash.AddValue(Sportsbook);
+        hash.AddValue(ScoreId);
+        hash.AddValue(Created);
+        hash.AddValue(Updated);
+        hash.AddValue(HomeMoneyLine);
+        hash.AddValue(AwayMoneyLine);
+        hash.AddValue(DrawMoneyLine);
+        hash.AddValue(HomePointSpread);
+        hash.AddValue(AwayPointSpread);
+        hash.AddValue(HomePointSpreadPayout);
+        hash.AddValue(AwayPointSpreadPayout);
+        hash.AddValue(OverUnder);
+        hash.AddValue(OverPayout);
+        hash.AddValue(UnderPayout);
+        hash.AddValue(SportsbookId);
+        hash.AddValue(OddType);
+        hash.AddValue(SportsbookUrl);
+        hash.AddValue(GameId);
+        hash.AddValue(GameOddOutcomeResults);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

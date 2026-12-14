@@ -13,7 +13,7 @@ Accessor: `client.NascarV2` · Source: `src/SportsDataIo/Api/NascarV2.cs` · 13 
   - required: `Driverid`
 - **Returns**: `Driver`
 - **Error**: `ApiException<NascarV2DriverDriverProfilesByDriverError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -30,7 +30,7 @@ Accessor: `client.NascarV2` · Source: `src/SportsDataIo/Api/NascarV2.cs` · 13 
   - required: `Raceid`
 - **Returns**: `IReadOnlyList<DriverRaceProjection>`
 - **Error**: `ApiException<NascarV2DriverraceprojectionsProjectedPlayerRaceStatsByRaceError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -46,7 +46,7 @@ Accessor: `client.NascarV2` · Source: `src/SportsDataIo/Api/NascarV2.cs` · 13 
 - **Signature**: `NascarV2DriversDriverProfilesAll(NascarV2DriversDriverProfilesAllRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<Driver>`
 - **Error**: `ApiException<NascarV2DriversDriverProfilesAllError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -62,7 +62,7 @@ Accessor: `client.NascarV2` · Source: `src/SportsDataIo/Api/NascarV2.cs` · 13 
 - **Signature**: `NascarV2DriversbyactiveDriversByActive(NascarV2DriversbyactiveDriversByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<DriverBasic>`
 - **Error**: `ApiException<NascarV2DriversbyactiveDriversByActiveError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -79,7 +79,7 @@ Accessor: `client.NascarV2` · Source: `src/SportsDataIo/Api/NascarV2.cs` · 13 
   - required: `Raceid`
 - **Returns**: `IReadOnlyList<DriverRaceBasic>`
 - **Error**: `ApiException<NascarV2EntrylistbyraceEntryListByRaceError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -96,7 +96,7 @@ Accessor: `client.NascarV2` · Source: `src/SportsDataIo/Api/NascarV2.cs` · 13 
   - required: `Raceid`
 - **Returns**: `FantasyRace`
 - **Error**: `ApiException<NascarV2FantasygamestatsbyraceFantasyPointsByRaceError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -113,7 +113,7 @@ Accessor: `client.NascarV2` · Source: `src/SportsDataIo/Api/NascarV2.cs` · 13 
   - required: `Raceid`
 - **Returns**: `RaceResultBasic`
 - **Error**: `ApiException<NascarV2LeaderboardbasicLeaderboardBasicError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -130,7 +130,7 @@ Accessor: `client.NascarV2` · Source: `src/SportsDataIo/Api/NascarV2.cs` · 13 
   - required: `Raceid`
 - **Returns**: `RaceResultBasic`
 - **Error**: `ApiException<NascarV2LeaderboardbasicfinalLeaderboardBasicFinalError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -147,7 +147,7 @@ Accessor: `client.NascarV2` · Source: `src/SportsDataIo/Api/NascarV2.cs` · 13 
   - required: `Raceid`
 - **Returns**: `RaceResult`
 - **Error**: `ApiException<NascarV2RaceresultLeaderboardLiveFinalError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -164,7 +164,7 @@ Accessor: `client.NascarV2` · Source: `src/SportsDataIo/Api/NascarV2.cs` · 13 
   - required: `Raceid`
 - **Returns**: `RaceResult`
 - **Error**: `ApiException<NascarV2RaceresultfinalLeaderboardFinalError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -181,7 +181,7 @@ Accessor: `client.NascarV2` · Source: `src/SportsDataIo/Api/NascarV2.cs` · 13 
   - required: `Season`
 - **Returns**: `IReadOnlyList<Race>`
 - **Error**: `ApiException<NascarV2RacesSchedulesError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -195,15 +195,15 @@ Accessor: `client.NascarV2` · Source: `src/SportsDataIo/Api/NascarV2.cs` · 13 
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NascarV2SeriesSeries(NascarV2SeriesSeriesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `IReadOnlyList<Series1>`
+- **Returns**: `IReadOnlyList<SeriesNascarApi>`
 - **Error**: `ApiException<NascarV2SeriesSeriesError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `NascarV2SeriesSeriesRequest` | `src/SportsDataIo/Requests/NascarV2/NascarV2SeriesSeriesRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `Series1` | `src/SportsDataIo/Models/Series1.cs` |
+| `SeriesNascarApi` | `src/SportsDataIo/Models/SeriesNascarApi.cs` |
 | `NascarV2SeriesSeriesError` | `src/SportsDataIo/Errors/NascarV2SeriesSeriesError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -214,7 +214,7 @@ Accessor: `client.NascarV2` · Source: `src/SportsDataIo/Api/NascarV2.cs` · 13 
   - required: `Season`
 - **Returns**: `IReadOnlyList<Tracks>`
 - **Error**: `ApiException<NascarV2TracksTracksError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |

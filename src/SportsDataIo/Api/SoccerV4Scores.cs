@@ -31,7 +31,7 @@ public sealed class SoccerV4Scores
     /// Areas (Countries)
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Area"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SoccerV4ScoresAreasCountriesError"/> when the server returns an error response.</exception>
@@ -50,7 +50,7 @@ public sealed class SoccerV4Scores
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<Area>>(),
             SoccerV4ScoresAreasCountriesError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -58,7 +58,7 @@ public sealed class SoccerV4Scores
     /// Competitions (Leagues)
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Competition"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SoccerV4ScoresCompetitionsLeaguesError"/> when the server returns an error response.</exception>
@@ -77,7 +77,7 @@ public sealed class SoccerV4Scores
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<Competition>>(),
             SoccerV4ScoresCompetitionsLeaguesError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -85,7 +85,7 @@ public sealed class SoccerV4Scores
     /// Games - by Competition [Live &amp; Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="CompetitionDetail"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SoccerV4ScoresGamesByCompetitionLiveFinalError"/> when the server returns an error response.</exception>
@@ -104,7 +104,7 @@ public sealed class SoccerV4Scores
             EmptyBody.Instance,
             JsonResponse.Create<CompetitionDetail>(),
             SoccerV4ScoresGamesByCompetitionLiveFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -112,14 +112,14 @@ public sealed class SoccerV4Scores
     /// Games - by Date [Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Game17"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameSoccerApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SoccerV4ScoresGamesByDateFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full scores and gameday info, as well as half and full-time score, delivered post-game.
     /// </remarks>
-    public Task<IReadOnlyList<Game17>> SoccerV4ScoresGamesByDateFinal(SoccerV4ScoresGamesByDateFinalRequest request,
+    public Task<IReadOnlyList<GameSoccerApi>> SoccerV4ScoresGamesByDateFinal(SoccerV4ScoresGamesByDateFinalRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -133,9 +133,9 @@ public sealed class SoccerV4Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Game17>>(),
+            JsonResponse.Create<IReadOnlyList<GameSoccerApi>>(),
             SoccerV4ScoresGamesByDateFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -143,14 +143,14 @@ public sealed class SoccerV4Scores
     /// Games - by Date [Live &amp; Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Game17"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameSoccerApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SoccerV4ScoresGamesByDateLiveFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full scores and gameday info delivered live and post-game. Live data includes half and score info. Gameday info includes weather, TV channel etc
     /// </remarks>
-    public Task<IReadOnlyList<Game17>> SoccerV4ScoresGamesByDateLiveFinal(SoccerV4ScoresGamesByDateLiveFinalRequest request,
+    public Task<IReadOnlyList<GameSoccerApi>> SoccerV4ScoresGamesByDateLiveFinal(SoccerV4ScoresGamesByDateLiveFinalRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -164,9 +164,9 @@ public sealed class SoccerV4Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Game17>>(),
+            JsonResponse.Create<IReadOnlyList<GameSoccerApi>>(),
             SoccerV4ScoresGamesByDateLiveFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -174,14 +174,14 @@ public sealed class SoccerV4Scores
     /// Games (Basic) - by Date [Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ScoreBasic7"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ScoreBasicSoccerApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SoccerV4ScoresGamesBasicByDateFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// The most top-line full-time information, ideal for basic applications, called by competition and date, delivered post-game.
     /// </remarks>
-    public Task<IReadOnlyList<ScoreBasic7>> SoccerV4ScoresGamesBasicByDateFinal(SoccerV4ScoresGamesBasicByDateFinalRequest request,
+    public Task<IReadOnlyList<ScoreBasicSoccerApi>> SoccerV4ScoresGamesBasicByDateFinal(SoccerV4ScoresGamesBasicByDateFinalRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -195,9 +195,9 @@ public sealed class SoccerV4Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<ScoreBasic7>>(),
+            JsonResponse.Create<IReadOnlyList<ScoreBasicSoccerApi>>(),
             SoccerV4ScoresGamesBasicByDateFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -205,14 +205,14 @@ public sealed class SoccerV4Scores
     /// Games (Basic) - by Date [Live &amp; Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ScoreBasic7"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ScoreBasicSoccerApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SoccerV4ScoresGamesBasicByDateLiveFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full scores and gameday info delivered live and post-game, called by date and competition.
     /// </remarks>
-    public Task<IReadOnlyList<ScoreBasic7>> SoccerV4ScoresGamesBasicByDateLiveFinal(SoccerV4ScoresGamesBasicByDateLiveFinalRequest request,
+    public Task<IReadOnlyList<ScoreBasicSoccerApi>> SoccerV4ScoresGamesBasicByDateLiveFinal(SoccerV4ScoresGamesBasicByDateLiveFinalRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -226,9 +226,9 @@ public sealed class SoccerV4Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<ScoreBasic7>>(),
+            JsonResponse.Create<IReadOnlyList<ScoreBasicSoccerApi>>(),
             SoccerV4ScoresGamesBasicByDateLiveFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -236,7 +236,7 @@ public sealed class SoccerV4Scores
     /// Memberships - by Active
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Membership"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SoccerV4ScoresMembershipsByActiveError"/> when the server returns an error response.</exception>
@@ -255,7 +255,7 @@ public sealed class SoccerV4Scores
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<Membership>>(),
             SoccerV4ScoresMembershipsByActiveError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -263,7 +263,7 @@ public sealed class SoccerV4Scores
     /// Memberships - by Canceled
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="CanceledMembership"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SoccerV4ScoresMembershipsByCanceledError"/> when the server returns an error response.</exception>
@@ -282,7 +282,7 @@ public sealed class SoccerV4Scores
             EmptyBody.Instance,
             JsonResponse.Create<CanceledMembership>(),
             SoccerV4ScoresMembershipsByCanceledError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -290,7 +290,7 @@ public sealed class SoccerV4Scores
     /// Memberships - by Recently Changed
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Membership"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SoccerV4ScoresMembershipsByRecentlyChangedError"/> when the server returns an error response.</exception>
@@ -313,7 +313,7 @@ public sealed class SoccerV4Scores
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<Membership>>(),
             SoccerV4ScoresMembershipsByRecentlyChangedError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -321,7 +321,7 @@ public sealed class SoccerV4Scores
     /// Memberships Historical - by Team
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Membership"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SoccerV4ScoresMembershipsHistoricalByTeamError"/> when the server returns an error response.</exception>
@@ -344,7 +344,7 @@ public sealed class SoccerV4Scores
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<Membership>>(),
             SoccerV4ScoresMembershipsHistoricalByTeamError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -352,14 +352,14 @@ public sealed class SoccerV4Scores
     /// Player Details - by Team
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Player7"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerSoccerApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SoccerV4ScoresPlayerDetailsByTeamError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full player bio and details, including injury notes, for all available players by team.
     /// </remarks>
-    public Task<IReadOnlyList<Player7>> SoccerV4ScoresPlayerDetailsByTeam(SoccerV4ScoresPlayerDetailsByTeamRequest request,
+    public Task<IReadOnlyList<PlayerSoccerApi>> SoccerV4ScoresPlayerDetailsByTeam(SoccerV4ScoresPlayerDetailsByTeamRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -373,9 +373,9 @@ public sealed class SoccerV4Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Player7>>(),
+            JsonResponse.Create<IReadOnlyList<PlayerSoccerApi>>(),
             SoccerV4ScoresPlayerDetailsByTeamError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -383,14 +383,14 @@ public sealed class SoccerV4Scores
     /// Player Profiles - by Team
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerBasic6"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerBasicSoccerApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SoccerV4ScoresPlayerProfilesByTeamError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Roster information for a given team. Player profiles include basic biographical information, position, etc. Specify a TeamId parameter to receive all players currently on that team.
     /// </remarks>
-    public Task<IReadOnlyList<PlayerBasic6>> SoccerV4ScoresPlayerProfilesByTeam(SoccerV4ScoresPlayerProfilesByTeamRequest request,
+    public Task<IReadOnlyList<PlayerBasicSoccerApi>> SoccerV4ScoresPlayerProfilesByTeam(SoccerV4ScoresPlayerProfilesByTeamRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -404,9 +404,9 @@ public sealed class SoccerV4Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<PlayerBasic6>>(),
+            JsonResponse.Create<IReadOnlyList<PlayerBasicSoccerApi>>(),
             SoccerV4ScoresPlayerProfilesByTeamError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -414,7 +414,7 @@ public sealed class SoccerV4Scores
     /// Schedules
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Round"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SoccerV4ScoresSchedulesError"/> when the server returns an error response.</exception>
@@ -437,7 +437,7 @@ public sealed class SoccerV4Scores
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<Round>>(),
             SoccerV4ScoresSchedulesError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -445,14 +445,14 @@ public sealed class SoccerV4Scores
     /// Schedules (Basic)
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ScheduleBasic7"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ScheduleBasicSoccerApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SoccerV4ScoresSchedulesBasicError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// A lightweight schedule endpoint without gameday information. Home and away teams, the date and time of the game, and season type, week etc. are included. Ideal for the most basic information required to build a schedule.
     /// </remarks>
-    public Task<IReadOnlyList<ScheduleBasic7>> SoccerV4ScoresSchedulesBasic(SoccerV4ScoresSchedulesBasicRequest request,
+    public Task<IReadOnlyList<ScheduleBasicSoccerApi>> SoccerV4ScoresSchedulesBasic(SoccerV4ScoresSchedulesBasicRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -466,9 +466,9 @@ public sealed class SoccerV4Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<ScheduleBasic7>>(),
+            JsonResponse.Create<IReadOnlyList<ScheduleBasicSoccerApi>>(),
             SoccerV4ScoresSchedulesBasicError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -476,7 +476,7 @@ public sealed class SoccerV4Scores
     /// Standings
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Round"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SoccerV4ScoresStandingsError"/> when the server returns an error response.</exception>
@@ -499,7 +499,7 @@ public sealed class SoccerV4Scores
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<Round>>(),
             SoccerV4ScoresStandingsError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -507,14 +507,14 @@ public sealed class SoccerV4Scores
     /// Team Game Stats - by Date [Live &amp; Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamGame7"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamGameSoccerApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SoccerV4ScoresTeamGameStatsByDateLiveFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the box score statistical record team-wide (aggregated from all players) for all games on a given date within a competition, both live and post-game.
     /// </remarks>
-    public Task<IReadOnlyList<TeamGame7>> SoccerV4ScoresTeamGameStatsByDateLiveFinal(SoccerV4ScoresTeamGameStatsByDateLiveFinalRequest request,
+    public Task<IReadOnlyList<TeamGameSoccerApi>> SoccerV4ScoresTeamGameStatsByDateLiveFinal(SoccerV4ScoresTeamGameStatsByDateLiveFinalRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -528,9 +528,9 @@ public sealed class SoccerV4Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<TeamGame7>>(),
+            JsonResponse.Create<IReadOnlyList<TeamGameSoccerApi>>(),
             SoccerV4ScoresTeamGameStatsByDateLiveFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -538,14 +538,14 @@ public sealed class SoccerV4Scores
     /// Team Profiles - by Competition
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Team8"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamSoccerApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SoccerV4ScoresTeamProfilesByCompetitionError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full team information: team name and city, conference and division, and colors. Also contains basic fantasy info such as IDs as well as full stadium data. This endpoint returns the teams ever associated with a competition; use Team Profiles - by Season for just the current ones.
     /// </remarks>
-    public Task<IReadOnlyList<Team8>> SoccerV4ScoresTeamProfilesByCompetition(SoccerV4ScoresTeamProfilesByCompetitionRequest request,
+    public Task<IReadOnlyList<TeamSoccerApi>> SoccerV4ScoresTeamProfilesByCompetition(SoccerV4ScoresTeamProfilesByCompetitionRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -555,9 +555,9 @@ public sealed class SoccerV4Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Team8>>(),
+            JsonResponse.Create<IReadOnlyList<TeamSoccerApi>>(),
             SoccerV4ScoresTeamProfilesByCompetitionError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -565,7 +565,7 @@ public sealed class SoccerV4Scores
     /// Team Profiles - by Season
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="SeasonTeam"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SoccerV4ScoresTeamProfilesBySeasonError"/> when the server returns an error response.</exception>
@@ -588,7 +588,7 @@ public sealed class SoccerV4Scores
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<SeasonTeam>>(),
             SoccerV4ScoresTeamProfilesBySeasonError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -596,7 +596,7 @@ public sealed class SoccerV4Scores
     /// Team Season Stats
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Round"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SoccerV4ScoresTeamSeasonStatsError"/> when the server returns an error response.</exception>
@@ -619,7 +619,7 @@ public sealed class SoccerV4Scores
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<Round>>(),
             SoccerV4ScoresTeamSeasonStatsError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -627,7 +627,7 @@ public sealed class SoccerV4Scores
     /// Venues
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Venue"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SoccerV4ScoresVenuesError"/> when the server returns an error response.</exception>
@@ -646,7 +646,7 @@ public sealed class SoccerV4Scores
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<Venue>>(),
             SoccerV4ScoresVenuesError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 }

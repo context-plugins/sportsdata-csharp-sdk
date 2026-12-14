@@ -13,7 +13,7 @@ Accessor: `client.NflV3Odds` · Source: `src/SportsDataIo/Api/NflV3Odds.cs` · 3
   - required: `Date`
 - **Returns**: `IReadOnlyList<BettingEvent>`
 - **Error**: `ApiException<NflV3OddsBettingEventsByDateError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -30,7 +30,7 @@ Accessor: `client.NflV3Odds` · Source: `src/SportsDataIo/Api/NflV3Odds.cs` · 3
   - required: `Season`
 - **Returns**: `IReadOnlyList<BettingEvent>`
 - **Error**: `ApiException<NflV3OddsBettingEventsBySeasonError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -47,7 +47,7 @@ Accessor: `client.NflV3Odds` · Source: `src/SportsDataIo/Api/NflV3Odds.cs` · 3
   - required: `Season`
 - **Returns**: `IReadOnlyList<BettingEvent>`
 - **Error**: `ApiException<NflV3OddsBettingFuturesBySeasonError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -64,7 +64,7 @@ Accessor: `client.NflV3Odds` · Source: `src/SportsDataIo/Api/NflV3Odds.cs` · 3
   - required: `Season`, `Sportsbookgroup`
 - **Returns**: `IReadOnlyList<BettingEvent>`
 - **Error**: `ApiException<NflV3OddsBettingFuturesBySeasonSportsbookGroupError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -81,7 +81,7 @@ Accessor: `client.NflV3Odds` · Source: `src/SportsDataIo/Api/NflV3Odds.cs` · 3
   - required: `MarketId`
 - **Returns**: `BettingMarket`
 - **Error**: `ApiException<NflV3OddsBettingMarketError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -98,7 +98,7 @@ Accessor: `client.NflV3Odds` · Source: `src/SportsDataIo/Api/NflV3Odds.cs` · 3
   - required: `MarketId`, `Sportsbookgroup`
 - **Returns**: `BettingMarket`
 - **Error**: `ApiException<NflV3OddsBettingMarketSportsbookGroupError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -116,7 +116,7 @@ Accessor: `client.NflV3Odds` · Source: `src/SportsDataIo/Api/NflV3Odds.cs` · 3
 - **Query params (wire ← C#)**: `include` ← `Include`
 - **Returns**: `IReadOnlyList<BettingMarket>`
 - **Error**: `ApiException<NflV3OddsBettingMarketsByEventError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -135,7 +135,7 @@ Accessor: `client.NflV3Odds` · Source: `src/SportsDataIo/Api/NflV3Odds.cs` · 3
 - **Query params (wire ← C#)**: `include` ← `Include`
 - **Returns**: `IReadOnlyList<BettingMarket>`
 - **Error**: `ApiException<NflV3OddsBettingMarketsByEventSportsbookGroupError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -154,7 +154,7 @@ Accessor: `client.NflV3Odds` · Source: `src/SportsDataIo/Api/NflV3Odds.cs` · 3
 - **Query params (wire ← C#)**: `include` ← `Include`
 - **Returns**: `IReadOnlyList<BettingMarket>`
 - **Error**: `ApiException<NflV3OddsBettingMarketsByGameError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -173,7 +173,7 @@ Accessor: `client.NflV3Odds` · Source: `src/SportsDataIo/Api/NflV3Odds.cs` · 3
 - **Query params (wire ← C#)**: `include` ← `Include`
 - **Returns**: `IReadOnlyList<BettingMarket>`
 - **Error**: `ApiException<NflV3OddsBettingMarketsByGameSportsbookGroupError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -192,7 +192,7 @@ Accessor: `client.NflV3Odds` · Source: `src/SportsDataIo/Api/NflV3Odds.cs` · 3
 - **Query params (wire ← C#)**: `include` ← `Include`
 - **Returns**: `IReadOnlyList<BettingMarket>`
 - **Error**: `ApiException<NflV3OddsBettingMarketsByMarketTypeError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -211,7 +211,7 @@ Accessor: `client.NflV3Odds` · Source: `src/SportsDataIo/Api/NflV3Odds.cs` · 3
 - **Query params (wire ← C#)**: `include` ← `Include`
 - **Returns**: `IReadOnlyList<BettingMarket>`
 - **Error**: `ApiException<NflV3OddsBettingMarketsByMarketTypeSportsbookGroupError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -228,7 +228,7 @@ Accessor: `client.NflV3Odds` · Source: `src/SportsDataIo/Api/NflV3Odds.cs` · 3
 - **Signature**: `NflV3OddsBettingMetadata(NflV3OddsBettingMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `BettingEntityMetadataCollection`
 - **Error**: `ApiException<NflV3OddsBettingMetadataError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -246,7 +246,7 @@ Accessor: `client.NflV3Odds` · Source: `src/SportsDataIo/Api/NflV3Odds.cs` · 3
 - **Query params (wire ← C#)**: `include` ← `Include`
 - **Returns**: `IReadOnlyList<BettingMarket>`
 - **Error**: `ApiException<NflV3OddsBettingPlayerPropsByGameError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -265,7 +265,7 @@ Accessor: `client.NflV3Odds` · Source: `src/SportsDataIo/Api/NflV3Odds.cs` · 3
 - **Query params (wire ← C#)**: `include` ← `Include`
 - **Returns**: `IReadOnlyList<BettingMarket>`
 - **Error**: `ApiException<NflV3OddsBettingPlayerPropsByGameSportsbookGroupError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -283,7 +283,7 @@ Accessor: `client.NflV3Odds` · Source: `src/SportsDataIo/Api/NflV3Odds.cs` · 3
   - required: `MarketId`
 - **Returns**: `BettingMarketResult`
 - **Error**: `ApiException<NflV3OddsBettingResultsByMarketError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -300,7 +300,7 @@ Accessor: `client.NflV3Odds` · Source: `src/SportsDataIo/Api/NflV3Odds.cs` · 3
   - required: `MarketId`, `Sportsbookgroup`
 - **Returns**: `BettingMarketResult`
 - **Error**: `ApiException<NflV3OddsBettingResultsByMarketSportsbookGroupError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -317,7 +317,7 @@ Accessor: `client.NflV3Odds` · Source: `src/SportsDataIo/Api/NflV3Odds.cs` · 3
   - required: `MarketId`
 - **Returns**: `BettingMarketSplit`
 - **Error**: `ApiException<NflV3OddsBettingSplitsByBettingMarketError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -334,7 +334,7 @@ Accessor: `client.NflV3Odds` · Source: `src/SportsDataIo/Api/NflV3Odds.cs` · 3
   - required: `ScoreId`
 - **Returns**: `GameBettingSplit`
 - **Error**: `ApiException<NflV3OddsBettingSplitsByGameError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -351,7 +351,7 @@ Accessor: `client.NflV3Odds` · Source: `src/SportsDataIo/Api/NflV3Odds.cs` · 3
   - required: `Team`, `Opponent`
 - **Returns**: `MatchupTrends`
 - **Error**: `ApiException<NflV3OddsBettingTrendsByMatchupError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -368,7 +368,7 @@ Accessor: `client.NflV3Odds` · Source: `src/SportsDataIo/Api/NflV3Odds.cs` · 3
   - required: `Team`
 - **Returns**: `TeamTrends`
 - **Error**: `ApiException<NflV3OddsBettingTrendsByTeamError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -385,7 +385,7 @@ Accessor: `client.NflV3Odds` · Source: `src/SportsDataIo/Api/NflV3Odds.cs` · 3
   - required: `Season`, `Week`
 - **Returns**: `IReadOnlyList<GameInfo>`
 - **Error**: `ApiException<NflV3OddsInGameOddsByWeekError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -402,7 +402,7 @@ Accessor: `client.NflV3Odds` · Source: `src/SportsDataIo/Api/NflV3Odds.cs` · 3
   - required: `Season`, `Week`, `Sportsbookgroup`
 - **Returns**: `IReadOnlyList<GameInfo>`
 - **Error**: `ApiException<NflV3OddsInGameOddsByWeekSportsbookGroupError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -419,7 +419,7 @@ Accessor: `client.NflV3Odds` · Source: `src/SportsDataIo/Api/NflV3Odds.cs` · 3
   - required: `Scoreid`
 - **Returns**: `IReadOnlyList<GameInfo>`
 - **Error**: `ApiException<NflV3OddsInGameOddsLineMovementError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -436,7 +436,7 @@ Accessor: `client.NflV3Odds` · Source: `src/SportsDataIo/Api/NflV3Odds.cs` · 3
   - required: `Scoreid`, `Sportsbookgroup`
 - **Returns**: `IReadOnlyList<GameInfo>`
 - **Error**: `ApiException<NflV3OddsInGameOddsLineMovementSportsbookGroupError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -453,7 +453,7 @@ Accessor: `client.NflV3Odds` · Source: `src/SportsDataIo/Api/NflV3Odds.cs` · 3
   - required: `Scoreid`, `Sportsbookgroup`
 - **Returns**: `IReadOnlyList<GameInfoResult>`
 - **Error**: `ApiException<NflV3OddsInGameOddsLineMovementWithResultingSportsbookGroupError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -470,7 +470,7 @@ Accessor: `client.NflV3Odds` · Source: `src/SportsDataIo/Api/NflV3Odds.cs` · 3
   - required: `Season`, `Week`
 - **Returns**: `IReadOnlyList<GameInfo>`
 - **Error**: `ApiException<NflV3OddsPeriodGameOddsByWeekError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -487,7 +487,7 @@ Accessor: `client.NflV3Odds` · Source: `src/SportsDataIo/Api/NflV3Odds.cs` · 3
   - required: `Scoreid`
 - **Returns**: `IReadOnlyList<GameInfo>`
 - **Error**: `ApiException<NflV3OddsPeriodGameOddsLineMovementError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -504,7 +504,7 @@ Accessor: `client.NflV3Odds` · Source: `src/SportsDataIo/Api/NflV3Odds.cs` · 3
   - required: `Season`, `Week`, `Sportsbookgroup`
 - **Returns**: `IReadOnlyList<GameInfo>`
 - **Error**: `ApiException<NflV3OddsPreGameAndPeriodGameOddsByWeekSportsbookGroupError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -521,7 +521,7 @@ Accessor: `client.NflV3Odds` · Source: `src/SportsDataIo/Api/NflV3Odds.cs` · 3
   - required: `Scoreid`, `Sportsbookgroup`
 - **Returns**: `IReadOnlyList<GameInfo>`
 - **Error**: `ApiException<NflV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -538,7 +538,7 @@ Accessor: `client.NflV3Odds` · Source: `src/SportsDataIo/Api/NflV3Odds.cs` · 3
   - required: `Scoreid`, `Sportsbookgroup`
 - **Returns**: `IReadOnlyList<GameInfoResult>`
 - **Error**: `ApiException<NflV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -555,7 +555,7 @@ Accessor: `client.NflV3Odds` · Source: `src/SportsDataIo/Api/NflV3Odds.cs` · 3
   - required: `Season`, `Week`
 - **Returns**: `IReadOnlyList<GameInfo>`
 - **Error**: `ApiException<NflV3OddsPreGameOddsByWeekError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -572,7 +572,7 @@ Accessor: `client.NflV3Odds` · Source: `src/SportsDataIo/Api/NflV3Odds.cs` · 3
   - required: `Scoreid`
 - **Returns**: `IReadOnlyList<GameInfo>`
 - **Error**: `ApiException<NflV3OddsPreGameOddsLineMovementError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -588,7 +588,7 @@ Accessor: `client.NflV3Odds` · Source: `src/SportsDataIo/Api/NflV3Odds.cs` · 3
 - **Signature**: `NflV3OddsSportsbooksActive(NflV3OddsSportsbooksActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<Sportsbook>`
 - **Error**: `ApiException<NflV3OddsSportsbooksActiveError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |

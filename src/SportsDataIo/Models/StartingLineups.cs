@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using SportsDataIo.Core.Extensions;
 using SportsDataIo.Core.Models;
 
 namespace SportsDataIo.Models;
@@ -92,4 +94,48 @@ public record StartingLineups
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(StartingLineups? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return GameId.ValueEquals(other.GameId)
+            && Season.ValueEquals(other.Season)
+            && SeasonType.ValueEquals(other.SeasonType)
+            && Day.ValueEquals(other.Day)
+            && DateTime.ValueEquals(other.DateTime)
+            && Status.ValueEquals(other.Status)
+            && HomeTeamId.ValueEquals(other.HomeTeamId)
+            && HomeTeam.ValueEquals(other.HomeTeam)
+            && AwayTeamId.ValueEquals(other.AwayTeamId)
+            && AwayTeam.ValueEquals(other.AwayTeam)
+            && HomeLineup.ValueEquals(other.HomeLineup)
+            && AwayLineup.ValueEquals(other.AwayLineup)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(GameId);
+        hash.AddValue(Season);
+        hash.AddValue(SeasonType);
+        hash.AddValue(Day);
+        hash.AddValue(DateTime);
+        hash.AddValue(Status);
+        hash.AddValue(HomeTeamId);
+        hash.AddValue(HomeTeam);
+        hash.AddValue(AwayTeamId);
+        hash.AddValue(AwayTeam);
+        hash.AddValue(HomeLineup);
+        hash.AddValue(AwayLineup);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

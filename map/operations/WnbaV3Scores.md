@@ -12,7 +12,7 @@ Accessor: `client.WnbaV3Scores` · Source: `src/SportsDataIo/Api/WnbaV3Scores.cs
 - **Signature**: `WnbaV3ScoresAreGamesInProgress(WnbaV3ScoresAreGamesInProgressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `bool`
 - **Error**: `ApiException<WnbaV3ScoresAreGamesInProgressError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -26,15 +26,15 @@ Accessor: `client.WnbaV3Scores` · Source: `src/SportsDataIo/Api/WnbaV3Scores.cs
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `WnbaV3ScoresBettingEventsByDate(WnbaV3ScoresBettingEventsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
-- **Returns**: `IReadOnlyList<BettingEvent1>`
+- **Returns**: `IReadOnlyList<BettingEventWnbaApi>`
 - **Error**: `ApiException<WnbaV3ScoresBettingEventsByDateError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `WnbaV3ScoresBettingEventsByDateRequest` | `src/SportsDataIo/Requests/WnbaV3Scores/WnbaV3ScoresBettingEventsByDateRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `BettingEvent1` | `src/SportsDataIo/Models/BettingEvent1.cs` |
+| `BettingEventWnbaApi` | `src/SportsDataIo/Models/BettingEventWnbaApi.cs` |
 | `WnbaV3ScoresBettingEventsByDateError` | `src/SportsDataIo/Errors/WnbaV3ScoresBettingEventsByDateError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -43,15 +43,15 @@ Accessor: `client.WnbaV3Scores` · Source: `src/SportsDataIo/Api/WnbaV3Scores.cs
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `WnbaV3ScoresBettingEventsBySeason(WnbaV3ScoresBettingEventsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`
-- **Returns**: `IReadOnlyList<BettingEvent1>`
+- **Returns**: `IReadOnlyList<BettingEventWnbaApi>`
 - **Error**: `ApiException<WnbaV3ScoresBettingEventsBySeasonError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `WnbaV3ScoresBettingEventsBySeasonRequest` | `src/SportsDataIo/Requests/WnbaV3Scores/WnbaV3ScoresBettingEventsBySeasonRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `BettingEvent1` | `src/SportsDataIo/Models/BettingEvent1.cs` |
+| `BettingEventWnbaApi` | `src/SportsDataIo/Models/BettingEventWnbaApi.cs` |
 | `WnbaV3ScoresBettingEventsBySeasonError` | `src/SportsDataIo/Errors/WnbaV3ScoresBettingEventsBySeasonError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -60,15 +60,15 @@ Accessor: `client.WnbaV3Scores` · Source: `src/SportsDataIo/Api/WnbaV3Scores.cs
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `WnbaV3ScoresBettingFuturesBySeason(WnbaV3ScoresBettingFuturesBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`
-- **Returns**: `IReadOnlyList<BettingEvent1>`
+- **Returns**: `IReadOnlyList<BettingEventWnbaApi>`
 - **Error**: `ApiException<WnbaV3ScoresBettingFuturesBySeasonError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `WnbaV3ScoresBettingFuturesBySeasonRequest` | `src/SportsDataIo/Requests/WnbaV3Scores/WnbaV3ScoresBettingFuturesBySeasonRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `BettingEvent1` | `src/SportsDataIo/Models/BettingEvent1.cs` |
+| `BettingEventWnbaApi` | `src/SportsDataIo/Models/BettingEventWnbaApi.cs` |
 | `WnbaV3ScoresBettingFuturesBySeasonError` | `src/SportsDataIo/Errors/WnbaV3ScoresBettingFuturesBySeasonError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -77,15 +77,15 @@ Accessor: `client.WnbaV3Scores` · Source: `src/SportsDataIo/Api/WnbaV3Scores.cs
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `WnbaV3ScoresBettingFuturesBySeasonSportsbookGroup(WnbaV3ScoresBettingFuturesBySeasonSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`, `Sportsbookgroup`
-- **Returns**: `IReadOnlyList<BettingEvent1>`
+- **Returns**: `IReadOnlyList<BettingEventWnbaApi>`
 - **Error**: `ApiException<WnbaV3ScoresBettingFuturesBySeasonSportsbookGroupError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `WnbaV3ScoresBettingFuturesBySeasonSportsbookGroupRequest` | `src/SportsDataIo/Requests/WnbaV3Scores/WnbaV3ScoresBettingFuturesBySeasonSportsbookGroupRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `BettingEvent1` | `src/SportsDataIo/Models/BettingEvent1.cs` |
+| `BettingEventWnbaApi` | `src/SportsDataIo/Models/BettingEventWnbaApi.cs` |
 | `WnbaV3ScoresBettingFuturesBySeasonSportsbookGroupError` | `src/SportsDataIo/Errors/WnbaV3ScoresBettingFuturesBySeasonSportsbookGroupError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -94,15 +94,15 @@ Accessor: `client.WnbaV3Scores` · Source: `src/SportsDataIo/Api/WnbaV3Scores.cs
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `WnbaV3ScoresBettingMarket(WnbaV3ScoresBettingMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `MarketId`
-- **Returns**: `BettingMarket`
+- **Returns**: `BettingMarketWnbaApi`
 - **Error**: `ApiException<WnbaV3ScoresBettingMarketError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `WnbaV3ScoresBettingMarketRequest` | `src/SportsDataIo/Requests/WnbaV3Scores/WnbaV3ScoresBettingMarketRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `BettingMarket` | `src/SportsDataIo/Models/BettingMarket.cs` |
+| `BettingMarketWnbaApi` | `src/SportsDataIo/Models/BettingMarketWnbaApi.cs` |
 | `WnbaV3ScoresBettingMarketError` | `src/SportsDataIo/Errors/WnbaV3ScoresBettingMarketError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -111,15 +111,15 @@ Accessor: `client.WnbaV3Scores` · Source: `src/SportsDataIo/Api/WnbaV3Scores.cs
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `WnbaV3ScoresBettingMarketSportsbookGroup(WnbaV3ScoresBettingMarketSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `MarketId`, `Sportsbookgroup`
-- **Returns**: `BettingMarket`
+- **Returns**: `BettingMarketWnbaApi`
 - **Error**: `ApiException<WnbaV3ScoresBettingMarketSportsbookGroupError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `WnbaV3ScoresBettingMarketSportsbookGroupRequest` | `src/SportsDataIo/Requests/WnbaV3Scores/WnbaV3ScoresBettingMarketSportsbookGroupRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `BettingMarket` | `src/SportsDataIo/Models/BettingMarket.cs` |
+| `BettingMarketWnbaApi` | `src/SportsDataIo/Models/BettingMarketWnbaApi.cs` |
 | `WnbaV3ScoresBettingMarketSportsbookGroupError` | `src/SportsDataIo/Errors/WnbaV3ScoresBettingMarketSportsbookGroupError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -128,15 +128,15 @@ Accessor: `client.WnbaV3Scores` · Source: `src/SportsDataIo/Api/WnbaV3Scores.cs
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `WnbaV3ScoresBettingMarketsByEvent(WnbaV3ScoresBettingMarketsByEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `EventId`
-- **Returns**: `IReadOnlyList<BettingMarket>`
+- **Returns**: `IReadOnlyList<BettingMarketWnbaApi>`
 - **Error**: `ApiException<WnbaV3ScoresBettingMarketsByEventError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `WnbaV3ScoresBettingMarketsByEventRequest` | `src/SportsDataIo/Requests/WnbaV3Scores/WnbaV3ScoresBettingMarketsByEventRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `BettingMarket` | `src/SportsDataIo/Models/BettingMarket.cs` |
+| `BettingMarketWnbaApi` | `src/SportsDataIo/Models/BettingMarketWnbaApi.cs` |
 | `WnbaV3ScoresBettingMarketsByEventError` | `src/SportsDataIo/Errors/WnbaV3ScoresBettingMarketsByEventError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -145,15 +145,15 @@ Accessor: `client.WnbaV3Scores` · Source: `src/SportsDataIo/Api/WnbaV3Scores.cs
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `WnbaV3ScoresBettingMarketsByEventSportsbookGroup(WnbaV3ScoresBettingMarketsByEventSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `EventId`, `Sportsbookgroup`
-- **Returns**: `IReadOnlyList<BettingMarket>`
+- **Returns**: `IReadOnlyList<BettingMarketWnbaApi>`
 - **Error**: `ApiException<WnbaV3ScoresBettingMarketsByEventSportsbookGroupError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `WnbaV3ScoresBettingMarketsByEventSportsbookGroupRequest` | `src/SportsDataIo/Requests/WnbaV3Scores/WnbaV3ScoresBettingMarketsByEventSportsbookGroupRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `BettingMarket` | `src/SportsDataIo/Models/BettingMarket.cs` |
+| `BettingMarketWnbaApi` | `src/SportsDataIo/Models/BettingMarketWnbaApi.cs` |
 | `WnbaV3ScoresBettingMarketsByEventSportsbookGroupError` | `src/SportsDataIo/Errors/WnbaV3ScoresBettingMarketsByEventSportsbookGroupError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -162,15 +162,15 @@ Accessor: `client.WnbaV3Scores` · Source: `src/SportsDataIo/Api/WnbaV3Scores.cs
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `WnbaV3ScoresBettingMarketsByGame(WnbaV3ScoresBettingMarketsByGameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `GameId`
-- **Returns**: `IReadOnlyList<BettingMarket>`
+- **Returns**: `IReadOnlyList<BettingMarketWnbaApi>`
 - **Error**: `ApiException<WnbaV3ScoresBettingMarketsByGameError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `WnbaV3ScoresBettingMarketsByGameRequest` | `src/SportsDataIo/Requests/WnbaV3Scores/WnbaV3ScoresBettingMarketsByGameRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `BettingMarket` | `src/SportsDataIo/Models/BettingMarket.cs` |
+| `BettingMarketWnbaApi` | `src/SportsDataIo/Models/BettingMarketWnbaApi.cs` |
 | `WnbaV3ScoresBettingMarketsByGameError` | `src/SportsDataIo/Errors/WnbaV3ScoresBettingMarketsByGameError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -179,15 +179,15 @@ Accessor: `client.WnbaV3Scores` · Source: `src/SportsDataIo/Api/WnbaV3Scores.cs
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `WnbaV3ScoresBettingMarketsByGameSportsbookGroup(WnbaV3ScoresBettingMarketsByGameSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `GameId`, `Sportsbookgroup`
-- **Returns**: `IReadOnlyList<BettingMarket>`
+- **Returns**: `IReadOnlyList<BettingMarketWnbaApi>`
 - **Error**: `ApiException<WnbaV3ScoresBettingMarketsByGameSportsbookGroupError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `WnbaV3ScoresBettingMarketsByGameSportsbookGroupRequest` | `src/SportsDataIo/Requests/WnbaV3Scores/WnbaV3ScoresBettingMarketsByGameSportsbookGroupRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `BettingMarket` | `src/SportsDataIo/Models/BettingMarket.cs` |
+| `BettingMarketWnbaApi` | `src/SportsDataIo/Models/BettingMarketWnbaApi.cs` |
 | `WnbaV3ScoresBettingMarketsByGameSportsbookGroupError` | `src/SportsDataIo/Errors/WnbaV3ScoresBettingMarketsByGameSportsbookGroupError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -196,15 +196,15 @@ Accessor: `client.WnbaV3Scores` · Source: `src/SportsDataIo/Api/WnbaV3Scores.cs
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `WnbaV3ScoresBettingMarketsByMarketType(WnbaV3ScoresBettingMarketsByMarketTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `EventId`, `MarketTypeId`
-- **Returns**: `IReadOnlyList<BettingMarket>`
+- **Returns**: `IReadOnlyList<BettingMarketWnbaApi>`
 - **Error**: `ApiException<WnbaV3ScoresBettingMarketsByMarketTypeError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `WnbaV3ScoresBettingMarketsByMarketTypeRequest` | `src/SportsDataIo/Requests/WnbaV3Scores/WnbaV3ScoresBettingMarketsByMarketTypeRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `BettingMarket` | `src/SportsDataIo/Models/BettingMarket.cs` |
+| `BettingMarketWnbaApi` | `src/SportsDataIo/Models/BettingMarketWnbaApi.cs` |
 | `WnbaV3ScoresBettingMarketsByMarketTypeError` | `src/SportsDataIo/Errors/WnbaV3ScoresBettingMarketsByMarketTypeError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -213,15 +213,15 @@ Accessor: `client.WnbaV3Scores` · Source: `src/SportsDataIo/Api/WnbaV3Scores.cs
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `WnbaV3ScoresBettingMarketsByMarketTypeSportsbookGroup(WnbaV3ScoresBettingMarketsByMarketTypeSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `EventId`, `MarketTypeId`, `Sportsbookgroup`
-- **Returns**: `IReadOnlyList<BettingMarket>`
+- **Returns**: `IReadOnlyList<BettingMarketWnbaApi>`
 - **Error**: `ApiException<WnbaV3ScoresBettingMarketsByMarketTypeSportsbookGroupError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `WnbaV3ScoresBettingMarketsByMarketTypeSportsbookGroupRequest` | `src/SportsDataIo/Requests/WnbaV3Scores/WnbaV3ScoresBettingMarketsByMarketTypeSportsbookGroupRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `BettingMarket` | `src/SportsDataIo/Models/BettingMarket.cs` |
+| `BettingMarketWnbaApi` | `src/SportsDataIo/Models/BettingMarketWnbaApi.cs` |
 | `WnbaV3ScoresBettingMarketsByMarketTypeSportsbookGroupError` | `src/SportsDataIo/Errors/WnbaV3ScoresBettingMarketsByMarketTypeSportsbookGroupError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -229,15 +229,15 @@ Accessor: `client.WnbaV3Scores` · Source: `src/SportsDataIo/Api/WnbaV3Scores.cs
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `WnbaV3ScoresBettingMetadata(WnbaV3ScoresBettingMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `BettingEntityMetadataCollection`
+- **Returns**: `BettingEntityMetadataCollectionWnbaApi`
 - **Error**: `ApiException<WnbaV3ScoresBettingMetadataError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `WnbaV3ScoresBettingMetadataRequest` | `src/SportsDataIo/Requests/WnbaV3Scores/WnbaV3ScoresBettingMetadataRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `BettingEntityMetadataCollection` | `src/SportsDataIo/Models/BettingEntityMetadataCollection.cs` |
+| `BettingEntityMetadataCollectionWnbaApi` | `src/SportsDataIo/Models/BettingEntityMetadataCollectionWnbaApi.cs` |
 | `WnbaV3ScoresBettingMetadataError` | `src/SportsDataIo/Errors/WnbaV3ScoresBettingMetadataError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -246,15 +246,15 @@ Accessor: `client.WnbaV3Scores` · Source: `src/SportsDataIo/Api/WnbaV3Scores.cs
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `WnbaV3ScoresBettingPlayerPropsByGame(WnbaV3ScoresBettingPlayerPropsByGameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `GameId`
-- **Returns**: `IReadOnlyList<BettingMarket>`
+- **Returns**: `IReadOnlyList<BettingMarketWnbaApi>`
 - **Error**: `ApiException<WnbaV3ScoresBettingPlayerPropsByGameError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `WnbaV3ScoresBettingPlayerPropsByGameRequest` | `src/SportsDataIo/Requests/WnbaV3Scores/WnbaV3ScoresBettingPlayerPropsByGameRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `BettingMarket` | `src/SportsDataIo/Models/BettingMarket.cs` |
+| `BettingMarketWnbaApi` | `src/SportsDataIo/Models/BettingMarketWnbaApi.cs` |
 | `WnbaV3ScoresBettingPlayerPropsByGameError` | `src/SportsDataIo/Errors/WnbaV3ScoresBettingPlayerPropsByGameError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -263,15 +263,15 @@ Accessor: `client.WnbaV3Scores` · Source: `src/SportsDataIo/Api/WnbaV3Scores.cs
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `WnbaV3ScoresBettingPlayerPropsByGameSportsbookGroup(WnbaV3ScoresBettingPlayerPropsByGameSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `GameId`, `Sportsbookgroup`
-- **Returns**: `IReadOnlyList<BettingMarket>`
+- **Returns**: `IReadOnlyList<BettingMarketWnbaApi>`
 - **Error**: `ApiException<WnbaV3ScoresBettingPlayerPropsByGameSportsbookGroupError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `WnbaV3ScoresBettingPlayerPropsByGameSportsbookGroupRequest` | `src/SportsDataIo/Requests/WnbaV3Scores/WnbaV3ScoresBettingPlayerPropsByGameSportsbookGroupRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `BettingMarket` | `src/SportsDataIo/Models/BettingMarket.cs` |
+| `BettingMarketWnbaApi` | `src/SportsDataIo/Models/BettingMarketWnbaApi.cs` |
 | `WnbaV3ScoresBettingPlayerPropsByGameSportsbookGroupError` | `src/SportsDataIo/Errors/WnbaV3ScoresBettingPlayerPropsByGameSportsbookGroupError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -280,15 +280,15 @@ Accessor: `client.WnbaV3Scores` · Source: `src/SportsDataIo/Api/WnbaV3Scores.cs
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `WnbaV3ScoresBoxScoreFinal(WnbaV3ScoresBoxScoreFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Gameid`
-- **Returns**: `BoxScore5`
+- **Returns**: `BoxScoreWnbaApi`
 - **Error**: `ApiException<WnbaV3ScoresBoxScoreFinalError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `WnbaV3ScoresBoxScoreFinalRequest` | `src/SportsDataIo/Requests/WnbaV3Scores/WnbaV3ScoresBoxScoreFinalRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `BoxScore5` | `src/SportsDataIo/Models/BoxScore5.cs` |
+| `BoxScoreWnbaApi` | `src/SportsDataIo/Models/BoxScoreWnbaApi.cs` |
 | `WnbaV3ScoresBoxScoreFinalError` | `src/SportsDataIo/Errors/WnbaV3ScoresBoxScoreFinalError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -297,15 +297,15 @@ Accessor: `client.WnbaV3Scores` · Source: `src/SportsDataIo/Api/WnbaV3Scores.cs
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `WnbaV3ScoresBoxScoreLiveFinal(WnbaV3ScoresBoxScoreLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Gameid`
-- **Returns**: `BoxScore5`
+- **Returns**: `BoxScoreWnbaApi`
 - **Error**: `ApiException<WnbaV3ScoresBoxScoreLiveFinalError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `WnbaV3ScoresBoxScoreLiveFinalRequest` | `src/SportsDataIo/Requests/WnbaV3Scores/WnbaV3ScoresBoxScoreLiveFinalRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `BoxScore5` | `src/SportsDataIo/Models/BoxScore5.cs` |
+| `BoxScoreWnbaApi` | `src/SportsDataIo/Models/BoxScoreWnbaApi.cs` |
 | `WnbaV3ScoresBoxScoreLiveFinalError` | `src/SportsDataIo/Errors/WnbaV3ScoresBoxScoreLiveFinalError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -314,15 +314,15 @@ Accessor: `client.WnbaV3Scores` · Source: `src/SportsDataIo/Api/WnbaV3Scores.cs
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `WnbaV3ScoresBoxScoresByDateFinal(WnbaV3ScoresBoxScoresByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
-- **Returns**: `IReadOnlyList<BoxScore5>`
+- **Returns**: `IReadOnlyList<BoxScoreWnbaApi>`
 - **Error**: `ApiException<WnbaV3ScoresBoxScoresByDateFinalError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `WnbaV3ScoresBoxScoresByDateFinalRequest` | `src/SportsDataIo/Requests/WnbaV3Scores/WnbaV3ScoresBoxScoresByDateFinalRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `BoxScore5` | `src/SportsDataIo/Models/BoxScore5.cs` |
+| `BoxScoreWnbaApi` | `src/SportsDataIo/Models/BoxScoreWnbaApi.cs` |
 | `WnbaV3ScoresBoxScoresByDateFinalError` | `src/SportsDataIo/Errors/WnbaV3ScoresBoxScoresByDateFinalError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -331,15 +331,15 @@ Accessor: `client.WnbaV3Scores` · Source: `src/SportsDataIo/Api/WnbaV3Scores.cs
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `WnbaV3ScoresBoxScoresByDateLiveFinal(WnbaV3ScoresBoxScoresByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
-- **Returns**: `IReadOnlyList<BoxScore5>`
+- **Returns**: `IReadOnlyList<BoxScoreWnbaApi>`
 - **Error**: `ApiException<WnbaV3ScoresBoxScoresByDateLiveFinalError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `WnbaV3ScoresBoxScoresByDateLiveFinalRequest` | `src/SportsDataIo/Requests/WnbaV3Scores/WnbaV3ScoresBoxScoresByDateLiveFinalRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `BoxScore5` | `src/SportsDataIo/Models/BoxScore5.cs` |
+| `BoxScoreWnbaApi` | `src/SportsDataIo/Models/BoxScoreWnbaApi.cs` |
 | `WnbaV3ScoresBoxScoresByDateLiveFinalError` | `src/SportsDataIo/Errors/WnbaV3ScoresBoxScoresByDateLiveFinalError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -348,15 +348,15 @@ Accessor: `client.WnbaV3Scores` · Source: `src/SportsDataIo/Api/WnbaV3Scores.cs
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `WnbaV3ScoresGamesBasicByDateFinal(WnbaV3ScoresGamesBasicByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
-- **Returns**: `IReadOnlyList<ScoreBasic6>`
+- **Returns**: `IReadOnlyList<ScoreBasicWnbaApi>`
 - **Error**: `ApiException<WnbaV3ScoresGamesBasicByDateFinalError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `WnbaV3ScoresGamesBasicByDateFinalRequest` | `src/SportsDataIo/Requests/WnbaV3Scores/WnbaV3ScoresGamesBasicByDateFinalRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `ScoreBasic6` | `src/SportsDataIo/Models/ScoreBasic6.cs` |
+| `ScoreBasicWnbaApi` | `src/SportsDataIo/Models/ScoreBasicWnbaApi.cs` |
 | `WnbaV3ScoresGamesBasicByDateFinalError` | `src/SportsDataIo/Errors/WnbaV3ScoresGamesBasicByDateFinalError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -365,15 +365,15 @@ Accessor: `client.WnbaV3Scores` · Source: `src/SportsDataIo/Api/WnbaV3Scores.cs
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `WnbaV3ScoresGamesBasicByDateLiveFinal(WnbaV3ScoresGamesBasicByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
-- **Returns**: `IReadOnlyList<ScoreBasic6>`
+- **Returns**: `IReadOnlyList<ScoreBasicWnbaApi>`
 - **Error**: `ApiException<WnbaV3ScoresGamesBasicByDateLiveFinalError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `WnbaV3ScoresGamesBasicByDateLiveFinalRequest` | `src/SportsDataIo/Requests/WnbaV3Scores/WnbaV3ScoresGamesBasicByDateLiveFinalRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `ScoreBasic6` | `src/SportsDataIo/Models/ScoreBasic6.cs` |
+| `ScoreBasicWnbaApi` | `src/SportsDataIo/Models/ScoreBasicWnbaApi.cs` |
 | `WnbaV3ScoresGamesBasicByDateLiveFinalError` | `src/SportsDataIo/Errors/WnbaV3ScoresGamesBasicByDateLiveFinalError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -382,15 +382,15 @@ Accessor: `client.WnbaV3Scores` · Source: `src/SportsDataIo/Api/WnbaV3Scores.cs
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `WnbaV3ScoresGamesByDateFinal(WnbaV3ScoresGamesByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
-- **Returns**: `IReadOnlyList<Game10>`
+- **Returns**: `IReadOnlyList<GameWnbaApi>`
 - **Error**: `ApiException<WnbaV3ScoresGamesByDateFinalError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `WnbaV3ScoresGamesByDateFinalRequest` | `src/SportsDataIo/Requests/WnbaV3Scores/WnbaV3ScoresGamesByDateFinalRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `Game10` | `src/SportsDataIo/Models/Game10.cs` |
+| `GameWnbaApi` | `src/SportsDataIo/Models/GameWnbaApi.cs` |
 | `WnbaV3ScoresGamesByDateFinalError` | `src/SportsDataIo/Errors/WnbaV3ScoresGamesByDateFinalError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -399,15 +399,15 @@ Accessor: `client.WnbaV3Scores` · Source: `src/SportsDataIo/Api/WnbaV3Scores.cs
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `WnbaV3ScoresGamesByDateLiveFinal(WnbaV3ScoresGamesByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
-- **Returns**: `IReadOnlyList<Game10>`
+- **Returns**: `IReadOnlyList<GameWnbaApi>`
 - **Error**: `ApiException<WnbaV3ScoresGamesByDateLiveFinalError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `WnbaV3ScoresGamesByDateLiveFinalRequest` | `src/SportsDataIo/Requests/WnbaV3Scores/WnbaV3ScoresGamesByDateLiveFinalRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `Game10` | `src/SportsDataIo/Models/Game10.cs` |
+| `GameWnbaApi` | `src/SportsDataIo/Models/GameWnbaApi.cs` |
 | `WnbaV3ScoresGamesByDateLiveFinalError` | `src/SportsDataIo/Errors/WnbaV3ScoresGamesByDateLiveFinalError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -415,15 +415,15 @@ Accessor: `client.WnbaV3Scores` · Source: `src/SportsDataIo/Api/WnbaV3Scores.cs
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `WnbaV3ScoresPlayerDetailsByActive(WnbaV3ScoresPlayerDetailsByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `IReadOnlyList<Player6>`
+- **Returns**: `IReadOnlyList<PlayerWnbaApi>`
 - **Error**: `ApiException<WnbaV3ScoresPlayerDetailsByActiveError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `WnbaV3ScoresPlayerDetailsByActiveRequest` | `src/SportsDataIo/Requests/WnbaV3Scores/WnbaV3ScoresPlayerDetailsByActiveRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `Player6` | `src/SportsDataIo/Models/Player6.cs` |
+| `PlayerWnbaApi` | `src/SportsDataIo/Models/PlayerWnbaApi.cs` |
 | `WnbaV3ScoresPlayerDetailsByActiveError` | `src/SportsDataIo/Errors/WnbaV3ScoresPlayerDetailsByActiveError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -432,15 +432,15 @@ Accessor: `client.WnbaV3Scores` · Source: `src/SportsDataIo/Api/WnbaV3Scores.cs
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `WnbaV3ScoresPlayerDetailsByTeam(WnbaV3ScoresPlayerDetailsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Team`
-- **Returns**: `IReadOnlyList<Player6>`
+- **Returns**: `IReadOnlyList<PlayerWnbaApi>`
 - **Error**: `ApiException<WnbaV3ScoresPlayerDetailsByTeamError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `WnbaV3ScoresPlayerDetailsByTeamRequest` | `src/SportsDataIo/Requests/WnbaV3Scores/WnbaV3ScoresPlayerDetailsByTeamRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `Player6` | `src/SportsDataIo/Models/Player6.cs` |
+| `PlayerWnbaApi` | `src/SportsDataIo/Models/PlayerWnbaApi.cs` |
 | `WnbaV3ScoresPlayerDetailsByTeamError` | `src/SportsDataIo/Errors/WnbaV3ScoresPlayerDetailsByTeamError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -449,15 +449,15 @@ Accessor: `client.WnbaV3Scores` · Source: `src/SportsDataIo/Api/WnbaV3Scores.cs
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `WnbaV3ScoresPlayerSeasonStats(WnbaV3ScoresPlayerSeasonStatsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`
-- **Returns**: `IReadOnlyList<PlayerSeason7>`
+- **Returns**: `IReadOnlyList<PlayerSeasonWnbaApi>`
 - **Error**: `ApiException<WnbaV3ScoresPlayerSeasonStatsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `WnbaV3ScoresPlayerSeasonStatsRequest` | `src/SportsDataIo/Requests/WnbaV3Scores/WnbaV3ScoresPlayerSeasonStatsRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `PlayerSeason7` | `src/SportsDataIo/Models/PlayerSeason7.cs` |
+| `PlayerSeasonWnbaApi` | `src/SportsDataIo/Models/PlayerSeasonWnbaApi.cs` |
 | `WnbaV3ScoresPlayerSeasonStatsError` | `src/SportsDataIo/Errors/WnbaV3ScoresPlayerSeasonStatsError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -466,15 +466,15 @@ Accessor: `client.WnbaV3Scores` · Source: `src/SportsDataIo/Api/WnbaV3Scores.cs
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `WnbaV3ScoresPlayerSeasonStatsByTeam(WnbaV3ScoresPlayerSeasonStatsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`, `Team`
-- **Returns**: `IReadOnlyList<PlayerSeason7>`
+- **Returns**: `IReadOnlyList<PlayerSeasonWnbaApi>`
 - **Error**: `ApiException<WnbaV3ScoresPlayerSeasonStatsByTeamError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `WnbaV3ScoresPlayerSeasonStatsByTeamRequest` | `src/SportsDataIo/Requests/WnbaV3Scores/WnbaV3ScoresPlayerSeasonStatsByTeamRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `PlayerSeason7` | `src/SportsDataIo/Models/PlayerSeason7.cs` |
+| `PlayerSeasonWnbaApi` | `src/SportsDataIo/Models/PlayerSeasonWnbaApi.cs` |
 | `WnbaV3ScoresPlayerSeasonStatsByTeamError` | `src/SportsDataIo/Errors/WnbaV3ScoresPlayerSeasonStatsByTeamError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -483,15 +483,15 @@ Accessor: `client.WnbaV3Scores` · Source: `src/SportsDataIo/Api/WnbaV3Scores.cs
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `WnbaV3ScoresPreGameOddsByDate(WnbaV3ScoresPreGameOddsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
-- **Returns**: `IReadOnlyList<GameInfo6>`
+- **Returns**: `IReadOnlyList<GameInfoWnbaApi>`
 - **Error**: `ApiException<WnbaV3ScoresPreGameOddsByDateError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `WnbaV3ScoresPreGameOddsByDateRequest` | `src/SportsDataIo/Requests/WnbaV3Scores/WnbaV3ScoresPreGameOddsByDateRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `GameInfo6` | `src/SportsDataIo/Models/GameInfo6.cs` |
+| `GameInfoWnbaApi` | `src/SportsDataIo/Models/GameInfoWnbaApi.cs` |
 | `WnbaV3ScoresPreGameOddsByDateError` | `src/SportsDataIo/Errors/WnbaV3ScoresPreGameOddsByDateError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -500,15 +500,15 @@ Accessor: `client.WnbaV3Scores` · Source: `src/SportsDataIo/Api/WnbaV3Scores.cs
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `WnbaV3ScoresPreGameOddsLineMovement(WnbaV3ScoresPreGameOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Gameid`
-- **Returns**: `IReadOnlyList<GameInfo6>`
+- **Returns**: `IReadOnlyList<GameInfoWnbaApi>`
 - **Error**: `ApiException<WnbaV3ScoresPreGameOddsLineMovementError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `WnbaV3ScoresPreGameOddsLineMovementRequest` | `src/SportsDataIo/Requests/WnbaV3Scores/WnbaV3ScoresPreGameOddsLineMovementRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `GameInfo6` | `src/SportsDataIo/Models/GameInfo6.cs` |
+| `GameInfoWnbaApi` | `src/SportsDataIo/Models/GameInfoWnbaApi.cs` |
 | `WnbaV3ScoresPreGameOddsLineMovementError` | `src/SportsDataIo/Errors/WnbaV3ScoresPreGameOddsLineMovementError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -517,15 +517,15 @@ Accessor: `client.WnbaV3Scores` · Source: `src/SportsDataIo/Api/WnbaV3Scores.cs
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `WnbaV3ScoresSchedules(WnbaV3ScoresSchedulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`
-- **Returns**: `IReadOnlyList<Game10>`
+- **Returns**: `IReadOnlyList<GameWnbaApi>`
 - **Error**: `ApiException<WnbaV3ScoresSchedulesError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `WnbaV3ScoresSchedulesRequest` | `src/SportsDataIo/Requests/WnbaV3Scores/WnbaV3ScoresSchedulesRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `Game10` | `src/SportsDataIo/Models/Game10.cs` |
+| `GameWnbaApi` | `src/SportsDataIo/Models/GameWnbaApi.cs` |
 | `WnbaV3ScoresSchedulesError` | `src/SportsDataIo/Errors/WnbaV3ScoresSchedulesError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -536,7 +536,7 @@ Accessor: `client.WnbaV3Scores` · Source: `src/SportsDataIo/Api/WnbaV3Scores.cs
   - required: `Season`
 - **Returns**: `IReadOnlyList<SchedulesBasic>`
 - **Error**: `ApiException<WnbaV3ScoresSchedulesBasicError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -550,15 +550,15 @@ Accessor: `client.WnbaV3Scores` · Source: `src/SportsDataIo/Api/WnbaV3Scores.cs
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `WnbaV3ScoresSeasonCurrent(WnbaV3ScoresSeasonCurrentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `Season4`
+- **Returns**: `SeasonWnbaApi`
 - **Error**: `ApiException<WnbaV3ScoresSeasonCurrentError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `WnbaV3ScoresSeasonCurrentRequest` | `src/SportsDataIo/Requests/WnbaV3Scores/WnbaV3ScoresSeasonCurrentRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `Season4` | `src/SportsDataIo/Models/Season4.cs` |
+| `SeasonWnbaApi` | `src/SportsDataIo/Models/SeasonWnbaApi.cs` |
 | `WnbaV3ScoresSeasonCurrentError` | `src/SportsDataIo/Errors/WnbaV3ScoresSeasonCurrentError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -566,15 +566,15 @@ Accessor: `client.WnbaV3Scores` · Source: `src/SportsDataIo/Api/WnbaV3Scores.cs
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `WnbaV3ScoresSportsbooksByActive(WnbaV3ScoresSportsbooksByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `IReadOnlyList<Sportsbook>`
+- **Returns**: `IReadOnlyList<SportsbookWnbaApi>`
 - **Error**: `ApiException<WnbaV3ScoresSportsbooksByActiveError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `WnbaV3ScoresSportsbooksByActiveRequest` | `src/SportsDataIo/Requests/WnbaV3Scores/WnbaV3ScoresSportsbooksByActiveRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `Sportsbook` | `src/SportsDataIo/Models/Sportsbook.cs` |
+| `SportsbookWnbaApi` | `src/SportsDataIo/Models/SportsbookWnbaApi.cs` |
 | `WnbaV3ScoresSportsbooksByActiveError` | `src/SportsDataIo/Errors/WnbaV3ScoresSportsbooksByActiveError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -582,15 +582,15 @@ Accessor: `client.WnbaV3Scores` · Source: `src/SportsDataIo/Api/WnbaV3Scores.cs
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `WnbaV3ScoresStadiums(WnbaV3ScoresStadiumsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `IReadOnlyList<Stadium6>`
+- **Returns**: `IReadOnlyList<StadiumWnbaApi>`
 - **Error**: `ApiException<WnbaV3ScoresStadiumsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `WnbaV3ScoresStadiumsRequest` | `src/SportsDataIo/Requests/WnbaV3Scores/WnbaV3ScoresStadiumsRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `Stadium6` | `src/SportsDataIo/Models/Stadium6.cs` |
+| `StadiumWnbaApi` | `src/SportsDataIo/Models/StadiumWnbaApi.cs` |
 | `WnbaV3ScoresStadiumsError` | `src/SportsDataIo/Errors/WnbaV3ScoresStadiumsError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -601,7 +601,7 @@ Accessor: `client.WnbaV3Scores` · Source: `src/SportsDataIo/Api/WnbaV3Scores.cs
   - required: `Season`
 - **Returns**: `void` (Task)
 - **Error**: `ApiException<WnbaV3ScoresStandingsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -615,15 +615,15 @@ Accessor: `client.WnbaV3Scores` · Source: `src/SportsDataIo/Api/WnbaV3Scores.cs
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `WnbaV3ScoresTeamGameStatsByDateFinal(WnbaV3ScoresTeamGameStatsByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
-- **Returns**: `IReadOnlyList<TeamGame6>`
+- **Returns**: `IReadOnlyList<TeamGameWnbaApi>`
 - **Error**: `ApiException<WnbaV3ScoresTeamGameStatsByDateFinalError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `WnbaV3ScoresTeamGameStatsByDateFinalRequest` | `src/SportsDataIo/Requests/WnbaV3Scores/WnbaV3ScoresTeamGameStatsByDateFinalRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `TeamGame6` | `src/SportsDataIo/Models/TeamGame6.cs` |
+| `TeamGameWnbaApi` | `src/SportsDataIo/Models/TeamGameWnbaApi.cs` |
 | `WnbaV3ScoresTeamGameStatsByDateFinalError` | `src/SportsDataIo/Errors/WnbaV3ScoresTeamGameStatsByDateFinalError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -632,15 +632,15 @@ Accessor: `client.WnbaV3Scores` · Source: `src/SportsDataIo/Api/WnbaV3Scores.cs
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `WnbaV3ScoresTeamGameStatsByDateLiveFinal(WnbaV3ScoresTeamGameStatsByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
-- **Returns**: `IReadOnlyList<TeamGame6>`
+- **Returns**: `IReadOnlyList<TeamGameWnbaApi>`
 - **Error**: `ApiException<WnbaV3ScoresTeamGameStatsByDateLiveFinalError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `WnbaV3ScoresTeamGameStatsByDateLiveFinalRequest` | `src/SportsDataIo/Requests/WnbaV3Scores/WnbaV3ScoresTeamGameStatsByDateLiveFinalRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `TeamGame6` | `src/SportsDataIo/Models/TeamGame6.cs` |
+| `TeamGameWnbaApi` | `src/SportsDataIo/Models/TeamGameWnbaApi.cs` |
 | `WnbaV3ScoresTeamGameStatsByDateLiveFinalError` | `src/SportsDataIo/Errors/WnbaV3ScoresTeamGameStatsByDateLiveFinalError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -648,15 +648,15 @@ Accessor: `client.WnbaV3Scores` · Source: `src/SportsDataIo/Api/WnbaV3Scores.cs
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `WnbaV3ScoresTeamProfilesAll(WnbaV3ScoresTeamProfilesAllRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `IReadOnlyList<Team6>`
+- **Returns**: `IReadOnlyList<TeamWnbaApi>`
 - **Error**: `ApiException<WnbaV3ScoresTeamProfilesAllError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `WnbaV3ScoresTeamProfilesAllRequest` | `src/SportsDataIo/Requests/WnbaV3Scores/WnbaV3ScoresTeamProfilesAllRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `Team6` | `src/SportsDataIo/Models/Team6.cs` |
+| `TeamWnbaApi` | `src/SportsDataIo/Models/TeamWnbaApi.cs` |
 | `WnbaV3ScoresTeamProfilesAllError` | `src/SportsDataIo/Errors/WnbaV3ScoresTeamProfilesAllError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -665,15 +665,15 @@ Accessor: `client.WnbaV3Scores` · Source: `src/SportsDataIo/Api/WnbaV3Scores.cs
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `WnbaV3ScoresTeamSeasonStats(WnbaV3ScoresTeamSeasonStatsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`
-- **Returns**: `IReadOnlyList<TeamSeason6>`
+- **Returns**: `IReadOnlyList<TeamSeasonWnbaApi>`
 - **Error**: `ApiException<WnbaV3ScoresTeamSeasonStatsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `WnbaV3ScoresTeamSeasonStatsRequest` | `src/SportsDataIo/Requests/WnbaV3Scores/WnbaV3ScoresTeamSeasonStatsRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `TeamSeason6` | `src/SportsDataIo/Models/TeamSeason6.cs` |
+| `TeamSeasonWnbaApi` | `src/SportsDataIo/Models/TeamSeasonWnbaApi.cs` |
 | `WnbaV3ScoresTeamSeasonStatsError` | `src/SportsDataIo/Errors/WnbaV3ScoresTeamSeasonStatsError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 

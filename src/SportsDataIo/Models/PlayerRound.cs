@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using SportsDataIo.Core.Extensions;
 using SportsDataIo.Core.Models;
 
 namespace SportsDataIo.Models;
@@ -204,4 +206,80 @@ public record PlayerRound
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(PlayerRound? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return PlayerRoundId.ValueEquals(other.PlayerRoundId)
+            && PlayerTournamentId.ValueEquals(other.PlayerTournamentId)
+            && Number.ValueEquals(other.Number)
+            && Day.ValueEquals(other.Day)
+            && Par.ValueEquals(other.Par)
+            && Score.ValueEquals(other.Score)
+            && BogeyFree.ValueEquals(other.BogeyFree)
+            && IncludesStreakOfThreeBirdiesOrBetter.ValueEquals(other.IncludesStreakOfThreeBirdiesOrBetter)
+            && DoubleEagles.ValueEquals(other.DoubleEagles)
+            && Eagles.ValueEquals(other.Eagles)
+            && Birdies.ValueEquals(other.Birdies)
+            && Pars.ValueEquals(other.Pars)
+            && Bogeys.ValueEquals(other.Bogeys)
+            && DoubleBogeys.ValueEquals(other.DoubleBogeys)
+            && WorseThanDoubleBogey.ValueEquals(other.WorseThanDoubleBogey)
+            && HoleInOnes.ValueEquals(other.HoleInOnes)
+            && TripleBogeys.ValueEquals(other.TripleBogeys)
+            && WorseThanTripleBogey.ValueEquals(other.WorseThanTripleBogey)
+            && Holes.ValueEquals(other.Holes)
+            && LongestBirdieOrBetterStreak.ValueEquals(other.LongestBirdieOrBetterStreak)
+            && ConsecutiveBirdieOrBetterCount.ValueEquals(other.ConsecutiveBirdieOrBetterCount)
+            && BounceBackCount.ValueEquals(other.BounceBackCount)
+            && IncludesStreakOfFourBirdiesOrBetter.ValueEquals(other.IncludesStreakOfFourBirdiesOrBetter)
+            && IncludesStreakOfFiveBirdiesOrBetter.ValueEquals(other.IncludesStreakOfFiveBirdiesOrBetter)
+            && IncludesFiveOrMoreBirdiesOrBetter.ValueEquals(other.IncludesFiveOrMoreBirdiesOrBetter)
+            && IncludesStreakOfSixBirdiesOrBetter.ValueEquals(other.IncludesStreakOfSixBirdiesOrBetter)
+            && TeeTime.ValueEquals(other.TeeTime)
+            && BackNineStart.ValueEquals(other.BackNineStart)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(PlayerRoundId);
+        hash.AddValue(PlayerTournamentId);
+        hash.AddValue(Number);
+        hash.AddValue(Day);
+        hash.AddValue(Par);
+        hash.AddValue(Score);
+        hash.AddValue(BogeyFree);
+        hash.AddValue(IncludesStreakOfThreeBirdiesOrBetter);
+        hash.AddValue(DoubleEagles);
+        hash.AddValue(Eagles);
+        hash.AddValue(Birdies);
+        hash.AddValue(Pars);
+        hash.AddValue(Bogeys);
+        hash.AddValue(DoubleBogeys);
+        hash.AddValue(WorseThanDoubleBogey);
+        hash.AddValue(HoleInOnes);
+        hash.AddValue(TripleBogeys);
+        hash.AddValue(WorseThanTripleBogey);
+        hash.AddValue(Holes);
+        hash.AddValue(LongestBirdieOrBetterStreak);
+        hash.AddValue(ConsecutiveBirdieOrBetterCount);
+        hash.AddValue(BounceBackCount);
+        hash.AddValue(IncludesStreakOfFourBirdiesOrBetter);
+        hash.AddValue(IncludesStreakOfFiveBirdiesOrBetter);
+        hash.AddValue(IncludesFiveOrMoreBirdiesOrBetter);
+        hash.AddValue(IncludesStreakOfSixBirdiesOrBetter);
+        hash.AddValue(TeeTime);
+        hash.AddValue(BackNineStart);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

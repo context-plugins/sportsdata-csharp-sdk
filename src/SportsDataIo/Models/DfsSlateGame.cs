@@ -52,7 +52,7 @@ public record DfsSlateGame
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Game")]
-    public Schedule1? Game { get; init; }
+    public ScheduleDfsSlateGame? Game { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

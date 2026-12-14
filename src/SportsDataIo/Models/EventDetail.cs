@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using SportsDataIo.Core.Extensions;
 using SportsDataIo.Core.Models;
 
 namespace SportsDataIo.Models;
@@ -78,4 +80,44 @@ public record EventDetail
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(EventDetail? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Fights.ValueEquals(other.Fights)
+            && EventId.ValueEquals(other.EventId)
+            && LeagueId.ValueEquals(other.LeagueId)
+            && Name.ValueEquals(other.Name)
+            && ShortName.ValueEquals(other.ShortName)
+            && Season.ValueEquals(other.Season)
+            && Day.ValueEquals(other.Day)
+            && DateTime.ValueEquals(other.DateTime)
+            && Status.ValueEquals(other.Status)
+            && Active.ValueEquals(other.Active)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Fights);
+        hash.AddValue(EventId);
+        hash.AddValue(LeagueId);
+        hash.AddValue(Name);
+        hash.AddValue(ShortName);
+        hash.AddValue(Season);
+        hash.AddValue(Day);
+        hash.AddValue(DateTime);
+        hash.AddValue(Status);
+        hash.AddValue(Active);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

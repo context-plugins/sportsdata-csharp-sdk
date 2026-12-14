@@ -31,7 +31,7 @@ public sealed class NhlV3Scores
     /// Are Games In Progress
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="bool"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NhlV3ScoresAreGamesInProgressError"/> when the server returns an error response.</exception>
@@ -50,7 +50,7 @@ public sealed class NhlV3Scores
             EmptyBody.Instance,
             JsonResponse.Create<bool>(),
             NhlV3ScoresAreGamesInProgressError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -58,7 +58,7 @@ public sealed class NhlV3Scores
     /// Depth Charts - Goalies
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamGoalieDepthChart"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NhlV3ScoresDepthChartsGoaliesError"/> when the server returns an error response.</exception>
@@ -77,7 +77,7 @@ public sealed class NhlV3Scores
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<TeamGoalieDepthChart>>(),
             NhlV3ScoresDepthChartsGoaliesError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -85,14 +85,14 @@ public sealed class NhlV3Scores
     /// Games - by Date [Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Game7"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameNhlApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NhlV3ScoresGamesByDateFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full scores and gameday info, including weather, referee, infotainment odds, as well as all of the period scores and full-time score, delivered as the game ends.
     /// </remarks>
-    public Task<IReadOnlyList<Game7>> NhlV3ScoresGamesByDateFinal(NhlV3ScoresGamesByDateFinalRequest request,
+    public Task<IReadOnlyList<GameNhlApi>> NhlV3ScoresGamesByDateFinal(NhlV3ScoresGamesByDateFinalRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -102,9 +102,9 @@ public sealed class NhlV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Game7>>(),
+            JsonResponse.Create<IReadOnlyList<GameNhlApi>>(),
             NhlV3ScoresGamesByDateFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -112,14 +112,14 @@ public sealed class NhlV3Scores
     /// Games - by Date [Live &amp; Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Game7"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameNhlApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NhlV3ScoresGamesByDateLiveFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full scores and gameday info delivered live and post-game. Live data includes half and score info. Gameday info includes TV channel etc
     /// </remarks>
-    public Task<IReadOnlyList<Game7>> NhlV3ScoresGamesByDateLiveFinal(NhlV3ScoresGamesByDateLiveFinalRequest request,
+    public Task<IReadOnlyList<GameNhlApi>> NhlV3ScoresGamesByDateLiveFinal(NhlV3ScoresGamesByDateLiveFinalRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -129,9 +129,9 @@ public sealed class NhlV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Game7>>(),
+            JsonResponse.Create<IReadOnlyList<GameNhlApi>>(),
             NhlV3ScoresGamesByDateLiveFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -139,14 +139,14 @@ public sealed class NhlV3Scores
     /// Games (Basic) - by Date [Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ScoreBasic3"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ScoreBasicNhlApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NhlV3ScoresGamesBasicByDateFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// A slimmed-down score endpoint, giving just the period scores and final score, for simple applications.
     /// </remarks>
-    public Task<IReadOnlyList<ScoreBasic3>> NhlV3ScoresGamesBasicByDateFinal(NhlV3ScoresGamesBasicByDateFinalRequest request,
+    public Task<IReadOnlyList<ScoreBasicNhlApi>> NhlV3ScoresGamesBasicByDateFinal(NhlV3ScoresGamesBasicByDateFinalRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -156,9 +156,9 @@ public sealed class NhlV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<ScoreBasic3>>(),
+            JsonResponse.Create<IReadOnlyList<ScoreBasicNhlApi>>(),
             NhlV3ScoresGamesBasicByDateFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -166,14 +166,14 @@ public sealed class NhlV3Scores
     /// Games (Basic) - by Date [Live &amp; Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ScoreBasic3"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ScoreBasicNhlApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NhlV3ScoresGamesBasicByDateLiveFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// This endpoint simply delivers period, clock, period score and total score live; no gameday info is included.
     /// </remarks>
-    public Task<IReadOnlyList<ScoreBasic3>> NhlV3ScoresGamesBasicByDateLiveFinal(NhlV3ScoresGamesBasicByDateLiveFinalRequest request,
+    public Task<IReadOnlyList<ScoreBasicNhlApi>> NhlV3ScoresGamesBasicByDateLiveFinal(NhlV3ScoresGamesBasicByDateLiveFinalRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -183,9 +183,9 @@ public sealed class NhlV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<ScoreBasic3>>(),
+            JsonResponse.Create<IReadOnlyList<ScoreBasicNhlApi>>(),
             NhlV3ScoresGamesBasicByDateLiveFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -193,14 +193,14 @@ public sealed class NhlV3Scores
     /// News
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="News1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="NewsNhlApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NhlV3ScoresNewsError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Basic RotoBaller news feed, with limited stories available.
     /// </remarks>
-    public Task<IReadOnlyList<News1>> NhlV3ScoresNews(NhlV3ScoresNewsRequest request,
+    public Task<IReadOnlyList<NewsNhlApi>> NhlV3ScoresNews(NhlV3ScoresNewsRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -210,9 +210,9 @@ public sealed class NhlV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<News1>>(),
+            JsonResponse.Create<IReadOnlyList<NewsNhlApi>>(),
             NhlV3ScoresNewsError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -220,14 +220,14 @@ public sealed class NhlV3Scores
     /// News - by Date
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="News1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="NewsNhlApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NhlV3ScoresNewsByDateError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Basic RotoBaller news feed, with limited stories available, called by date.
     /// </remarks>
-    public Task<IReadOnlyList<News1>> NhlV3ScoresNewsByDate(NhlV3ScoresNewsByDateRequest request,
+    public Task<IReadOnlyList<NewsNhlApi>> NhlV3ScoresNewsByDate(NhlV3ScoresNewsByDateRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -237,9 +237,9 @@ public sealed class NhlV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<News1>>(),
+            JsonResponse.Create<IReadOnlyList<NewsNhlApi>>(),
             NhlV3ScoresNewsByDateError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -247,14 +247,14 @@ public sealed class NhlV3Scores
     /// Player Details - by Active
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Player3"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerNhlApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NhlV3ScoresPlayerDetailsByActiveError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full player bio and details, including injury notes, for all active players.
     /// </remarks>
-    public Task<IReadOnlyList<Player3>> NhlV3ScoresPlayerDetailsByActive(NhlV3ScoresPlayerDetailsByActiveRequest request,
+    public Task<IReadOnlyList<PlayerNhlApi>> NhlV3ScoresPlayerDetailsByActive(NhlV3ScoresPlayerDetailsByActiveRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -264,9 +264,9 @@ public sealed class NhlV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Player3>>(),
+            JsonResponse.Create<IReadOnlyList<PlayerNhlApi>>(),
             NhlV3ScoresPlayerDetailsByActiveError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -274,14 +274,14 @@ public sealed class NhlV3Scores
     /// Player Details - by Active
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerBasic3"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerBasicNhlApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NhlV3ScoresPlayerDetailsByActive2Error"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full player bio and details, including injury notes, for all active players.
     /// </remarks>
-    public Task<IReadOnlyList<PlayerBasic3>> NhlV3ScoresPlayerDetailsByActive2(NhlV3ScoresPlayerDetailsByActive2Request request,
+    public Task<IReadOnlyList<PlayerBasicNhlApi>> NhlV3ScoresPlayerDetailsByActive2(NhlV3ScoresPlayerDetailsByActive2Request request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -291,9 +291,9 @@ public sealed class NhlV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<PlayerBasic3>>(),
+            JsonResponse.Create<IReadOnlyList<PlayerBasicNhlApi>>(),
             NhlV3ScoresPlayerDetailsByActive2Error.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -301,14 +301,14 @@ public sealed class NhlV3Scores
     /// Player Details - by Free Agents
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Player3"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerNhlApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NhlV3ScoresPlayerDetailsByFreeAgentsError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full player bio and details, including injury notes, for all available free agents unattached to a team.
     /// </remarks>
-    public Task<IReadOnlyList<Player3>> NhlV3ScoresPlayerDetailsByFreeAgents(NhlV3ScoresPlayerDetailsByFreeAgentsRequest request,
+    public Task<IReadOnlyList<PlayerNhlApi>> NhlV3ScoresPlayerDetailsByFreeAgents(NhlV3ScoresPlayerDetailsByFreeAgentsRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -318,9 +318,9 @@ public sealed class NhlV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Player3>>(),
+            JsonResponse.Create<IReadOnlyList<PlayerNhlApi>>(),
             NhlV3ScoresPlayerDetailsByFreeAgentsError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -328,14 +328,14 @@ public sealed class NhlV3Scores
     /// Player Details - by Free Agents
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerBasic3"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerBasicNhlApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NhlV3ScoresPlayerDetailsByFreeAgents2Error"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full player bio and details, including injury notes, for all available free agents unattached to a team.
     /// </remarks>
-    public Task<IReadOnlyList<PlayerBasic3>> NhlV3ScoresPlayerDetailsByFreeAgents2(NhlV3ScoresPlayerDetailsByFreeAgents2Request request,
+    public Task<IReadOnlyList<PlayerBasicNhlApi>> NhlV3ScoresPlayerDetailsByFreeAgents2(NhlV3ScoresPlayerDetailsByFreeAgents2Request request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -345,9 +345,9 @@ public sealed class NhlV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<PlayerBasic3>>(),
+            JsonResponse.Create<IReadOnlyList<PlayerBasicNhlApi>>(),
             NhlV3ScoresPlayerDetailsByFreeAgents2Error.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -355,14 +355,14 @@ public sealed class NhlV3Scores
     /// Players Details - by Team
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Player3"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerNhlApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NhlV3ScoresPlayersDetailsByTeamError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full player bio and details, including injury notes, for all players on a given team.
     /// </remarks>
-    public Task<IReadOnlyList<Player3>> NhlV3ScoresPlayersDetailsByTeam(NhlV3ScoresPlayersDetailsByTeamRequest request,
+    public Task<IReadOnlyList<PlayerNhlApi>> NhlV3ScoresPlayersDetailsByTeam(NhlV3ScoresPlayersDetailsByTeamRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -372,9 +372,9 @@ public sealed class NhlV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Player3>>(),
+            JsonResponse.Create<IReadOnlyList<PlayerNhlApi>>(),
             NhlV3ScoresPlayersDetailsByTeamError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -382,14 +382,14 @@ public sealed class NhlV3Scores
     /// Players Profiles - by Team
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerBasic3"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerBasicNhlApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NhlV3ScoresPlayersProfilesByTeamError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Roster information for a given team. Player profiles include basic biographical information, position, college, and current team (if attached to a team.) Specify a team tricode parameter to receive all players currently on that team.
     /// </remarks>
-    public Task<IReadOnlyList<PlayerBasic3>> NhlV3ScoresPlayersProfilesByTeam(NhlV3ScoresPlayersProfilesByTeamRequest request,
+    public Task<IReadOnlyList<PlayerBasicNhlApi>> NhlV3ScoresPlayersProfilesByTeam(NhlV3ScoresPlayersProfilesByTeamRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -399,9 +399,9 @@ public sealed class NhlV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<PlayerBasic3>>(),
+            JsonResponse.Create<IReadOnlyList<PlayerBasicNhlApi>>(),
             NhlV3ScoresPlayersProfilesByTeamError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -409,14 +409,14 @@ public sealed class NhlV3Scores
     /// Referees
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Referee1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="RefereeNhlApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NhlV3ScoresRefereesError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the full list of NHL Referees.
     /// </remarks>
-    public Task<IReadOnlyList<Referee1>> NhlV3ScoresReferees(NhlV3ScoresRefereesRequest request,
+    public Task<IReadOnlyList<RefereeNhlApi>> NhlV3ScoresReferees(NhlV3ScoresRefereesRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -426,9 +426,9 @@ public sealed class NhlV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Referee1>>(),
+            JsonResponse.Create<IReadOnlyList<RefereeNhlApi>>(),
             NhlV3ScoresRefereesError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -436,14 +436,14 @@ public sealed class NhlV3Scores
     /// Schedules
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Game7"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameNhlApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NhlV3ScoresSchedulesError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Home and away teams, date and time, season type and week etc. are included. Also includes gameday information. This includes full stadium information (capacity, lat/long, surface etc.), top-line betting information (spread, moneyline, total), weather conditions, and broadcast information.
     /// </remarks>
-    public Task<IReadOnlyList<Game7>> NhlV3ScoresSchedules(NhlV3ScoresSchedulesRequest request,
+    public Task<IReadOnlyList<GameNhlApi>> NhlV3ScoresSchedules(NhlV3ScoresSchedulesRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -453,9 +453,9 @@ public sealed class NhlV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Game7>>(),
+            JsonResponse.Create<IReadOnlyList<GameNhlApi>>(),
             NhlV3ScoresSchedulesError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -463,14 +463,14 @@ public sealed class NhlV3Scores
     /// Schedules (Basic)
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ScheduleBasic3"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ScheduleBasicNhlApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NhlV3ScoresSchedulesBasicError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// A lightweight schedule endpoint without gameday information. Home and away teams, the date and time of the game, and season type, week etc. are included. Ideal for the most basic information required to build a schedule.
     /// </remarks>
-    public Task<IReadOnlyList<ScheduleBasic3>> NhlV3ScoresSchedulesBasic(NhlV3ScoresSchedulesBasicRequest request,
+    public Task<IReadOnlyList<ScheduleBasicNhlApi>> NhlV3ScoresSchedulesBasic(NhlV3ScoresSchedulesBasicRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -480,9 +480,9 @@ public sealed class NhlV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<ScheduleBasic3>>(),
+            JsonResponse.Create<IReadOnlyList<ScheduleBasicNhlApi>>(),
             NhlV3ScoresSchedulesBasicError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -490,14 +490,14 @@ public sealed class NhlV3Scores
     /// Season - Current
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="Season"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="SeasonNhlApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NhlV3ScoresSeasonCurrentError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Year of the current season. This value changes at the start of the new league year. For leagues that run over two years, this is the year the season starts, not ends.
     /// </remarks>
-    public Task<Season> NhlV3ScoresSeasonCurrent(NhlV3ScoresSeasonCurrentRequest request,
+    public Task<SeasonNhlApi> NhlV3ScoresSeasonCurrent(NhlV3ScoresSeasonCurrentRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -507,9 +507,9 @@ public sealed class NhlV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<Season>(),
+            JsonResponse.Create<SeasonNhlApi>(),
             NhlV3ScoresSeasonCurrentError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -517,14 +517,14 @@ public sealed class NhlV3Scores
     /// Stadiums
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Stadium1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="StadiumNhlApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NhlV3ScoresStadiumsError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns all stadiums in the league with capacity, surface, latitude/longitude, city and state (and where applicable country.)
     /// </remarks>
-    public Task<IReadOnlyList<Stadium1>> NhlV3ScoresStadiums(NhlV3ScoresStadiumsRequest request,
+    public Task<IReadOnlyList<StadiumNhlApi>> NhlV3ScoresStadiums(NhlV3ScoresStadiumsRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -534,9 +534,9 @@ public sealed class NhlV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Stadium1>>(),
+            JsonResponse.Create<IReadOnlyList<StadiumNhlApi>>(),
             NhlV3ScoresStadiumsError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -544,14 +544,14 @@ public sealed class NhlV3Scores
     /// Standings
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Standing3"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="StandingNhlApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NhlV3ScoresStandingsError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Includes regular season standings in division and conference, from which postseason seeding can be derived.
     /// </remarks>
-    public Task<IReadOnlyList<Standing3>> NhlV3ScoresStandings(NhlV3ScoresStandingsRequest request,
+    public Task<IReadOnlyList<StandingNhlApi>> NhlV3ScoresStandings(NhlV3ScoresStandingsRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -561,9 +561,9 @@ public sealed class NhlV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Standing3>>(),
+            JsonResponse.Create<IReadOnlyList<StandingNhlApi>>(),
             NhlV3ScoresStandingsError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -571,14 +571,14 @@ public sealed class NhlV3Scores
     /// Team Game Logs - by Season
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamGame3"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamGameNhlApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NhlV3ScoresTeamGameLogsBySeasonError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Game-by-game log of total team statistics for a given season, split up by game (not aggregated into season totals.)
     /// </remarks>
-    public Task<IReadOnlyList<TeamGame3>> NhlV3ScoresTeamGameLogsBySeason(NhlV3ScoresTeamGameLogsBySeasonRequest request,
+    public Task<IReadOnlyList<TeamGameNhlApi>> NhlV3ScoresTeamGameLogsBySeason(NhlV3ScoresTeamGameLogsBySeasonRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -593,9 +593,9 @@ public sealed class NhlV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<TeamGame3>>(),
+            JsonResponse.Create<IReadOnlyList<TeamGameNhlApi>>(),
             NhlV3ScoresTeamGameLogsBySeasonError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -603,14 +603,14 @@ public sealed class NhlV3Scores
     /// Team Game Stats - by Date [Live &amp; Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamGame3"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamGameNhlApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NhlV3ScoresTeamGameStatsByDateLiveFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the box score statistical record team-wide (aggregated from all players) for all games on a given date, both live and post-game.
     /// </remarks>
-    public Task<IReadOnlyList<TeamGame3>> NhlV3ScoresTeamGameStatsByDateLiveFinal(NhlV3ScoresTeamGameStatsByDateLiveFinalRequest request,
+    public Task<IReadOnlyList<TeamGameNhlApi>> NhlV3ScoresTeamGameStatsByDateLiveFinal(NhlV3ScoresTeamGameStatsByDateLiveFinalRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -620,9 +620,9 @@ public sealed class NhlV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<TeamGame3>>(),
+            JsonResponse.Create<IReadOnlyList<TeamGameNhlApi>>(),
             NhlV3ScoresTeamGameStatsByDateLiveFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -630,14 +630,14 @@ public sealed class NhlV3Scores
     /// Team Profiles - All
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Team3"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamNhlApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NhlV3ScoresTeamProfilesAllError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full team information: team name and city, conference and division, and colors. Also contains basic fantasy info such as IDs as well as full stadium data. This endpoint returns all teams regardless of current active status.
     /// </remarks>
-    public Task<IReadOnlyList<Team3>> NhlV3ScoresTeamProfilesAll(NhlV3ScoresTeamProfilesAllRequest request,
+    public Task<IReadOnlyList<TeamNhlApi>> NhlV3ScoresTeamProfilesAll(NhlV3ScoresTeamProfilesAllRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -647,9 +647,9 @@ public sealed class NhlV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Team3>>(),
+            JsonResponse.Create<IReadOnlyList<TeamNhlApi>>(),
             NhlV3ScoresTeamProfilesAllError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -657,14 +657,14 @@ public sealed class NhlV3Scores
     /// Team Profiles - by Active
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Team3"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamNhlApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NhlV3ScoresTeamProfilesByActiveError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full team information: team name and city, conference and division, and colors. Also contains basic fantasy info such as IDs as well as full stadium data. This endpoint returns the teams currently active in the league.
     /// </remarks>
-    public Task<IReadOnlyList<Team3>> NhlV3ScoresTeamProfilesByActive(NhlV3ScoresTeamProfilesByActiveRequest request,
+    public Task<IReadOnlyList<TeamNhlApi>> NhlV3ScoresTeamProfilesByActive(NhlV3ScoresTeamProfilesByActiveRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -674,9 +674,9 @@ public sealed class NhlV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Team3>>(),
+            JsonResponse.Create<IReadOnlyList<TeamNhlApi>>(),
             NhlV3ScoresTeamProfilesByActiveError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -684,14 +684,14 @@ public sealed class NhlV3Scores
     /// Team Profiles - by Season
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Team3"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamNhlApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NhlV3ScoresTeamProfilesBySeasonError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full team information: team name and city, conference and division, and colors. Also contains basic fantasy info such as IDs as well as full stadium data. This endpoint returns the active teams for a given season.
     /// </remarks>
-    public Task<IReadOnlyList<Team3>> NhlV3ScoresTeamProfilesBySeason(NhlV3ScoresTeamProfilesBySeasonRequest request,
+    public Task<IReadOnlyList<TeamNhlApi>> NhlV3ScoresTeamProfilesBySeason(NhlV3ScoresTeamProfilesBySeasonRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -701,9 +701,9 @@ public sealed class NhlV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Team3>>(),
+            JsonResponse.Create<IReadOnlyList<TeamNhlApi>>(),
             NhlV3ScoresTeamProfilesBySeasonError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -711,14 +711,14 @@ public sealed class NhlV3Scores
     /// Team Season Stats
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamSeason3"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamSeasonNhlApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NhlV3ScoresTeamSeasonStatsError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns all season-long stats (i.e. the season total, not each individual game record) for all teams (aggregated from all players) for a given season.
     /// </remarks>
-    public Task<IReadOnlyList<TeamSeason3>> NhlV3ScoresTeamSeasonStats(NhlV3ScoresTeamSeasonStatsRequest request,
+    public Task<IReadOnlyList<TeamSeasonNhlApi>> NhlV3ScoresTeamSeasonStats(NhlV3ScoresTeamSeasonStatsRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -728,9 +728,9 @@ public sealed class NhlV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<TeamSeason3>>(),
+            JsonResponse.Create<IReadOnlyList<TeamSeasonNhlApi>>(),
             NhlV3ScoresTeamSeasonStatsError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -738,14 +738,14 @@ public sealed class NhlV3Scores
     /// Transactions
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Transaction"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TransactionNhlApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NhlV3ScoresTransactionsError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Transactions, such as injuries and assignments and trades, are organized here by date.
     /// </remarks>
-    public Task<IReadOnlyList<Transaction>> NhlV3ScoresTransactions(NhlV3ScoresTransactionsRequest request,
+    public Task<IReadOnlyList<TransactionNhlApi>> NhlV3ScoresTransactions(NhlV3ScoresTransactionsRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -755,9 +755,9 @@ public sealed class NhlV3Scores
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Transaction>>(),
+            JsonResponse.Create<IReadOnlyList<TransactionNhlApi>>(),
             NhlV3ScoresTransactionsError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 }

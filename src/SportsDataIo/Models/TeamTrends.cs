@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using SportsDataIo.Core.Extensions;
 using SportsDataIo.Core.Models;
 
 namespace SportsDataIo.Models;
@@ -25,7 +27,7 @@ public record TeamTrends
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("UpcomingGame")]
-    public Score1? UpcomingGame { get; init; }
+    public ScoreTeamTrends? UpcomingGame { get; init; }
 
     /// <summary>
     /// The collection of Game Trends for this team
@@ -36,4 +38,32 @@ public record TeamTrends
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(TeamTrends? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Team.ValueEquals(other.Team)
+            && TeamId.ValueEquals(other.TeamId)
+            && UpcomingGame.ValueEquals(other.UpcomingGame)
+            && TeamGameTrends.ValueEquals(other.TeamGameTrends)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Team);
+        hash.AddValue(TeamId);
+        hash.AddValue(UpcomingGame);
+        hash.AddValue(TeamGameTrends);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

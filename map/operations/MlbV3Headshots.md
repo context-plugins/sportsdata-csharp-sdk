@@ -10,15 +10,15 @@ Accessor: `client.MlbV3Headshots` · Source: `src/SportsDataIo/Api/MlbV3Headshot
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MlbV3HeadshotsHeadshots(MlbV3HeadshotsHeadshotsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `IReadOnlyList<Headshot>`
+- **Returns**: `IReadOnlyList<HeadshotMlbApi>`
 - **Error**: `ApiException<MlbV3HeadshotsHeadshotsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `MlbV3HeadshotsHeadshotsRequest` | `src/SportsDataIo/Requests/MlbV3Headshots/MlbV3HeadshotsHeadshotsRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `Headshot` | `src/SportsDataIo/Models/Headshot.cs` |
+| `HeadshotMlbApi` | `src/SportsDataIo/Models/HeadshotMlbApi.cs` |
 | `MlbV3HeadshotsHeadshotsError` | `src/SportsDataIo/Errors/MlbV3HeadshotsHeadshotsError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 

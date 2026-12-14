@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using SportsDataIo.Core.Extensions;
 using SportsDataIo.Core.Models;
 
 namespace SportsDataIo.Models;
@@ -99,4 +101,50 @@ public record Fight
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(Fight? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return FightId.ValueEquals(other.FightId)
+            && Order.ValueEquals(other.Order)
+            && Status.ValueEquals(other.Status)
+            && WeightClass.ValueEquals(other.WeightClass)
+            && CardSegment.ValueEquals(other.CardSegment)
+            && Referee.ValueEquals(other.Referee)
+            && Rounds.ValueEquals(other.Rounds)
+            && ResultClock.ValueEquals(other.ResultClock)
+            && ResultRound.ValueEquals(other.ResultRound)
+            && ResultType.ValueEquals(other.ResultType)
+            && WinnerId.ValueEquals(other.WinnerId)
+            && Fighters.ValueEquals(other.Fighters)
+            && Active.ValueEquals(other.Active)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(FightId);
+        hash.AddValue(Order);
+        hash.AddValue(Status);
+        hash.AddValue(WeightClass);
+        hash.AddValue(CardSegment);
+        hash.AddValue(Referee);
+        hash.AddValue(Rounds);
+        hash.AddValue(ResultClock);
+        hash.AddValue(ResultRound);
+        hash.AddValue(ResultType);
+        hash.AddValue(WinnerId);
+        hash.AddValue(Fighters);
+        hash.AddValue(Active);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

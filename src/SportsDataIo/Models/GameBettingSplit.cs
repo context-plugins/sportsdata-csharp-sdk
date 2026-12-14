@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using SportsDataIo.Core.Extensions;
 using SportsDataIo.Core.Models;
 
 namespace SportsDataIo.Models;
@@ -71,4 +73,42 @@ public record GameBettingSplit
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(GameBettingSplit? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return ScoreId.ValueEquals(other.ScoreId)
+            && GameKey.ValueEquals(other.GameKey)
+            && SeasonType.ValueEquals(other.SeasonType)
+            && Season.ValueEquals(other.Season)
+            && Week.ValueEquals(other.Week)
+            && Date.ValueEquals(other.Date)
+            && AwayTeam.ValueEquals(other.AwayTeam)
+            && HomeTeam.ValueEquals(other.HomeTeam)
+            && BettingMarketSplits.ValueEquals(other.BettingMarketSplits)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(ScoreId);
+        hash.AddValue(GameKey);
+        hash.AddValue(SeasonType);
+        hash.AddValue(Season);
+        hash.AddValue(Week);
+        hash.AddValue(Date);
+        hash.AddValue(AwayTeam);
+        hash.AddValue(HomeTeam);
+        hash.AddValue(BettingMarketSplits);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

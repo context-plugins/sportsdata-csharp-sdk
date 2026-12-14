@@ -31,14 +31,14 @@ public sealed class NhlV3Projections
     /// DFS Slates - by Date
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="DfsSlate"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="DfsSlateNhlApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NhlV3ProjectionsDfsSlatesByDateError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns DFS Slates which have not yet started, with their player and salary information.
     /// </remarks>
-    public Task<IReadOnlyList<DfsSlate>> NhlV3ProjectionsDfsSlatesByDate(NhlV3ProjectionsDfsSlatesByDateRequest request,
+    public Task<IReadOnlyList<DfsSlateNhlApi>> NhlV3ProjectionsDfsSlatesByDate(NhlV3ProjectionsDfsSlatesByDateRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -48,9 +48,9 @@ public sealed class NhlV3Projections
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<DfsSlate>>(),
+            JsonResponse.Create<IReadOnlyList<DfsSlateNhlApi>>(),
             NhlV3ProjectionsDfsSlatesByDateError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -58,14 +58,14 @@ public sealed class NhlV3Projections
     /// Player Details - by Injured
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Player3"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerNhlApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NhlV3ProjectionsPlayerDetailsByInjuredError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// This endpoint provides all currently injured NHL players, along with injury details.
     /// </remarks>
-    public Task<IReadOnlyList<Player3>> NhlV3ProjectionsPlayerDetailsByInjured(NhlV3ProjectionsPlayerDetailsByInjuredRequest request,
+    public Task<IReadOnlyList<PlayerNhlApi>> NhlV3ProjectionsPlayerDetailsByInjured(NhlV3ProjectionsPlayerDetailsByInjuredRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -75,9 +75,9 @@ public sealed class NhlV3Projections
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Player3>>(),
+            JsonResponse.Create<IReadOnlyList<PlayerNhlApi>>(),
             NhlV3ProjectionsPlayerDetailsByInjuredError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -85,14 +85,14 @@ public sealed class NhlV3Projections
     /// Projected Player Game Stats - by Date
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerGameProjection3"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerGameProjectionNhlApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NhlV3ProjectionsProjectedPlayerGameStatsByDateError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// SportsDataIO's proprietary projections, including DFS salary information and injuries, for fantasy players, called by date.
     /// </remarks>
-    public Task<IReadOnlyList<PlayerGameProjection3>> NhlV3ProjectionsProjectedPlayerGameStatsByDate(NhlV3ProjectionsProjectedPlayerGameStatsByDateRequest request,
+    public Task<IReadOnlyList<PlayerGameProjectionNhlApi>> NhlV3ProjectionsProjectedPlayerGameStatsByDate(NhlV3ProjectionsProjectedPlayerGameStatsByDateRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -102,9 +102,9 @@ public sealed class NhlV3Projections
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<PlayerGameProjection3>>(),
+            JsonResponse.Create<IReadOnlyList<PlayerGameProjectionNhlApi>>(),
             NhlV3ProjectionsProjectedPlayerGameStatsByDateError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -112,7 +112,7 @@ public sealed class NhlV3Projections
     /// Starting Goaltenders - by Date
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="StartingGoaltenders"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NhlV3ProjectionsStartingGoaltendersByDateError"/> when the server returns an error response.</exception>
@@ -131,7 +131,7 @@ public sealed class NhlV3Projections
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<StartingGoaltenders>>(),
             NhlV3ProjectionsStartingGoaltendersByDateError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 }

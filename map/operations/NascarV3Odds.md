@@ -11,15 +11,15 @@ Accessor: `client.NascarV3Odds` · Source: `src/SportsDataIo/Api/NascarV3Odds.cs
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NascarV3OddsBettingEventsByDate(NascarV3OddsBettingEventsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
-- **Returns**: `IReadOnlyList<BettingEvent5>`
+- **Returns**: `IReadOnlyList<BettingEventNascarApi>`
 - **Error**: `ApiException<NascarV3OddsBettingEventsByDateError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `NascarV3OddsBettingEventsByDateRequest` | `src/SportsDataIo/Requests/NascarV3Odds/NascarV3OddsBettingEventsByDateRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `BettingEvent5` | `src/SportsDataIo/Models/BettingEvent5.cs` |
+| `BettingEventNascarApi` | `src/SportsDataIo/Models/BettingEventNascarApi.cs` |
 | `NascarV3OddsBettingEventsByDateError` | `src/SportsDataIo/Errors/NascarV3OddsBettingEventsByDateError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -28,15 +28,15 @@ Accessor: `client.NascarV3Odds` · Source: `src/SportsDataIo/Api/NascarV3Odds.cs
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NascarV3OddsBettingEventsBySeason(NascarV3OddsBettingEventsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`
-- **Returns**: `IReadOnlyList<BettingEvent5>`
+- **Returns**: `IReadOnlyList<BettingEventNascarApi>`
 - **Error**: `ApiException<NascarV3OddsBettingEventsBySeasonError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `NascarV3OddsBettingEventsBySeasonRequest` | `src/SportsDataIo/Requests/NascarV3Odds/NascarV3OddsBettingEventsBySeasonRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `BettingEvent5` | `src/SportsDataIo/Models/BettingEvent5.cs` |
+| `BettingEventNascarApi` | `src/SportsDataIo/Models/BettingEventNascarApi.cs` |
 | `NascarV3OddsBettingEventsBySeasonError` | `src/SportsDataIo/Errors/NascarV3OddsBettingEventsBySeasonError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -45,15 +45,15 @@ Accessor: `client.NascarV3Odds` · Source: `src/SportsDataIo/Api/NascarV3Odds.cs
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NascarV3OddsBettingMarket(NascarV3OddsBettingMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `MarketId`
-- **Returns**: `BettingMarket3`
+- **Returns**: `BettingMarketNascarApi`
 - **Error**: `ApiException<NascarV3OddsBettingMarketError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `NascarV3OddsBettingMarketRequest` | `src/SportsDataIo/Requests/NascarV3Odds/NascarV3OddsBettingMarketRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `BettingMarket3` | `src/SportsDataIo/Models/BettingMarket3.cs` |
+| `BettingMarketNascarApi` | `src/SportsDataIo/Models/BettingMarketNascarApi.cs` |
 | `NascarV3OddsBettingMarketError` | `src/SportsDataIo/Errors/NascarV3OddsBettingMarketError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -63,16 +63,16 @@ Accessor: `client.NascarV3Odds` · Source: `src/SportsDataIo/Api/NascarV3Odds.cs
 - **Signature**: `NascarV3OddsBettingMarketsByEvent(NascarV3OddsBettingMarketsByEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `EventId`
 - **Query params (wire ← C#)**: `include` ← `Include`
-- **Returns**: `IReadOnlyList<BettingMarket3>`
+- **Returns**: `IReadOnlyList<BettingMarketNascarApi>`
 - **Error**: `ApiException<NascarV3OddsBettingMarketsByEventError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `NascarV3OddsBettingMarketsByEventRequest` | `src/SportsDataIo/Requests/NascarV3Odds/NascarV3OddsBettingMarketsByEventRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
 | `Include` | `src/SportsDataIo/Models/Enums/Include.cs` |
-| `BettingMarket3` | `src/SportsDataIo/Models/BettingMarket3.cs` |
+| `BettingMarketNascarApi` | `src/SportsDataIo/Models/BettingMarketNascarApi.cs` |
 | `NascarV3OddsBettingMarketsByEventError` | `src/SportsDataIo/Errors/NascarV3OddsBettingMarketsByEventError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -82,16 +82,16 @@ Accessor: `client.NascarV3Odds` · Source: `src/SportsDataIo/Api/NascarV3Odds.cs
 - **Signature**: `NascarV3OddsBettingMarketsByMarketType(NascarV3OddsBettingMarketsByMarketTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `EventId`, `MarketTypeId`
 - **Query params (wire ← C#)**: `include` ← `Include`
-- **Returns**: `IReadOnlyList<BettingMarket3>`
+- **Returns**: `IReadOnlyList<BettingMarketNascarApi>`
 - **Error**: `ApiException<NascarV3OddsBettingMarketsByMarketTypeError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `NascarV3OddsBettingMarketsByMarketTypeRequest` | `src/SportsDataIo/Requests/NascarV3Odds/NascarV3OddsBettingMarketsByMarketTypeRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
 | `Include` | `src/SportsDataIo/Models/Enums/Include.cs` |
-| `BettingMarket3` | `src/SportsDataIo/Models/BettingMarket3.cs` |
+| `BettingMarketNascarApi` | `src/SportsDataIo/Models/BettingMarketNascarApi.cs` |
 | `NascarV3OddsBettingMarketsByMarketTypeError` | `src/SportsDataIo/Errors/NascarV3OddsBettingMarketsByMarketTypeError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -101,16 +101,16 @@ Accessor: `client.NascarV3Odds` · Source: `src/SportsDataIo/Api/NascarV3Odds.cs
 - **Signature**: `NascarV3OddsBettingMarketsByRace(NascarV3OddsBettingMarketsByRaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `RaceId`
 - **Query params (wire ← C#)**: `include` ← `Include`
-- **Returns**: `IReadOnlyList<BettingMarket3>`
+- **Returns**: `IReadOnlyList<BettingMarketNascarApi>`
 - **Error**: `ApiException<NascarV3OddsBettingMarketsByRaceError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `NascarV3OddsBettingMarketsByRaceRequest` | `src/SportsDataIo/Requests/NascarV3Odds/NascarV3OddsBettingMarketsByRaceRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
 | `Include` | `src/SportsDataIo/Models/Enums/Include.cs` |
-| `BettingMarket3` | `src/SportsDataIo/Models/BettingMarket3.cs` |
+| `BettingMarketNascarApi` | `src/SportsDataIo/Models/BettingMarketNascarApi.cs` |
 | `NascarV3OddsBettingMarketsByRaceError` | `src/SportsDataIo/Errors/NascarV3OddsBettingMarketsByRaceError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -118,15 +118,15 @@ Accessor: `client.NascarV3Odds` · Source: `src/SportsDataIo/Api/NascarV3Odds.cs
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NascarV3OddsBettingMetadata(NascarV3OddsBettingMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `BettingEntityMetadataCollection3`
+- **Returns**: `BettingEntityMetadataCollectionNascarApi`
 - **Error**: `ApiException<NascarV3OddsBettingMetadataError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `NascarV3OddsBettingMetadataRequest` | `src/SportsDataIo/Requests/NascarV3Odds/NascarV3OddsBettingMetadataRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `BettingEntityMetadataCollection3` | `src/SportsDataIo/Models/BettingEntityMetadataCollection3.cs` |
+| `BettingEntityMetadataCollectionNascarApi` | `src/SportsDataIo/Models/BettingEntityMetadataCollectionNascarApi.cs` |
 | `NascarV3OddsBettingMetadataError` | `src/SportsDataIo/Errors/NascarV3OddsBettingMetadataError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -137,7 +137,7 @@ Accessor: `client.NascarV3Odds` · Source: `src/SportsDataIo/Api/NascarV3Odds.cs
   - required: `Raceid`
 - **Returns**: `RaceOdds`
 - **Error**: `ApiException<NascarV3OddsRaceOddsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -154,7 +154,7 @@ Accessor: `client.NascarV3Odds` · Source: `src/SportsDataIo/Api/NascarV3Odds.cs
   - required: `Raceid`
 - **Returns**: `RaceOdds`
 - **Error**: `ApiException<NascarV3OddsRaceOddsLineMovementError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -168,15 +168,15 @@ Accessor: `client.NascarV3Odds` · Source: `src/SportsDataIo/Api/NascarV3Odds.cs
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NascarV3OddsSportsbooksByActive(NascarV3OddsSportsbooksByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `IReadOnlyList<Sportsbook>`
+- **Returns**: `IReadOnlyList<SportsbookCfbApi>`
 - **Error**: `ApiException<NascarV3OddsSportsbooksByActiveError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `NascarV3OddsSportsbooksByActiveRequest` | `src/SportsDataIo/Requests/NascarV3Odds/NascarV3OddsSportsbooksByActiveRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `Sportsbook` | `src/SportsDataIo/Models/Sportsbook.cs` |
+| `SportsbookCfbApi` | `src/SportsDataIo/Models/SportsbookCfbApi.cs` |
 | `NascarV3OddsSportsbooksByActiveError` | `src/SportsDataIo/Errors/NascarV3OddsSportsbooksByActiveError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 

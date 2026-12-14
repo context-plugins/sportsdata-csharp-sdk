@@ -5,7 +5,7 @@ using SportsDataIo.Core.Enum;
 namespace SportsDataIo.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<Split>))]
-public sealed record Split : OpenStringEnum<Split>
+public sealed class Split : OpenStringEnum<Split>
 {
     private Split(string value) : base(value)
     {

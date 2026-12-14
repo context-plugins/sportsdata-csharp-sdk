@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using SportsDataIo.Core.Extensions;
 using SportsDataIo.Core.Models;
 
 namespace SportsDataIo.Models;
@@ -11,7 +13,7 @@ public record PlayByPlay
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Score")]
-    public Score4? Score { get; init; }
+    public ScorePlayByPlay? Score { get; init; }
 
     /// <summary>
     /// The details of the quarters (including overtime periods) for the given game
@@ -29,4 +31,30 @@ public record PlayByPlay
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(PlayByPlay? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Score.ValueEquals(other.Score)
+            && Quarters.ValueEquals(other.Quarters)
+            && Plays.ValueEquals(other.Plays)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Score);
+        hash.AddValue(Quarters);
+        hash.AddValue(Plays);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

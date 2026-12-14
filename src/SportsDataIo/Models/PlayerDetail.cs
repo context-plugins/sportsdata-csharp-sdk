@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using SportsDataIo.Core.Extensions;
 using SportsDataIo.Core.Models;
 
 namespace SportsDataIo.Models;
@@ -11,7 +13,7 @@ public record PlayerDetail
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("PlayerSeason")]
-    public PlayerSeason2? PlayerSeason { get; init; }
+    public PlayerSeasonPlayerDetail? PlayerSeason { get; init; }
 
     /// <summary>
     /// The latest news associated with this player
@@ -540,4 +542,176 @@ public record PlayerDetail
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(PlayerDetail? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return PlayerSeason.ValueEquals(other.PlayerSeason)
+            && LatestNews.ValueEquals(other.LatestNews)
+            && PlayerId.ValueEquals(other.PlayerId)
+            && Team.ValueEquals(other.Team)
+            && Number.ValueEquals(other.Number)
+            && FirstName.ValueEquals(other.FirstName)
+            && LastName.ValueEquals(other.LastName)
+            && Position.ValueEquals(other.Position)
+            && Status.ValueEquals(other.Status)
+            && Height.ValueEquals(other.Height)
+            && Weight.ValueEquals(other.Weight)
+            && BirthDate.ValueEquals(other.BirthDate)
+            && College.ValueEquals(other.College)
+            && Experience.ValueEquals(other.Experience)
+            && FantasyPosition.ValueEquals(other.FantasyPosition)
+            && Active.ValueEquals(other.Active)
+            && PositionCategory.ValueEquals(other.PositionCategory)
+            && Name.ValueEquals(other.Name)
+            && Age.ValueEquals(other.Age)
+            && ExperienceString.ValueEquals(other.ExperienceString)
+            && BirthDateString.ValueEquals(other.BirthDateString)
+            && PhotoUrl.ValueEquals(other.PhotoUrl)
+            && ByeWeek.ValueEquals(other.ByeWeek)
+            && UpcomingGameOpponent.ValueEquals(other.UpcomingGameOpponent)
+            && UpcomingGameWeek.ValueEquals(other.UpcomingGameWeek)
+            && ShortName.ValueEquals(other.ShortName)
+            && AverageDraftPosition.ValueEquals(other.AverageDraftPosition)
+            && DepthPositionCategory.ValueEquals(other.DepthPositionCategory)
+            && DepthPosition.ValueEquals(other.DepthPosition)
+            && DepthOrder.ValueEquals(other.DepthOrder)
+            && DepthDisplayOrder.ValueEquals(other.DepthDisplayOrder)
+            && CurrentTeam.ValueEquals(other.CurrentTeam)
+            && CollegeDraftTeam.ValueEquals(other.CollegeDraftTeam)
+            && CollegeDraftYear.ValueEquals(other.CollegeDraftYear)
+            && CollegeDraftRound.ValueEquals(other.CollegeDraftRound)
+            && CollegeDraftPick.ValueEquals(other.CollegeDraftPick)
+            && IsUndraftedFreeAgent.ValueEquals(other.IsUndraftedFreeAgent)
+            && HeightFeet.ValueEquals(other.HeightFeet)
+            && HeightInches.ValueEquals(other.HeightInches)
+            && UpcomingOpponentRank.ValueEquals(other.UpcomingOpponentRank)
+            && UpcomingOpponentPositionRank.ValueEquals(other.UpcomingOpponentPositionRank)
+            && CurrentStatus.ValueEquals(other.CurrentStatus)
+            && UpcomingSalary.ValueEquals(other.UpcomingSalary)
+            && FantasyAlarmPlayerId.ValueEquals(other.FantasyAlarmPlayerId)
+            && SportRadarPlayerId.ValueEquals(other.SportRadarPlayerId)
+            && RotoworldPlayerId.ValueEquals(other.RotoworldPlayerId)
+            && RotoWirePlayerId.ValueEquals(other.RotoWirePlayerId)
+            && StatsPlayerId.ValueEquals(other.StatsPlayerId)
+            && SportsDirectPlayerId.ValueEquals(other.SportsDirectPlayerId)
+            && XmlTeamPlayerId.ValueEquals(other.XmlTeamPlayerId)
+            && FanDuelPlayerId.ValueEquals(other.FanDuelPlayerId)
+            && DraftKingsPlayerId.ValueEquals(other.DraftKingsPlayerId)
+            && YahooPlayerId.ValueEquals(other.YahooPlayerId)
+            && InjuryStatus.ValueEquals(other.InjuryStatus)
+            && InjuryBodyPart.ValueEquals(other.InjuryBodyPart)
+            && InjuryStartDate.ValueEquals(other.InjuryStartDate)
+            && InjuryNotes.ValueEquals(other.InjuryNotes)
+            && FanDuelName.ValueEquals(other.FanDuelName)
+            && DraftKingsName.ValueEquals(other.DraftKingsName)
+            && YahooName.ValueEquals(other.YahooName)
+            && FantasyPositionDepthOrder.ValueEquals(other.FantasyPositionDepthOrder)
+            && InjuryPractice.ValueEquals(other.InjuryPractice)
+            && InjuryPracticeDescription.ValueEquals(other.InjuryPracticeDescription)
+            && DeclaredInactive.ValueEquals(other.DeclaredInactive)
+            && UpcomingFanDuelSalary.ValueEquals(other.UpcomingFanDuelSalary)
+            && UpcomingDraftKingsSalary.ValueEquals(other.UpcomingDraftKingsSalary)
+            && UpcomingYahooSalary.ValueEquals(other.UpcomingYahooSalary)
+            && TeamId.ValueEquals(other.TeamId)
+            && GlobalTeamId.ValueEquals(other.GlobalTeamId)
+            && FantasyDraftPlayerId.ValueEquals(other.FantasyDraftPlayerId)
+            && FantasyDraftName.ValueEquals(other.FantasyDraftName)
+            && UsaTodayPlayerId.ValueEquals(other.UsaTodayPlayerId)
+            && UsaTodayHeadshotUrl.ValueEquals(other.UsaTodayHeadshotUrl)
+            && UsaTodayHeadshotNoBackgroundUrl.ValueEquals(other.UsaTodayHeadshotNoBackgroundUrl)
+            && UsaTodayHeadshotUpdated.ValueEquals(other.UsaTodayHeadshotUpdated)
+            && UsaTodayHeadshotNoBackgroundUpdated.ValueEquals(other.UsaTodayHeadshotNoBackgroundUpdated)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(PlayerSeason);
+        hash.AddValue(LatestNews);
+        hash.AddValue(PlayerId);
+        hash.AddValue(Team);
+        hash.AddValue(Number);
+        hash.AddValue(FirstName);
+        hash.AddValue(LastName);
+        hash.AddValue(Position);
+        hash.AddValue(Status);
+        hash.AddValue(Height);
+        hash.AddValue(Weight);
+        hash.AddValue(BirthDate);
+        hash.AddValue(College);
+        hash.AddValue(Experience);
+        hash.AddValue(FantasyPosition);
+        hash.AddValue(Active);
+        hash.AddValue(PositionCategory);
+        hash.AddValue(Name);
+        hash.AddValue(Age);
+        hash.AddValue(ExperienceString);
+        hash.AddValue(BirthDateString);
+        hash.AddValue(PhotoUrl);
+        hash.AddValue(ByeWeek);
+        hash.AddValue(UpcomingGameOpponent);
+        hash.AddValue(UpcomingGameWeek);
+        hash.AddValue(ShortName);
+        hash.AddValue(AverageDraftPosition);
+        hash.AddValue(DepthPositionCategory);
+        hash.AddValue(DepthPosition);
+        hash.AddValue(DepthOrder);
+        hash.AddValue(DepthDisplayOrder);
+        hash.AddValue(CurrentTeam);
+        hash.AddValue(CollegeDraftTeam);
+        hash.AddValue(CollegeDraftYear);
+        hash.AddValue(CollegeDraftRound);
+        hash.AddValue(CollegeDraftPick);
+        hash.AddValue(IsUndraftedFreeAgent);
+        hash.AddValue(HeightFeet);
+        hash.AddValue(HeightInches);
+        hash.AddValue(UpcomingOpponentRank);
+        hash.AddValue(UpcomingOpponentPositionRank);
+        hash.AddValue(CurrentStatus);
+        hash.AddValue(UpcomingSalary);
+        hash.AddValue(FantasyAlarmPlayerId);
+        hash.AddValue(SportRadarPlayerId);
+        hash.AddValue(RotoworldPlayerId);
+        hash.AddValue(RotoWirePlayerId);
+        hash.AddValue(StatsPlayerId);
+        hash.AddValue(SportsDirectPlayerId);
+        hash.AddValue(XmlTeamPlayerId);
+        hash.AddValue(FanDuelPlayerId);
+        hash.AddValue(DraftKingsPlayerId);
+        hash.AddValue(YahooPlayerId);
+        hash.AddValue(InjuryStatus);
+        hash.AddValue(InjuryBodyPart);
+        hash.AddValue(InjuryStartDate);
+        hash.AddValue(InjuryNotes);
+        hash.AddValue(FanDuelName);
+        hash.AddValue(DraftKingsName);
+        hash.AddValue(YahooName);
+        hash.AddValue(FantasyPositionDepthOrder);
+        hash.AddValue(InjuryPractice);
+        hash.AddValue(InjuryPracticeDescription);
+        hash.AddValue(DeclaredInactive);
+        hash.AddValue(UpcomingFanDuelSalary);
+        hash.AddValue(UpcomingDraftKingsSalary);
+        hash.AddValue(UpcomingYahooSalary);
+        hash.AddValue(TeamId);
+        hash.AddValue(GlobalTeamId);
+        hash.AddValue(FantasyDraftPlayerId);
+        hash.AddValue(FantasyDraftName);
+        hash.AddValue(UsaTodayPlayerId);
+        hash.AddValue(UsaTodayHeadshotUrl);
+        hash.AddValue(UsaTodayHeadshotNoBackgroundUrl);
+        hash.AddValue(UsaTodayHeadshotUpdated);
+        hash.AddValue(UsaTodayHeadshotNoBackgroundUpdated);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

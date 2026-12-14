@@ -10,15 +10,15 @@ Accessor: `client.NbaV3RotoBallerPremiumNews` · Source: `src/SportsDataIo/Api/N
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NbaV3NewsRotoballerPremiumNews(NbaV3NewsRotoballerPremiumNewsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `IReadOnlyList<News>`
+- **Returns**: `IReadOnlyList<NewsNbaApi>`
 - **Error**: `ApiException<NbaV3NewsRotoballerPremiumNewsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `NbaV3NewsRotoballerPremiumNewsRequest` | `src/SportsDataIo/Requests/NbaV3RotoBallerPremiumNews/NbaV3NewsRotoballerPremiumNewsRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `News` | `src/SportsDataIo/Models/News.cs` |
+| `NewsNbaApi` | `src/SportsDataIo/Models/NewsNbaApi.cs` |
 | `NbaV3NewsRotoballerPremiumNewsError` | `src/SportsDataIo/Errors/NbaV3NewsRotoballerPremiumNewsError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -27,15 +27,15 @@ Accessor: `client.NbaV3RotoBallerPremiumNews` · Source: `src/SportsDataIo/Api/N
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NbaV3NewsRotoballerPremiumNewsByDate(NbaV3NewsRotoballerPremiumNewsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
-- **Returns**: `IReadOnlyList<News>`
+- **Returns**: `IReadOnlyList<NewsNbaApi>`
 - **Error**: `ApiException<NbaV3NewsRotoballerPremiumNewsByDateError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `NbaV3NewsRotoballerPremiumNewsByDateRequest` | `src/SportsDataIo/Requests/NbaV3RotoBallerPremiumNews/NbaV3NewsRotoballerPremiumNewsByDateRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `News` | `src/SportsDataIo/Models/News.cs` |
+| `NewsNbaApi` | `src/SportsDataIo/Models/NewsNbaApi.cs` |
 | `NbaV3NewsRotoballerPremiumNewsByDateError` | `src/SportsDataIo/Errors/NbaV3NewsRotoballerPremiumNewsByDateError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 

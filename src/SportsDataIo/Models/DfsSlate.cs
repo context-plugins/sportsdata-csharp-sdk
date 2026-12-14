@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using SportsDataIo.Core.Extensions;
 using SportsDataIo.Core.Models;
 
 namespace SportsDataIo.Models;
@@ -106,4 +108,52 @@ public record DfsSlate
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(DfsSlate? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return SlateId.ValueEquals(other.SlateId)
+            && Operator.ValueEquals(other.Operator)
+            && OperatorSlateId.ValueEquals(other.OperatorSlateId)
+            && OperatorName.ValueEquals(other.OperatorName)
+            && OperatorDay.ValueEquals(other.OperatorDay)
+            && OperatorStartTime.ValueEquals(other.OperatorStartTime)
+            && NumberOfGames.ValueEquals(other.NumberOfGames)
+            && IsMultiDaySlate.ValueEquals(other.IsMultiDaySlate)
+            && RemovedByOperator.ValueEquals(other.RemovedByOperator)
+            && OperatorGameType.ValueEquals(other.OperatorGameType)
+            && DfsSlateGames.ValueEquals(other.DfsSlateGames)
+            && DfsSlatePlayers.ValueEquals(other.DfsSlatePlayers)
+            && SlateRosterSlots.ValueEquals(other.SlateRosterSlots)
+            && SalaryCap.ValueEquals(other.SalaryCap)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(SlateId);
+        hash.AddValue(Operator);
+        hash.AddValue(OperatorSlateId);
+        hash.AddValue(OperatorName);
+        hash.AddValue(OperatorDay);
+        hash.AddValue(OperatorStartTime);
+        hash.AddValue(NumberOfGames);
+        hash.AddValue(IsMultiDaySlate);
+        hash.AddValue(RemovedByOperator);
+        hash.AddValue(OperatorGameType);
+        hash.AddValue(DfsSlateGames);
+        hash.AddValue(DfsSlatePlayers);
+        hash.AddValue(SlateRosterSlots);
+        hash.AddValue(SalaryCap);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

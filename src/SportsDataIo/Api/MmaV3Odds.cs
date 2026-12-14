@@ -31,14 +31,14 @@ public sealed class MmaV3Odds
     /// Betting Events - by Event
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingEvent6"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingEventMmaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MmaV3OddsBettingEventsByEventError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// The list of current BettingEvents for the given fight event (i.e. card of fights), from which Betting Market data can be gathered via the Betting Markets by Event endpoint, for all available Betting Market types (e.g. Player Props, Team Props.)
     /// </remarks>
-    public Task<IReadOnlyList<BettingEvent6>> MmaV3OddsBettingEventsByEvent(MmaV3OddsBettingEventsByEventRequest request,
+    public Task<IReadOnlyList<BettingEventMmaApi>> MmaV3OddsBettingEventsByEvent(MmaV3OddsBettingEventsByEventRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -48,9 +48,9 @@ public sealed class MmaV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingEvent6>>(),
+            JsonResponse.Create<IReadOnlyList<BettingEventMmaApi>>(),
             MmaV3OddsBettingEventsByEventError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -58,14 +58,14 @@ public sealed class MmaV3Odds
     /// Betting Events - Upcoming
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingEvent6"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingEventMmaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MmaV3OddsBettingEventsUpcomingError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// A list of all BettingEvents that are currently scheduled and that have associated FightIds.
     /// </remarks>
-    public Task<IReadOnlyList<BettingEvent6>> MmaV3OddsBettingEventsUpcoming(MmaV3OddsBettingEventsUpcomingRequest request,
+    public Task<IReadOnlyList<BettingEventMmaApi>> MmaV3OddsBettingEventsUpcoming(MmaV3OddsBettingEventsUpcomingRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -75,9 +75,9 @@ public sealed class MmaV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingEvent6>>(),
+            JsonResponse.Create<IReadOnlyList<BettingEventMmaApi>>(),
             MmaV3OddsBettingEventsUpcomingError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -85,14 +85,14 @@ public sealed class MmaV3Odds
     /// Betting Fighter Props - by Event
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarket4"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarketMmaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MmaV3OddsBettingFighterPropsByEventError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// This works in the same way as Betting Markets by Market Type but is prefiltered to the Player (Fighter) Props type only. Ideal if your application will only ever require Player Props, but if you also want Fight Props etc. it is recommended to use the by Market Type endpoint.
     /// </remarks>
-    public Task<IReadOnlyList<BettingMarket4>> MmaV3OddsBettingFighterPropsByEvent(MmaV3OddsBettingFighterPropsByEventRequest request,
+    public Task<IReadOnlyList<BettingMarketMmaApi>> MmaV3OddsBettingFighterPropsByEvent(MmaV3OddsBettingFighterPropsByEventRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -102,9 +102,9 @@ public sealed class MmaV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingMarket4>>(),
+            JsonResponse.Create<IReadOnlyList<BettingMarketMmaApi>>(),
             MmaV3OddsBettingFighterPropsByEventError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -112,14 +112,14 @@ public sealed class MmaV3Odds
     /// Betting Market
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="BettingMarket4"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="BettingMarketMmaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MmaV3OddsBettingMarketError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns full line movement for a given BettingMarket. Due to the sheer size of the output and the level of detail, it is intended for historical data purposes and not for the most up-to-the-second lines.
     /// </remarks>
-    public Task<BettingMarket4> MmaV3OddsBettingMarket(MmaV3OddsBettingMarketRequest request,
+    public Task<BettingMarketMmaApi> MmaV3OddsBettingMarket(MmaV3OddsBettingMarketRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -129,9 +129,9 @@ public sealed class MmaV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<BettingMarket4>(),
+            JsonResponse.Create<BettingMarketMmaApi>(),
             MmaV3OddsBettingMarketError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -139,14 +139,14 @@ public sealed class MmaV3Odds
     /// Betting Markets - by Event
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarket4"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarketMmaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MmaV3OddsBettingMarketsByEventError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the markets of all available types (e.g. Player Props, Fight Props) and available outcomes for a given BettingEventID.
     /// </remarks>
-    public Task<IReadOnlyList<BettingMarket4>> MmaV3OddsBettingMarketsByEvent(MmaV3OddsBettingMarketsByEventRequest request,
+    public Task<IReadOnlyList<BettingMarketMmaApi>> MmaV3OddsBettingMarketsByEvent(MmaV3OddsBettingMarketsByEventRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -156,9 +156,9 @@ public sealed class MmaV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingMarket4>>(),
+            JsonResponse.Create<IReadOnlyList<BettingMarketMmaApi>>(),
             MmaV3OddsBettingMarketsByEventError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -166,14 +166,14 @@ public sealed class MmaV3Odds
     /// Betting Markets - by Market Type
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarket4"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarketMmaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MmaV3OddsBettingMarketsByMarketTypeError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns Markets and available outcomes for a given event and market type requested. A lighter call than by BettingEventID as it only includes markets tagged with the specific MarketType, a full list of which is available for each sport in its Betting Metadata endpoint.
     /// </remarks>
-    public Task<IReadOnlyList<BettingMarket4>> MmaV3OddsBettingMarketsByMarketType(MmaV3OddsBettingMarketsByMarketTypeRequest request,
+    public Task<IReadOnlyList<BettingMarketMmaApi>> MmaV3OddsBettingMarketsByMarketType(MmaV3OddsBettingMarketsByMarketTypeRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -187,9 +187,9 @@ public sealed class MmaV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingMarket4>>(),
+            JsonResponse.Create<IReadOnlyList<BettingMarketMmaApi>>(),
             MmaV3OddsBettingMarketsByMarketTypeError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -197,14 +197,14 @@ public sealed class MmaV3Odds
     /// Betting Metadata
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="BettingEntityMetadataCollection4"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="BettingEntityMetadataCollectionMmaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MmaV3OddsBettingMetadataError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the list of MarketTypes, BetTypes, PeriodTypes, OutcomeTypes, and ResultTypes to map the IDs to descriptive names. Also includes a list of the MarketType, BetType &amp; PeriodType combinations which we will have resulting for.
     /// </remarks>
-    public Task<BettingEntityMetadataCollection4> MmaV3OddsBettingMetadata(MmaV3OddsBettingMetadataRequest request,
+    public Task<BettingEntityMetadataCollectionMmaApi> MmaV3OddsBettingMetadata(MmaV3OddsBettingMetadataRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -214,9 +214,9 @@ public sealed class MmaV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<BettingEntityMetadataCollection4>(),
+            JsonResponse.Create<BettingEntityMetadataCollectionMmaApi>(),
             MmaV3OddsBettingMetadataError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -224,7 +224,7 @@ public sealed class MmaV3Odds
     /// Event Fight Odds
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="EventOdds"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MmaV3OddsEventFightOddsError"/> when the server returns an error response.</exception>
@@ -243,7 +243,7 @@ public sealed class MmaV3Odds
             EmptyBody.Instance,
             JsonResponse.Create<EventOdds>(),
             MmaV3OddsEventFightOddsError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -251,7 +251,7 @@ public sealed class MmaV3Odds
     /// Event Fight Odds Line Movement
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="EventOdds"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MmaV3OddsEventFightOddsLineMovementError"/> when the server returns an error response.</exception>
@@ -270,7 +270,7 @@ public sealed class MmaV3Odds
             EmptyBody.Instance,
             JsonResponse.Create<EventOdds>(),
             MmaV3OddsEventFightOddsLineMovementError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -278,14 +278,14 @@ public sealed class MmaV3Odds
     /// Sportsbooks - by Active
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Sportsbook"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="SportsbookWnbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MmaV3OddsSportsbooksByActiveError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// A list of all available sportsbooks with their associated unique IDs.
     /// </remarks>
-    public Task<IReadOnlyList<Sportsbook>> MmaV3OddsSportsbooksByActive(MmaV3OddsSportsbooksByActiveRequest request,
+    public Task<IReadOnlyList<SportsbookWnbaApi>> MmaV3OddsSportsbooksByActive(MmaV3OddsSportsbooksByActiveRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -295,9 +295,9 @@ public sealed class MmaV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Sportsbook>>(),
+            JsonResponse.Create<IReadOnlyList<SportsbookWnbaApi>>(),
             MmaV3OddsSportsbooksByActiveError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 }

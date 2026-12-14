@@ -31,14 +31,14 @@ public sealed class SoccerV4Odds
     /// Betting Events - by Date
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingEvent3"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingEventSoccerApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SoccerV4OddsBettingEventsByDateError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// The list of current BettingEvents for the given date and competition, from which Betting Market data can be gathered via the Betting Markets by Event endpoint, for all available Betting Market types (e.g. Player Props, Team Props.)
     /// </remarks>
-    public Task<IReadOnlyList<BettingEvent3>> SoccerV4OddsBettingEventsByDate(SoccerV4OddsBettingEventsByDateRequest request,
+    public Task<IReadOnlyList<BettingEventSoccerApi>> SoccerV4OddsBettingEventsByDate(SoccerV4OddsBettingEventsByDateRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -52,9 +52,9 @@ public sealed class SoccerV4Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingEvent3>>(),
+            JsonResponse.Create<IReadOnlyList<BettingEventSoccerApi>>(),
             SoccerV4OddsBettingEventsByDateError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -62,14 +62,14 @@ public sealed class SoccerV4Odds
     /// Betting Events - by Season
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingEvent3"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingEventSoccerApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SoccerV4OddsBettingEventsBySeasonError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// The list of current BettingEvents for the given season within a given competition, from which Betting Market data can be gathered via the Betting Markets by Event endpoint, for all available Betting Market types (e.g. Player Props, Team Props.)
     /// </remarks>
-    public Task<IReadOnlyList<BettingEvent3>> SoccerV4OddsBettingEventsBySeason(SoccerV4OddsBettingEventsBySeasonRequest request,
+    public Task<IReadOnlyList<BettingEventSoccerApi>> SoccerV4OddsBettingEventsBySeason(SoccerV4OddsBettingEventsBySeasonRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -83,9 +83,9 @@ public sealed class SoccerV4Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingEvent3>>(),
+            JsonResponse.Create<IReadOnlyList<BettingEventSoccerApi>>(),
             SoccerV4OddsBettingEventsBySeasonError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -93,14 +93,14 @@ public sealed class SoccerV4Odds
     /// Betting Futures - by Season
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingEvent3"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingEventSoccerApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SoccerV4OddsBettingFuturesBySeasonError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns available Futures markets for the given season and a given competition. Does not include line movement.
     /// </remarks>
-    public Task<IReadOnlyList<BettingEvent3>> SoccerV4OddsBettingFuturesBySeason(SoccerV4OddsBettingFuturesBySeasonRequest request,
+    public Task<IReadOnlyList<BettingEventSoccerApi>> SoccerV4OddsBettingFuturesBySeason(SoccerV4OddsBettingFuturesBySeasonRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -114,9 +114,9 @@ public sealed class SoccerV4Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingEvent3>>(),
+            JsonResponse.Create<IReadOnlyList<BettingEventSoccerApi>>(),
             SoccerV4OddsBettingFuturesBySeasonError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -124,14 +124,14 @@ public sealed class SoccerV4Odds
     /// Betting Futures - by Season [Sportsbook Group]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingEvent3"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingEventSoccerApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SoccerV4OddsBettingFuturesBySeasonSportsbookGroupError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns available Futures markets for the given season. Does not include line movement. A Sportsbook Group must be specified as a URL parameter.
     /// </remarks>
-    public Task<IReadOnlyList<BettingEvent3>> SoccerV4OddsBettingFuturesBySeasonSportsbookGroup(SoccerV4OddsBettingFuturesBySeasonSportsbookGroupRequest request,
+    public Task<IReadOnlyList<BettingEventSoccerApi>> SoccerV4OddsBettingFuturesBySeasonSportsbookGroup(SoccerV4OddsBettingFuturesBySeasonSportsbookGroupRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -146,9 +146,9 @@ public sealed class SoccerV4Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingEvent3>>(),
+            JsonResponse.Create<IReadOnlyList<BettingEventSoccerApi>>(),
             SoccerV4OddsBettingFuturesBySeasonSportsbookGroupError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -156,14 +156,14 @@ public sealed class SoccerV4Odds
     /// Betting Market
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="BettingMarket1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="BettingMarketSoccerApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SoccerV4OddsBettingMarketError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns full line movement for a given BettingMarket. Due to the sheer size of the output and the level of detail, it is intended for historical data purposes and not for the most up-to-the-second lines.
     /// </remarks>
-    public Task<BettingMarket1> SoccerV4OddsBettingMarket(SoccerV4OddsBettingMarketRequest request,
+    public Task<BettingMarketSoccerApi> SoccerV4OddsBettingMarket(SoccerV4OddsBettingMarketRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -177,9 +177,9 @@ public sealed class SoccerV4Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<BettingMarket1>(),
+            JsonResponse.Create<BettingMarketSoccerApi>(),
             SoccerV4OddsBettingMarketError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -187,14 +187,14 @@ public sealed class SoccerV4Odds
     /// Betting Market [Sportsbook Group]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="BettingMarket1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="BettingMarketSoccerApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SoccerV4OddsBettingMarketSportsbookGroupError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns full line movement for a given BettingMarket. Due to the sheer size of the output and the level of detail, it is intended for historical data purposes and not for the most up-to-the-second lines. A Sportsbook Group must be specified as a URL parameter.
     /// </remarks>
-    public Task<BettingMarket1> SoccerV4OddsBettingMarketSportsbookGroup(SoccerV4OddsBettingMarketSportsbookGroupRequest request,
+    public Task<BettingMarketSoccerApi> SoccerV4OddsBettingMarketSportsbookGroup(SoccerV4OddsBettingMarketSportsbookGroupRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -209,9 +209,9 @@ public sealed class SoccerV4Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<BettingMarket1>(),
+            JsonResponse.Create<BettingMarketSoccerApi>(),
             SoccerV4OddsBettingMarketSportsbookGroupError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -219,14 +219,14 @@ public sealed class SoccerV4Odds
     /// Betting Markets - by Event
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarket1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarketSoccerApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SoccerV4OddsBettingMarketsByEventError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the markets of all available types (e.g. Player Props, Team Props) and available outcomes for a given BettingEventID within a given competition.
     /// </remarks>
-    public Task<IReadOnlyList<BettingMarket1>> SoccerV4OddsBettingMarketsByEvent(SoccerV4OddsBettingMarketsByEventRequest request,
+    public Task<IReadOnlyList<BettingMarketSoccerApi>> SoccerV4OddsBettingMarketsByEvent(SoccerV4OddsBettingMarketsByEventRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -240,9 +240,9 @@ public sealed class SoccerV4Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingMarket1>>(),
+            JsonResponse.Create<IReadOnlyList<BettingMarketSoccerApi>>(),
             SoccerV4OddsBettingMarketsByEventError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -250,14 +250,14 @@ public sealed class SoccerV4Odds
     /// Betting Markets - by Event [Sportsbook Group]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarket1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarketSoccerApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SoccerV4OddsBettingMarketsByEventSportsbookGroupError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the markets and available outcomes for a given BettingEventID. A Sportsbook Group must be specified as a URL parameter.
     /// </remarks>
-    public Task<IReadOnlyList<BettingMarket1>> SoccerV4OddsBettingMarketsByEventSportsbookGroup(SoccerV4OddsBettingMarketsByEventSportsbookGroupRequest request,
+    public Task<IReadOnlyList<BettingMarketSoccerApi>> SoccerV4OddsBettingMarketsByEventSportsbookGroup(SoccerV4OddsBettingMarketsByEventSportsbookGroupRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -272,9 +272,9 @@ public sealed class SoccerV4Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingMarket1>>(),
+            JsonResponse.Create<IReadOnlyList<BettingMarketSoccerApi>>(),
             SoccerV4OddsBettingMarketsByEventSportsbookGroupError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -282,14 +282,14 @@ public sealed class SoccerV4Odds
     /// Betting Markets - by Game
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarket1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarketSoccerApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SoccerV4OddsBettingMarketsByGameError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the markets of all available types (e.g. Player Props, Team Props) and available outcomes for a given GameID within a given competition.
     /// </remarks>
-    public Task<IReadOnlyList<BettingMarket1>> SoccerV4OddsBettingMarketsByGame(SoccerV4OddsBettingMarketsByGameRequest request,
+    public Task<IReadOnlyList<BettingMarketSoccerApi>> SoccerV4OddsBettingMarketsByGame(SoccerV4OddsBettingMarketsByGameRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -303,9 +303,9 @@ public sealed class SoccerV4Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingMarket1>>(),
+            JsonResponse.Create<IReadOnlyList<BettingMarketSoccerApi>>(),
             SoccerV4OddsBettingMarketsByGameError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -313,14 +313,14 @@ public sealed class SoccerV4Odds
     /// Betting Markets - by Game [Sportsbook Group]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarket1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarketSoccerApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SoccerV4OddsBettingMarketsByGameSportsbookGroupError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the markets of all available types (e.g. Player Props, Team Props) and available outcomes for a given GameID in a competition. A Sportsbook Group must be specified as a URL parameter.
     /// </remarks>
-    public Task<IReadOnlyList<BettingMarket1>> SoccerV4OddsBettingMarketsByGameSportsbookGroup(SoccerV4OddsBettingMarketsByGameSportsbookGroupRequest request,
+    public Task<IReadOnlyList<BettingMarketSoccerApi>> SoccerV4OddsBettingMarketsByGameSportsbookGroup(SoccerV4OddsBettingMarketsByGameSportsbookGroupRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -335,9 +335,9 @@ public sealed class SoccerV4Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingMarket1>>(),
+            JsonResponse.Create<IReadOnlyList<BettingMarketSoccerApi>>(),
             SoccerV4OddsBettingMarketsByGameSportsbookGroupError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -345,14 +345,14 @@ public sealed class SoccerV4Odds
     /// Betting Markets - by Market Type
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarket1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarketSoccerApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SoccerV4OddsBettingMarketsByMarketTypeError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns Markets and available outcomes for a given event (within a competition) and market type requested. A lighter call than by BettingEventID as it only includes markets tagged with the specific MarketType, a full list of which is available for each sport in its Betting Metadata endpoint.
     /// </remarks>
-    public Task<IReadOnlyList<BettingMarket1>> SoccerV4OddsBettingMarketsByMarketType(SoccerV4OddsBettingMarketsByMarketTypeRequest request,
+    public Task<IReadOnlyList<BettingMarketSoccerApi>> SoccerV4OddsBettingMarketsByMarketType(SoccerV4OddsBettingMarketsByMarketTypeRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -368,9 +368,9 @@ public sealed class SoccerV4Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingMarket1>>(),
+            JsonResponse.Create<IReadOnlyList<BettingMarketSoccerApi>>(),
             SoccerV4OddsBettingMarketsByMarketTypeError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -378,14 +378,14 @@ public sealed class SoccerV4Odds
     /// Betting Markets - by Market Type [Sportsbook Group]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarket1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarketSoccerApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SoccerV4OddsBettingMarketsByMarketTypeSportsbookGroupError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns Markets and available outcomes for a given event and market type requested. A lighter call than by BettingEventID as it only includes markets tagged with the specific MarketType, a full list of which is available for each sport in its Betting Metadata endpoint. A Sportsbook Group must be specified as a URL parameter.
     /// </remarks>
-    public Task<IReadOnlyList<BettingMarket1>> SoccerV4OddsBettingMarketsByMarketTypeSportsbookGroup(SoccerV4OddsBettingMarketsByMarketTypeSportsbookGroupRequest request,
+    public Task<IReadOnlyList<BettingMarketSoccerApi>> SoccerV4OddsBettingMarketsByMarketTypeSportsbookGroup(SoccerV4OddsBettingMarketsByMarketTypeSportsbookGroupRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -402,9 +402,9 @@ public sealed class SoccerV4Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingMarket1>>(),
+            JsonResponse.Create<IReadOnlyList<BettingMarketSoccerApi>>(),
             SoccerV4OddsBettingMarketsByMarketTypeSportsbookGroupError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -412,14 +412,14 @@ public sealed class SoccerV4Odds
     /// Betting Metadata
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="BettingEntityMetadataCollection1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="BettingEntityMetadataCollectionSoccerApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SoccerV4OddsBettingMetadataError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the list of MarketTypes, BetTypes, PeriodTypes, OutcomeTypes, and ResultTypes to map the IDs to descriptive names. Also includes a list of the MarketType, BetType &amp; PeriodType combinations which we will have resulting for.
     /// </remarks>
-    public Task<BettingEntityMetadataCollection1> SoccerV4OddsBettingMetadata(SoccerV4OddsBettingMetadataRequest request,
+    public Task<BettingEntityMetadataCollectionSoccerApi> SoccerV4OddsBettingMetadata(SoccerV4OddsBettingMetadataRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -429,9 +429,9 @@ public sealed class SoccerV4Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<BettingEntityMetadataCollection1>(),
+            JsonResponse.Create<BettingEntityMetadataCollectionSoccerApi>(),
             SoccerV4OddsBettingMetadataError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -439,14 +439,14 @@ public sealed class SoccerV4Odds
     /// Betting Player Props - by Game
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarket1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarketSoccerApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SoccerV4OddsBettingPlayerPropsByGameError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// This works in the same way as Betting Markets by Market Type but is prefiltered to the Player Props type only. Ideal if your application will only ever require Player Props, but if you also want Team Props etc. it is recommended to use the by Market Type endpoint.
     /// </remarks>
-    public Task<IReadOnlyList<BettingMarket1>> SoccerV4OddsBettingPlayerPropsByGame(SoccerV4OddsBettingPlayerPropsByGameRequest request,
+    public Task<IReadOnlyList<BettingMarketSoccerApi>> SoccerV4OddsBettingPlayerPropsByGame(SoccerV4OddsBettingPlayerPropsByGameRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -460,9 +460,9 @@ public sealed class SoccerV4Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingMarket1>>(),
+            JsonResponse.Create<IReadOnlyList<BettingMarketSoccerApi>>(),
             SoccerV4OddsBettingPlayerPropsByGameError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -470,14 +470,14 @@ public sealed class SoccerV4Odds
     /// Betting Player Props - by Game [Sportsbook Group]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarket1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarketSoccerApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SoccerV4OddsBettingPlayerPropsByGameSportsbookGroupError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// This works in the same way as Betting Markets by Market Type but is prefiltered to the Player Props type only. Ideal if your application will only ever require Player Props, but if you also want Team Props etc. it is recommended to use the by Market Type endpoint. A Sportsbook Group must be specified as a URL parameter.
     /// </remarks>
-    public Task<IReadOnlyList<BettingMarket1>> SoccerV4OddsBettingPlayerPropsByGameSportsbookGroup(SoccerV4OddsBettingPlayerPropsByGameSportsbookGroupRequest request,
+    public Task<IReadOnlyList<BettingMarketSoccerApi>> SoccerV4OddsBettingPlayerPropsByGameSportsbookGroup(SoccerV4OddsBettingPlayerPropsByGameSportsbookGroupRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -493,9 +493,9 @@ public sealed class SoccerV4Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingMarket1>>(),
+            JsonResponse.Create<IReadOnlyList<BettingMarketSoccerApi>>(),
             SoccerV4OddsBettingPlayerPropsByGameSportsbookGroupError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -503,14 +503,14 @@ public sealed class SoccerV4Odds
     /// In-Game Odds - by Date
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo7"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfoSoccerApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SoccerV4OddsInGameOddsByDateError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns in-play game odds (spread, moneyline, total) for games on a given date in a given competition. Only returns the most recently seen odds, not inclusive of line movement. As this is in-game, it will only return results while the game is in progress.
     /// </remarks>
-    public Task<IReadOnlyList<GameInfo7>> SoccerV4OddsInGameOddsByDate(SoccerV4OddsInGameOddsByDateRequest request,
+    public Task<IReadOnlyList<GameInfoSoccerApi>> SoccerV4OddsInGameOddsByDate(SoccerV4OddsInGameOddsByDateRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -524,9 +524,9 @@ public sealed class SoccerV4Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<GameInfo7>>(),
+            JsonResponse.Create<IReadOnlyList<GameInfoSoccerApi>>(),
             SoccerV4OddsInGameOddsByDateError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -534,14 +534,14 @@ public sealed class SoccerV4Odds
     /// In-Game Odds - by Date [Sportsbook Group]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo7"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfoSoccerApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SoccerV4OddsInGameOddsByDateSportsbookGroupError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns in-play game odds (spread, moneyline, total) for games on a given date and competition. Only returns the most recently seen odds, not inclusive of line movement. As this is in-game, it will only return results while the game is in progress. A Sportsbook Group must be specified as a URL parameter.
     /// </remarks>
-    public Task<IReadOnlyList<GameInfo7>> SoccerV4OddsInGameOddsByDateSportsbookGroup(SoccerV4OddsInGameOddsByDateSportsbookGroupRequest request,
+    public Task<IReadOnlyList<GameInfoSoccerApi>> SoccerV4OddsInGameOddsByDateSportsbookGroup(SoccerV4OddsInGameOddsByDateSportsbookGroupRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -556,9 +556,9 @@ public sealed class SoccerV4Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<GameInfo7>>(),
+            JsonResponse.Create<IReadOnlyList<GameInfoSoccerApi>>(),
             SoccerV4OddsInGameOddsByDateSportsbookGroupError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -566,14 +566,14 @@ public sealed class SoccerV4Odds
     /// In-Game Odds Line Movement
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo7"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfoSoccerApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SoccerV4OddsInGameOddsLineMovementError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns in-play game odds (spread, moneyline, total) for a given game in a given competition. Returns the full line movement for the given game. This endpoint has a longer cache as it is meant for historical data/line movement rather than the most up to the second line.
     /// </remarks>
-    public Task<IReadOnlyList<GameInfo7>> SoccerV4OddsInGameOddsLineMovement(SoccerV4OddsInGameOddsLineMovementRequest request,
+    public Task<IReadOnlyList<GameInfoSoccerApi>> SoccerV4OddsInGameOddsLineMovement(SoccerV4OddsInGameOddsLineMovementRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -587,9 +587,9 @@ public sealed class SoccerV4Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<GameInfo7>>(),
+            JsonResponse.Create<IReadOnlyList<GameInfoSoccerApi>>(),
             SoccerV4OddsInGameOddsLineMovementError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -597,14 +597,14 @@ public sealed class SoccerV4Odds
     /// In-Game Odds Line Movement [Sportsbook Group]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo7"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfoSoccerApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SoccerV4OddsInGameOddsLineMovementSportsbookGroupError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns in-play game odds (spread, moneyline, total) for a given game and competition. Returns the full line movement for the given game. This endpoint has a longer cache as it is meant for historical data/line movement rather than the most up to the second line. A Sportsbook Group must be specified as a URL parameter.
     /// </remarks>
-    public Task<IReadOnlyList<GameInfo7>> SoccerV4OddsInGameOddsLineMovementSportsbookGroup(SoccerV4OddsInGameOddsLineMovementSportsbookGroupRequest request,
+    public Task<IReadOnlyList<GameInfoSoccerApi>> SoccerV4OddsInGameOddsLineMovementSportsbookGroup(SoccerV4OddsInGameOddsLineMovementSportsbookGroupRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -619,9 +619,9 @@ public sealed class SoccerV4Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<GameInfo7>>(),
+            JsonResponse.Create<IReadOnlyList<GameInfoSoccerApi>>(),
             SoccerV4OddsInGameOddsLineMovementSportsbookGroupError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -629,14 +629,14 @@ public sealed class SoccerV4Odds
     /// In-Game Odds Line Movement with Resulting [Sportsbook Group]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfoResult6"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfoResultSoccerApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SoccerV4OddsInGameOddsLineMovementWithResultingSportsbookGroupError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns in-play game odds (spread, moneyline, total) for a given game in a competition. This also includes Resulting: for markets with a ResultType, each line will be graded and it will be determined whether the bet would have won or lost. Returns the full line movement for the given game. This endpoint has a longer cache as it is meant for historical data/line movement rather than the most up to the second line. A Sportsbook Group must be specified as a URL parameter.
     /// </remarks>
-    public Task<IReadOnlyList<GameInfoResult6>> SoccerV4OddsInGameOddsLineMovementWithResultingSportsbookGroup(SoccerV4OddsInGameOddsLineMovementWithResultingSportsbookGroupRequest request,
+    public Task<IReadOnlyList<GameInfoResultSoccerApi>> SoccerV4OddsInGameOddsLineMovementWithResultingSportsbookGroup(SoccerV4OddsInGameOddsLineMovementWithResultingSportsbookGroupRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -652,9 +652,9 @@ public sealed class SoccerV4Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<GameInfoResult6>>(),
+            JsonResponse.Create<IReadOnlyList<GameInfoResultSoccerApi>>(),
             SoccerV4OddsInGameOddsLineMovementWithResultingSportsbookGroupError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -662,14 +662,14 @@ public sealed class SoccerV4Odds
     /// Period Game Odds - by Date
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo7"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfoSoccerApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SoccerV4OddsPeriodGameOddsByDateError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the non-full-game odds (spread, moneyline, total) for games on a given date in a given competition. Non-full-game means 1st-half or 1st-quarter, for example, rather than full game. Only returns the most recently seen odds, not inclusive of line movement.
     /// </remarks>
-    public Task<IReadOnlyList<GameInfo7>> SoccerV4OddsPeriodGameOddsByDate(SoccerV4OddsPeriodGameOddsByDateRequest request,
+    public Task<IReadOnlyList<GameInfoSoccerApi>> SoccerV4OddsPeriodGameOddsByDate(SoccerV4OddsPeriodGameOddsByDateRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -683,9 +683,9 @@ public sealed class SoccerV4Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<GameInfo7>>(),
+            JsonResponse.Create<IReadOnlyList<GameInfoSoccerApi>>(),
             SoccerV4OddsPeriodGameOddsByDateError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -693,14 +693,14 @@ public sealed class SoccerV4Odds
     /// Period Game Odds Line Movement
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo7"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfoSoccerApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SoccerV4OddsPeriodGameOddsLineMovementError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the non-full-game odds (spread, moneyline, total) for games on a given date. Non-full-game means 1st-half or 1st-quarter, for example, rather than full game. Returns the full line movement for the given game within a competition. This endpoint has a longer cache as it is meant for historical data/line movement rather than the most up to the second line.
     /// </remarks>
-    public Task<IReadOnlyList<GameInfo7>> SoccerV4OddsPeriodGameOddsLineMovement(SoccerV4OddsPeriodGameOddsLineMovementRequest request,
+    public Task<IReadOnlyList<GameInfoSoccerApi>> SoccerV4OddsPeriodGameOddsLineMovement(SoccerV4OddsPeriodGameOddsLineMovementRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -714,9 +714,9 @@ public sealed class SoccerV4Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<GameInfo7>>(),
+            JsonResponse.Create<IReadOnlyList<GameInfoSoccerApi>>(),
             SoccerV4OddsPeriodGameOddsLineMovementError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -724,14 +724,14 @@ public sealed class SoccerV4Odds
     /// Pre-Game and Period Game Odds - by Date [Sportsbook Group]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo7"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfoSoccerApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SoccerV4OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the full-game and non-full-game odds (spread, moneyline, total) for games on a given date for a given competition. Only returns the most recently seen odds, not inclusive of line movement. A Sportsbook Group must be specified as a URL parameter.
     /// </remarks>
-    public Task<IReadOnlyList<GameInfo7>> SoccerV4OddsPreGameAndPeriodGameOddsByDateSportsbookGroup(SoccerV4OddsPreGameAndPeriodGameOddsByDateSportsbookGroupRequest request,
+    public Task<IReadOnlyList<GameInfoSoccerApi>> SoccerV4OddsPreGameAndPeriodGameOddsByDateSportsbookGroup(SoccerV4OddsPreGameAndPeriodGameOddsByDateSportsbookGroupRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -746,9 +746,9 @@ public sealed class SoccerV4Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<GameInfo7>>(),
+            JsonResponse.Create<IReadOnlyList<GameInfoSoccerApi>>(),
             SoccerV4OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -756,14 +756,14 @@ public sealed class SoccerV4Odds
     /// Pre-Game and Period Game Odds Line Movement [Sportsbook Group]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo7"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfoSoccerApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SoccerV4OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the game odds for a given game in a given competition. In this endpoint both full-game and partial-game odds are included. Returns the full line movement for the given game. This endpoint has a longer cache as it is meant for historical data/line movement rather than the most up to the second line. A Sportsbook Group must be specified as a URL parameter.
     /// </remarks>
-    public Task<IReadOnlyList<GameInfo7>> SoccerV4OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup(SoccerV4OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupRequest request,
+    public Task<IReadOnlyList<GameInfoSoccerApi>> SoccerV4OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup(SoccerV4OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -779,9 +779,9 @@ public sealed class SoccerV4Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<GameInfo7>>(),
+            JsonResponse.Create<IReadOnlyList<GameInfoSoccerApi>>(),
             SoccerV4OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -789,14 +789,14 @@ public sealed class SoccerV4Odds
     /// Pre-Game and Period Game Odds Line Movement with Resulting [Sportsbook Group]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfoResult6"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfoResultSoccerApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SoccerV4OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the game odds for a given game and competition. In this endpoint both full-game and partial-game odds are included. This also includes Resulting: for markets with a ResultType, each line will be graded and it will be determined whether the bet would have won or lost. Returns the full line movement for the given game. This endpoint has a longer cache as it is meant for historical data/line movement rather than the most up to the second line. A Sportsbook Group must be specified as a URL parameter.
     /// </remarks>
-    public Task<IReadOnlyList<GameInfoResult6>> SoccerV4OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroup(SoccerV4OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupRequest request,
+    public Task<IReadOnlyList<GameInfoResultSoccerApi>> SoccerV4OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroup(SoccerV4OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -812,9 +812,9 @@ public sealed class SoccerV4Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<GameInfoResult6>>(),
+            JsonResponse.Create<IReadOnlyList<GameInfoResultSoccerApi>>(),
             SoccerV4OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -822,14 +822,14 @@ public sealed class SoccerV4Odds
     /// Pre-Game Odds - by Date
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo7"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfoSoccerApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SoccerV4OddsPreGameOddsByDateError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns full game odds (spread, moneyline, total) for games from a given competition on a given date. Only returns the most recently seen odds, not inclusive of line movement.
     /// </remarks>
-    public Task<IReadOnlyList<GameInfo7>> SoccerV4OddsPreGameOddsByDate(SoccerV4OddsPreGameOddsByDateRequest request,
+    public Task<IReadOnlyList<GameInfoSoccerApi>> SoccerV4OddsPreGameOddsByDate(SoccerV4OddsPreGameOddsByDateRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -843,9 +843,9 @@ public sealed class SoccerV4Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<GameInfo7>>(),
+            JsonResponse.Create<IReadOnlyList<GameInfoSoccerApi>>(),
             SoccerV4OddsPreGameOddsByDateError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -853,14 +853,14 @@ public sealed class SoccerV4Odds
     /// Pre-Game Odds Line Movement
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfo7"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GameInfoSoccerApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SoccerV4OddsPreGameOddsLineMovementError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the non-full-game odds (spread, moneyline, total) for games on a given date. Non-full-game means 1st-half or 1st-quarter, for example, rather than full game. Returns the full line movement for the given game within a competition. This endpoint has a longer cache as it is meant for historical data/line movement rather than the most up to the second line.
     /// </remarks>
-    public Task<IReadOnlyList<GameInfo7>> SoccerV4OddsPreGameOddsLineMovement(SoccerV4OddsPreGameOddsLineMovementRequest request,
+    public Task<IReadOnlyList<GameInfoSoccerApi>> SoccerV4OddsPreGameOddsLineMovement(SoccerV4OddsPreGameOddsLineMovementRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -874,9 +874,9 @@ public sealed class SoccerV4Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<GameInfo7>>(),
+            JsonResponse.Create<IReadOnlyList<GameInfoSoccerApi>>(),
             SoccerV4OddsPreGameOddsLineMovementError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -884,14 +884,14 @@ public sealed class SoccerV4Odds
     /// Sportsbooks - by Active
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Sportsbook"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="SportsbookWnbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SoccerV4OddsSportsbooksByActiveError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// A list of all available sportsbooks with their associated unique IDs.
     /// </remarks>
-    public Task<IReadOnlyList<Sportsbook>> SoccerV4OddsSportsbooksByActive(SoccerV4OddsSportsbooksByActiveRequest request,
+    public Task<IReadOnlyList<SportsbookWnbaApi>> SoccerV4OddsSportsbooksByActive(SoccerV4OddsSportsbooksByActiveRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -901,9 +901,9 @@ public sealed class SoccerV4Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Sportsbook>>(),
+            JsonResponse.Create<IReadOnlyList<SportsbookWnbaApi>>(),
             SoccerV4OddsSportsbooksByActiveError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 }

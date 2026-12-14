@@ -13,7 +13,7 @@ Accessor: `client.NflV3PlayByPlay` · Source: `src/SportsDataIo/Api/NflV3PlayByP
   - required: `Season`, `Week`, `Hometeam`
 - **Returns**: `PlayByPlay`
 - **Error**: `ApiException<NflV3PbpPlayByPlayByTeamFinalError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -30,7 +30,7 @@ Accessor: `client.NflV3PlayByPlay` · Source: `src/SportsDataIo/Api/NflV3PlayByP
   - required: `Season`, `Week`, `Hometeam`
 - **Returns**: `PlayByPlay`
 - **Error**: `ApiException<NflV3PbpPlayByPlayByTeamLiveFinalError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -47,7 +47,7 @@ Accessor: `client.NflV3PlayByPlay` · Source: `src/SportsDataIo/Api/NflV3PlayByP
   - required: `Season`, `Week`, `Minutes`
 - **Returns**: `IReadOnlyList<PlayByPlay>`
 - **Error**: `ApiException<NflV3PbpPlayByPlayDeltaError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -64,7 +64,7 @@ Accessor: `client.NflV3PlayByPlay` · Source: `src/SportsDataIo/Api/NflV3PlayByP
   - required: `Gameid`
 - **Returns**: `PlayByPlay`
 - **Error**: `ApiException<NflV3PbpPlayByPlayFinalError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -81,7 +81,7 @@ Accessor: `client.NflV3PlayByPlay` · Source: `src/SportsDataIo/Api/NflV3PlayByP
   - required: `Gameid`
 - **Returns**: `PlayByPlay`
 - **Error**: `ApiException<NflV3PbpPlayByPlayLiveFinalError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -98,7 +98,7 @@ Accessor: `client.NflV3PlayByPlay` · Source: `src/SportsDataIo/Api/NflV3PlayByP
   - required: `Numberofplays`
 - **Returns**: `IReadOnlyList<PlayByPlay>`
 - **Error**: `ApiException<NflV3PbpPlayByPlaySimulationError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |

@@ -150,7 +150,7 @@ public record Fighter
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("CareerStats")]
-    public CareerStat2? CareerStats { get; init; }
+    public CareerStatFighter? CareerStats { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

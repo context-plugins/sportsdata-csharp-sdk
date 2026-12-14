@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using SportsDataIo.Core.Extensions;
 using SportsDataIo.Core.Models;
 
 namespace SportsDataIo.Models;
@@ -99,4 +101,50 @@ public record BettingMarketSplit
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(BettingMarketSplit? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return BettingMarketId.ValueEquals(other.BettingMarketId)
+            && BettingEventId.ValueEquals(other.BettingEventId)
+            && BettingMarketTypeId.ValueEquals(other.BettingMarketTypeId)
+            && BettingMarketType.ValueEquals(other.BettingMarketType)
+            && BettingBetTypeId.ValueEquals(other.BettingBetTypeId)
+            && BettingBetType.ValueEquals(other.BettingBetType)
+            && BettingPeriodTypeId.ValueEquals(other.BettingPeriodTypeId)
+            && BettingPeriodType.ValueEquals(other.BettingPeriodType)
+            && TeamId.ValueEquals(other.TeamId)
+            && TeamKey.ValueEquals(other.TeamKey)
+            && PlayerId.ValueEquals(other.PlayerId)
+            && PlayerName.ValueEquals(other.PlayerName)
+            && BettingSplits.ValueEquals(other.BettingSplits)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(BettingMarketId);
+        hash.AddValue(BettingEventId);
+        hash.AddValue(BettingMarketTypeId);
+        hash.AddValue(BettingMarketType);
+        hash.AddValue(BettingBetTypeId);
+        hash.AddValue(BettingBetType);
+        hash.AddValue(BettingPeriodTypeId);
+        hash.AddValue(BettingPeriodType);
+        hash.AddValue(TeamId);
+        hash.AddValue(TeamKey);
+        hash.AddValue(PlayerId);
+        hash.AddValue(PlayerName);
+        hash.AddValue(BettingSplits);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

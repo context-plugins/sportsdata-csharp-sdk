@@ -31,14 +31,14 @@ public sealed class MlbV3Projections
     /// Depth Charts
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamDepthChart1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamDepthChartMlbApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MlbV3ProjectionsDepthChartsError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns Depth Charts for all active MLB teams.
     /// </remarks>
-    public Task<IReadOnlyList<TeamDepthChart1>> MlbV3ProjectionsDepthCharts(MlbV3ProjectionsDepthChartsRequest request,
+    public Task<IReadOnlyList<TeamDepthChartMlbApi>> MlbV3ProjectionsDepthCharts(MlbV3ProjectionsDepthChartsRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -48,9 +48,9 @@ public sealed class MlbV3Projections
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<TeamDepthChart1>>(),
+            JsonResponse.Create<IReadOnlyList<TeamDepthChartMlbApi>>(),
             MlbV3ProjectionsDepthChartsError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -58,14 +58,14 @@ public sealed class MlbV3Projections
     /// DFS Slate Ownership Projections - by Slate
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="DfsSlateWithOwnershipProjection"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="DfsSlateWithOwnershipProjectionMlbApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MlbV3ProjectionsDfsSlateOwnershipProjectionsBySlateError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Slate Ownership Projections for a specific slate. Projections are for Guaranteed Prize Pool (GPP) format ownership. Will return an empty list if the slate is not yet projected or not a slate we have projections for.
     /// </remarks>
-    public Task<DfsSlateWithOwnershipProjection> MlbV3ProjectionsDfsSlateOwnershipProjectionsBySlate(MlbV3ProjectionsDfsSlateOwnershipProjectionsBySlateRequest request,
+    public Task<DfsSlateWithOwnershipProjectionMlbApi> MlbV3ProjectionsDfsSlateOwnershipProjectionsBySlate(MlbV3ProjectionsDfsSlateOwnershipProjectionsBySlateRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -75,9 +75,9 @@ public sealed class MlbV3Projections
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<DfsSlateWithOwnershipProjection>(),
+            JsonResponse.Create<DfsSlateWithOwnershipProjectionMlbApi>(),
             MlbV3ProjectionsDfsSlateOwnershipProjectionsBySlateError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -85,14 +85,14 @@ public sealed class MlbV3Projections
     /// DFS Slate Ownership Projections - Upcoming
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="DfsSlateWithOwnershipProjection"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="DfsSlateWithOwnershipProjectionMlbApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MlbV3ProjectionsDfsSlateOwnershipProjectionsUpcomingError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns DFS Slates which have not yet started for which we have DFS Ownership projections.
     /// </remarks>
-    public Task<IReadOnlyList<DfsSlateWithOwnershipProjection>> MlbV3ProjectionsDfsSlateOwnershipProjectionsUpcoming(MlbV3ProjectionsDfsSlateOwnershipProjectionsUpcomingRequest request,
+    public Task<IReadOnlyList<DfsSlateWithOwnershipProjectionMlbApi>> MlbV3ProjectionsDfsSlateOwnershipProjectionsUpcoming(MlbV3ProjectionsDfsSlateOwnershipProjectionsUpcomingRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -102,9 +102,9 @@ public sealed class MlbV3Projections
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<DfsSlateWithOwnershipProjection>>(),
+            JsonResponse.Create<IReadOnlyList<DfsSlateWithOwnershipProjectionMlbApi>>(),
             MlbV3ProjectionsDfsSlateOwnershipProjectionsUpcomingError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -112,14 +112,14 @@ public sealed class MlbV3Projections
     /// DFS Slates - by Date
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="DfsSlate"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="DfsSlateMlbApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MlbV3ProjectionsDfsSlatesByDateError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns DFS Slates which have not yet started for which we have DFS projections.
     /// </remarks>
-    public Task<IReadOnlyList<DfsSlate>> MlbV3ProjectionsDfsSlatesByDate(MlbV3ProjectionsDfsSlatesByDateRequest request,
+    public Task<IReadOnlyList<DfsSlateMlbApi>> MlbV3ProjectionsDfsSlatesByDate(MlbV3ProjectionsDfsSlatesByDateRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -129,9 +129,9 @@ public sealed class MlbV3Projections
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<DfsSlate>>(),
+            JsonResponse.Create<IReadOnlyList<DfsSlateMlbApi>>(),
             MlbV3ProjectionsDfsSlatesByDateError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -139,14 +139,14 @@ public sealed class MlbV3Projections
     /// Player Details - by Injured
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Player2"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerMlbApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MlbV3ProjectionsPlayerDetailsByInjuredError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// This endpoint provides all currently injured MLB players, along with injury details.
     /// </remarks>
-    public Task<IReadOnlyList<Player2>> MlbV3ProjectionsPlayerDetailsByInjured(MlbV3ProjectionsPlayerDetailsByInjuredRequest request,
+    public Task<IReadOnlyList<PlayerMlbApi>> MlbV3ProjectionsPlayerDetailsByInjured(MlbV3ProjectionsPlayerDetailsByInjuredRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -156,9 +156,9 @@ public sealed class MlbV3Projections
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Player2>>(),
+            JsonResponse.Create<IReadOnlyList<PlayerMlbApi>>(),
             MlbV3ProjectionsPlayerDetailsByInjuredError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -166,14 +166,14 @@ public sealed class MlbV3Projections
     /// Projected Player Game Stats - by Date
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerGameProjection2"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerGameProjectionMlbApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MlbV3ProjectionsProjectedPlayerGameStatsByDateError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// SportsDataIO's proprietary projections, including DFS salary information and injuries, for fantasy players, called by date.
     /// </remarks>
-    public Task<IReadOnlyList<PlayerGameProjection2>> MlbV3ProjectionsProjectedPlayerGameStatsByDate(MlbV3ProjectionsProjectedPlayerGameStatsByDateRequest request,
+    public Task<IReadOnlyList<PlayerGameProjectionMlbApi>> MlbV3ProjectionsProjectedPlayerGameStatsByDate(MlbV3ProjectionsProjectedPlayerGameStatsByDateRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -183,9 +183,9 @@ public sealed class MlbV3Projections
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<PlayerGameProjection2>>(),
+            JsonResponse.Create<IReadOnlyList<PlayerGameProjectionMlbApi>>(),
             MlbV3ProjectionsProjectedPlayerGameStatsByDateError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -193,14 +193,14 @@ public sealed class MlbV3Projections
     /// Projected Player Season Stats With ADP
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerSeasonProjection2"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerSeasonProjectionMlbApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MlbV3ProjectionsProjectedPlayerSeasonStatsWithAdpError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// SportsDataIO's proprietary projections, including average draft position, for all active players for the season.
     /// </remarks>
-    public Task<IReadOnlyList<PlayerSeasonProjection2>> MlbV3ProjectionsProjectedPlayerSeasonStatsWithAdp(MlbV3ProjectionsProjectedPlayerSeasonStatsWithAdpRequest request,
+    public Task<IReadOnlyList<PlayerSeasonProjectionMlbApi>> MlbV3ProjectionsProjectedPlayerSeasonStatsWithAdp(MlbV3ProjectionsProjectedPlayerSeasonStatsWithAdpRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -210,9 +210,9 @@ public sealed class MlbV3Projections
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<PlayerSeasonProjection2>>(),
+            JsonResponse.Create<IReadOnlyList<PlayerSeasonProjectionMlbApi>>(),
             MlbV3ProjectionsProjectedPlayerSeasonStatsWithAdpError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -220,14 +220,14 @@ public sealed class MlbV3Projections
     /// Starting Lineups - by Date
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="StartingLineups1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="StartingLineupsMlbApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MlbV3ProjectionsStartingLineupsByDateError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns both projected and confirmed starting lineups for all games on a given date.
     /// </remarks>
-    public Task<IReadOnlyList<StartingLineups1>> MlbV3ProjectionsStartingLineupsByDate(MlbV3ProjectionsStartingLineupsByDateRequest request,
+    public Task<IReadOnlyList<StartingLineupsMlbApi>> MlbV3ProjectionsStartingLineupsByDate(MlbV3ProjectionsStartingLineupsByDateRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -237,9 +237,9 @@ public sealed class MlbV3Projections
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<StartingLineups1>>(),
+            JsonResponse.Create<IReadOnlyList<StartingLineupsMlbApi>>(),
             MlbV3ProjectionsStartingLineupsByDateError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 }

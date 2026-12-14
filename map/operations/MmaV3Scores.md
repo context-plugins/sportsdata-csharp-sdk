@@ -13,7 +13,7 @@ Accessor: `client.MmaV3Scores` · Source: `src/SportsDataIo/Api/MmaV3Scores.cs` 
   - required: `Eventid`
 - **Returns**: `EventDetail`
 - **Error**: `ApiException<MmaV3ScoresEventError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -30,7 +30,7 @@ Accessor: `client.MmaV3Scores` · Source: `src/SportsDataIo/Api/MmaV3Scores.cs` 
   - required: `Fighterid`
 - **Returns**: `Fighter`
 - **Error**: `ApiException<MmaV3ScoresFighterProfileByFighterError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -46,7 +46,7 @@ Accessor: `client.MmaV3Scores` · Source: `src/SportsDataIo/Api/MmaV3Scores.cs` 
 - **Signature**: `MmaV3ScoresFighterProfilesAll(MmaV3ScoresFighterProfilesAllRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<Fighter>`
 - **Error**: `ApiException<MmaV3ScoresFighterProfilesAllError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -62,7 +62,7 @@ Accessor: `client.MmaV3Scores` · Source: `src/SportsDataIo/Api/MmaV3Scores.cs` 
 - **Signature**: `MmaV3ScoresFighterProfilesBasicAll(MmaV3ScoresFighterProfilesBasicAllRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<FighterBasic>`
 - **Error**: `ApiException<MmaV3ScoresFighterProfilesBasicAllError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -78,7 +78,7 @@ Accessor: `client.MmaV3Scores` · Source: `src/SportsDataIo/Api/MmaV3Scores.cs` 
 - **Signature**: `MmaV3ScoresLeagues(MmaV3ScoresLeaguesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<League>`
 - **Error**: `ApiException<MmaV3ScoresLeaguesError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -95,7 +95,7 @@ Accessor: `client.MmaV3Scores` · Source: `src/SportsDataIo/Api/MmaV3Scores.cs` 
   - required: `League`, `Season`
 - **Returns**: `IReadOnlyList<Event>`
 - **Error**: `ApiException<MmaV3ScoresSchedulesError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |

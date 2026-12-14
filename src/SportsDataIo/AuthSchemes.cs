@@ -1,3 +1,4 @@
+using SportsDataIo.Core;
 using SportsDataIo.Core.Authentication;
 using SportsDataIo.Core.Authentication.ApiKey;
 
@@ -10,7 +11,17 @@ internal sealed class AuthSchemes
 
     public AuthSchemes(SportsDataIoClientOptions options)
     {
-        ApiKeyHeader = ApiKeyHeaderScheme.Create("Ocp-Apim-Subscription-Key", options.ApiKeyHeader);
-        ApiKeyQuery = ApiKeyQueryScheme.Create("key", options.ApiKeyQuery);
+        ApiKeyHeader =
+            ApiKeyHeaderScheme.Create(
+                "ApiKeyHeader",
+                "Ocp-Apim-Subscription-Key",
+                options.ApiKeyHeaderProvider,
+                options.ApiKeyHeader ?? EnvironmentVariables.Get("SPORTS_DATA_IO_API_KEY_HEADER"));
+        ApiKeyQuery =
+            ApiKeyQueryScheme.Create(
+                "ApiKeyQuery",
+                "key",
+                options.ApiKeyQueryProvider,
+                options.ApiKeyQuery ?? EnvironmentVariables.Get("SPORTS_DATA_IO_API_KEY_QUERY"));
     }
 }

@@ -31,14 +31,14 @@ public sealed class CbbV3Stats
     /// Box Score [Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="BoxScore4"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="BoxScoreCbbApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CbbV3StatsBoxScoreFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full statistical information for a specified game, down to the team and player stat level, delivered after the game is complete.
     /// </remarks>
-    public Task<BoxScore4> CbbV3StatsBoxScoreFinal(CbbV3StatsBoxScoreFinalRequest request,
+    public Task<BoxScoreCbbApi> CbbV3StatsBoxScoreFinal(CbbV3StatsBoxScoreFinalRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -48,9 +48,9 @@ public sealed class CbbV3Stats
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<BoxScore4>(),
+            JsonResponse.Create<BoxScoreCbbApi>(),
             CbbV3StatsBoxScoreFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -58,14 +58,14 @@ public sealed class CbbV3Stats
     /// Box Score [Live &amp; Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="BoxScore4"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="BoxScoreCbbApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CbbV3StatsBoxScoreLiveFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full statistical information for a specified game, down to the team and player stat level, delivered live during the game, called per individual game.
     /// </remarks>
-    public Task<BoxScore4> CbbV3StatsBoxScoreLiveFinal(CbbV3StatsBoxScoreLiveFinalRequest request,
+    public Task<BoxScoreCbbApi> CbbV3StatsBoxScoreLiveFinal(CbbV3StatsBoxScoreLiveFinalRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -75,9 +75,9 @@ public sealed class CbbV3Stats
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<BoxScore4>(),
+            JsonResponse.Create<BoxScoreCbbApi>(),
             CbbV3StatsBoxScoreLiveFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -85,14 +85,14 @@ public sealed class CbbV3Stats
     /// Box Scores - by Date [Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BoxScore4"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BoxScoreCbbApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CbbV3StatsBoxScoresByDateFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full statistical information for all games on a given date, down to the team and player stat level, delivered after the game is complete.
     /// </remarks>
-    public Task<IReadOnlyList<BoxScore4>> CbbV3StatsBoxScoresByDateFinal(CbbV3StatsBoxScoresByDateFinalRequest request,
+    public Task<IReadOnlyList<BoxScoreCbbApi>> CbbV3StatsBoxScoresByDateFinal(CbbV3StatsBoxScoresByDateFinalRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -102,9 +102,9 @@ public sealed class CbbV3Stats
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BoxScore4>>(),
+            JsonResponse.Create<IReadOnlyList<BoxScoreCbbApi>>(),
             CbbV3StatsBoxScoresByDateFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -112,14 +112,14 @@ public sealed class CbbV3Stats
     /// Box Scores - by Date [Live &amp; Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BoxScore4"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BoxScoreCbbApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CbbV3StatsBoxScoresByDateLiveFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Full statistical information for games, down to the team and player stat level, delivered live during the game, called for a given date (returns all games on that date.)
     /// </remarks>
-    public Task<IReadOnlyList<BoxScore4>> CbbV3StatsBoxScoresByDateLiveFinal(CbbV3StatsBoxScoresByDateLiveFinalRequest request,
+    public Task<IReadOnlyList<BoxScoreCbbApi>> CbbV3StatsBoxScoresByDateLiveFinal(CbbV3StatsBoxScoresByDateLiveFinalRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -129,9 +129,9 @@ public sealed class CbbV3Stats
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BoxScore4>>(),
+            JsonResponse.Create<IReadOnlyList<BoxScoreCbbApi>>(),
             CbbV3StatsBoxScoresByDateLiveFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -139,14 +139,14 @@ public sealed class CbbV3Stats
     /// Box Scores Delta - by Date
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BoxScore4"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BoxScoreCbbApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CbbV3StatsBoxScoresDeltaByDateError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// This method returns all box scores for a given season and week, but only returns player stats that have changed in the last X minutes as specified in your API call. By definition this is a live endpoint, not final.
     /// </remarks>
-    public Task<IReadOnlyList<BoxScore4>> CbbV3StatsBoxScoresDeltaByDate(CbbV3StatsBoxScoresDeltaByDateRequest request,
+    public Task<IReadOnlyList<BoxScoreCbbApi>> CbbV3StatsBoxScoresDeltaByDate(CbbV3StatsBoxScoresDeltaByDateRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -160,9 +160,9 @@ public sealed class CbbV3Stats
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BoxScore4>>(),
+            JsonResponse.Create<IReadOnlyList<BoxScoreCbbApi>>(),
             CbbV3StatsBoxScoresDeltaByDateError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -170,14 +170,14 @@ public sealed class CbbV3Stats
     /// Player Game Logs - by Season
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerGame5"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerGameCbbApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CbbV3StatsPlayerGameLogsBySeasonError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Specify a season, a player, and number of games (either an integer or &lt;code&gt;all&lt;/code&gt;) to see all of their box score logs. Refreshed after their most recent game is complete.
     /// </remarks>
-    public Task<IReadOnlyList<PlayerGame5>> CbbV3StatsPlayerGameLogsBySeason(CbbV3StatsPlayerGameLogsBySeasonRequest request,
+    public Task<IReadOnlyList<PlayerGameCbbApi>> CbbV3StatsPlayerGameLogsBySeason(CbbV3StatsPlayerGameLogsBySeasonRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -192,9 +192,9 @@ public sealed class CbbV3Stats
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<PlayerGame5>>(),
+            JsonResponse.Create<IReadOnlyList<PlayerGameCbbApi>>(),
             CbbV3StatsPlayerGameLogsBySeasonError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -202,14 +202,14 @@ public sealed class CbbV3Stats
     /// Player Game Stats - by Date [Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerGame5"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerGameCbbApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CbbV3StatsPlayerGameStatsByDateFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the box score statistical record for all involved players across all teams' games on a given date. After each game has concluded its players' records are added.
     /// </remarks>
-    public Task<IReadOnlyList<PlayerGame5>> CbbV3StatsPlayerGameStatsByDateFinal(CbbV3StatsPlayerGameStatsByDateFinalRequest request,
+    public Task<IReadOnlyList<PlayerGameCbbApi>> CbbV3StatsPlayerGameStatsByDateFinal(CbbV3StatsPlayerGameStatsByDateFinalRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -219,9 +219,9 @@ public sealed class CbbV3Stats
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<PlayerGame5>>(),
+            JsonResponse.Create<IReadOnlyList<PlayerGameCbbApi>>(),
             CbbV3StatsPlayerGameStatsByDateFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -229,14 +229,14 @@ public sealed class CbbV3Stats
     /// Player Game Stats - by Date [Live &amp; Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerGame5"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerGameCbbApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CbbV3StatsPlayerGameStatsByDateLiveFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the box score statistical record for all involved players across a given date, updated live as the game takes place.
     /// </remarks>
-    public Task<IReadOnlyList<PlayerGame5>> CbbV3StatsPlayerGameStatsByDateLiveFinal(CbbV3StatsPlayerGameStatsByDateLiveFinalRequest request,
+    public Task<IReadOnlyList<PlayerGameCbbApi>> CbbV3StatsPlayerGameStatsByDateLiveFinal(CbbV3StatsPlayerGameStatsByDateLiveFinalRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -246,9 +246,9 @@ public sealed class CbbV3Stats
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<PlayerGame5>>(),
+            JsonResponse.Create<IReadOnlyList<PlayerGameCbbApi>>(),
             CbbV3StatsPlayerGameStatsByDateLiveFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -256,14 +256,14 @@ public sealed class CbbV3Stats
     /// Player Season Stats
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerSeason6"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerSeasonCbbApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CbbV3StatsPlayerSeasonStatsError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns all season-long stats (i.e. the season total, not each individual game record) for all players for a given season.
     /// </remarks>
-    public Task<IReadOnlyList<PlayerSeason6>> CbbV3StatsPlayerSeasonStats(CbbV3StatsPlayerSeasonStatsRequest request,
+    public Task<IReadOnlyList<PlayerSeasonCbbApi>> CbbV3StatsPlayerSeasonStats(CbbV3StatsPlayerSeasonStatsRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -273,9 +273,9 @@ public sealed class CbbV3Stats
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<PlayerSeason6>>(),
+            JsonResponse.Create<IReadOnlyList<PlayerSeasonCbbApi>>(),
             CbbV3StatsPlayerSeasonStatsError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -283,14 +283,14 @@ public sealed class CbbV3Stats
     /// Player Season Stats - by Team
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerSeason6"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerSeasonCbbApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CbbV3StatsPlayerSeasonStatsByTeamError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns all season-long stats (i.e. the season total, not each individual game record) for a given team's players in a given season.
     /// </remarks>
-    public Task<IReadOnlyList<PlayerSeason6>> CbbV3StatsPlayerSeasonStatsByTeam(CbbV3StatsPlayerSeasonStatsByTeamRequest request,
+    public Task<IReadOnlyList<PlayerSeasonCbbApi>> CbbV3StatsPlayerSeasonStatsByTeam(CbbV3StatsPlayerSeasonStatsByTeamRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -304,9 +304,9 @@ public sealed class CbbV3Stats
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<PlayerSeason6>>(),
+            JsonResponse.Create<IReadOnlyList<PlayerSeasonCbbApi>>(),
             CbbV3StatsPlayerSeasonStatsByTeamError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -314,14 +314,14 @@ public sealed class CbbV3Stats
     /// Team Game Stats - by Date [Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamGame5"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamGameCbbApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CbbV3StatsTeamGameStatsByDateFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the box score statistical record team-wide (aggregated from all players) for all games on a given date, updated as each game concludes.
     /// </remarks>
-    public Task<IReadOnlyList<TeamGame5>> CbbV3StatsTeamGameStatsByDateFinal(CbbV3StatsTeamGameStatsByDateFinalRequest request,
+    public Task<IReadOnlyList<TeamGameCbbApi>> CbbV3StatsTeamGameStatsByDateFinal(CbbV3StatsTeamGameStatsByDateFinalRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -331,9 +331,9 @@ public sealed class CbbV3Stats
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<TeamGame5>>(),
+            JsonResponse.Create<IReadOnlyList<TeamGameCbbApi>>(),
             CbbV3StatsTeamGameStatsByDateFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 }

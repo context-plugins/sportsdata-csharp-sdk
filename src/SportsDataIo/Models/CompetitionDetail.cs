@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using SportsDataIo.Core.Extensions;
 using SportsDataIo.Core.Models;
 
 namespace SportsDataIo.Models;
@@ -11,7 +13,7 @@ public record CompetitionDetail
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("CurrentSeason")]
-    public Season11? CurrentSeason { get; init; }
+    public SeasonCompetitionDetail? CurrentSeason { get; init; }
 
     /// <summary>
     /// The list of active teams associated with this competition
@@ -25,7 +27,7 @@ public record CompetitionDetail
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Games")]
-    public IReadOnlyList<Game17>? Games { get; init; }
+    public IReadOnlyList<GameSoccerApi>? Games { get; init; }
 
     /// <summary>
     /// The unique ID of the competition/league
@@ -81,7 +83,7 @@ public record CompetitionDetail
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Seasons")]
-    public IReadOnlyList<Season6>? Seasons { get; init; }
+    public IReadOnlyList<SeasonSoccerApi>? Seasons { get; init; }
 
     /// <summary>
     /// The unique string key of the competition/league
@@ -92,4 +94,48 @@ public record CompetitionDetail
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(CompetitionDetail? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return CurrentSeason.ValueEquals(other.CurrentSeason)
+            && Teams.ValueEquals(other.Teams)
+            && Games.ValueEquals(other.Games)
+            && CompetitionId.ValueEquals(other.CompetitionId)
+            && AreaId.ValueEquals(other.AreaId)
+            && AreaName.ValueEquals(other.AreaName)
+            && Name.ValueEquals(other.Name)
+            && Gender.ValueEquals(other.Gender)
+            && Type.ValueEquals(other.Type)
+            && Format.ValueEquals(other.Format)
+            && Seasons.ValueEquals(other.Seasons)
+            && Key.ValueEquals(other.Key)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(CurrentSeason);
+        hash.AddValue(Teams);
+        hash.AddValue(Games);
+        hash.AddValue(CompetitionId);
+        hash.AddValue(AreaId);
+        hash.AddValue(AreaName);
+        hash.AddValue(Name);
+        hash.AddValue(Gender);
+        hash.AddValue(Type);
+        hash.AddValue(Format);
+        hash.AddValue(Seasons);
+        hash.AddValue(Key);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

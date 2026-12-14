@@ -31,7 +31,7 @@ public sealed class NflV3Scores
     /// Are Games In Progress
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="bool"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3ScoresAreGamesInProgressError"/> when the server returns an error response.</exception>
@@ -50,7 +50,7 @@ public sealed class NflV3Scores
             EmptyBody.Instance,
             JsonResponse.Create<bool>(),
             NflV3ScoresAreGamesInProgressError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -58,7 +58,7 @@ public sealed class NflV3Scores
     /// Bye Weeks
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Bye"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3ScoresByeWeeksError"/> when the server returns an error response.</exception>
@@ -77,7 +77,7 @@ public sealed class NflV3Scores
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<Bye>>(),
             NflV3ScoresByeWeeksError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -85,7 +85,7 @@ public sealed class NflV3Scores
     /// Depth Charts - All
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamDepthChart"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3ScoresDepthChartsAllError"/> when the server returns an error response.</exception>
@@ -104,7 +104,7 @@ public sealed class NflV3Scores
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<TeamDepthChart>>(),
             NflV3ScoresDepthChartsAllError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -112,7 +112,7 @@ public sealed class NflV3Scores
     /// Depth Charts - by Active
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamDepthChart"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3ScoresDepthChartsByActiveError"/> when the server returns an error response.</exception>
@@ -131,7 +131,7 @@ public sealed class NflV3Scores
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<TeamDepthChart>>(),
             NflV3ScoresDepthChartsByActiveError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -139,7 +139,7 @@ public sealed class NflV3Scores
     /// Depth Charts - by Week
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamDepthChartWeekly"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3ScoresDepthChartsByWeekError"/> when the server returns an error response.</exception>
@@ -162,7 +162,7 @@ public sealed class NflV3Scores
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<TeamDepthChartWeekly>>(),
             NflV3ScoresDepthChartsByWeekError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -170,7 +170,7 @@ public sealed class NflV3Scores
     /// Games - by Date [Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Score"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3ScoresGamesByDateFinalError"/> when the server returns an error response.</exception>
@@ -189,7 +189,7 @@ public sealed class NflV3Scores
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<Score>>(),
             NflV3ScoresGamesByDateFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -197,7 +197,7 @@ public sealed class NflV3Scores
     /// Games - by Date [Live &amp; Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Score"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3ScoresGamesByDateLiveFinalError"/> when the server returns an error response.</exception>
@@ -216,7 +216,7 @@ public sealed class NflV3Scores
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<Score>>(),
             NflV3ScoresGamesByDateLiveFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -224,7 +224,7 @@ public sealed class NflV3Scores
     /// Games - by Season [Live &amp; Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Score"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3ScoresGamesBySeasonLiveFinalError"/> when the server returns an error response.</exception>
@@ -243,7 +243,7 @@ public sealed class NflV3Scores
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<Score>>(),
             NflV3ScoresGamesBySeasonLiveFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -251,7 +251,7 @@ public sealed class NflV3Scores
     /// Games - by Week [Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Score"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3ScoresGamesByWeekFinalError"/> when the server returns an error response.</exception>
@@ -274,7 +274,7 @@ public sealed class NflV3Scores
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<Score>>(),
             NflV3ScoresGamesByWeekFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -282,7 +282,7 @@ public sealed class NflV3Scores
     /// Games - by Week [Live &amp; Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Score"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3ScoresGamesByWeekLiveFinalError"/> when the server returns an error response.</exception>
@@ -305,7 +305,7 @@ public sealed class NflV3Scores
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<Score>>(),
             NflV3ScoresGamesByWeekLiveFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -313,7 +313,7 @@ public sealed class NflV3Scores
     /// Games (Basic) - by Week [Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ScoreBasic"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3ScoresGamesBasicByWeekFinalError"/> when the server returns an error response.</exception>
@@ -336,7 +336,7 @@ public sealed class NflV3Scores
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<ScoreBasic>>(),
             NflV3ScoresGamesBasicByWeekFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -344,7 +344,7 @@ public sealed class NflV3Scores
     /// Games (Basic) - by Week [Live &amp; Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ScoreBasic"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3ScoresGamesBasicByWeekLiveFinalError"/> when the server returns an error response.</exception>
@@ -367,7 +367,7 @@ public sealed class NflV3Scores
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<ScoreBasic>>(),
             NflV3ScoresGamesBasicByWeekLiveFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -375,7 +375,7 @@ public sealed class NflV3Scores
     /// News
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="News"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3ScoresNewsError"/> when the server returns an error response.</exception>
@@ -394,7 +394,7 @@ public sealed class NflV3Scores
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<News>>(),
             NflV3ScoresNewsError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -402,7 +402,7 @@ public sealed class NflV3Scores
     /// News - by Date
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="News"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3ScoresNewsByDateError"/> when the server returns an error response.</exception>
@@ -421,7 +421,7 @@ public sealed class NflV3Scores
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<News>>(),
             NflV3ScoresNewsByDateError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -429,7 +429,7 @@ public sealed class NflV3Scores
     /// News - by Team
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="News"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3ScoresNewsByTeamError"/> when the server returns an error response.</exception>
@@ -448,7 +448,7 @@ public sealed class NflV3Scores
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<News>>(),
             NflV3ScoresNewsByTeamError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -456,7 +456,7 @@ public sealed class NflV3Scores
     /// Player Details - All
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Player"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3ScoresPlayerDetailsAllError"/> when the server returns an error response.</exception>
@@ -475,7 +475,7 @@ public sealed class NflV3Scores
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<Player>>(),
             NflV3ScoresPlayerDetailsAllError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -483,7 +483,7 @@ public sealed class NflV3Scores
     /// Player Details - by Free Agents
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Player"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3ScoresPlayerDetailsByFreeAgentsError"/> when the server returns an error response.</exception>
@@ -502,7 +502,7 @@ public sealed class NflV3Scores
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<Player>>(),
             NflV3ScoresPlayerDetailsByFreeAgentsError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -510,7 +510,7 @@ public sealed class NflV3Scores
     /// Player Details - by Rookie Draft Year
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Player"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3ScoresPlayerDetailsByRookieDraftYearError"/> when the server returns an error response.</exception>
@@ -529,7 +529,7 @@ public sealed class NflV3Scores
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<Player>>(),
             NflV3ScoresPlayerDetailsByRookieDraftYearError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -537,7 +537,7 @@ public sealed class NflV3Scores
     /// Player Details - by Team
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerDetail"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3ScoresPlayerDetailsByTeamError"/> when the server returns an error response.</exception>
@@ -556,7 +556,7 @@ public sealed class NflV3Scores
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<PlayerDetail>>(),
             NflV3ScoresPlayerDetailsByTeamError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -564,7 +564,7 @@ public sealed class NflV3Scores
     /// Player Game Logs - by Season
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamGame"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3ScoresPlayerGameLogsBySeasonError"/> when the server returns an error response.</exception>
@@ -588,7 +588,7 @@ public sealed class NflV3Scores
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<TeamGame>>(),
             NflV3ScoresPlayerGameLogsBySeasonError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -596,7 +596,7 @@ public sealed class NflV3Scores
     /// Player Profiles - All
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerBasic"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3ScoresPlayerProfilesAllError"/> when the server returns an error response.</exception>
@@ -615,7 +615,7 @@ public sealed class NflV3Scores
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<PlayerBasic>>(),
             NflV3ScoresPlayerProfilesAllError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -623,7 +623,7 @@ public sealed class NflV3Scores
     /// Player Profiles - by Free Agent
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerBasic"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3ScoresPlayerProfilesByFreeAgentError"/> when the server returns an error response.</exception>
@@ -642,7 +642,7 @@ public sealed class NflV3Scores
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<PlayerBasic>>(),
             NflV3ScoresPlayerProfilesByFreeAgentError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -650,7 +650,7 @@ public sealed class NflV3Scores
     /// Player Profiles - by Rookie Draft Year
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerBasic"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3ScoresPlayerProfilesByRookieDraftYearError"/> when the server returns an error response.</exception>
@@ -669,7 +669,7 @@ public sealed class NflV3Scores
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<PlayerBasic>>(),
             NflV3ScoresPlayerProfilesByRookieDraftYearError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -677,7 +677,7 @@ public sealed class NflV3Scores
     /// Player Profiles - by Team
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerBasic"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3ScoresPlayerProfilesByTeamError"/> when the server returns an error response.</exception>
@@ -696,7 +696,7 @@ public sealed class NflV3Scores
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<PlayerBasic>>(),
             NflV3ScoresPlayerProfilesByTeamError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -704,7 +704,7 @@ public sealed class NflV3Scores
     /// Referees
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Referee"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3ScoresRefereesError"/> when the server returns an error response.</exception>
@@ -723,7 +723,7 @@ public sealed class NflV3Scores
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<Referee>>(),
             NflV3ScoresRefereesError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -731,7 +731,7 @@ public sealed class NflV3Scores
     /// Schedules
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Schedule"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3ScoresSchedulesError"/> when the server returns an error response.</exception>
@@ -750,7 +750,7 @@ public sealed class NflV3Scores
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<Schedule>>(),
             NflV3ScoresSchedulesError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -758,7 +758,7 @@ public sealed class NflV3Scores
     /// Schedules (Basic)
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ScheduleBasic"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3ScoresSchedulesBasicError"/> when the server returns an error response.</exception>
@@ -777,7 +777,7 @@ public sealed class NflV3Scores
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<ScheduleBasic>>(),
             NflV3ScoresSchedulesBasicError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -785,7 +785,7 @@ public sealed class NflV3Scores
     /// Scores by Week Simulation
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Score"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3ScoresScoresByWeekSimulationError"/> when the server returns an error response.</exception>
@@ -804,7 +804,7 @@ public sealed class NflV3Scores
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<Score>>(),
             NflV3ScoresScoresByWeekSimulationError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -812,7 +812,7 @@ public sealed class NflV3Scores
     /// Season - Current
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="int"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3ScoresSeasonCurrentError"/> when the server returns an error response.</exception>
@@ -831,7 +831,7 @@ public sealed class NflV3Scores
             EmptyBody.Instance,
             JsonResponse.Create<int?>(),
             NflV3ScoresSeasonCurrentError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -839,7 +839,7 @@ public sealed class NflV3Scores
     /// Season - Last Completed
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="int"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3ScoresSeasonLastCompletedError"/> when the server returns an error response.</exception>
@@ -858,7 +858,7 @@ public sealed class NflV3Scores
             EmptyBody.Instance,
             JsonResponse.Create<int?>(),
             NflV3ScoresSeasonLastCompletedError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -866,7 +866,7 @@ public sealed class NflV3Scores
     /// Season - Upcoming
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="int"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3ScoresSeasonUpcomingError"/> when the server returns an error response.</exception>
@@ -885,7 +885,7 @@ public sealed class NflV3Scores
             EmptyBody.Instance,
             JsonResponse.Create<int?>(),
             NflV3ScoresSeasonUpcomingError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -893,7 +893,7 @@ public sealed class NflV3Scores
     /// Stadiums
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Stadium"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3ScoresStadiumsError"/> when the server returns an error response.</exception>
@@ -912,7 +912,7 @@ public sealed class NflV3Scores
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<Stadium>>(),
             NflV3ScoresStadiumsError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -920,7 +920,7 @@ public sealed class NflV3Scores
     /// Standings
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Standing"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3ScoresStandingsError"/> when the server returns an error response.</exception>
@@ -939,7 +939,7 @@ public sealed class NflV3Scores
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<Standing>>(),
             NflV3ScoresStandingsError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -947,7 +947,7 @@ public sealed class NflV3Scores
     /// Team Game Stats [Live &amp; Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamGame"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3ScoresTeamGameStatsLiveFinalError"/> when the server returns an error response.</exception>
@@ -970,7 +970,7 @@ public sealed class NflV3Scores
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<TeamGame>>(),
             NflV3ScoresTeamGameStatsLiveFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -978,7 +978,7 @@ public sealed class NflV3Scores
     /// Team Profiles - All
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Team"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3ScoresTeamProfilesAllError"/> when the server returns an error response.</exception>
@@ -997,7 +997,7 @@ public sealed class NflV3Scores
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<Team>>(),
             NflV3ScoresTeamProfilesAllError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -1005,7 +1005,7 @@ public sealed class NflV3Scores
     /// Team Profiles - by Active
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Team"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3ScoresTeamProfilesByActiveError"/> when the server returns an error response.</exception>
@@ -1024,7 +1024,7 @@ public sealed class NflV3Scores
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<Team>>(),
             NflV3ScoresTeamProfilesByActiveError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -1032,7 +1032,7 @@ public sealed class NflV3Scores
     /// Team Profiles - by Season
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Team"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3ScoresTeamProfilesBySeasonError"/> when the server returns an error response.</exception>
@@ -1051,7 +1051,7 @@ public sealed class NflV3Scores
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<Team>>(),
             NflV3ScoresTeamProfilesBySeasonError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -1059,7 +1059,7 @@ public sealed class NflV3Scores
     /// Team Profiles (Basic) - All
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamBasic"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3ScoresTeamProfilesBasicAllError"/> when the server returns an error response.</exception>
@@ -1078,7 +1078,7 @@ public sealed class NflV3Scores
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<TeamBasic>>(),
             NflV3ScoresTeamProfilesBasicAllError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -1086,7 +1086,7 @@ public sealed class NflV3Scores
     /// Team Season Stats
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamSeason"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3ScoresTeamSeasonStatsError"/> when the server returns an error response.</exception>
@@ -1105,7 +1105,7 @@ public sealed class NflV3Scores
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<TeamSeason>>(),
             NflV3ScoresTeamSeasonStatsError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -1113,7 +1113,7 @@ public sealed class NflV3Scores
     /// Timeframes
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Timeframe"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3ScoresTimeframesError"/> when the server returns an error response.</exception>
@@ -1132,7 +1132,7 @@ public sealed class NflV3Scores
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<Timeframe>>(),
             NflV3ScoresTimeframesError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -1140,7 +1140,7 @@ public sealed class NflV3Scores
     /// Transactions - by Date
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Transaction"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3ScoresTransactionsByDateError"/> when the server returns an error response.</exception>
@@ -1159,7 +1159,7 @@ public sealed class NflV3Scores
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<Transaction>>(),
             NflV3ScoresTransactionsByDateError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -1167,7 +1167,7 @@ public sealed class NflV3Scores
     /// Week - Current
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="int"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3ScoresWeekCurrentError"/> when the server returns an error response.</exception>
@@ -1186,7 +1186,7 @@ public sealed class NflV3Scores
             EmptyBody.Instance,
             JsonResponse.Create<int?>(),
             NflV3ScoresWeekCurrentError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -1194,7 +1194,7 @@ public sealed class NflV3Scores
     /// Week - Last Completed
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="int"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3ScoresWeekLastCompletedError"/> when the server returns an error response.</exception>
@@ -1213,7 +1213,7 @@ public sealed class NflV3Scores
             EmptyBody.Instance,
             JsonResponse.Create<int?>(),
             NflV3ScoresWeekLastCompletedError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -1221,7 +1221,7 @@ public sealed class NflV3Scores
     /// Week - Upcoming
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="int"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3ScoresWeekUpcomingError"/> when the server returns an error response.</exception>
@@ -1240,7 +1240,7 @@ public sealed class NflV3Scores
             EmptyBody.Instance,
             JsonResponse.Create<int?>(),
             NflV3ScoresWeekUpcomingError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 }

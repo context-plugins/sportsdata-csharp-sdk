@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using SportsDataIo.Core.Extensions;
 using SportsDataIo.Core.Models;
 
 namespace SportsDataIo.Models;
@@ -155,4 +157,66 @@ public record BettingMarket
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(BettingMarket? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return BettingMarketId.ValueEquals(other.BettingMarketId)
+            && BettingEventId.ValueEquals(other.BettingEventId)
+            && BettingMarketTypeId.ValueEquals(other.BettingMarketTypeId)
+            && BettingMarketType.ValueEquals(other.BettingMarketType)
+            && BettingBetTypeId.ValueEquals(other.BettingBetTypeId)
+            && BettingBetType.ValueEquals(other.BettingBetType)
+            && BettingPeriodTypeId.ValueEquals(other.BettingPeriodTypeId)
+            && BettingPeriodType.ValueEquals(other.BettingPeriodType)
+            && Name.ValueEquals(other.Name)
+            && TeamId.ValueEquals(other.TeamId)
+            && TeamKey.ValueEquals(other.TeamKey)
+            && PlayerId.ValueEquals(other.PlayerId)
+            && PlayerName.ValueEquals(other.PlayerName)
+            && Created.ValueEquals(other.Created)
+            && Updated.ValueEquals(other.Updated)
+            && AvailableSportsbooks.ValueEquals(other.AvailableSportsbooks)
+            && AnyBetsAvailable.ValueEquals(other.AnyBetsAvailable)
+            && BettingOutcomes.ValueEquals(other.BettingOutcomes)
+            && ConsensusOutcomes.ValueEquals(other.ConsensusOutcomes)
+            && IsArchived.ValueEquals(other.IsArchived)
+            && ArchiveLocation.ValueEquals(other.ArchiveLocation)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(BettingMarketId);
+        hash.AddValue(BettingEventId);
+        hash.AddValue(BettingMarketTypeId);
+        hash.AddValue(BettingMarketType);
+        hash.AddValue(BettingBetTypeId);
+        hash.AddValue(BettingBetType);
+        hash.AddValue(BettingPeriodTypeId);
+        hash.AddValue(BettingPeriodType);
+        hash.AddValue(Name);
+        hash.AddValue(TeamId);
+        hash.AddValue(TeamKey);
+        hash.AddValue(PlayerId);
+        hash.AddValue(PlayerName);
+        hash.AddValue(Created);
+        hash.AddValue(Updated);
+        hash.AddValue(AvailableSportsbooks);
+        hash.AddValue(AnyBetsAvailable);
+        hash.AddValue(BettingOutcomes);
+        hash.AddValue(ConsensusOutcomes);
+        hash.AddValue(IsArchived);
+        hash.AddValue(ArchiveLocation);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

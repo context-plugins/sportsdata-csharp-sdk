@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using SportsDataIo.Core.Extensions;
 using SportsDataIo.Core.Models;
 
 namespace SportsDataIo.Models;
@@ -344,4 +346,120 @@ public record PlayerTournament
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(PlayerTournament? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return PlayerTournamentId.ValueEquals(other.PlayerTournamentId)
+            && PlayerId.ValueEquals(other.PlayerId)
+            && TournamentId.ValueEquals(other.TournamentId)
+            && Name.ValueEquals(other.Name)
+            && Rank.ValueEquals(other.Rank)
+            && Country.ValueEquals(other.Country)
+            && TotalScore.ValueEquals(other.TotalScore)
+            && TotalStrokes.ValueEquals(other.TotalStrokes)
+            && TotalThrough.ValueEquals(other.TotalThrough)
+            && Earnings.ValueEquals(other.Earnings)
+            && FedExPoints.ValueEquals(other.FedExPoints)
+            && FantasyPoints.ValueEquals(other.FantasyPoints)
+            && FantasyPointsDraftKings.ValueEquals(other.FantasyPointsDraftKings)
+            && DraftKingsSalary.ValueEquals(other.DraftKingsSalary)
+            && DoubleEagles.ValueEquals(other.DoubleEagles)
+            && Eagles.ValueEquals(other.Eagles)
+            && Birdies.ValueEquals(other.Birdies)
+            && Pars.ValueEquals(other.Pars)
+            && Bogeys.ValueEquals(other.Bogeys)
+            && DoubleBogeys.ValueEquals(other.DoubleBogeys)
+            && WorseThanDoubleBogey.ValueEquals(other.WorseThanDoubleBogey)
+            && HoleInOnes.ValueEquals(other.HoleInOnes)
+            && StreaksOfThreeBirdiesOrBetter.ValueEquals(other.StreaksOfThreeBirdiesOrBetter)
+            && BogeyFreeRounds.ValueEquals(other.BogeyFreeRounds)
+            && RoundsUnderSeventy.ValueEquals(other.RoundsUnderSeventy)
+            && TripleBogeys.ValueEquals(other.TripleBogeys)
+            && WorseThanTripleBogey.ValueEquals(other.WorseThanTripleBogey)
+            && TeeTime.ValueEquals(other.TeeTime)
+            && MadeCut.ValueEquals(other.MadeCut)
+            && Win.ValueEquals(other.Win)
+            && TournamentStatus.ValueEquals(other.TournamentStatus)
+            && IsAlternate.ValueEquals(other.IsAlternate)
+            && FanDuelSalary.ValueEquals(other.FanDuelSalary)
+            && FantasyDraftSalary.ValueEquals(other.FantasyDraftSalary)
+            && MadeCutDidNotFinish.ValueEquals(other.MadeCutDidNotFinish)
+            && Rounds.ValueEquals(other.Rounds)
+            && OddsToWin.ValueEquals(other.OddsToWin)
+            && OddsToWinDescription.ValueEquals(other.OddsToWinDescription)
+            && FantasyPointsFanDuel.ValueEquals(other.FantasyPointsFanDuel)
+            && FantasyPointsFantasyDraft.ValueEquals(other.FantasyPointsFantasyDraft)
+            && StreaksOfFourBirdiesOrBetter.ValueEquals(other.StreaksOfFourBirdiesOrBetter)
+            && StreaksOfFiveBirdiesOrBetter.ValueEquals(other.StreaksOfFiveBirdiesOrBetter)
+            && ConsecutiveBirdieOrBetterCount.ValueEquals(other.ConsecutiveBirdieOrBetterCount)
+            && BounceBackCount.ValueEquals(other.BounceBackCount)
+            && RoundsWithFiveOrMoreBirdiesOrBetter.ValueEquals(other.RoundsWithFiveOrMoreBirdiesOrBetter)
+            && IsWithdrawn.ValueEquals(other.IsWithdrawn)
+            && FantasyPointsYahoo.ValueEquals(other.FantasyPointsYahoo)
+            && StreaksOfSixBirdiesOrBetter.ValueEquals(other.StreaksOfSixBirdiesOrBetter)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(PlayerTournamentId);
+        hash.AddValue(PlayerId);
+        hash.AddValue(TournamentId);
+        hash.AddValue(Name);
+        hash.AddValue(Rank);
+        hash.AddValue(Country);
+        hash.AddValue(TotalScore);
+        hash.AddValue(TotalStrokes);
+        hash.AddValue(TotalThrough);
+        hash.AddValue(Earnings);
+        hash.AddValue(FedExPoints);
+        hash.AddValue(FantasyPoints);
+        hash.AddValue(FantasyPointsDraftKings);
+        hash.AddValue(DraftKingsSalary);
+        hash.AddValue(DoubleEagles);
+        hash.AddValue(Eagles);
+        hash.AddValue(Birdies);
+        hash.AddValue(Pars);
+        hash.AddValue(Bogeys);
+        hash.AddValue(DoubleBogeys);
+        hash.AddValue(WorseThanDoubleBogey);
+        hash.AddValue(HoleInOnes);
+        hash.AddValue(StreaksOfThreeBirdiesOrBetter);
+        hash.AddValue(BogeyFreeRounds);
+        hash.AddValue(RoundsUnderSeventy);
+        hash.AddValue(TripleBogeys);
+        hash.AddValue(WorseThanTripleBogey);
+        hash.AddValue(TeeTime);
+        hash.AddValue(MadeCut);
+        hash.AddValue(Win);
+        hash.AddValue(TournamentStatus);
+        hash.AddValue(IsAlternate);
+        hash.AddValue(FanDuelSalary);
+        hash.AddValue(FantasyDraftSalary);
+        hash.AddValue(MadeCutDidNotFinish);
+        hash.AddValue(Rounds);
+        hash.AddValue(OddsToWin);
+        hash.AddValue(OddsToWinDescription);
+        hash.AddValue(FantasyPointsFanDuel);
+        hash.AddValue(FantasyPointsFantasyDraft);
+        hash.AddValue(StreaksOfFourBirdiesOrBetter);
+        hash.AddValue(StreaksOfFiveBirdiesOrBetter);
+        hash.AddValue(ConsecutiveBirdieOrBetterCount);
+        hash.AddValue(BounceBackCount);
+        hash.AddValue(RoundsWithFiveOrMoreBirdiesOrBetter);
+        hash.AddValue(IsWithdrawn);
+        hash.AddValue(FantasyPointsYahoo);
+        hash.AddValue(StreaksOfSixBirdiesOrBetter);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

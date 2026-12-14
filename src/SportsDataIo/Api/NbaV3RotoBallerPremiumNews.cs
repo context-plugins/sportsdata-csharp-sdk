@@ -31,14 +31,14 @@ public sealed class NbaV3RotoBallerPremiumNews
     /// Premium News
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="News"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="NewsNbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NbaV3NewsRotoballerPremiumNewsError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// RotoBaller's Premium News feed, with the latest updated stories in greater detail.
     /// </remarks>
-    public Task<IReadOnlyList<News>> NbaV3NewsRotoballerPremiumNews(NbaV3NewsRotoballerPremiumNewsRequest request,
+    public Task<IReadOnlyList<NewsNbaApi>> NbaV3NewsRotoballerPremiumNews(NbaV3NewsRotoballerPremiumNewsRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -48,9 +48,9 @@ public sealed class NbaV3RotoBallerPremiumNews
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<News>>(),
+            JsonResponse.Create<IReadOnlyList<NewsNbaApi>>(),
             NbaV3NewsRotoballerPremiumNewsError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -58,14 +58,14 @@ public sealed class NbaV3RotoBallerPremiumNews
     /// Premium News - by Date
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="News"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="NewsNbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NbaV3NewsRotoballerPremiumNewsByDateError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// RotoBaller's Premium News feed, with the latest updated stories in greater detail called by date.
     /// </remarks>
-    public Task<IReadOnlyList<News>> NbaV3NewsRotoballerPremiumNewsByDate(NbaV3NewsRotoballerPremiumNewsByDateRequest request,
+    public Task<IReadOnlyList<NewsNbaApi>> NbaV3NewsRotoballerPremiumNewsByDate(NbaV3NewsRotoballerPremiumNewsByDateRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -75,9 +75,9 @@ public sealed class NbaV3RotoBallerPremiumNews
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<News>>(),
+            JsonResponse.Create<IReadOnlyList<NewsNbaApi>>(),
             NbaV3NewsRotoballerPremiumNewsByDateError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 }

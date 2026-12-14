@@ -12,7 +12,7 @@ Accessor: `client.NbaV3Scores` · Source: `src/SportsDataIo/Api/NbaV3Scores.cs` 
 - **Signature**: `NbaV3ScoresAreGamesInProgress(NbaV3ScoresAreGamesInProgressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `bool`
 - **Error**: `ApiException<NbaV3ScoresAreGamesInProgressError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -25,15 +25,15 @@ Accessor: `client.NbaV3Scores` · Source: `src/SportsDataIo/Api/NbaV3Scores.cs` 
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NbaV3ScoresDepthCharts(NbaV3ScoresDepthChartsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `IReadOnlyList<TeamDepthChart1>`
+- **Returns**: `IReadOnlyList<TeamDepthChartNbaApi>`
 - **Error**: `ApiException<NbaV3ScoresDepthChartsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `NbaV3ScoresDepthChartsRequest` | `src/SportsDataIo/Requests/NbaV3Scores/NbaV3ScoresDepthChartsRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `TeamDepthChart1` | `src/SportsDataIo/Models/TeamDepthChart1.cs` |
+| `TeamDepthChartNbaApi` | `src/SportsDataIo/Models/TeamDepthChartNbaApi.cs` |
 | `NbaV3ScoresDepthChartsError` | `src/SportsDataIo/Errors/NbaV3ScoresDepthChartsError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -42,15 +42,15 @@ Accessor: `client.NbaV3Scores` · Source: `src/SportsDataIo/Api/NbaV3Scores.cs` 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NbaV3ScoresGamesBasicByDateFinal(NbaV3ScoresGamesBasicByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
-- **Returns**: `IReadOnlyList<ScoreBasic1>`
+- **Returns**: `IReadOnlyList<ScoreBasicNbaApi>`
 - **Error**: `ApiException<NbaV3ScoresGamesBasicByDateFinalError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `NbaV3ScoresGamesBasicByDateFinalRequest` | `src/SportsDataIo/Requests/NbaV3Scores/NbaV3ScoresGamesBasicByDateFinalRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `ScoreBasic1` | `src/SportsDataIo/Models/ScoreBasic1.cs` |
+| `ScoreBasicNbaApi` | `src/SportsDataIo/Models/ScoreBasicNbaApi.cs` |
 | `NbaV3ScoresGamesBasicByDateFinalError` | `src/SportsDataIo/Errors/NbaV3ScoresGamesBasicByDateFinalError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -59,15 +59,15 @@ Accessor: `client.NbaV3Scores` · Source: `src/SportsDataIo/Api/NbaV3Scores.cs` 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NbaV3ScoresGamesBasicByDateLiveFinal(NbaV3ScoresGamesBasicByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
-- **Returns**: `IReadOnlyList<ScoreBasic1>`
+- **Returns**: `IReadOnlyList<ScoreBasicNbaApi>`
 - **Error**: `ApiException<NbaV3ScoresGamesBasicByDateLiveFinalError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `NbaV3ScoresGamesBasicByDateLiveFinalRequest` | `src/SportsDataIo/Requests/NbaV3Scores/NbaV3ScoresGamesBasicByDateLiveFinalRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `ScoreBasic1` | `src/SportsDataIo/Models/ScoreBasic1.cs` |
+| `ScoreBasicNbaApi` | `src/SportsDataIo/Models/ScoreBasicNbaApi.cs` |
 | `NbaV3ScoresGamesBasicByDateLiveFinalError` | `src/SportsDataIo/Errors/NbaV3ScoresGamesBasicByDateLiveFinalError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -78,7 +78,7 @@ Accessor: `client.NbaV3Scores` · Source: `src/SportsDataIo/Api/NbaV3Scores.cs` 
   - required: `Date`
 - **Returns**: `IReadOnlyList<Game>`
 - **Error**: `ApiException<NbaV3ScoresGamesByDateFinalError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -95,7 +95,7 @@ Accessor: `client.NbaV3Scores` · Source: `src/SportsDataIo/Api/NbaV3Scores.cs` 
   - required: `Date`
 - **Returns**: `IReadOnlyList<Game>`
 - **Error**: `ApiException<NbaV3ScoresGamesByDateLiveFinalError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -109,15 +109,15 @@ Accessor: `client.NbaV3Scores` · Source: `src/SportsDataIo/Api/NbaV3Scores.cs` 
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NbaV3ScoresNews(NbaV3ScoresNewsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `IReadOnlyList<News>`
+- **Returns**: `IReadOnlyList<NewsNbaApi>`
 - **Error**: `ApiException<NbaV3ScoresNewsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `NbaV3ScoresNewsRequest` | `src/SportsDataIo/Requests/NbaV3Scores/NbaV3ScoresNewsRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `News` | `src/SportsDataIo/Models/News.cs` |
+| `NewsNbaApi` | `src/SportsDataIo/Models/NewsNbaApi.cs` |
 | `NbaV3ScoresNewsError` | `src/SportsDataIo/Errors/NbaV3ScoresNewsError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -126,15 +126,15 @@ Accessor: `client.NbaV3Scores` · Source: `src/SportsDataIo/Api/NbaV3Scores.cs` 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NbaV3ScoresNewsByDate(NbaV3ScoresNewsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
-- **Returns**: `IReadOnlyList<News>`
+- **Returns**: `IReadOnlyList<NewsNbaApi>`
 - **Error**: `ApiException<NbaV3ScoresNewsByDateError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `NbaV3ScoresNewsByDateRequest` | `src/SportsDataIo/Requests/NbaV3Scores/NbaV3ScoresNewsByDateRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `News` | `src/SportsDataIo/Models/News.cs` |
+| `NewsNbaApi` | `src/SportsDataIo/Models/NewsNbaApi.cs` |
 | `NbaV3ScoresNewsByDateError` | `src/SportsDataIo/Errors/NbaV3ScoresNewsByDateError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -142,15 +142,15 @@ Accessor: `client.NbaV3Scores` · Source: `src/SportsDataIo/Api/NbaV3Scores.cs` 
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NbaV3ScoresPlayerDetailsByActive(NbaV3ScoresPlayerDetailsByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `IReadOnlyList<Player1>`
+- **Returns**: `IReadOnlyList<PlayerNbaApi>`
 - **Error**: `ApiException<NbaV3ScoresPlayerDetailsByActiveError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `NbaV3ScoresPlayerDetailsByActiveRequest` | `src/SportsDataIo/Requests/NbaV3Scores/NbaV3ScoresPlayerDetailsByActiveRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `Player1` | `src/SportsDataIo/Models/Player1.cs` |
+| `PlayerNbaApi` | `src/SportsDataIo/Models/PlayerNbaApi.cs` |
 | `NbaV3ScoresPlayerDetailsByActiveError` | `src/SportsDataIo/Errors/NbaV3ScoresPlayerDetailsByActiveError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -158,15 +158,15 @@ Accessor: `client.NbaV3Scores` · Source: `src/SportsDataIo/Api/NbaV3Scores.cs` 
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NbaV3ScoresPlayerDetailsByFreeAgent(NbaV3ScoresPlayerDetailsByFreeAgentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `IReadOnlyList<Player1>`
+- **Returns**: `IReadOnlyList<PlayerNbaApi>`
 - **Error**: `ApiException<NbaV3ScoresPlayerDetailsByFreeAgentError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `NbaV3ScoresPlayerDetailsByFreeAgentRequest` | `src/SportsDataIo/Requests/NbaV3Scores/NbaV3ScoresPlayerDetailsByFreeAgentRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `Player1` | `src/SportsDataIo/Models/Player1.cs` |
+| `PlayerNbaApi` | `src/SportsDataIo/Models/PlayerNbaApi.cs` |
 | `NbaV3ScoresPlayerDetailsByFreeAgentError` | `src/SportsDataIo/Errors/NbaV3ScoresPlayerDetailsByFreeAgentError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -175,15 +175,15 @@ Accessor: `client.NbaV3Scores` · Source: `src/SportsDataIo/Api/NbaV3Scores.cs` 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NbaV3ScoresPlayerDetailsByTeam(NbaV3ScoresPlayerDetailsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Team`
-- **Returns**: `IReadOnlyList<Player1>`
+- **Returns**: `IReadOnlyList<PlayerNbaApi>`
 - **Error**: `ApiException<NbaV3ScoresPlayerDetailsByTeamError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `NbaV3ScoresPlayerDetailsByTeamRequest` | `src/SportsDataIo/Requests/NbaV3Scores/NbaV3ScoresPlayerDetailsByTeamRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `Player1` | `src/SportsDataIo/Models/Player1.cs` |
+| `PlayerNbaApi` | `src/SportsDataIo/Models/PlayerNbaApi.cs` |
 | `NbaV3ScoresPlayerDetailsByTeamError` | `src/SportsDataIo/Errors/NbaV3ScoresPlayerDetailsByTeamError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -191,15 +191,15 @@ Accessor: `client.NbaV3Scores` · Source: `src/SportsDataIo/Api/NbaV3Scores.cs` 
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NbaV3ScoresPlayerProfilesByActive(NbaV3ScoresPlayerProfilesByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `IReadOnlyList<PlayerBasic1>`
+- **Returns**: `IReadOnlyList<PlayerBasicNbaApi>`
 - **Error**: `ApiException<NbaV3ScoresPlayerProfilesByActiveError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `NbaV3ScoresPlayerProfilesByActiveRequest` | `src/SportsDataIo/Requests/NbaV3Scores/NbaV3ScoresPlayerProfilesByActiveRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `PlayerBasic1` | `src/SportsDataIo/Models/PlayerBasic1.cs` |
+| `PlayerBasicNbaApi` | `src/SportsDataIo/Models/PlayerBasicNbaApi.cs` |
 | `NbaV3ScoresPlayerProfilesByActiveError` | `src/SportsDataIo/Errors/NbaV3ScoresPlayerProfilesByActiveError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -207,15 +207,15 @@ Accessor: `client.NbaV3Scores` · Source: `src/SportsDataIo/Api/NbaV3Scores.cs` 
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NbaV3ScoresPlayerProfilesByFreeAgent(NbaV3ScoresPlayerProfilesByFreeAgentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `IReadOnlyList<PlayerBasic1>`
+- **Returns**: `IReadOnlyList<PlayerBasicNbaApi>`
 - **Error**: `ApiException<NbaV3ScoresPlayerProfilesByFreeAgentError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `NbaV3ScoresPlayerProfilesByFreeAgentRequest` | `src/SportsDataIo/Requests/NbaV3Scores/NbaV3ScoresPlayerProfilesByFreeAgentRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `PlayerBasic1` | `src/SportsDataIo/Models/PlayerBasic1.cs` |
+| `PlayerBasicNbaApi` | `src/SportsDataIo/Models/PlayerBasicNbaApi.cs` |
 | `NbaV3ScoresPlayerProfilesByFreeAgentError` | `src/SportsDataIo/Errors/NbaV3ScoresPlayerProfilesByFreeAgentError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -224,15 +224,15 @@ Accessor: `client.NbaV3Scores` · Source: `src/SportsDataIo/Api/NbaV3Scores.cs` 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NbaV3ScoresPlayersProfilesByTeam(NbaV3ScoresPlayersProfilesByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Team`
-- **Returns**: `IReadOnlyList<PlayerBasic1>`
+- **Returns**: `IReadOnlyList<PlayerBasicNbaApi>`
 - **Error**: `ApiException<NbaV3ScoresPlayersProfilesByTeamError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `NbaV3ScoresPlayersProfilesByTeamRequest` | `src/SportsDataIo/Requests/NbaV3Scores/NbaV3ScoresPlayersProfilesByTeamRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `PlayerBasic1` | `src/SportsDataIo/Models/PlayerBasic1.cs` |
+| `PlayerBasicNbaApi` | `src/SportsDataIo/Models/PlayerBasicNbaApi.cs` |
 | `NbaV3ScoresPlayersProfilesByTeamError` | `src/SportsDataIo/Errors/NbaV3ScoresPlayersProfilesByTeamError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -240,15 +240,15 @@ Accessor: `client.NbaV3Scores` · Source: `src/SportsDataIo/Api/NbaV3Scores.cs` 
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NbaV3ScoresReferees(NbaV3ScoresRefereesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `IReadOnlyList<Referee1>`
+- **Returns**: `IReadOnlyList<RefereeNbaApi>`
 - **Error**: `ApiException<NbaV3ScoresRefereesError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `NbaV3ScoresRefereesRequest` | `src/SportsDataIo/Requests/NbaV3Scores/NbaV3ScoresRefereesRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `Referee1` | `src/SportsDataIo/Models/Referee1.cs` |
+| `RefereeNbaApi` | `src/SportsDataIo/Models/RefereeNbaApi.cs` |
 | `NbaV3ScoresRefereesError` | `src/SportsDataIo/Errors/NbaV3ScoresRefereesError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -259,7 +259,7 @@ Accessor: `client.NbaV3Scores` · Source: `src/SportsDataIo/Api/NbaV3Scores.cs` 
   - required: `Season`
 - **Returns**: `IReadOnlyList<Game>`
 - **Error**: `ApiException<NbaV3ScoresSchedulesError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -274,15 +274,15 @@ Accessor: `client.NbaV3Scores` · Source: `src/SportsDataIo/Api/NbaV3Scores.cs` 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NbaV3ScoresSchedulesBasic(NbaV3ScoresSchedulesBasicRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`
-- **Returns**: `IReadOnlyList<ScheduleBasic1>`
+- **Returns**: `IReadOnlyList<ScheduleBasicNbaApi>`
 - **Error**: `ApiException<NbaV3ScoresSchedulesBasicError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `NbaV3ScoresSchedulesBasicRequest` | `src/SportsDataIo/Requests/NbaV3Scores/NbaV3ScoresSchedulesBasicRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `ScheduleBasic1` | `src/SportsDataIo/Models/ScheduleBasic1.cs` |
+| `ScheduleBasicNbaApi` | `src/SportsDataIo/Models/ScheduleBasicNbaApi.cs` |
 | `NbaV3ScoresSchedulesBasicError` | `src/SportsDataIo/Errors/NbaV3ScoresSchedulesBasicError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -292,7 +292,7 @@ Accessor: `client.NbaV3Scores` · Source: `src/SportsDataIo/Api/NbaV3Scores.cs` 
 - **Signature**: `NbaV3ScoresSeasonCurrent(NbaV3ScoresSeasonCurrentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `Season`
 - **Error**: `ApiException<NbaV3ScoresSeasonCurrentError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -306,15 +306,15 @@ Accessor: `client.NbaV3Scores` · Source: `src/SportsDataIo/Api/NbaV3Scores.cs` 
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NbaV3ScoresStadiums(NbaV3ScoresStadiumsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `IReadOnlyList<Stadium1>`
+- **Returns**: `IReadOnlyList<StadiumNbaApi>`
 - **Error**: `ApiException<NbaV3ScoresStadiumsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `NbaV3ScoresStadiumsRequest` | `src/SportsDataIo/Requests/NbaV3Scores/NbaV3ScoresStadiumsRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `Stadium1` | `src/SportsDataIo/Models/Stadium1.cs` |
+| `StadiumNbaApi` | `src/SportsDataIo/Models/StadiumNbaApi.cs` |
 | `NbaV3ScoresStadiumsError` | `src/SportsDataIo/Errors/NbaV3ScoresStadiumsError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -323,15 +323,15 @@ Accessor: `client.NbaV3Scores` · Source: `src/SportsDataIo/Api/NbaV3Scores.cs` 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NbaV3ScoresStandings(NbaV3ScoresStandingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`
-- **Returns**: `IReadOnlyList<Standing1>`
+- **Returns**: `IReadOnlyList<StandingNbaApi>`
 - **Error**: `ApiException<NbaV3ScoresStandingsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `NbaV3ScoresStandingsRequest` | `src/SportsDataIo/Requests/NbaV3Scores/NbaV3ScoresStandingsRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `Standing1` | `src/SportsDataIo/Models/Standing1.cs` |
+| `StandingNbaApi` | `src/SportsDataIo/Models/StandingNbaApi.cs` |
 | `NbaV3ScoresStandingsError` | `src/SportsDataIo/Errors/NbaV3ScoresStandingsError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -340,15 +340,15 @@ Accessor: `client.NbaV3Scores` · Source: `src/SportsDataIo/Api/NbaV3Scores.cs` 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NbaV3ScoresTeamGameLogsBySeason(NbaV3ScoresTeamGameLogsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`, `Teamid`, `Numberofgames`
-- **Returns**: `IReadOnlyList<TeamGame1>`
+- **Returns**: `IReadOnlyList<TeamGameNbaApi>`
 - **Error**: `ApiException<NbaV3ScoresTeamGameLogsBySeasonError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `NbaV3ScoresTeamGameLogsBySeasonRequest` | `src/SportsDataIo/Requests/NbaV3Scores/NbaV3ScoresTeamGameLogsBySeasonRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `TeamGame1` | `src/SportsDataIo/Models/TeamGame1.cs` |
+| `TeamGameNbaApi` | `src/SportsDataIo/Models/TeamGameNbaApi.cs` |
 | `NbaV3ScoresTeamGameLogsBySeasonError` | `src/SportsDataIo/Errors/NbaV3ScoresTeamGameLogsBySeasonError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -357,15 +357,15 @@ Accessor: `client.NbaV3Scores` · Source: `src/SportsDataIo/Api/NbaV3Scores.cs` 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NbaV3ScoresTeamGameStatsByDateLiveFinal(NbaV3ScoresTeamGameStatsByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
-- **Returns**: `IReadOnlyList<TeamGame1>`
+- **Returns**: `IReadOnlyList<TeamGameNbaApi>`
 - **Error**: `ApiException<NbaV3ScoresTeamGameStatsByDateLiveFinalError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `NbaV3ScoresTeamGameStatsByDateLiveFinalRequest` | `src/SportsDataIo/Requests/NbaV3Scores/NbaV3ScoresTeamGameStatsByDateLiveFinalRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `TeamGame1` | `src/SportsDataIo/Models/TeamGame1.cs` |
+| `TeamGameNbaApi` | `src/SportsDataIo/Models/TeamGameNbaApi.cs` |
 | `NbaV3ScoresTeamGameStatsByDateLiveFinalError` | `src/SportsDataIo/Errors/NbaV3ScoresTeamGameStatsByDateLiveFinalError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -373,15 +373,15 @@ Accessor: `client.NbaV3Scores` · Source: `src/SportsDataIo/Api/NbaV3Scores.cs` 
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NbaV3ScoresTeamProfilesAll(NbaV3ScoresTeamProfilesAllRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `IReadOnlyList<Team1>`
+- **Returns**: `IReadOnlyList<TeamNbaApi>`
 - **Error**: `ApiException<NbaV3ScoresTeamProfilesAllError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `NbaV3ScoresTeamProfilesAllRequest` | `src/SportsDataIo/Requests/NbaV3Scores/NbaV3ScoresTeamProfilesAllRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `Team1` | `src/SportsDataIo/Models/Team1.cs` |
+| `TeamNbaApi` | `src/SportsDataIo/Models/TeamNbaApi.cs` |
 | `NbaV3ScoresTeamProfilesAllError` | `src/SportsDataIo/Errors/NbaV3ScoresTeamProfilesAllError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -389,15 +389,15 @@ Accessor: `client.NbaV3Scores` · Source: `src/SportsDataIo/Api/NbaV3Scores.cs` 
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NbaV3ScoresTeamProfilesByActive(NbaV3ScoresTeamProfilesByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `IReadOnlyList<Team1>`
+- **Returns**: `IReadOnlyList<TeamNbaApi>`
 - **Error**: `ApiException<NbaV3ScoresTeamProfilesByActiveError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `NbaV3ScoresTeamProfilesByActiveRequest` | `src/SportsDataIo/Requests/NbaV3Scores/NbaV3ScoresTeamProfilesByActiveRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `Team1` | `src/SportsDataIo/Models/Team1.cs` |
+| `TeamNbaApi` | `src/SportsDataIo/Models/TeamNbaApi.cs` |
 | `NbaV3ScoresTeamProfilesByActiveError` | `src/SportsDataIo/Errors/NbaV3ScoresTeamProfilesByActiveError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -406,15 +406,15 @@ Accessor: `client.NbaV3Scores` · Source: `src/SportsDataIo/Api/NbaV3Scores.cs` 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NbaV3ScoresTeamProfilesBySeason(NbaV3ScoresTeamProfilesBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`
-- **Returns**: `IReadOnlyList<Team1>`
+- **Returns**: `IReadOnlyList<TeamNbaApi>`
 - **Error**: `ApiException<NbaV3ScoresTeamProfilesBySeasonError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `NbaV3ScoresTeamProfilesBySeasonRequest` | `src/SportsDataIo/Requests/NbaV3Scores/NbaV3ScoresTeamProfilesBySeasonRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `Team1` | `src/SportsDataIo/Models/Team1.cs` |
+| `TeamNbaApi` | `src/SportsDataIo/Models/TeamNbaApi.cs` |
 | `NbaV3ScoresTeamProfilesBySeasonError` | `src/SportsDataIo/Errors/NbaV3ScoresTeamProfilesBySeasonError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -423,15 +423,15 @@ Accessor: `client.NbaV3Scores` · Source: `src/SportsDataIo/Api/NbaV3Scores.cs` 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NbaV3ScoresTeamSeasonStats(NbaV3ScoresTeamSeasonStatsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`
-- **Returns**: `IReadOnlyList<TeamSeason1>`
+- **Returns**: `IReadOnlyList<TeamSeasonNbaApi>`
 - **Error**: `ApiException<NbaV3ScoresTeamSeasonStatsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `NbaV3ScoresTeamSeasonStatsRequest` | `src/SportsDataIo/Requests/NbaV3Scores/NbaV3ScoresTeamSeasonStatsRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `TeamSeason1` | `src/SportsDataIo/Models/TeamSeason1.cs` |
+| `TeamSeasonNbaApi` | `src/SportsDataIo/Models/TeamSeasonNbaApi.cs` |
 | `NbaV3ScoresTeamSeasonStatsError` | `src/SportsDataIo/Errors/NbaV3ScoresTeamSeasonStatsError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -440,15 +440,15 @@ Accessor: `client.NbaV3Scores` · Source: `src/SportsDataIo/Api/NbaV3Scores.cs` 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NbaV3ScoresTransactions(NbaV3ScoresTransactionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
-- **Returns**: `IReadOnlyList<Transaction>`
+- **Returns**: `IReadOnlyList<TransactionNbaApi>`
 - **Error**: `ApiException<NbaV3ScoresTransactionsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `NbaV3ScoresTransactionsRequest` | `src/SportsDataIo/Requests/NbaV3Scores/NbaV3ScoresTransactionsRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `Transaction` | `src/SportsDataIo/Models/Transaction.cs` |
+| `TransactionNbaApi` | `src/SportsDataIo/Models/TransactionNbaApi.cs` |
 | `NbaV3ScoresTransactionsError` | `src/SportsDataIo/Errors/NbaV3ScoresTransactionsError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 

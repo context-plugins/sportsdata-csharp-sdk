@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using SportsDataIo.Core.Extensions;
 using SportsDataIo.Core.Models;
 
 namespace SportsDataIo.Models;
@@ -57,4 +59,38 @@ public record BettingEntityMetadataCollection
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(BettingEntityMetadataCollection? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return BettingBetTypes.ValueEquals(other.BettingBetTypes)
+            && BettingMarketTypes.ValueEquals(other.BettingMarketTypes)
+            && BettingPeriodTypes.ValueEquals(other.BettingPeriodTypes)
+            && BettingEventTypes.ValueEquals(other.BettingEventTypes)
+            && BettingOutcomeTypes.ValueEquals(other.BettingOutcomeTypes)
+            && ResultedMarketMetaData.ValueEquals(other.ResultedMarketMetaData)
+            && BettingResultTypes.ValueEquals(other.BettingResultTypes)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(BettingBetTypes);
+        hash.AddValue(BettingMarketTypes);
+        hash.AddValue(BettingPeriodTypes);
+        hash.AddValue(BettingEventTypes);
+        hash.AddValue(BettingOutcomeTypes);
+        hash.AddValue(ResultedMarketMetaData);
+        hash.AddValue(BettingResultTypes);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

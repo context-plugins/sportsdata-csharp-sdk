@@ -31,7 +31,7 @@ public sealed class NflV3RotoBallerPremiumNews
     /// Premium News
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="News"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3NewsRotoballerPremiumNewsError"/> when the server returns an error response.</exception>
@@ -50,7 +50,7 @@ public sealed class NflV3RotoBallerPremiumNews
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<News>>(),
             NflV3NewsRotoballerPremiumNewsError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -58,7 +58,7 @@ public sealed class NflV3RotoBallerPremiumNews
     /// Premium News - by Date
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="News"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3NewsRotoballerPremiumNewsByDateError"/> when the server returns an error response.</exception>
@@ -77,7 +77,7 @@ public sealed class NflV3RotoBallerPremiumNews
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<News>>(),
             NflV3NewsRotoballerPremiumNewsByDateError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -85,7 +85,7 @@ public sealed class NflV3RotoBallerPremiumNews
     /// Premium News - by Team
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="News"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3NewsRotoballerPremiumNewsByTeamError"/> when the server returns an error response.</exception>
@@ -104,7 +104,7 @@ public sealed class NflV3RotoBallerPremiumNews
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<News>>(),
             NflV3NewsRotoballerPremiumNewsByTeamError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 }

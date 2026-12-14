@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using SportsDataIo.Core.Extensions;
 using SportsDataIo.Core.Models;
 
 namespace SportsDataIo.Models;
@@ -57,4 +59,38 @@ public record DfsSlateWithOwnershipProjection
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(DfsSlateWithOwnershipProjection? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return SlateId.ValueEquals(other.SlateId)
+            && Operator.ValueEquals(other.Operator)
+            && OperatorSlateId.ValueEquals(other.OperatorSlateId)
+            && OperatorName.ValueEquals(other.OperatorName)
+            && OperatorDay.ValueEquals(other.OperatorDay)
+            && OperatorStartTime.ValueEquals(other.OperatorStartTime)
+            && SlateOwnershipProjections.ValueEquals(other.SlateOwnershipProjections)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(SlateId);
+        hash.AddValue(Operator);
+        hash.AddValue(OperatorSlateId);
+        hash.AddValue(OperatorName);
+        hash.AddValue(OperatorDay);
+        hash.AddValue(OperatorStartTime);
+        hash.AddValue(SlateOwnershipProjections);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

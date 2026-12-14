@@ -31,7 +31,7 @@ public sealed class NflV3Projections
     /// DFS Slate Ownership Projections - by Slate
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="DfsSlateWithOwnershipProjection"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3ProjectionsDfsSlateOwnershipProjectionsBySlateError"/> when the server returns an error response.</exception>
@@ -50,7 +50,7 @@ public sealed class NflV3Projections
             EmptyBody.Instance,
             JsonResponse.Create<DfsSlateWithOwnershipProjection>(),
             NflV3ProjectionsDfsSlateOwnershipProjectionsBySlateError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -58,7 +58,7 @@ public sealed class NflV3Projections
     /// DFS Slate Ownership Projections - Upcoming
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="DfsSlateWithOwnershipProjection"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3ProjectionsDfsSlateOwnershipProjectionsUpcomingError"/> when the server returns an error response.</exception>
@@ -77,7 +77,7 @@ public sealed class NflV3Projections
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<DfsSlateWithOwnershipProjection>>(),
             NflV3ProjectionsDfsSlateOwnershipProjectionsUpcomingError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -85,7 +85,7 @@ public sealed class NflV3Projections
     /// DFS Slates - by Date
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="DfsSlate"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3ProjectionsDfsSlatesByDateError"/> when the server returns an error response.</exception>
@@ -104,7 +104,7 @@ public sealed class NflV3Projections
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<DfsSlate>>(),
             NflV3ProjectionsDfsSlatesByDateError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -112,7 +112,7 @@ public sealed class NflV3Projections
     /// DFS Slates - by Week
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="DfsSlate"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3ProjectionsDfsSlatesByWeekError"/> when the server returns an error response.</exception>
@@ -135,7 +135,7 @@ public sealed class NflV3Projections
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<DfsSlate>>(),
             NflV3ProjectionsDfsSlatesByWeekError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -143,7 +143,7 @@ public sealed class NflV3Projections
     /// IDP Projected Player Game Stats - by Team
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerGameProjection"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3ProjectionsIdpProjectedPlayerGameStatsByTeamError"/> when the server returns an error response.</exception>
@@ -167,7 +167,7 @@ public sealed class NflV3Projections
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<PlayerGameProjection>>(),
             NflV3ProjectionsIdpProjectedPlayerGameStatsByTeamError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -175,7 +175,7 @@ public sealed class NflV3Projections
     /// IDP Projected Player Game Stats - by Week
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerGameProjection"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3ProjectionsIdpProjectedPlayerGameStatsByWeekError"/> when the server returns an error response.</exception>
@@ -198,7 +198,7 @@ public sealed class NflV3Projections
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<PlayerGameProjection>>(),
             NflV3ProjectionsIdpProjectedPlayerGameStatsByWeekError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -206,7 +206,7 @@ public sealed class NflV3Projections
     /// Player Details - by Injured
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Player"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3ProjectionsPlayerDetailsByInjuredError"/> when the server returns an error response.</exception>
@@ -225,7 +225,7 @@ public sealed class NflV3Projections
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<Player>>(),
             NflV3ProjectionsPlayerDetailsByInjuredError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -233,7 +233,7 @@ public sealed class NflV3Projections
     /// Projected Fantasy Defense Game Stats With DFS Salaries
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="FantasyDefenseGameProjection"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3ProjectionsProjectedFantasyDefenseGameStatsWithDfsSalariesError"/> when the server returns an error response.</exception>
@@ -256,7 +256,7 @@ public sealed class NflV3Projections
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<FantasyDefenseGameProjection>>(),
             NflV3ProjectionsProjectedFantasyDefenseGameStatsWithDfsSalariesError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -264,7 +264,7 @@ public sealed class NflV3Projections
     /// Projected Fantasy Defense Season Stats With ADP
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="FantasyDefenseSeasonProjection"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3ProjectionsProjectedFantasyDefenseSeasonStatsWithAdpError"/> when the server returns an error response.</exception>
@@ -283,7 +283,7 @@ public sealed class NflV3Projections
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<FantasyDefenseSeasonProjection>>(),
             NflV3ProjectionsProjectedFantasyDefenseSeasonStatsWithAdpError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -291,7 +291,7 @@ public sealed class NflV3Projections
     /// Projected Player Game Stats - by Team
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerGameProjection"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3ProjectionsProjectedPlayerGameStatsByTeamError"/> when the server returns an error response.</exception>
@@ -315,7 +315,7 @@ public sealed class NflV3Projections
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<PlayerGameProjection>>(),
             NflV3ProjectionsProjectedPlayerGameStatsByTeamError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -323,7 +323,7 @@ public sealed class NflV3Projections
     /// Projected Player Game Stats - by Week
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerGameProjection"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3ProjectionsProjectedPlayerGameStatsByWeekError"/> when the server returns an error response.</exception>
@@ -346,7 +346,7 @@ public sealed class NflV3Projections
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<PlayerGameProjection>>(),
             NflV3ProjectionsProjectedPlayerGameStatsByWeekError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -354,7 +354,7 @@ public sealed class NflV3Projections
     /// Projected Player Season Stats With ADP
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerSeasonProjection"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3ProjectionsProjectedPlayerSeasonStatsWithAdpError"/> when the server returns an error response.</exception>
@@ -373,7 +373,7 @@ public sealed class NflV3Projections
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<PlayerSeasonProjection>>(),
             NflV3ProjectionsProjectedPlayerSeasonStatsWithAdpError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -381,7 +381,7 @@ public sealed class NflV3Projections
     /// Projected Player Season Stats With ADP - by Team
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerSeasonProjection"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3ProjectionsProjectedPlayerSeasonStatsWithAdpByTeamError"/> when the server returns an error response.</exception>
@@ -404,7 +404,7 @@ public sealed class NflV3Projections
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<PlayerSeasonProjection>>(),
             NflV3ProjectionsProjectedPlayerSeasonStatsWithAdpByTeamError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 }

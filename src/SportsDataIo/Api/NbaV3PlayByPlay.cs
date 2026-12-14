@@ -31,14 +31,14 @@ public sealed class NbaV3PlayByPlay
     /// Play By Play [Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="PlayByPlay1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="PlayByPlayNbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NbaV3PbpPlayByPlayFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Each invididual play, its type and outcome, complete with player and team stats down to the play level, delivered final (after the game ends), called by game.
     /// </remarks>
-    public Task<PlayByPlay1> NbaV3PbpPlayByPlayFinal(NbaV3PbpPlayByPlayFinalRequest request,
+    public Task<PlayByPlayNbaApi> NbaV3PbpPlayByPlayFinal(NbaV3PbpPlayByPlayFinalRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -48,9 +48,9 @@ public sealed class NbaV3PlayByPlay
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<PlayByPlay1>(),
+            JsonResponse.Create<PlayByPlayNbaApi>(),
             NbaV3PbpPlayByPlayFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -58,14 +58,14 @@ public sealed class NbaV3PlayByPlay
     /// Play By Play [Live &amp; Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="PlayByPlay1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="PlayByPlayNbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NbaV3PbpPlayByPlayLiveFinalError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Each invididual play, its type and outcome, complete with player and team stats down to the play level, delivered live in real-time, called by game.
     /// </remarks>
-    public Task<PlayByPlay1> NbaV3PbpPlayByPlayLiveFinal(NbaV3PbpPlayByPlayLiveFinalRequest request,
+    public Task<PlayByPlayNbaApi> NbaV3PbpPlayByPlayLiveFinal(NbaV3PbpPlayByPlayLiveFinalRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -75,9 +75,9 @@ public sealed class NbaV3PlayByPlay
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<PlayByPlay1>(),
+            JsonResponse.Create<PlayByPlayNbaApi>(),
             NbaV3PbpPlayByPlayLiveFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -85,14 +85,14 @@ public sealed class NbaV3PlayByPlay
     /// Play By Play Delta
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayByPlay1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayByPlayNbaApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NbaV3PbpPlayByPlayDeltaError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// This method returns all play-by-plays for a given season and week, but only returns plays that have changed in the last X minutes as specified in your API call. By definition this is a live endpoint, not final.
     /// </remarks>
-    public Task<IReadOnlyList<PlayByPlay1>> NbaV3PbpPlayByPlayDelta(NbaV3PbpPlayByPlayDeltaRequest request,
+    public Task<IReadOnlyList<PlayByPlayNbaApi>> NbaV3PbpPlayByPlayDelta(NbaV3PbpPlayByPlayDeltaRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -106,9 +106,9 @@ public sealed class NbaV3PlayByPlay
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<PlayByPlay1>>(),
+            JsonResponse.Create<IReadOnlyList<PlayByPlayNbaApi>>(),
             NbaV3PbpPlayByPlayDeltaError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 }

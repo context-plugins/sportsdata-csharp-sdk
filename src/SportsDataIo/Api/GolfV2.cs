@@ -31,7 +31,7 @@ public sealed class GolfV2
     /// Courses
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Courses"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GolfV2CoursesCoursesError"/> when the server returns an error response.</exception>
@@ -50,7 +50,7 @@ public sealed class GolfV2
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<Courses>>(),
             GolfV2CoursesCoursesError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -58,14 +58,14 @@ public sealed class GolfV2
     /// Season Current
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="Season7"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="SeasonGolfApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GolfV2CurrentseasonSeasonCurrentError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Season Current
     /// </remarks>
-    public Task<Season7> GolfV2CurrentseasonSeasonCurrent(GolfV2CurrentseasonSeasonCurrentRequest request,
+    public Task<SeasonGolfApi> GolfV2CurrentseasonSeasonCurrent(GolfV2CurrentseasonSeasonCurrentRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -75,9 +75,9 @@ public sealed class GolfV2
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<Season7>(),
+            JsonResponse.Create<SeasonGolfApi>(),
             GolfV2CurrentseasonSeasonCurrentError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -85,14 +85,14 @@ public sealed class GolfV2
     /// DFS Slate Ownership Projections - by Slate
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="DfsSlateWithOwnershipProjection"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="DfsSlateWithOwnershipProjectionGolfApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GolfV2DfsslateownershipprojectionsbyslateidDfsSlateOwnershipProjectionsBySlateError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Slate Ownership Projections for a specific slate. Projections are for Guaranteed Prize Pool (GPP) format ownership. Will return an empty list if the slate is not yet projected or not a slate we have projections for.
     /// </remarks>
-    public Task<DfsSlateWithOwnershipProjection> GolfV2DfsslateownershipprojectionsbyslateidDfsSlateOwnershipProjectionsBySlate(GolfV2DfsslateownershipprojectionsbyslateidDfsSlateOwnershipProjectionsBySlateRequest request,
+    public Task<DfsSlateWithOwnershipProjectionGolfApi> GolfV2DfsslateownershipprojectionsbyslateidDfsSlateOwnershipProjectionsBySlate(GolfV2DfsslateownershipprojectionsbyslateidDfsSlateOwnershipProjectionsBySlateRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -102,9 +102,9 @@ public sealed class GolfV2
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<DfsSlateWithOwnershipProjection>(),
+            JsonResponse.Create<DfsSlateWithOwnershipProjectionGolfApi>(),
             GolfV2DfsslateownershipprojectionsbyslateidDfsSlateOwnershipProjectionsBySlateError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -112,14 +112,14 @@ public sealed class GolfV2
     /// DFS Slates - by Tournament
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="DfsSlate2"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="DfsSlateGolfApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GolfV2DfsslatesbytournamentDfsSlatesByTournamentError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// DFS Slates - by Tournament
     /// </remarks>
-    public Task<IReadOnlyList<DfsSlate2>> GolfV2DfsslatesbytournamentDfsSlatesByTournament(GolfV2DfsslatesbytournamentDfsSlatesByTournamentRequest request,
+    public Task<IReadOnlyList<DfsSlateGolfApi>> GolfV2DfsslatesbytournamentDfsSlatesByTournament(GolfV2DfsslatesbytournamentDfsSlatesByTournamentRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -129,9 +129,9 @@ public sealed class GolfV2
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<DfsSlate2>>(),
+            JsonResponse.Create<IReadOnlyList<DfsSlateGolfApi>>(),
             GolfV2DfsslatesbytournamentDfsSlatesByTournamentError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -139,7 +139,7 @@ public sealed class GolfV2
     /// Fantasy Points - by Tournament
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FantasyTournament"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GolfV2FantasygamestatsbytournamentFantasyPointsByTournamentError"/> when the server returns an error response.</exception>
@@ -158,7 +158,7 @@ public sealed class GolfV2
             EmptyBody.Instance,
             JsonResponse.Create<FantasyTournament>(),
             GolfV2FantasygamestatsbytournamentFantasyPointsByTournamentError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -166,7 +166,7 @@ public sealed class GolfV2
     /// Leaderboard [Live &amp; Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Leaderboard"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GolfV2LeaderboardLeaderboardLiveFinalError"/> when the server returns an error response.</exception>
@@ -185,7 +185,7 @@ public sealed class GolfV2
             EmptyBody.Instance,
             JsonResponse.Create<Leaderboard>(),
             GolfV2LeaderboardLeaderboardLiveFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -193,7 +193,7 @@ public sealed class GolfV2
     /// Leaderboard (Basic)
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="LeaderboardBasic"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GolfV2LeaderboardbasicLeaderboardBasicError"/> when the server returns an error response.</exception>
@@ -212,7 +212,7 @@ public sealed class GolfV2
             EmptyBody.Instance,
             JsonResponse.Create<LeaderboardBasic>(),
             GolfV2LeaderboardbasicLeaderboardBasicError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -220,7 +220,7 @@ public sealed class GolfV2
     /// Leaderboard (Basic) [Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="LeaderboardBasic"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GolfV2LeaderboardbasicfinalLeaderboardBasicFinalError"/> when the server returns an error response.</exception>
@@ -239,7 +239,7 @@ public sealed class GolfV2
             EmptyBody.Instance,
             JsonResponse.Create<LeaderboardBasic>(),
             GolfV2LeaderboardbasicfinalLeaderboardBasicFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -247,7 +247,7 @@ public sealed class GolfV2
     /// Leaderboard [Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Leaderboard"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GolfV2LeaderboardfinalLeaderboardFinalError"/> when the server returns an error response.</exception>
@@ -266,7 +266,7 @@ public sealed class GolfV2
             EmptyBody.Instance,
             JsonResponse.Create<Leaderboard>(),
             GolfV2LeaderboardfinalLeaderboardFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -274,14 +274,14 @@ public sealed class GolfV2
     /// News
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="News2"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="NewsGolfApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GolfV2NewsNewsError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Basic RotoBaller news feed, with limited stories available - usually 0-1 stories per day. Ideal for test purposes.
     /// </remarks>
-    public Task<IReadOnlyList<News2>> GolfV2NewsNews(GolfV2NewsNewsRequest request,
+    public Task<IReadOnlyList<NewsGolfApi>> GolfV2NewsNews(GolfV2NewsNewsRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -291,9 +291,9 @@ public sealed class GolfV2
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<News2>>(),
+            JsonResponse.Create<IReadOnlyList<NewsGolfApi>>(),
             GolfV2NewsNewsError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -301,14 +301,14 @@ public sealed class GolfV2
     /// News - by Date
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="News2"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="NewsGolfApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GolfV2NewsbydateNewsByDateError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Basic RotoBaller news feed, with limited stories available - usually 0-1 stories per day. Ideal for test purposes.
     /// </remarks>
-    public Task<IReadOnlyList<News2>> GolfV2NewsbydateNewsByDate(GolfV2NewsbydateNewsByDateRequest request,
+    public Task<IReadOnlyList<NewsGolfApi>> GolfV2NewsbydateNewsByDate(GolfV2NewsbydateNewsByDateRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -318,9 +318,9 @@ public sealed class GolfV2
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<News2>>(),
+            JsonResponse.Create<IReadOnlyList<NewsGolfApi>>(),
             GolfV2NewsbydateNewsByDateError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -328,14 +328,14 @@ public sealed class GolfV2
     /// Player
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="Player8"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="PlayerGolfApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GolfV2PlayerPlayerError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Player
     /// </remarks>
-    public Task<Player8> GolfV2PlayerPlayer(GolfV2PlayerPlayerRequest request,
+    public Task<PlayerGolfApi> GolfV2PlayerPlayer(GolfV2PlayerPlayerRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -345,9 +345,9 @@ public sealed class GolfV2
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<Player8>(),
+            JsonResponse.Create<PlayerGolfApi>(),
             GolfV2PlayerPlayerError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -355,14 +355,14 @@ public sealed class GolfV2
     /// Player Profiles - All
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Player8"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerGolfApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GolfV2PlayersPlayerProfilesAllError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Player Profiles - All
     /// </remarks>
-    public Task<IReadOnlyList<Player8>> GolfV2PlayersPlayerProfilesAll(GolfV2PlayersPlayerProfilesAllRequest request,
+    public Task<IReadOnlyList<PlayerGolfApi>> GolfV2PlayersPlayerProfilesAll(GolfV2PlayersPlayerProfilesAllRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -372,9 +372,9 @@ public sealed class GolfV2
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Player8>>(),
+            JsonResponse.Create<IReadOnlyList<PlayerGolfApi>>(),
             GolfV2PlayersPlayerProfilesAllError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -382,14 +382,14 @@ public sealed class GolfV2
     /// Player Season Stats
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerSeason9"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerSeasonGolfApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GolfV2PlayerseasonstatsPlayerSeasonStatsError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Player Season Stats
     /// </remarks>
-    public Task<IReadOnlyList<PlayerSeason9>> GolfV2PlayerseasonstatsPlayerSeasonStats(GolfV2PlayerseasonstatsPlayerSeasonStatsRequest request,
+    public Task<IReadOnlyList<PlayerSeasonGolfApi>> GolfV2PlayerseasonstatsPlayerSeasonStats(GolfV2PlayerseasonstatsPlayerSeasonStatsRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -399,9 +399,9 @@ public sealed class GolfV2
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<PlayerSeason9>>(),
+            JsonResponse.Create<IReadOnlyList<PlayerSeasonGolfApi>>(),
             GolfV2PlayerseasonstatsPlayerSeasonStatsError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -409,7 +409,7 @@ public sealed class GolfV2
     /// Player Hole Scores - by Tournament [Live &amp; Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerTournamentBasic"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GolfV2PlayertournamentholescoresPlayerHoleScoresByTournamentLiveFinalError"/> when the server returns an error response.</exception>
@@ -428,7 +428,7 @@ public sealed class GolfV2
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<PlayerTournamentBasic>>(),
             GolfV2PlayertournamentholescoresPlayerHoleScoresByTournamentLiveFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -436,7 +436,7 @@ public sealed class GolfV2
     /// Player Hole Scores - by Tournament [Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerTournamentBasic"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GolfV2PlayertournamentholescoresfinalPlayerHoleScoresByTournamentFinalError"/> when the server returns an error response.</exception>
@@ -455,7 +455,7 @@ public sealed class GolfV2
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<PlayerTournamentBasic>>(),
             GolfV2PlayertournamentholescoresfinalPlayerHoleScoresByTournamentFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -463,7 +463,7 @@ public sealed class GolfV2
     /// Player Projected Stats - by Tournament
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerTournamentProjection"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GolfV2PlayertournamentprojectionstatsPlayerProjectedStatsByTournamentError"/> when the server returns an error response.</exception>
@@ -482,7 +482,7 @@ public sealed class GolfV2
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<PlayerTournamentProjection>>(),
             GolfV2PlayertournamentprojectionstatsPlayerProjectedStatsByTournamentError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -490,7 +490,7 @@ public sealed class GolfV2
     /// Scores - by Tournament [Live &amp; Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TournamentRound"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GolfV2PlayertournamentroundscoresScoresByTournamentLiveFinalError"/> when the server returns an error response.</exception>
@@ -509,7 +509,7 @@ public sealed class GolfV2
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<TournamentRound>>(),
             GolfV2PlayertournamentroundscoresScoresByTournamentLiveFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -517,7 +517,7 @@ public sealed class GolfV2
     /// Scores - by Tournament [Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TournamentRound"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GolfV2PlayertournamentroundscoresfinalScoresByTournamentFinalError"/> when the server returns an error response.</exception>
@@ -536,7 +536,7 @@ public sealed class GolfV2
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<TournamentRound>>(),
             GolfV2PlayertournamentroundscoresfinalScoresByTournamentFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -544,14 +544,14 @@ public sealed class GolfV2
     /// Rankings
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerSeason9"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerSeasonGolfApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GolfV2RankingsRankingsError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Rankings
     /// </remarks>
-    public Task<IReadOnlyList<PlayerSeason9>> GolfV2RankingsRankings(GolfV2RankingsRankingsRequest request,
+    public Task<IReadOnlyList<PlayerSeasonGolfApi>> GolfV2RankingsRankings(GolfV2RankingsRankingsRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -561,9 +561,9 @@ public sealed class GolfV2
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<PlayerSeason9>>(),
+            JsonResponse.Create<IReadOnlyList<PlayerSeasonGolfApi>>(),
             GolfV2RankingsRankingsError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -571,14 +571,14 @@ public sealed class GolfV2
     /// Schedule - by Season
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Tournament1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TournamentGolfApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GolfV2TournamentsScheduleBySeasonError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Schedule - by Season
     /// </remarks>
-    public Task<IReadOnlyList<Tournament1>> GolfV2TournamentsScheduleBySeason(GolfV2TournamentsScheduleBySeasonRequest request,
+    public Task<IReadOnlyList<TournamentGolfApi>> GolfV2TournamentsScheduleBySeason(GolfV2TournamentsScheduleBySeasonRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -588,9 +588,9 @@ public sealed class GolfV2
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Tournament1>>(),
+            JsonResponse.Create<IReadOnlyList<TournamentGolfApi>>(),
             GolfV2TournamentsScheduleBySeasonError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -598,14 +598,14 @@ public sealed class GolfV2
     /// Schedules
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Tournament1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TournamentGolfApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GolfV2TournamentsSchedulesError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Schedules
     /// </remarks>
-    public Task<IReadOnlyList<Tournament1>> GolfV2TournamentsSchedules(GolfV2TournamentsSchedulesRequest request,
+    public Task<IReadOnlyList<TournamentGolfApi>> GolfV2TournamentsSchedules(GolfV2TournamentsSchedulesRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -615,9 +615,9 @@ public sealed class GolfV2
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Tournament1>>(),
+            JsonResponse.Create<IReadOnlyList<TournamentGolfApi>>(),
             GolfV2TournamentsSchedulesError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -625,14 +625,14 @@ public sealed class GolfV2
     /// DFS Slate Ownership Projections - Upcoming
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="DfsSlateWithOwnershipProjection"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="DfsSlateWithOwnershipProjectionGolfApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GolfV2UpcomingdfsslateownershipprojectionsDfsSlateOwnershipProjectionsUpcomingError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns DFS Slates which have not yet started for which we have DFS Ownership projections.
     /// </remarks>
-    public Task<IReadOnlyList<DfsSlateWithOwnershipProjection>> GolfV2UpcomingdfsslateownershipprojectionsDfsSlateOwnershipProjectionsUpcoming(GolfV2UpcomingdfsslateownershipprojectionsDfsSlateOwnershipProjectionsUpcomingRequest request,
+    public Task<IReadOnlyList<DfsSlateWithOwnershipProjectionGolfApi>> GolfV2UpcomingdfsslateownershipprojectionsDfsSlateOwnershipProjectionsUpcoming(GolfV2UpcomingdfsslateownershipprojectionsDfsSlateOwnershipProjectionsUpcomingRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -642,9 +642,9 @@ public sealed class GolfV2
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<DfsSlateWithOwnershipProjection>>(),
+            JsonResponse.Create<IReadOnlyList<DfsSlateWithOwnershipProjectionGolfApi>>(),
             GolfV2UpcomingdfsslateownershipprojectionsDfsSlateOwnershipProjectionsUpcomingError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 }

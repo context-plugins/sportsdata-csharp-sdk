@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using SportsDataIo.Core.Extensions;
 using SportsDataIo.Core.Models;
 
 namespace SportsDataIo.Models;
@@ -1191,4 +1193,362 @@ public record PlayerGameProjection
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(PlayerGameProjection? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return GameKey.ValueEquals(other.GameKey)
+            && PlayerId.ValueEquals(other.PlayerId)
+            && SeasonType.ValueEquals(other.SeasonType)
+            && Season.ValueEquals(other.Season)
+            && GameDate.ValueEquals(other.GameDate)
+            && Week.ValueEquals(other.Week)
+            && Team.ValueEquals(other.Team)
+            && Opponent.ValueEquals(other.Opponent)
+            && HomeOrAway.ValueEquals(other.HomeOrAway)
+            && Number.ValueEquals(other.Number)
+            && Name.ValueEquals(other.Name)
+            && Position.ValueEquals(other.Position)
+            && PositionCategory.ValueEquals(other.PositionCategory)
+            && Activated.ValueEquals(other.Activated)
+            && Played.ValueEquals(other.Played)
+            && Started.ValueEquals(other.Started)
+            && PassingAttempts.ValueEquals(other.PassingAttempts)
+            && PassingCompletions.ValueEquals(other.PassingCompletions)
+            && PassingYards.ValueEquals(other.PassingYards)
+            && PassingCompletionPercentage.ValueEquals(other.PassingCompletionPercentage)
+            && PassingYardsPerAttempt.ValueEquals(other.PassingYardsPerAttempt)
+            && PassingYardsPerCompletion.ValueEquals(other.PassingYardsPerCompletion)
+            && PassingTouchdowns.ValueEquals(other.PassingTouchdowns)
+            && PassingInterceptions.ValueEquals(other.PassingInterceptions)
+            && PassingRating.ValueEquals(other.PassingRating)
+            && PassingLong.ValueEquals(other.PassingLong)
+            && PassingSacks.ValueEquals(other.PassingSacks)
+            && PassingSackYards.ValueEquals(other.PassingSackYards)
+            && RushingAttempts.ValueEquals(other.RushingAttempts)
+            && RushingYards.ValueEquals(other.RushingYards)
+            && RushingYardsPerAttempt.ValueEquals(other.RushingYardsPerAttempt)
+            && RushingTouchdowns.ValueEquals(other.RushingTouchdowns)
+            && RushingLong.ValueEquals(other.RushingLong)
+            && ReceivingTargets.ValueEquals(other.ReceivingTargets)
+            && Receptions.ValueEquals(other.Receptions)
+            && ReceivingYards.ValueEquals(other.ReceivingYards)
+            && ReceivingYardsPerReception.ValueEquals(other.ReceivingYardsPerReception)
+            && ReceivingTouchdowns.ValueEquals(other.ReceivingTouchdowns)
+            && ReceivingLong.ValueEquals(other.ReceivingLong)
+            && Fumbles.ValueEquals(other.Fumbles)
+            && FumblesLost.ValueEquals(other.FumblesLost)
+            && PuntReturns.ValueEquals(other.PuntReturns)
+            && PuntReturnYards.ValueEquals(other.PuntReturnYards)
+            && PuntReturnYardsPerAttempt.ValueEquals(other.PuntReturnYardsPerAttempt)
+            && PuntReturnTouchdowns.ValueEquals(other.PuntReturnTouchdowns)
+            && PuntReturnLong.ValueEquals(other.PuntReturnLong)
+            && KickReturns.ValueEquals(other.KickReturns)
+            && KickReturnYards.ValueEquals(other.KickReturnYards)
+            && KickReturnYardsPerAttempt.ValueEquals(other.KickReturnYardsPerAttempt)
+            && KickReturnTouchdowns.ValueEquals(other.KickReturnTouchdowns)
+            && KickReturnLong.ValueEquals(other.KickReturnLong)
+            && SoloTackles.ValueEquals(other.SoloTackles)
+            && AssistedTackles.ValueEquals(other.AssistedTackles)
+            && TacklesForLoss.ValueEquals(other.TacklesForLoss)
+            && Sacks.ValueEquals(other.Sacks)
+            && SackYards.ValueEquals(other.SackYards)
+            && QuarterbackHits.ValueEquals(other.QuarterbackHits)
+            && PassesDefended.ValueEquals(other.PassesDefended)
+            && FumblesForced.ValueEquals(other.FumblesForced)
+            && FumblesRecovered.ValueEquals(other.FumblesRecovered)
+            && FumbleReturnYards.ValueEquals(other.FumbleReturnYards)
+            && FumbleReturnTouchdowns.ValueEquals(other.FumbleReturnTouchdowns)
+            && Interceptions.ValueEquals(other.Interceptions)
+            && InterceptionReturnYards.ValueEquals(other.InterceptionReturnYards)
+            && InterceptionReturnTouchdowns.ValueEquals(other.InterceptionReturnTouchdowns)
+            && BlockedKicks.ValueEquals(other.BlockedKicks)
+            && SpecialTeamsSoloTackles.ValueEquals(other.SpecialTeamsSoloTackles)
+            && SpecialTeamsAssistedTackles.ValueEquals(other.SpecialTeamsAssistedTackles)
+            && MiscSoloTackles.ValueEquals(other.MiscSoloTackles)
+            && MiscAssistedTackles.ValueEquals(other.MiscAssistedTackles)
+            && Punts.ValueEquals(other.Punts)
+            && PuntYards.ValueEquals(other.PuntYards)
+            && PuntAverage.ValueEquals(other.PuntAverage)
+            && FieldGoalsAttempted.ValueEquals(other.FieldGoalsAttempted)
+            && FieldGoalsMade.ValueEquals(other.FieldGoalsMade)
+            && FieldGoalsLongestMade.ValueEquals(other.FieldGoalsLongestMade)
+            && ExtraPointsMade.ValueEquals(other.ExtraPointsMade)
+            && TwoPointConversionPasses.ValueEquals(other.TwoPointConversionPasses)
+            && TwoPointConversionRuns.ValueEquals(other.TwoPointConversionRuns)
+            && TwoPointConversionReceptions.ValueEquals(other.TwoPointConversionReceptions)
+            && FantasyPoints.ValueEquals(other.FantasyPoints)
+            && FantasyPointsPpr.ValueEquals(other.FantasyPointsPpr)
+            && ReceptionPercentage.ValueEquals(other.ReceptionPercentage)
+            && ReceivingYardsPerTarget.ValueEquals(other.ReceivingYardsPerTarget)
+            && Tackles.ValueEquals(other.Tackles)
+            && OffensiveTouchdowns.ValueEquals(other.OffensiveTouchdowns)
+            && DefensiveTouchdowns.ValueEquals(other.DefensiveTouchdowns)
+            && SpecialTeamsTouchdowns.ValueEquals(other.SpecialTeamsTouchdowns)
+            && Touchdowns.ValueEquals(other.Touchdowns)
+            && FantasyPosition.ValueEquals(other.FantasyPosition)
+            && FieldGoalPercentage.ValueEquals(other.FieldGoalPercentage)
+            && PlayerGameId.ValueEquals(other.PlayerGameId)
+            && FumblesOwnRecoveries.ValueEquals(other.FumblesOwnRecoveries)
+            && FumblesOutOfBounds.ValueEquals(other.FumblesOutOfBounds)
+            && KickReturnFairCatches.ValueEquals(other.KickReturnFairCatches)
+            && PuntReturnFairCatches.ValueEquals(other.PuntReturnFairCatches)
+            && PuntTouchbacks.ValueEquals(other.PuntTouchbacks)
+            && PuntInside20.ValueEquals(other.PuntInside20)
+            && PuntNetAverage.ValueEquals(other.PuntNetAverage)
+            && ExtraPointsAttempted.ValueEquals(other.ExtraPointsAttempted)
+            && BlockedKickReturnTouchdowns.ValueEquals(other.BlockedKickReturnTouchdowns)
+            && FieldGoalReturnTouchdowns.ValueEquals(other.FieldGoalReturnTouchdowns)
+            && Safeties.ValueEquals(other.Safeties)
+            && FieldGoalsHadBlocked.ValueEquals(other.FieldGoalsHadBlocked)
+            && PuntsHadBlocked.ValueEquals(other.PuntsHadBlocked)
+            && ExtraPointsHadBlocked.ValueEquals(other.ExtraPointsHadBlocked)
+            && PuntLong.ValueEquals(other.PuntLong)
+            && BlockedKickReturnYards.ValueEquals(other.BlockedKickReturnYards)
+            && FieldGoalReturnYards.ValueEquals(other.FieldGoalReturnYards)
+            && PuntNetYards.ValueEquals(other.PuntNetYards)
+            && SpecialTeamsFumblesForced.ValueEquals(other.SpecialTeamsFumblesForced)
+            && SpecialTeamsFumblesRecovered.ValueEquals(other.SpecialTeamsFumblesRecovered)
+            && MiscFumblesForced.ValueEquals(other.MiscFumblesForced)
+            && MiscFumblesRecovered.ValueEquals(other.MiscFumblesRecovered)
+            && ShortName.ValueEquals(other.ShortName)
+            && PlayingSurface.ValueEquals(other.PlayingSurface)
+            && IsGameOver.ValueEquals(other.IsGameOver)
+            && SafetiesAllowed.ValueEquals(other.SafetiesAllowed)
+            && Stadium.ValueEquals(other.Stadium)
+            && Temperature.ValueEquals(other.Temperature)
+            && Humidity.ValueEquals(other.Humidity)
+            && WindSpeed.ValueEquals(other.WindSpeed)
+            && FanDuelSalary.ValueEquals(other.FanDuelSalary)
+            && DraftKingsSalary.ValueEquals(other.DraftKingsSalary)
+            && FantasyDataSalary.ValueEquals(other.FantasyDataSalary)
+            && OffensiveSnapsPlayed.ValueEquals(other.OffensiveSnapsPlayed)
+            && DefensiveSnapsPlayed.ValueEquals(other.DefensiveSnapsPlayed)
+            && SpecialTeamsSnapsPlayed.ValueEquals(other.SpecialTeamsSnapsPlayed)
+            && OffensiveTeamSnaps.ValueEquals(other.OffensiveTeamSnaps)
+            && DefensiveTeamSnaps.ValueEquals(other.DefensiveTeamSnaps)
+            && SpecialTeamsTeamSnaps.ValueEquals(other.SpecialTeamsTeamSnaps)
+            && VictivSalary.ValueEquals(other.VictivSalary)
+            && TwoPointConversionReturns.ValueEquals(other.TwoPointConversionReturns)
+            && FantasyPointsFanDuel.ValueEquals(other.FantasyPointsFanDuel)
+            && FieldGoalsMade0To19.ValueEquals(other.FieldGoalsMade0To19)
+            && FieldGoalsMade20To29.ValueEquals(other.FieldGoalsMade20To29)
+            && FieldGoalsMade30To39.ValueEquals(other.FieldGoalsMade30To39)
+            && FieldGoalsMade40To49.ValueEquals(other.FieldGoalsMade40To49)
+            && FieldGoalsMade50Plus.ValueEquals(other.FieldGoalsMade50Plus)
+            && FantasyPointsDraftKings.ValueEquals(other.FantasyPointsDraftKings)
+            && YahooSalary.ValueEquals(other.YahooSalary)
+            && FantasyPointsYahoo.ValueEquals(other.FantasyPointsYahoo)
+            && InjuryStatus.ValueEquals(other.InjuryStatus)
+            && InjuryBodyPart.ValueEquals(other.InjuryBodyPart)
+            && InjuryStartDate.ValueEquals(other.InjuryStartDate)
+            && InjuryNotes.ValueEquals(other.InjuryNotes)
+            && FanDuelPosition.ValueEquals(other.FanDuelPosition)
+            && DraftKingsPosition.ValueEquals(other.DraftKingsPosition)
+            && YahooPosition.ValueEquals(other.YahooPosition)
+            && OpponentRank.ValueEquals(other.OpponentRank)
+            && OpponentPositionRank.ValueEquals(other.OpponentPositionRank)
+            && InjuryPractice.ValueEquals(other.InjuryPractice)
+            && InjuryPracticeDescription.ValueEquals(other.InjuryPracticeDescription)
+            && DeclaredInactive.ValueEquals(other.DeclaredInactive)
+            && FantasyDraftSalary.ValueEquals(other.FantasyDraftSalary)
+            && FantasyDraftPosition.ValueEquals(other.FantasyDraftPosition)
+            && TeamId.ValueEquals(other.TeamId)
+            && OpponentId.ValueEquals(other.OpponentId)
+            && Day.ValueEquals(other.Day)
+            && DateTime.ValueEquals(other.DateTime)
+            && GlobalGameId.ValueEquals(other.GlobalGameId)
+            && GlobalTeamId.ValueEquals(other.GlobalTeamId)
+            && GlobalOpponentId.ValueEquals(other.GlobalOpponentId)
+            && ScoreId.ValueEquals(other.ScoreId)
+            && FantasyPointsFantasyDraft.ValueEquals(other.FantasyPointsFantasyDraft)
+            && ScoringDetails.ValueEquals(other.ScoringDetails)
+            && OffensiveFumbleRecoveryTouchdowns.ValueEquals(other.OffensiveFumbleRecoveryTouchdowns)
+            && SnapCountsConfirmed.ValueEquals(other.SnapCountsConfirmed)
+            && Updated.ValueEquals(other.Updated)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(GameKey);
+        hash.AddValue(PlayerId);
+        hash.AddValue(SeasonType);
+        hash.AddValue(Season);
+        hash.AddValue(GameDate);
+        hash.AddValue(Week);
+        hash.AddValue(Team);
+        hash.AddValue(Opponent);
+        hash.AddValue(HomeOrAway);
+        hash.AddValue(Number);
+        hash.AddValue(Name);
+        hash.AddValue(Position);
+        hash.AddValue(PositionCategory);
+        hash.AddValue(Activated);
+        hash.AddValue(Played);
+        hash.AddValue(Started);
+        hash.AddValue(PassingAttempts);
+        hash.AddValue(PassingCompletions);
+        hash.AddValue(PassingYards);
+        hash.AddValue(PassingCompletionPercentage);
+        hash.AddValue(PassingYardsPerAttempt);
+        hash.AddValue(PassingYardsPerCompletion);
+        hash.AddValue(PassingTouchdowns);
+        hash.AddValue(PassingInterceptions);
+        hash.AddValue(PassingRating);
+        hash.AddValue(PassingLong);
+        hash.AddValue(PassingSacks);
+        hash.AddValue(PassingSackYards);
+        hash.AddValue(RushingAttempts);
+        hash.AddValue(RushingYards);
+        hash.AddValue(RushingYardsPerAttempt);
+        hash.AddValue(RushingTouchdowns);
+        hash.AddValue(RushingLong);
+        hash.AddValue(ReceivingTargets);
+        hash.AddValue(Receptions);
+        hash.AddValue(ReceivingYards);
+        hash.AddValue(ReceivingYardsPerReception);
+        hash.AddValue(ReceivingTouchdowns);
+        hash.AddValue(ReceivingLong);
+        hash.AddValue(Fumbles);
+        hash.AddValue(FumblesLost);
+        hash.AddValue(PuntReturns);
+        hash.AddValue(PuntReturnYards);
+        hash.AddValue(PuntReturnYardsPerAttempt);
+        hash.AddValue(PuntReturnTouchdowns);
+        hash.AddValue(PuntReturnLong);
+        hash.AddValue(KickReturns);
+        hash.AddValue(KickReturnYards);
+        hash.AddValue(KickReturnYardsPerAttempt);
+        hash.AddValue(KickReturnTouchdowns);
+        hash.AddValue(KickReturnLong);
+        hash.AddValue(SoloTackles);
+        hash.AddValue(AssistedTackles);
+        hash.AddValue(TacklesForLoss);
+        hash.AddValue(Sacks);
+        hash.AddValue(SackYards);
+        hash.AddValue(QuarterbackHits);
+        hash.AddValue(PassesDefended);
+        hash.AddValue(FumblesForced);
+        hash.AddValue(FumblesRecovered);
+        hash.AddValue(FumbleReturnYards);
+        hash.AddValue(FumbleReturnTouchdowns);
+        hash.AddValue(Interceptions);
+        hash.AddValue(InterceptionReturnYards);
+        hash.AddValue(InterceptionReturnTouchdowns);
+        hash.AddValue(BlockedKicks);
+        hash.AddValue(SpecialTeamsSoloTackles);
+        hash.AddValue(SpecialTeamsAssistedTackles);
+        hash.AddValue(MiscSoloTackles);
+        hash.AddValue(MiscAssistedTackles);
+        hash.AddValue(Punts);
+        hash.AddValue(PuntYards);
+        hash.AddValue(PuntAverage);
+        hash.AddValue(FieldGoalsAttempted);
+        hash.AddValue(FieldGoalsMade);
+        hash.AddValue(FieldGoalsLongestMade);
+        hash.AddValue(ExtraPointsMade);
+        hash.AddValue(TwoPointConversionPasses);
+        hash.AddValue(TwoPointConversionRuns);
+        hash.AddValue(TwoPointConversionReceptions);
+        hash.AddValue(FantasyPoints);
+        hash.AddValue(FantasyPointsPpr);
+        hash.AddValue(ReceptionPercentage);
+        hash.AddValue(ReceivingYardsPerTarget);
+        hash.AddValue(Tackles);
+        hash.AddValue(OffensiveTouchdowns);
+        hash.AddValue(DefensiveTouchdowns);
+        hash.AddValue(SpecialTeamsTouchdowns);
+        hash.AddValue(Touchdowns);
+        hash.AddValue(FantasyPosition);
+        hash.AddValue(FieldGoalPercentage);
+        hash.AddValue(PlayerGameId);
+        hash.AddValue(FumblesOwnRecoveries);
+        hash.AddValue(FumblesOutOfBounds);
+        hash.AddValue(KickReturnFairCatches);
+        hash.AddValue(PuntReturnFairCatches);
+        hash.AddValue(PuntTouchbacks);
+        hash.AddValue(PuntInside20);
+        hash.AddValue(PuntNetAverage);
+        hash.AddValue(ExtraPointsAttempted);
+        hash.AddValue(BlockedKickReturnTouchdowns);
+        hash.AddValue(FieldGoalReturnTouchdowns);
+        hash.AddValue(Safeties);
+        hash.AddValue(FieldGoalsHadBlocked);
+        hash.AddValue(PuntsHadBlocked);
+        hash.AddValue(ExtraPointsHadBlocked);
+        hash.AddValue(PuntLong);
+        hash.AddValue(BlockedKickReturnYards);
+        hash.AddValue(FieldGoalReturnYards);
+        hash.AddValue(PuntNetYards);
+        hash.AddValue(SpecialTeamsFumblesForced);
+        hash.AddValue(SpecialTeamsFumblesRecovered);
+        hash.AddValue(MiscFumblesForced);
+        hash.AddValue(MiscFumblesRecovered);
+        hash.AddValue(ShortName);
+        hash.AddValue(PlayingSurface);
+        hash.AddValue(IsGameOver);
+        hash.AddValue(SafetiesAllowed);
+        hash.AddValue(Stadium);
+        hash.AddValue(Temperature);
+        hash.AddValue(Humidity);
+        hash.AddValue(WindSpeed);
+        hash.AddValue(FanDuelSalary);
+        hash.AddValue(DraftKingsSalary);
+        hash.AddValue(FantasyDataSalary);
+        hash.AddValue(OffensiveSnapsPlayed);
+        hash.AddValue(DefensiveSnapsPlayed);
+        hash.AddValue(SpecialTeamsSnapsPlayed);
+        hash.AddValue(OffensiveTeamSnaps);
+        hash.AddValue(DefensiveTeamSnaps);
+        hash.AddValue(SpecialTeamsTeamSnaps);
+        hash.AddValue(VictivSalary);
+        hash.AddValue(TwoPointConversionReturns);
+        hash.AddValue(FantasyPointsFanDuel);
+        hash.AddValue(FieldGoalsMade0To19);
+        hash.AddValue(FieldGoalsMade20To29);
+        hash.AddValue(FieldGoalsMade30To39);
+        hash.AddValue(FieldGoalsMade40To49);
+        hash.AddValue(FieldGoalsMade50Plus);
+        hash.AddValue(FantasyPointsDraftKings);
+        hash.AddValue(YahooSalary);
+        hash.AddValue(FantasyPointsYahoo);
+        hash.AddValue(InjuryStatus);
+        hash.AddValue(InjuryBodyPart);
+        hash.AddValue(InjuryStartDate);
+        hash.AddValue(InjuryNotes);
+        hash.AddValue(FanDuelPosition);
+        hash.AddValue(DraftKingsPosition);
+        hash.AddValue(YahooPosition);
+        hash.AddValue(OpponentRank);
+        hash.AddValue(OpponentPositionRank);
+        hash.AddValue(InjuryPractice);
+        hash.AddValue(InjuryPracticeDescription);
+        hash.AddValue(DeclaredInactive);
+        hash.AddValue(FantasyDraftSalary);
+        hash.AddValue(FantasyDraftPosition);
+        hash.AddValue(TeamId);
+        hash.AddValue(OpponentId);
+        hash.AddValue(Day);
+        hash.AddValue(DateTime);
+        hash.AddValue(GlobalGameId);
+        hash.AddValue(GlobalTeamId);
+        hash.AddValue(GlobalOpponentId);
+        hash.AddValue(ScoreId);
+        hash.AddValue(FantasyPointsFantasyDraft);
+        hash.AddValue(ScoringDetails);
+        hash.AddValue(OffensiveFumbleRecoveryTouchdowns);
+        hash.AddValue(SnapCountsConfirmed);
+        hash.AddValue(Updated);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

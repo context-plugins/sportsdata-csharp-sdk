@@ -31,14 +31,14 @@ public sealed class NascarV3Odds
     /// Betting Events - by Date
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingEvent5"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingEventNascarApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NascarV3OddsBettingEventsByDateError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// The list of current BettingEvents for the given date, from which Betting Market data can be gathered via the Betting Markets by Event endpoint, for all available Betting Market types (e.g. Player Props, Team Props.)
     /// </remarks>
-    public Task<IReadOnlyList<BettingEvent5>> NascarV3OddsBettingEventsByDate(NascarV3OddsBettingEventsByDateRequest request,
+    public Task<IReadOnlyList<BettingEventNascarApi>> NascarV3OddsBettingEventsByDate(NascarV3OddsBettingEventsByDateRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -48,9 +48,9 @@ public sealed class NascarV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingEvent5>>(),
+            JsonResponse.Create<IReadOnlyList<BettingEventNascarApi>>(),
             NascarV3OddsBettingEventsByDateError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -58,14 +58,14 @@ public sealed class NascarV3Odds
     /// Betting Events - by Season
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingEvent5"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingEventNascarApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NascarV3OddsBettingEventsBySeasonError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// The list of current BettingEvents for the given season, from which Betting Market data can be gathered via the Betting Markets by Event endpoint, for all available Betting Market types (e.g. Player Props, Team Props.)
     /// </remarks>
-    public Task<IReadOnlyList<BettingEvent5>> NascarV3OddsBettingEventsBySeason(NascarV3OddsBettingEventsBySeasonRequest request,
+    public Task<IReadOnlyList<BettingEventNascarApi>> NascarV3OddsBettingEventsBySeason(NascarV3OddsBettingEventsBySeasonRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -75,9 +75,9 @@ public sealed class NascarV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingEvent5>>(),
+            JsonResponse.Create<IReadOnlyList<BettingEventNascarApi>>(),
             NascarV3OddsBettingEventsBySeasonError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -85,14 +85,14 @@ public sealed class NascarV3Odds
     /// Betting Market
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="BettingMarket3"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="BettingMarketNascarApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NascarV3OddsBettingMarketError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns full line movement for a given BettingMarket. Due to the sheer size of the output and the level of detail, it is intended for historical data purposes and not for the most up-to-the-second lines.
     /// </remarks>
-    public Task<BettingMarket3> NascarV3OddsBettingMarket(NascarV3OddsBettingMarketRequest request,
+    public Task<BettingMarketNascarApi> NascarV3OddsBettingMarket(NascarV3OddsBettingMarketRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -102,9 +102,9 @@ public sealed class NascarV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<BettingMarket3>(),
+            JsonResponse.Create<BettingMarketNascarApi>(),
             NascarV3OddsBettingMarketError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -112,14 +112,14 @@ public sealed class NascarV3Odds
     /// Betting Markets - by Event
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarket3"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarketNascarApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NascarV3OddsBettingMarketsByEventError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the markets of all available types (e.g. Player Props, Team Props) and available outcomes for a given BettingEventID.
     /// </remarks>
-    public Task<IReadOnlyList<BettingMarket3>> NascarV3OddsBettingMarketsByEvent(NascarV3OddsBettingMarketsByEventRequest request,
+    public Task<IReadOnlyList<BettingMarketNascarApi>> NascarV3OddsBettingMarketsByEvent(NascarV3OddsBettingMarketsByEventRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -129,9 +129,9 @@ public sealed class NascarV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingMarket3>>(),
+            JsonResponse.Create<IReadOnlyList<BettingMarketNascarApi>>(),
             NascarV3OddsBettingMarketsByEventError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -139,14 +139,14 @@ public sealed class NascarV3Odds
     /// Betting Markets - by Market Type
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarket3"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarketNascarApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NascarV3OddsBettingMarketsByMarketTypeError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns Markets and available outcomes for a given event and market type requested. A lighter call than by BettingEventID as it only includes markets tagged with the specific MarketType, a full list of which is available for each sport in its Betting Metadata endpoint.
     /// </remarks>
-    public Task<IReadOnlyList<BettingMarket3>> NascarV3OddsBettingMarketsByMarketType(NascarV3OddsBettingMarketsByMarketTypeRequest request,
+    public Task<IReadOnlyList<BettingMarketNascarApi>> NascarV3OddsBettingMarketsByMarketType(NascarV3OddsBettingMarketsByMarketTypeRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -160,9 +160,9 @@ public sealed class NascarV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingMarket3>>(),
+            JsonResponse.Create<IReadOnlyList<BettingMarketNascarApi>>(),
             NascarV3OddsBettingMarketsByMarketTypeError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -170,14 +170,14 @@ public sealed class NascarV3Odds
     /// Betting Markets - by Race
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarket3"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BettingMarketNascarApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NascarV3OddsBettingMarketsByRaceError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the markets and available outcomes for a given RaceID. Works the same as by BettingEventID but requires less ID mapping.
     /// </remarks>
-    public Task<IReadOnlyList<BettingMarket3>> NascarV3OddsBettingMarketsByRace(NascarV3OddsBettingMarketsByRaceRequest request,
+    public Task<IReadOnlyList<BettingMarketNascarApi>> NascarV3OddsBettingMarketsByRace(NascarV3OddsBettingMarketsByRaceRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -187,9 +187,9 @@ public sealed class NascarV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<BettingMarket3>>(),
+            JsonResponse.Create<IReadOnlyList<BettingMarketNascarApi>>(),
             NascarV3OddsBettingMarketsByRaceError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -197,14 +197,14 @@ public sealed class NascarV3Odds
     /// Betting Metadata
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="BettingEntityMetadataCollection3"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="BettingEntityMetadataCollectionNascarApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NascarV3OddsBettingMetadataError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns the list of MarketTypes, BetTypes, PeriodTypes, OutcomeTypes, and ResultTypes to map the IDs to descriptive names. Also includes a list of the MarketType, BetType &amp; PeriodType combinations which we will have resulting for.
     /// </remarks>
-    public Task<BettingEntityMetadataCollection3> NascarV3OddsBettingMetadata(NascarV3OddsBettingMetadataRequest request,
+    public Task<BettingEntityMetadataCollectionNascarApi> NascarV3OddsBettingMetadata(NascarV3OddsBettingMetadataRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -214,9 +214,9 @@ public sealed class NascarV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<BettingEntityMetadataCollection3>(),
+            JsonResponse.Create<BettingEntityMetadataCollectionNascarApi>(),
             NascarV3OddsBettingMetadataError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -224,7 +224,7 @@ public sealed class NascarV3Odds
     /// Race Odds
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="RaceOdds"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NascarV3OddsRaceOddsError"/> when the server returns an error response.</exception>
@@ -243,7 +243,7 @@ public sealed class NascarV3Odds
             EmptyBody.Instance,
             JsonResponse.Create<RaceOdds>(),
             NascarV3OddsRaceOddsError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -251,7 +251,7 @@ public sealed class NascarV3Odds
     /// Race Odds Line Movement
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="RaceOdds"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NascarV3OddsRaceOddsLineMovementError"/> when the server returns an error response.</exception>
@@ -270,7 +270,7 @@ public sealed class NascarV3Odds
             EmptyBody.Instance,
             JsonResponse.Create<RaceOdds>(),
             NascarV3OddsRaceOddsLineMovementError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -278,14 +278,14 @@ public sealed class NascarV3Odds
     /// Sportsbooks - by Active
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Sportsbook"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="SportsbookCfbApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NascarV3OddsSportsbooksByActiveError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// A list of all available sportsbooks with their associated unique IDs.
     /// </remarks>
-    public Task<IReadOnlyList<Sportsbook>> NascarV3OddsSportsbooksByActive(NascarV3OddsSportsbooksByActiveRequest request,
+    public Task<IReadOnlyList<SportsbookCfbApi>> NascarV3OddsSportsbooksByActive(NascarV3OddsSportsbooksByActiveRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -295,9 +295,9 @@ public sealed class NascarV3Odds
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Sportsbook>>(),
+            JsonResponse.Create<IReadOnlyList<SportsbookCfbApi>>(),
             NascarV3OddsSportsbooksByActiveError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 }

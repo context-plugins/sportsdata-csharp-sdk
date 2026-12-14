@@ -10,15 +10,15 @@ Accessor: `client.MlbV3RotoBallerPremiumNews` · Source: `src/SportsDataIo/Api/M
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MlbV3NewsRotoballerPremiumNews(MlbV3NewsRotoballerPremiumNewsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `IReadOnlyList<News>`
+- **Returns**: `IReadOnlyList<NewsMlbApi>`
 - **Error**: `ApiException<MlbV3NewsRotoballerPremiumNewsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `MlbV3NewsRotoballerPremiumNewsRequest` | `src/SportsDataIo/Requests/MlbV3RotoBallerPremiumNews/MlbV3NewsRotoballerPremiumNewsRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `News` | `src/SportsDataIo/Models/News.cs` |
+| `NewsMlbApi` | `src/SportsDataIo/Models/NewsMlbApi.cs` |
 | `MlbV3NewsRotoballerPremiumNewsError` | `src/SportsDataIo/Errors/MlbV3NewsRotoballerPremiumNewsError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -27,15 +27,15 @@ Accessor: `client.MlbV3RotoBallerPremiumNews` · Source: `src/SportsDataIo/Api/M
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MlbV3NewsRotoballerPremiumNewsByDate(MlbV3NewsRotoballerPremiumNewsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
-- **Returns**: `IReadOnlyList<News>`
+- **Returns**: `IReadOnlyList<NewsMlbApi>`
 - **Error**: `ApiException<MlbV3NewsRotoballerPremiumNewsByDateError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `MlbV3NewsRotoballerPremiumNewsByDateRequest` | `src/SportsDataIo/Requests/MlbV3RotoBallerPremiumNews/MlbV3NewsRotoballerPremiumNewsByDateRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `News` | `src/SportsDataIo/Models/News.cs` |
+| `NewsMlbApi` | `src/SportsDataIo/Models/NewsMlbApi.cs` |
 | `MlbV3NewsRotoballerPremiumNewsByDateError` | `src/SportsDataIo/Errors/MlbV3NewsRotoballerPremiumNewsByDateError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 

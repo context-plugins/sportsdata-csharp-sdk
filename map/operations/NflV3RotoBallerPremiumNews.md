@@ -12,7 +12,7 @@ Accessor: `client.NflV3RotoBallerPremiumNews` · Source: `src/SportsDataIo/Api/N
 - **Signature**: `NflV3NewsRotoballerPremiumNews(NflV3NewsRotoballerPremiumNewsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<News>`
 - **Error**: `ApiException<NflV3NewsRotoballerPremiumNewsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -29,7 +29,7 @@ Accessor: `client.NflV3RotoBallerPremiumNews` · Source: `src/SportsDataIo/Api/N
   - required: `Date`
 - **Returns**: `IReadOnlyList<News>`
 - **Error**: `ApiException<NflV3NewsRotoballerPremiumNewsByDateError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -46,7 +46,7 @@ Accessor: `client.NflV3RotoBallerPremiumNews` · Source: `src/SportsDataIo/Api/N
   - required: `Team`
 - **Returns**: `IReadOnlyList<News>`
 - **Error**: `ApiException<NflV3NewsRotoballerPremiumNewsByTeamError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |

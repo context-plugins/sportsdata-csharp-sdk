@@ -10,15 +10,15 @@ Accessor: `client.NhlV3Headshots` · Source: `src/SportsDataIo/Api/NhlV3Headshot
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NhlV3HeadshotsHeadshots(NhlV3HeadshotsHeadshotsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `IReadOnlyList<Headshot>`
+- **Returns**: `IReadOnlyList<HeadshotNhlApi>`
 - **Error**: `ApiException<NhlV3HeadshotsHeadshotsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `NhlV3HeadshotsHeadshotsRequest` | `src/SportsDataIo/Requests/NhlV3Headshots/NhlV3HeadshotsHeadshotsRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `Headshot` | `src/SportsDataIo/Models/Headshot.cs` |
+| `HeadshotNhlApi` | `src/SportsDataIo/Models/HeadshotNhlApi.cs` |
 | `NhlV3HeadshotsHeadshotsError` | `src/SportsDataIo/Errors/NhlV3HeadshotsHeadshotsError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 

@@ -59,7 +59,7 @@ public record SeasonTeam
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Team")]
-    public Team11? Team { get; init; }
+    public TeamSeasonTeam? Team { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

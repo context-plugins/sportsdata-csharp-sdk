@@ -30,7 +30,7 @@ public sealed class MmaV3Stats
     /// Fight (Basic) [Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FightBasic"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MmaV3StatsFightBasicFinalError"/> when the server returns an error response.</exception>
@@ -49,7 +49,7 @@ public sealed class MmaV3Stats
             EmptyBody.Instance,
             JsonResponse.Create<FightBasic>(),
             MmaV3StatsFightBasicFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -57,7 +57,7 @@ public sealed class MmaV3Stats
     /// Fight (Basic) [Live &amp; Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FightBasic"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MmaV3StatsFightBasicLiveFinalError"/> when the server returns an error response.</exception>
@@ -76,7 +76,7 @@ public sealed class MmaV3Stats
             EmptyBody.Instance,
             JsonResponse.Create<FightBasic>(),
             MmaV3StatsFightBasicLiveFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -84,7 +84,7 @@ public sealed class MmaV3Stats
     /// Fight [Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FightDetail"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MmaV3StatsFightFinalError"/> when the server returns an error response.</exception>
@@ -103,7 +103,7 @@ public sealed class MmaV3Stats
             EmptyBody.Instance,
             JsonResponse.Create<FightDetail>(),
             MmaV3StatsFightFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -111,7 +111,7 @@ public sealed class MmaV3Stats
     /// Fight [Live &amp; Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FightDetail"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MmaV3StatsFightLiveFinalError"/> when the server returns an error response.</exception>
@@ -130,7 +130,7 @@ public sealed class MmaV3Stats
             EmptyBody.Instance,
             JsonResponse.Create<FightDetail>(),
             MmaV3StatsFightLiveFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 }

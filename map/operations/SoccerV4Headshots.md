@@ -10,15 +10,15 @@ Accessor: `client.SoccerV4Headshots` · Source: `src/SportsDataIo/Api/SoccerV4He
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `SoccerV4HeadshotsHeadshots(SoccerV4HeadshotsHeadshotsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `IReadOnlyList<Headshot>`
+- **Returns**: `IReadOnlyList<HeadshotSoccerApi>`
 - **Error**: `ApiException<SoccerV4HeadshotsHeadshotsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `SoccerV4HeadshotsHeadshotsRequest` | `src/SportsDataIo/Requests/SoccerV4Headshots/SoccerV4HeadshotsHeadshotsRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `Headshot` | `src/SportsDataIo/Models/Headshot.cs` |
+| `HeadshotSoccerApi` | `src/SportsDataIo/Models/HeadshotSoccerApi.cs` |
 | `SoccerV4HeadshotsHeadshotsError` | `src/SportsDataIo/Errors/SoccerV4HeadshotsHeadshotsError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 

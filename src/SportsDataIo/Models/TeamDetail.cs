@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using SportsDataIo.Core.Extensions;
 using SportsDataIo.Core.Models;
 
 namespace SportsDataIo.Models;
@@ -11,7 +13,7 @@ public record TeamDetail
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Players")]
-    public IReadOnlyList<Player7>? Players { get; init; }
+    public IReadOnlyList<PlayerSoccerApi>? Players { get; init; }
 
     /// <summary>
     /// The unique ID of the team
@@ -218,4 +220,84 @@ public record TeamDetail
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(TeamDetail? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Players.ValueEquals(other.Players)
+            && TeamId.ValueEquals(other.TeamId)
+            && AreaId.ValueEquals(other.AreaId)
+            && VenueId.ValueEquals(other.VenueId)
+            && Key.ValueEquals(other.Key)
+            && Name.ValueEquals(other.Name)
+            && FullName.ValueEquals(other.FullName)
+            && Active.ValueEquals(other.Active)
+            && AreaName.ValueEquals(other.AreaName)
+            && VenueName.ValueEquals(other.VenueName)
+            && Gender.ValueEquals(other.Gender)
+            && Type.ValueEquals(other.Type)
+            && Address.ValueEquals(other.Address)
+            && City.ValueEquals(other.City)
+            && Zip.ValueEquals(other.Zip)
+            && Phone.ValueEquals(other.Phone)
+            && Fax.ValueEquals(other.Fax)
+            && Website.ValueEquals(other.Website)
+            && Email.ValueEquals(other.Email)
+            && Founded.ValueEquals(other.Founded)
+            && ClubColor1.ValueEquals(other.ClubColor1)
+            && ClubColor2.ValueEquals(other.ClubColor2)
+            && ClubColor3.ValueEquals(other.ClubColor3)
+            && Nickname1.ValueEquals(other.Nickname1)
+            && Nickname2.ValueEquals(other.Nickname2)
+            && Nickname3.ValueEquals(other.Nickname3)
+            && WikipediaLogoUrl.ValueEquals(other.WikipediaLogoUrl)
+            && WikipediaWordMarkUrl.ValueEquals(other.WikipediaWordMarkUrl)
+            && GlobalTeamId.ValueEquals(other.GlobalTeamId)
+            && FifaCountryCode.ValueEquals(other.FifaCountryCode)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Players);
+        hash.AddValue(TeamId);
+        hash.AddValue(AreaId);
+        hash.AddValue(VenueId);
+        hash.AddValue(Key);
+        hash.AddValue(Name);
+        hash.AddValue(FullName);
+        hash.AddValue(Active);
+        hash.AddValue(AreaName);
+        hash.AddValue(VenueName);
+        hash.AddValue(Gender);
+        hash.AddValue(Type);
+        hash.AddValue(Address);
+        hash.AddValue(City);
+        hash.AddValue(Zip);
+        hash.AddValue(Phone);
+        hash.AddValue(Fax);
+        hash.AddValue(Website);
+        hash.AddValue(Email);
+        hash.AddValue(Founded);
+        hash.AddValue(ClubColor1);
+        hash.AddValue(ClubColor2);
+        hash.AddValue(ClubColor3);
+        hash.AddValue(Nickname1);
+        hash.AddValue(Nickname2);
+        hash.AddValue(Nickname3);
+        hash.AddValue(WikipediaLogoUrl);
+        hash.AddValue(WikipediaWordMarkUrl);
+        hash.AddValue(GlobalTeamId);
+        hash.AddValue(FifaCountryCode);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

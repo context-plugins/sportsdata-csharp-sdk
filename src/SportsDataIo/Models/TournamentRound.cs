@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using SportsDataIo.Core.Extensions;
 using SportsDataIo.Core.Models;
 
 namespace SportsDataIo.Models;
@@ -120,4 +122,56 @@ public record TournamentRound
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(TournamentRound? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return TournamentId.ValueEquals(other.TournamentId)
+            && PlayerTournamentId.ValueEquals(other.PlayerTournamentId)
+            && TotalScore.ValueEquals(other.TotalScore)
+            && TotalStrokes.ValueEquals(other.TotalStrokes)
+            && PlayerRoundScore.ValueEquals(other.PlayerRoundScore)
+            && PlayerId.ValueEquals(other.PlayerId)
+            && FirstName.ValueEquals(other.FirstName)
+            && LastName.ValueEquals(other.LastName)
+            && Weight.ValueEquals(other.Weight)
+            && Swings.ValueEquals(other.Swings)
+            && PgaDebut.ValueEquals(other.PgaDebut)
+            && Country.ValueEquals(other.Country)
+            && BirthDate.ValueEquals(other.BirthDate)
+            && BirthCity.ValueEquals(other.BirthCity)
+            && BirthState.ValueEquals(other.BirthState)
+            && College.ValueEquals(other.College)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(TournamentId);
+        hash.AddValue(PlayerTournamentId);
+        hash.AddValue(TotalScore);
+        hash.AddValue(TotalStrokes);
+        hash.AddValue(PlayerRoundScore);
+        hash.AddValue(PlayerId);
+        hash.AddValue(FirstName);
+        hash.AddValue(LastName);
+        hash.AddValue(Weight);
+        hash.AddValue(Swings);
+        hash.AddValue(PgaDebut);
+        hash.AddValue(Country);
+        hash.AddValue(BirthDate);
+        hash.AddValue(BirthCity);
+        hash.AddValue(BirthState);
+        hash.AddValue(College);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

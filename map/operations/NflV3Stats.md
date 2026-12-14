@@ -13,7 +13,7 @@ Accessor: `client.NflV3Stats` · Source: `src/SportsDataIo/Api/NflV3Stats.cs` ·
   - required: `Season`, `Week`, `Hometeam`
 - **Returns**: `BoxScoreV3`
 - **Error**: `ApiException<NflV3StatsBoxScoreByTeamFinalError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -30,7 +30,7 @@ Accessor: `client.NflV3Stats` · Source: `src/SportsDataIo/Api/NflV3Stats.cs` ·
   - required: `Season`, `Week`, `Hometeam`
 - **Returns**: `BoxScoreV3`
 - **Error**: `ApiException<NflV3StatsBoxScoreByTeamLiveFinalError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -47,7 +47,7 @@ Accessor: `client.NflV3Stats` · Source: `src/SportsDataIo/Api/NflV3Stats.cs` ·
   - required: `Scoreid`
 - **Returns**: `BoxScoreV3`
 - **Error**: `ApiException<NflV3StatsBoxScoreFinalError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -64,7 +64,7 @@ Accessor: `client.NflV3Stats` · Source: `src/SportsDataIo/Api/NflV3Stats.cs` ·
   - required: `Scoreid`
 - **Returns**: `BoxScoreV3`
 - **Error**: `ApiException<NflV3StatsBoxScoreLiveFinalError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -81,7 +81,7 @@ Accessor: `client.NflV3Stats` · Source: `src/SportsDataIo/Api/NflV3Stats.cs` ·
   - required: `Season`, `Week`
 - **Returns**: `IReadOnlyList<BoxScoreV3>`
 - **Error**: `ApiException<NflV3StatsBoxScoresByWeekFinalError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -98,7 +98,7 @@ Accessor: `client.NflV3Stats` · Source: `src/SportsDataIo/Api/NflV3Stats.cs` ·
   - required: `Season`, `Week`, `Minutes`
 - **Returns**: `IReadOnlyList<BoxScoreV3>`
 - **Error**: `ApiException<NflV3StatsBoxScoresDeltaByWeekError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -116,7 +116,7 @@ Accessor: `client.NflV3Stats` · Source: `src/SportsDataIo/Api/NflV3Stats.cs` ·
   - required: `Numberofplays`
 - **Returns**: `IReadOnlyList<BoxScoreV3>`
 - **Error**: `ApiException<NflV3StatsBoxScoresSimulationError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -133,7 +133,7 @@ Accessor: `client.NflV3Stats` · Source: `src/SportsDataIo/Api/NflV3Stats.cs` ·
   - required: `Season`, `Week`
 - **Returns**: `IReadOnlyList<FantasyDefenseGame>`
 - **Error**: `ApiException<NflV3StatsFantasyDefenseGameStatsAllError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -150,7 +150,7 @@ Accessor: `client.NflV3Stats` · Source: `src/SportsDataIo/Api/NflV3Stats.cs` ·
   - required: `Season`, `Week`, `Team`
 - **Returns**: `FantasyDefenseGame`
 - **Error**: `ApiException<NflV3StatsFantasyDefenseGameStatsByTeamError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -167,7 +167,7 @@ Accessor: `client.NflV3Stats` · Source: `src/SportsDataIo/Api/NflV3Stats.cs` ·
   - required: `Season`
 - **Returns**: `IReadOnlyList<FantasyDefenseSeason>`
 - **Error**: `ApiException<NflV3StatsFantasyDefenseSeasonStatsAllError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -184,7 +184,7 @@ Accessor: `client.NflV3Stats` · Source: `src/SportsDataIo/Api/NflV3Stats.cs` ·
   - required: `Season`, `Team`
 - **Returns**: `FantasyDefenseSeason`
 - **Error**: `ApiException<NflV3StatsFantasyDefenseSeasonStatsByTeamError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -201,7 +201,7 @@ Accessor: `client.NflV3Stats` · Source: `src/SportsDataIo/Api/NflV3Stats.cs` ·
   - required: `Season`, `Week`
 - **Returns**: `IReadOnlyList<PlayerOwnership>`
 - **Error**: `ApiException<NflV3StatsFantasyPlayerOwnershipPercentagesSeasonLongByWeekError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -218,7 +218,7 @@ Accessor: `client.NflV3Stats` · Source: `src/SportsDataIo/Api/NflV3Stats.cs` ·
   - required: `Season`, `Week`
 - **Returns**: `IReadOnlyList<FantasyGame>`
 - **Error**: `ApiException<NflV3StatsFantasyPointsByWeekError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -235,7 +235,7 @@ Accessor: `client.NflV3Stats` · Source: `src/SportsDataIo/Api/NflV3Stats.cs` ·
   - required: `Season`
 - **Returns**: `IReadOnlyList<Score>`
 - **Error**: `ApiException<NflV3StatsGamesBySeasonFinalError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -252,7 +252,7 @@ Accessor: `client.NflV3Stats` · Source: `src/SportsDataIo/Api/NflV3Stats.cs` ·
   - required: `Season`, `Week`
 - **Returns**: `IReadOnlyList<Injury>`
 - **Error**: `ApiException<NflV3StatsInjuriesAllError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -269,7 +269,7 @@ Accessor: `client.NflV3Stats` · Source: `src/SportsDataIo/Api/NflV3Stats.cs` ·
   - required: `Season`, `Week`, `Team`
 - **Returns**: `IReadOnlyList<Injury>`
 - **Error**: `ApiException<NflV3StatsInjuriesByTeamError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -286,7 +286,7 @@ Accessor: `client.NflV3Stats` · Source: `src/SportsDataIo/Api/NflV3Stats.cs` ·
   - required: `Season`, `Playerid`, `Numberofgames`
 - **Returns**: `IReadOnlyList<PlayerGame>`
 - **Error**: `ApiException<NflV3StatsPlayerGameLogsBySeasonError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -303,7 +303,7 @@ Accessor: `client.NflV3Stats` · Source: `src/SportsDataIo/Api/NflV3Stats.cs` ·
   - required: `Season`, `Week`
 - **Returns**: `IReadOnlyList<PlayerGameRedZone>`
 - **Error**: `ApiException<NflV3StatsPlayerGameRedZoneStatsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -320,7 +320,7 @@ Accessor: `client.NflV3Stats` · Source: `src/SportsDataIo/Api/NflV3Stats.cs` ·
   - required: `Season`, `Week`
 - **Returns**: `IReadOnlyList<PlayerGameRedZone>`
 - **Error**: `ApiException<NflV3StatsPlayerGameRedZoneStatsInsideFiveError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -337,7 +337,7 @@ Accessor: `client.NflV3Stats` · Source: `src/SportsDataIo/Api/NflV3Stats.cs` ·
   - required: `Season`, `Week`
 - **Returns**: `IReadOnlyList<PlayerGameRedZone>`
 - **Error**: `ApiException<NflV3StatsPlayerGameRedZoneStatsInsideTenError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -354,7 +354,7 @@ Accessor: `client.NflV3Stats` · Source: `src/SportsDataIo/Api/NflV3Stats.cs` ·
   - required: `Season`, `Week`, `Team`
 - **Returns**: `IReadOnlyList<PlayerGame>`
 - **Error**: `ApiException<NflV3StatsPlayerGameStatsByTeamFinalError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -371,7 +371,7 @@ Accessor: `client.NflV3Stats` · Source: `src/SportsDataIo/Api/NflV3Stats.cs` ·
   - required: `Season`, `Week`, `Team`
 - **Returns**: `IReadOnlyList<PlayerGame>`
 - **Error**: `ApiException<NflV3StatsPlayerGameStatsByTeamLiveFinalError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -388,7 +388,7 @@ Accessor: `client.NflV3Stats` · Source: `src/SportsDataIo/Api/NflV3Stats.cs` ·
   - required: `Season`, `Week`
 - **Returns**: `IReadOnlyList<PlayerGame>`
 - **Error**: `ApiException<NflV3StatsPlayerGameStatsByWeekFinalError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -405,7 +405,7 @@ Accessor: `client.NflV3Stats` · Source: `src/SportsDataIo/Api/NflV3Stats.cs` ·
   - required: `Season`, `Week`
 - **Returns**: `IReadOnlyList<PlayerGame>`
 - **Error**: `ApiException<NflV3StatsPlayerGameStatsByWeekLiveFinalError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -422,7 +422,7 @@ Accessor: `client.NflV3Stats` · Source: `src/SportsDataIo/Api/NflV3Stats.cs` ·
   - required: `Minutes`
 - **Returns**: `IReadOnlyList<PlayerGame>`
 - **Error**: `ApiException<NflV3StatsPlayerGameStatsDeltaError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -439,7 +439,7 @@ Accessor: `client.NflV3Stats` · Source: `src/SportsDataIo/Api/NflV3Stats.cs` ·
   - required: `Season`, `Week`, `Minutes`
 - **Returns**: `IReadOnlyList<PlayerGame>`
 - **Error**: `ApiException<NflV3StatsPlayerGameStatsDeltaByWeekError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -456,7 +456,7 @@ Accessor: `client.NflV3Stats` · Source: `src/SportsDataIo/Api/NflV3Stats.cs` ·
   - required: `Season`
 - **Returns**: `IReadOnlyList<PlayerSeasonRedZone>`
 - **Error**: `ApiException<NflV3StatsPlayerSeasonRedZoneStatsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -473,7 +473,7 @@ Accessor: `client.NflV3Stats` · Source: `src/SportsDataIo/Api/NflV3Stats.cs` ·
   - required: `Season`
 - **Returns**: `IReadOnlyList<PlayerSeasonRedZone>`
 - **Error**: `ApiException<NflV3StatsPlayerSeasonRedZoneStatsInsideFiveError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -490,7 +490,7 @@ Accessor: `client.NflV3Stats` · Source: `src/SportsDataIo/Api/NflV3Stats.cs` ·
   - required: `Season`
 - **Returns**: `IReadOnlyList<PlayerSeasonRedZone>`
 - **Error**: `ApiException<NflV3StatsPlayerSeasonRedZoneStatsInsideTenError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -507,7 +507,7 @@ Accessor: `client.NflV3Stats` · Source: `src/SportsDataIo/Api/NflV3Stats.cs` ·
   - required: `Season`
 - **Returns**: `IReadOnlyList<PlayerSeason>`
 - **Error**: `ApiException<NflV3StatsPlayerSeasonStatsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -524,7 +524,7 @@ Accessor: `client.NflV3Stats` · Source: `src/SportsDataIo/Api/NflV3Stats.cs` ·
   - required: `Season`, `Team`
 - **Returns**: `IReadOnlyList<PlayerSeason>`
 - **Error**: `ApiException<NflV3StatsPlayerSeasonStatsByTeamError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -541,7 +541,7 @@ Accessor: `client.NflV3Stats` · Source: `src/SportsDataIo/Api/NflV3Stats.cs` ·
   - required: `Season`
 - **Returns**: `IReadOnlyList<PlayerSeasonThirdDown>`
 - **Error**: `ApiException<NflV3StatsPlayerSeasonThirdDownStatsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -558,7 +558,7 @@ Accessor: `client.NflV3Stats` · Source: `src/SportsDataIo/Api/NflV3Stats.cs` ·
   - required: `Season`
 - **Returns**: `IReadOnlyList<PlayerInfo>`
 - **Error**: `ApiException<NflV3StatsProBowlersError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -575,7 +575,7 @@ Accessor: `client.NflV3Stats` · Source: `src/SportsDataIo/Api/NflV3Stats.cs` ·
   - required: `Season`, `Week`
 - **Returns**: `IReadOnlyList<TeamGame>`
 - **Error**: `ApiException<NflV3StatsTeamGameStatsByGameFinalError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |

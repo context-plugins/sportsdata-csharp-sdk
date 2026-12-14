@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using SportsDataIo.Core.Extensions;
 using SportsDataIo.Core.Models;
 
 namespace SportsDataIo.Models;
@@ -39,7 +41,7 @@ public record Tournament
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Games")]
-    public IReadOnlyList<Game9>? Games { get; init; }
+    public IReadOnlyList<GameCbbApi>? Games { get; init; }
 
     /// <summary>
     /// The region that is designated to be in the top-left of the NCAA Tournament bracket
@@ -71,4 +73,42 @@ public record Tournament
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(Tournament? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return TournamentId.ValueEquals(other.TournamentId)
+            && Season.ValueEquals(other.Season)
+            && Name.ValueEquals(other.Name)
+            && Location.ValueEquals(other.Location)
+            && Games.ValueEquals(other.Games)
+            && LeftTopBracketConference.ValueEquals(other.LeftTopBracketConference)
+            && LeftBottomBracketConference.ValueEquals(other.LeftBottomBracketConference)
+            && RightTopBracketConference.ValueEquals(other.RightTopBracketConference)
+            && RightBottomBracketConference.ValueEquals(other.RightBottomBracketConference)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(TournamentId);
+        hash.AddValue(Season);
+        hash.AddValue(Name);
+        hash.AddValue(Location);
+        hash.AddValue(Games);
+        hash.AddValue(LeftTopBracketConference);
+        hash.AddValue(LeftBottomBracketConference);
+        hash.AddValue(RightTopBracketConference);
+        hash.AddValue(RightBottomBracketConference);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

@@ -290,7 +290,7 @@ public record Team
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("StadiumDetails")]
-    public Stadium4? StadiumDetails { get; init; }
+    public StadiumTeam? StadiumDetails { get; init; }
 
     /// <summary>
     /// The average draft position of the team (DST) in 2 Quarterback leagues

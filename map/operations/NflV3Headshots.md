@@ -12,7 +12,7 @@ Accessor: `client.NflV3Headshots` · Source: `src/SportsDataIo/Api/NflV3Headshot
 - **Signature**: `NflV3HeadshotsHeadshots(NflV3HeadshotsHeadshotsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<Headshot>`
 - **Error**: `ApiException<NflV3HeadshotsHeadshotsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |

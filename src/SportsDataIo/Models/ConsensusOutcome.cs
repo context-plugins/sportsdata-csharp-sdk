@@ -31,7 +31,7 @@ public record ConsensusOutcome
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("SportsBook")]
-    public Sportsbook1? SportsBook { get; init; }
+    public SportsbookVariantBuopci? SportsBook { get; init; }
 
     /// <summary>
     /// The unique ID associated with this BettingOutcomeType

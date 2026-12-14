@@ -1,5 +1,4 @@
 using System.Net.Http;
-using SportsDataIo.Core.Extensions;
 
 namespace SportsDataIo.Core.Request;
 
@@ -9,7 +8,7 @@ internal sealed class EmptyBody : IRequest
 
     private EmptyBody() { }
 
-    public HttpContent Get() => HttpContent.None;
+    public HttpContent? Get() => null;
 
     public bool CanRetry => true;
 }

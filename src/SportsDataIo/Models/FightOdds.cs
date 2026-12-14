@@ -45,14 +45,14 @@ public record FightOdds
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("FighterA")]
-    public Fighter1? FighterA { get; init; }
+    public FighterFightOdds? FighterA { get; init; }
 
     /// <summary>
     /// The details of Fighter B
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("FighterB")]
-    public Fighter2? FighterB { get; init; }
+    public FighterFightOddsVariantGalshe? FighterB { get; init; }
 
     /// <summary>
     /// The sportsbook's moneyline for Fighter A

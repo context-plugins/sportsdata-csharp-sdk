@@ -31,14 +31,14 @@ public sealed class SoccerV4Projections
     /// DFS Slates - by Date
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="DfsSlate1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="DfsSlateSoccerApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SoccerV4ProjectionsDfsSlatesByDateError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns DFS Slates which have not yet started, with their player and salary information.
     /// </remarks>
-    public Task<IReadOnlyList<DfsSlate1>> SoccerV4ProjectionsDfsSlatesByDate(SoccerV4ProjectionsDfsSlatesByDateRequest request,
+    public Task<IReadOnlyList<DfsSlateSoccerApi>> SoccerV4ProjectionsDfsSlatesByDate(SoccerV4ProjectionsDfsSlatesByDateRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -52,9 +52,9 @@ public sealed class SoccerV4Projections
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<DfsSlate1>>(),
+            JsonResponse.Create<IReadOnlyList<DfsSlateSoccerApi>>(),
             SoccerV4ProjectionsDfsSlatesByDateError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -62,14 +62,14 @@ public sealed class SoccerV4Projections
     /// Player Details - by Injured
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Player7"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerSoccerApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SoccerV4ProjectionsPlayerDetailsByInjuredError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// This endpoint provides all currently injured soccer players by competition, along with injury details.
     /// </remarks>
-    public Task<IReadOnlyList<Player7>> SoccerV4ProjectionsPlayerDetailsByInjured(SoccerV4ProjectionsPlayerDetailsByInjuredRequest request,
+    public Task<IReadOnlyList<PlayerSoccerApi>> SoccerV4ProjectionsPlayerDetailsByInjured(SoccerV4ProjectionsPlayerDetailsByInjuredRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -79,9 +79,9 @@ public sealed class SoccerV4Projections
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Player7>>(),
+            JsonResponse.Create<IReadOnlyList<PlayerSoccerApi>>(),
             SoccerV4ProjectionsPlayerDetailsByInjuredError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -89,14 +89,14 @@ public sealed class SoccerV4Projections
     /// Projected Player Game Stats - by Date
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerGameProjection4"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerGameProjectionSoccerApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SoccerV4ProjectionsProjectedPlayerGameStatsByDateError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// SportsDataIO's proprietary projections, including DFS salary information and injuries, for fantasy players, called by date.
     /// </remarks>
-    public Task<IReadOnlyList<PlayerGameProjection4>> SoccerV4ProjectionsProjectedPlayerGameStatsByDate(SoccerV4ProjectionsProjectedPlayerGameStatsByDateRequest request,
+    public Task<IReadOnlyList<PlayerGameProjectionSoccerApi>> SoccerV4ProjectionsProjectedPlayerGameStatsByDate(SoccerV4ProjectionsProjectedPlayerGameStatsByDateRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -110,9 +110,9 @@ public sealed class SoccerV4Projections
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<PlayerGameProjection4>>(),
+            JsonResponse.Create<IReadOnlyList<PlayerGameProjectionSoccerApi>>(),
             SoccerV4ProjectionsProjectedPlayerGameStatsByDateError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -120,14 +120,14 @@ public sealed class SoccerV4Projections
     /// Upcoming DFS Slates - by Competition
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="DfsSlate1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="DfsSlateSoccerApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SoccerV4ProjectionsUpcomingDfsSlatesByCompetitionError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns upcoming DFS Slates which have not yet started, with their player and salary information, by competition.
     /// </remarks>
-    public Task<IReadOnlyList<DfsSlate1>> SoccerV4ProjectionsUpcomingDfsSlatesByCompetition(SoccerV4ProjectionsUpcomingDfsSlatesByCompetitionRequest request,
+    public Task<IReadOnlyList<DfsSlateSoccerApi>> SoccerV4ProjectionsUpcomingDfsSlatesByCompetition(SoccerV4ProjectionsUpcomingDfsSlatesByCompetitionRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -137,9 +137,9 @@ public sealed class SoccerV4Projections
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<DfsSlate1>>(),
+            JsonResponse.Create<IReadOnlyList<DfsSlateSoccerApi>>(),
             SoccerV4ProjectionsUpcomingDfsSlatesByCompetitionError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 }

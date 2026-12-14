@@ -12,7 +12,7 @@ Accessor: `client.GolfV2` · Source: `src/SportsDataIo/Api/GolfV2.cs` · 23 oper
 - **Signature**: `GolfV2CoursesCourses(GolfV2CoursesCoursesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<Courses>`
 - **Error**: `ApiException<GolfV2CoursesCoursesError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -26,15 +26,15 @@ Accessor: `client.GolfV2` · Source: `src/SportsDataIo/Api/GolfV2.cs` · 23 oper
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `GolfV2CurrentseasonSeasonCurrent(GolfV2CurrentseasonSeasonCurrentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `Season7`
+- **Returns**: `SeasonGolfApi`
 - **Error**: `ApiException<GolfV2CurrentseasonSeasonCurrentError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `GolfV2CurrentseasonSeasonCurrentRequest` | `src/SportsDataIo/Requests/GolfV2/GolfV2CurrentseasonSeasonCurrentRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `Season7` | `src/SportsDataIo/Models/Season7.cs` |
+| `SeasonGolfApi` | `src/SportsDataIo/Models/SeasonGolfApi.cs` |
 | `GolfV2CurrentseasonSeasonCurrentError` | `src/SportsDataIo/Errors/GolfV2CurrentseasonSeasonCurrentError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -43,15 +43,15 @@ Accessor: `client.GolfV2` · Source: `src/SportsDataIo/Api/GolfV2.cs` · 23 oper
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `GolfV2DfsslateownershipprojectionsbyslateidDfsSlateOwnershipProjectionsBySlate(GolfV2DfsslateownershipprojectionsbyslateidDfsSlateOwnershipProjectionsBySlateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SlateId`
-- **Returns**: `DfsSlateWithOwnershipProjection`
+- **Returns**: `DfsSlateWithOwnershipProjectionGolfApi`
 - **Error**: `ApiException<GolfV2DfsslateownershipprojectionsbyslateidDfsSlateOwnershipProjectionsBySlateError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `GolfV2DfsslateownershipprojectionsbyslateidDfsSlateOwnershipProjectionsBySlateRequest` | `src/SportsDataIo/Requests/GolfV2/GolfV2DfsslateownershipprojectionsbyslateidDfsSlateOwnershipProjectionsBySlateRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `DfsSlateWithOwnershipProjection` | `src/SportsDataIo/Models/DfsSlateWithOwnershipProjection.cs` |
+| `DfsSlateWithOwnershipProjectionGolfApi` | `src/SportsDataIo/Models/DfsSlateWithOwnershipProjectionGolfApi.cs` |
 | `GolfV2DfsslateownershipprojectionsbyslateidDfsSlateOwnershipProjectionsBySlateError` | `src/SportsDataIo/Errors/GolfV2DfsslateownershipprojectionsbyslateidDfsSlateOwnershipProjectionsBySlateError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -60,15 +60,15 @@ Accessor: `client.GolfV2` · Source: `src/SportsDataIo/Api/GolfV2.cs` · 23 oper
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `GolfV2DfsslatesbytournamentDfsSlatesByTournament(GolfV2DfsslatesbytournamentDfsSlatesByTournamentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Tournamentid`
-- **Returns**: `IReadOnlyList<DfsSlate2>`
+- **Returns**: `IReadOnlyList<DfsSlateGolfApi>`
 - **Error**: `ApiException<GolfV2DfsslatesbytournamentDfsSlatesByTournamentError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `GolfV2DfsslatesbytournamentDfsSlatesByTournamentRequest` | `src/SportsDataIo/Requests/GolfV2/GolfV2DfsslatesbytournamentDfsSlatesByTournamentRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `DfsSlate2` | `src/SportsDataIo/Models/DfsSlate2.cs` |
+| `DfsSlateGolfApi` | `src/SportsDataIo/Models/DfsSlateGolfApi.cs` |
 | `GolfV2DfsslatesbytournamentDfsSlatesByTournamentError` | `src/SportsDataIo/Errors/GolfV2DfsslatesbytournamentDfsSlatesByTournamentError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -79,7 +79,7 @@ Accessor: `client.GolfV2` · Source: `src/SportsDataIo/Api/GolfV2.cs` · 23 oper
   - required: `Tournamentid`
 - **Returns**: `FantasyTournament`
 - **Error**: `ApiException<GolfV2FantasygamestatsbytournamentFantasyPointsByTournamentError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -96,7 +96,7 @@ Accessor: `client.GolfV2` · Source: `src/SportsDataIo/Api/GolfV2.cs` · 23 oper
   - required: `Tournamentid`
 - **Returns**: `Leaderboard`
 - **Error**: `ApiException<GolfV2LeaderboardLeaderboardLiveFinalError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -113,7 +113,7 @@ Accessor: `client.GolfV2` · Source: `src/SportsDataIo/Api/GolfV2.cs` · 23 oper
   - required: `Tournamentid`
 - **Returns**: `LeaderboardBasic`
 - **Error**: `ApiException<GolfV2LeaderboardbasicLeaderboardBasicError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -130,7 +130,7 @@ Accessor: `client.GolfV2` · Source: `src/SportsDataIo/Api/GolfV2.cs` · 23 oper
   - required: `Tournamentid`
 - **Returns**: `LeaderboardBasic`
 - **Error**: `ApiException<GolfV2LeaderboardbasicfinalLeaderboardBasicFinalError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -147,7 +147,7 @@ Accessor: `client.GolfV2` · Source: `src/SportsDataIo/Api/GolfV2.cs` · 23 oper
   - required: `Tournamentid`
 - **Returns**: `Leaderboard`
 - **Error**: `ApiException<GolfV2LeaderboardfinalLeaderboardFinalError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -161,15 +161,15 @@ Accessor: `client.GolfV2` · Source: `src/SportsDataIo/Api/GolfV2.cs` · 23 oper
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `GolfV2NewsNews(GolfV2NewsNewsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `IReadOnlyList<News2>`
+- **Returns**: `IReadOnlyList<NewsGolfApi>`
 - **Error**: `ApiException<GolfV2NewsNewsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `GolfV2NewsNewsRequest` | `src/SportsDataIo/Requests/GolfV2/GolfV2NewsNewsRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `News2` | `src/SportsDataIo/Models/News2.cs` |
+| `NewsGolfApi` | `src/SportsDataIo/Models/NewsGolfApi.cs` |
 | `GolfV2NewsNewsError` | `src/SportsDataIo/Errors/GolfV2NewsNewsError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -178,15 +178,15 @@ Accessor: `client.GolfV2` · Source: `src/SportsDataIo/Api/GolfV2.cs` · 23 oper
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `GolfV2NewsbydateNewsByDate(GolfV2NewsbydateNewsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
-- **Returns**: `IReadOnlyList<News2>`
+- **Returns**: `IReadOnlyList<NewsGolfApi>`
 - **Error**: `ApiException<GolfV2NewsbydateNewsByDateError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `GolfV2NewsbydateNewsByDateRequest` | `src/SportsDataIo/Requests/GolfV2/GolfV2NewsbydateNewsByDateRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `News2` | `src/SportsDataIo/Models/News2.cs` |
+| `NewsGolfApi` | `src/SportsDataIo/Models/NewsGolfApi.cs` |
 | `GolfV2NewsbydateNewsByDateError` | `src/SportsDataIo/Errors/GolfV2NewsbydateNewsByDateError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -195,15 +195,15 @@ Accessor: `client.GolfV2` · Source: `src/SportsDataIo/Api/GolfV2.cs` · 23 oper
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `GolfV2PlayerPlayer(GolfV2PlayerPlayerRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Playerid`
-- **Returns**: `Player8`
+- **Returns**: `PlayerGolfApi`
 - **Error**: `ApiException<GolfV2PlayerPlayerError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `GolfV2PlayerPlayerRequest` | `src/SportsDataIo/Requests/GolfV2/GolfV2PlayerPlayerRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `Player8` | `src/SportsDataIo/Models/Player8.cs` |
+| `PlayerGolfApi` | `src/SportsDataIo/Models/PlayerGolfApi.cs` |
 | `GolfV2PlayerPlayerError` | `src/SportsDataIo/Errors/GolfV2PlayerPlayerError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -211,15 +211,15 @@ Accessor: `client.GolfV2` · Source: `src/SportsDataIo/Api/GolfV2.cs` · 23 oper
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `GolfV2PlayersPlayerProfilesAll(GolfV2PlayersPlayerProfilesAllRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `IReadOnlyList<Player8>`
+- **Returns**: `IReadOnlyList<PlayerGolfApi>`
 - **Error**: `ApiException<GolfV2PlayersPlayerProfilesAllError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `GolfV2PlayersPlayerProfilesAllRequest` | `src/SportsDataIo/Requests/GolfV2/GolfV2PlayersPlayerProfilesAllRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `Player8` | `src/SportsDataIo/Models/Player8.cs` |
+| `PlayerGolfApi` | `src/SportsDataIo/Models/PlayerGolfApi.cs` |
 | `GolfV2PlayersPlayerProfilesAllError` | `src/SportsDataIo/Errors/GolfV2PlayersPlayerProfilesAllError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -228,15 +228,15 @@ Accessor: `client.GolfV2` · Source: `src/SportsDataIo/Api/GolfV2.cs` · 23 oper
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `GolfV2PlayerseasonstatsPlayerSeasonStats(GolfV2PlayerseasonstatsPlayerSeasonStatsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`
-- **Returns**: `IReadOnlyList<PlayerSeason9>`
+- **Returns**: `IReadOnlyList<PlayerSeasonGolfApi>`
 - **Error**: `ApiException<GolfV2PlayerseasonstatsPlayerSeasonStatsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `GolfV2PlayerseasonstatsPlayerSeasonStatsRequest` | `src/SportsDataIo/Requests/GolfV2/GolfV2PlayerseasonstatsPlayerSeasonStatsRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `PlayerSeason9` | `src/SportsDataIo/Models/PlayerSeason9.cs` |
+| `PlayerSeasonGolfApi` | `src/SportsDataIo/Models/PlayerSeasonGolfApi.cs` |
 | `GolfV2PlayerseasonstatsPlayerSeasonStatsError` | `src/SportsDataIo/Errors/GolfV2PlayerseasonstatsPlayerSeasonStatsError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -247,7 +247,7 @@ Accessor: `client.GolfV2` · Source: `src/SportsDataIo/Api/GolfV2.cs` · 23 oper
   - required: `Tournamentid`
 - **Returns**: `IReadOnlyList<PlayerTournamentBasic>`
 - **Error**: `ApiException<GolfV2PlayertournamentholescoresPlayerHoleScoresByTournamentLiveFinalError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -264,7 +264,7 @@ Accessor: `client.GolfV2` · Source: `src/SportsDataIo/Api/GolfV2.cs` · 23 oper
   - required: `Tournamentid`
 - **Returns**: `IReadOnlyList<PlayerTournamentBasic>`
 - **Error**: `ApiException<GolfV2PlayertournamentholescoresfinalPlayerHoleScoresByTournamentFinalError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -281,7 +281,7 @@ Accessor: `client.GolfV2` · Source: `src/SportsDataIo/Api/GolfV2.cs` · 23 oper
   - required: `Tournamentid`
 - **Returns**: `IReadOnlyList<PlayerTournamentProjection>`
 - **Error**: `ApiException<GolfV2PlayertournamentprojectionstatsPlayerProjectedStatsByTournamentError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -298,7 +298,7 @@ Accessor: `client.GolfV2` · Source: `src/SportsDataIo/Api/GolfV2.cs` · 23 oper
   - required: `Tournamentid`
 - **Returns**: `IReadOnlyList<TournamentRound>`
 - **Error**: `ApiException<GolfV2PlayertournamentroundscoresScoresByTournamentLiveFinalError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -315,7 +315,7 @@ Accessor: `client.GolfV2` · Source: `src/SportsDataIo/Api/GolfV2.cs` · 23 oper
   - required: `Tournamentid`
 - **Returns**: `IReadOnlyList<TournamentRound>`
 - **Error**: `ApiException<GolfV2PlayertournamentroundscoresfinalScoresByTournamentFinalError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -330,15 +330,15 @@ Accessor: `client.GolfV2` · Source: `src/SportsDataIo/Api/GolfV2.cs` · 23 oper
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `GolfV2RankingsRankings(GolfV2RankingsRankingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`
-- **Returns**: `IReadOnlyList<PlayerSeason9>`
+- **Returns**: `IReadOnlyList<PlayerSeasonGolfApi>`
 - **Error**: `ApiException<GolfV2RankingsRankingsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `GolfV2RankingsRankingsRequest` | `src/SportsDataIo/Requests/GolfV2/GolfV2RankingsRankingsRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `PlayerSeason9` | `src/SportsDataIo/Models/PlayerSeason9.cs` |
+| `PlayerSeasonGolfApi` | `src/SportsDataIo/Models/PlayerSeasonGolfApi.cs` |
 | `GolfV2RankingsRankingsError` | `src/SportsDataIo/Errors/GolfV2RankingsRankingsError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -347,15 +347,15 @@ Accessor: `client.GolfV2` · Source: `src/SportsDataIo/Api/GolfV2.cs` · 23 oper
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `GolfV2TournamentsScheduleBySeason(GolfV2TournamentsScheduleBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`
-- **Returns**: `IReadOnlyList<Tournament1>`
+- **Returns**: `IReadOnlyList<TournamentGolfApi>`
 - **Error**: `ApiException<GolfV2TournamentsScheduleBySeasonError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `GolfV2TournamentsScheduleBySeasonRequest` | `src/SportsDataIo/Requests/GolfV2/GolfV2TournamentsScheduleBySeasonRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `Tournament1` | `src/SportsDataIo/Models/Tournament1.cs` |
+| `TournamentGolfApi` | `src/SportsDataIo/Models/TournamentGolfApi.cs` |
 | `GolfV2TournamentsScheduleBySeasonError` | `src/SportsDataIo/Errors/GolfV2TournamentsScheduleBySeasonError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -363,15 +363,15 @@ Accessor: `client.GolfV2` · Source: `src/SportsDataIo/Api/GolfV2.cs` · 23 oper
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `GolfV2TournamentsSchedules(GolfV2TournamentsSchedulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `IReadOnlyList<Tournament1>`
+- **Returns**: `IReadOnlyList<TournamentGolfApi>`
 - **Error**: `ApiException<GolfV2TournamentsSchedulesError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `GolfV2TournamentsSchedulesRequest` | `src/SportsDataIo/Requests/GolfV2/GolfV2TournamentsSchedulesRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `Tournament1` | `src/SportsDataIo/Models/Tournament1.cs` |
+| `TournamentGolfApi` | `src/SportsDataIo/Models/TournamentGolfApi.cs` |
 | `GolfV2TournamentsSchedulesError` | `src/SportsDataIo/Errors/GolfV2TournamentsSchedulesError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -379,15 +379,15 @@ Accessor: `client.GolfV2` · Source: `src/SportsDataIo/Api/GolfV2.cs` · 23 oper
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `GolfV2UpcomingdfsslateownershipprojectionsDfsSlateOwnershipProjectionsUpcoming(GolfV2UpcomingdfsslateownershipprojectionsDfsSlateOwnershipProjectionsUpcomingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `IReadOnlyList<DfsSlateWithOwnershipProjection>`
+- **Returns**: `IReadOnlyList<DfsSlateWithOwnershipProjectionGolfApi>`
 - **Error**: `ApiException<GolfV2UpcomingdfsslateownershipprojectionsDfsSlateOwnershipProjectionsUpcomingError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `GolfV2UpcomingdfsslateownershipprojectionsDfsSlateOwnershipProjectionsUpcomingRequest` | `src/SportsDataIo/Requests/GolfV2/GolfV2UpcomingdfsslateownershipprojectionsDfsSlateOwnershipProjectionsUpcomingRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `DfsSlateWithOwnershipProjection` | `src/SportsDataIo/Models/DfsSlateWithOwnershipProjection.cs` |
+| `DfsSlateWithOwnershipProjectionGolfApi` | `src/SportsDataIo/Models/DfsSlateWithOwnershipProjectionGolfApi.cs` |
 | `GolfV2UpcomingdfsslateownershipprojectionsDfsSlateOwnershipProjectionsUpcomingError` | `src/SportsDataIo/Errors/GolfV2UpcomingdfsslateownershipprojectionsDfsSlateOwnershipProjectionsUpcomingError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 

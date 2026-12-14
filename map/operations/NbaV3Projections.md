@@ -11,15 +11,15 @@ Accessor: `client.NbaV3Projections` · Source: `src/SportsDataIo/Api/NbaV3Projec
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NbaV3ProjectionsDfsSlatesByDate(NbaV3ProjectionsDfsSlatesByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
-- **Returns**: `IReadOnlyList<DfsSlate>`
+- **Returns**: `IReadOnlyList<DfsSlateNbaApi>`
 - **Error**: `ApiException<NbaV3ProjectionsDfsSlatesByDateError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `NbaV3ProjectionsDfsSlatesByDateRequest` | `src/SportsDataIo/Requests/NbaV3Projections/NbaV3ProjectionsDfsSlatesByDateRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `DfsSlate` | `src/SportsDataIo/Models/DfsSlate.cs` |
+| `DfsSlateNbaApi` | `src/SportsDataIo/Models/DfsSlateNbaApi.cs` |
 | `NbaV3ProjectionsDfsSlatesByDateError` | `src/SportsDataIo/Errors/NbaV3ProjectionsDfsSlatesByDateError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -27,15 +27,15 @@ Accessor: `client.NbaV3Projections` · Source: `src/SportsDataIo/Api/NbaV3Projec
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NbaV3ProjectionsPlayerDetailsByInjured(NbaV3ProjectionsPlayerDetailsByInjuredRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `IReadOnlyList<Player1>`
+- **Returns**: `IReadOnlyList<PlayerNbaApi>`
 - **Error**: `ApiException<NbaV3ProjectionsPlayerDetailsByInjuredError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `NbaV3ProjectionsPlayerDetailsByInjuredRequest` | `src/SportsDataIo/Requests/NbaV3Projections/NbaV3ProjectionsPlayerDetailsByInjuredRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `Player1` | `src/SportsDataIo/Models/Player1.cs` |
+| `PlayerNbaApi` | `src/SportsDataIo/Models/PlayerNbaApi.cs` |
 | `NbaV3ProjectionsPlayerDetailsByInjuredError` | `src/SportsDataIo/Errors/NbaV3ProjectionsPlayerDetailsByInjuredError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -44,15 +44,15 @@ Accessor: `client.NbaV3Projections` · Source: `src/SportsDataIo/Api/NbaV3Projec
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NbaV3ProjectionsProjectedPlayerGameStatsByDate(NbaV3ProjectionsProjectedPlayerGameStatsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
-- **Returns**: `IReadOnlyList<PlayerGameProjection1>`
+- **Returns**: `IReadOnlyList<PlayerGameProjectionNbaApi>`
 - **Error**: `ApiException<NbaV3ProjectionsProjectedPlayerGameStatsByDateError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `NbaV3ProjectionsProjectedPlayerGameStatsByDateRequest` | `src/SportsDataIo/Requests/NbaV3Projections/NbaV3ProjectionsProjectedPlayerGameStatsByDateRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `PlayerGameProjection1` | `src/SportsDataIo/Models/PlayerGameProjection1.cs` |
+| `PlayerGameProjectionNbaApi` | `src/SportsDataIo/Models/PlayerGameProjectionNbaApi.cs` |
 | `NbaV3ProjectionsProjectedPlayerGameStatsByDateError` | `src/SportsDataIo/Errors/NbaV3ProjectionsProjectedPlayerGameStatsByDateError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -61,15 +61,15 @@ Accessor: `client.NbaV3Projections` · Source: `src/SportsDataIo/Api/NbaV3Projec
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NbaV3ProjectionsProjectedPlayerSeasonStats(NbaV3ProjectionsProjectedPlayerSeasonStatsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`
-- **Returns**: `IReadOnlyList<PlayerSeasonProjection1>`
+- **Returns**: `IReadOnlyList<PlayerSeasonProjectionNbaApi>`
 - **Error**: `ApiException<NbaV3ProjectionsProjectedPlayerSeasonStatsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `NbaV3ProjectionsProjectedPlayerSeasonStatsRequest` | `src/SportsDataIo/Requests/NbaV3Projections/NbaV3ProjectionsProjectedPlayerSeasonStatsRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `PlayerSeasonProjection1` | `src/SportsDataIo/Models/PlayerSeasonProjection1.cs` |
+| `PlayerSeasonProjectionNbaApi` | `src/SportsDataIo/Models/PlayerSeasonProjectionNbaApi.cs` |
 | `NbaV3ProjectionsProjectedPlayerSeasonStatsError` | `src/SportsDataIo/Errors/NbaV3ProjectionsProjectedPlayerSeasonStatsError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -78,15 +78,15 @@ Accessor: `client.NbaV3Projections` · Source: `src/SportsDataIo/Api/NbaV3Projec
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NbaV3ProjectionsProjectedPlayerSeasonStatsByTeam(NbaV3ProjectionsProjectedPlayerSeasonStatsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`, `Team`
-- **Returns**: `IReadOnlyList<PlayerSeasonProjection1>`
+- **Returns**: `IReadOnlyList<PlayerSeasonProjectionNbaApi>`
 - **Error**: `ApiException<NbaV3ProjectionsProjectedPlayerSeasonStatsByTeamError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `NbaV3ProjectionsProjectedPlayerSeasonStatsByTeamRequest` | `src/SportsDataIo/Requests/NbaV3Projections/NbaV3ProjectionsProjectedPlayerSeasonStatsByTeamRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `PlayerSeasonProjection1` | `src/SportsDataIo/Models/PlayerSeasonProjection1.cs` |
+| `PlayerSeasonProjectionNbaApi` | `src/SportsDataIo/Models/PlayerSeasonProjectionNbaApi.cs` |
 | `NbaV3ProjectionsProjectedPlayerSeasonStatsByTeamError` | `src/SportsDataIo/Errors/NbaV3ProjectionsProjectedPlayerSeasonStatsByTeamError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -97,7 +97,7 @@ Accessor: `client.NbaV3Projections` · Source: `src/SportsDataIo/Api/NbaV3Projec
   - required: `Date`
 - **Returns**: `IReadOnlyList<StartingLineups>`
 - **Error**: `ApiException<NbaV3ProjectionsStartingLineupsByDateError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |

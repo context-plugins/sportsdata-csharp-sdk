@@ -31,7 +31,7 @@ public record DfsSlateTournament
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Tournament")]
-    public Tournament2? Tournament { get; init; }
+    public TournamentDfsSlateTournament? Tournament { get; init; }
 
     /// <summary>
     /// The unique ID of the SlateTournament as assigned by the operator

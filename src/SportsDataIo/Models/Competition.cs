@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using SportsDataIo.Core.Extensions;
 using SportsDataIo.Core.Models;
 
 namespace SportsDataIo.Models;
@@ -60,7 +62,7 @@ public record Competition
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Seasons")]
-    public IReadOnlyList<Season6>? Seasons { get; init; }
+    public IReadOnlyList<SeasonSoccerApi>? Seasons { get; init; }
 
     /// <summary>
     /// The unique string key of the competition/league
@@ -71,4 +73,42 @@ public record Competition
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(Competition? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return CompetitionId.ValueEquals(other.CompetitionId)
+            && AreaId.ValueEquals(other.AreaId)
+            && AreaName.ValueEquals(other.AreaName)
+            && Name.ValueEquals(other.Name)
+            && Gender.ValueEquals(other.Gender)
+            && Type.ValueEquals(other.Type)
+            && Format.ValueEquals(other.Format)
+            && Seasons.ValueEquals(other.Seasons)
+            && Key.ValueEquals(other.Key)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(CompetitionId);
+        hash.AddValue(AreaId);
+        hash.AddValue(AreaName);
+        hash.AddValue(Name);
+        hash.AddValue(Gender);
+        hash.AddValue(Type);
+        hash.AddValue(Format);
+        hash.AddValue(Seasons);
+        hash.AddValue(Key);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

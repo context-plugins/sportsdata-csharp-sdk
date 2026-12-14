@@ -3,9 +3,6 @@ using SportsDataIo.Core.Models;
 
 namespace SportsDataIo.Models;
 
-/// <summary>
-/// The sportsbook offering this outcome for betting, Name of sportsbook, The sportsbook offering this outcome for betting, The sportsbook offering this outcome for betting, The name of the sportsbook that is offering this outcome for betting, The sportsbook offering this outcome for betting, The sportsbook offering this outcome for betting, The sportsbook offering this outcome for betting, The sportsbook offering this outcome for betting, The sportsbook offering this outcome for betting
-/// </summary>
 public record Sportsbook
 {
     /// <summary>

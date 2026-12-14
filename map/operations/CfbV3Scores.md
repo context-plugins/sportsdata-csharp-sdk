@@ -12,7 +12,7 @@ Accessor: `client.CfbV3Scores` · Source: `src/SportsDataIo/Api/CfbV3Scores.cs` 
 - **Signature**: `CfbV3ScoresAreGamesInProgress(CfbV3ScoresAreGamesInProgressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `bool`
 - **Error**: `ApiException<CfbV3ScoresAreGamesInProgressError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -27,7 +27,7 @@ Accessor: `client.CfbV3Scores` · Source: `src/SportsDataIo/Api/CfbV3Scores.cs` 
 - **Signature**: `CfbV3ScoresConferenceHierarchy(CfbV3ScoresConferenceHierarchyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<Conference>`
 - **Error**: `ApiException<CfbV3ScoresConferenceHierarchyError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -42,15 +42,15 @@ Accessor: `client.CfbV3Scores` · Source: `src/SportsDataIo/Api/CfbV3Scores.cs` 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `CfbV3ScoresGamesBasicByDateFinal(CfbV3ScoresGamesBasicByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
-- **Returns**: `IReadOnlyList<ScoreBasic4>`
+- **Returns**: `IReadOnlyList<ScoreBasicCfbApi>`
 - **Error**: `ApiException<CfbV3ScoresGamesBasicByDateFinalError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CfbV3ScoresGamesBasicByDateFinalRequest` | `src/SportsDataIo/Requests/CfbV3Scores/CfbV3ScoresGamesBasicByDateFinalRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `ScoreBasic4` | `src/SportsDataIo/Models/ScoreBasic4.cs` |
+| `ScoreBasicCfbApi` | `src/SportsDataIo/Models/ScoreBasicCfbApi.cs` |
 | `CfbV3ScoresGamesBasicByDateFinalError` | `src/SportsDataIo/Errors/CfbV3ScoresGamesBasicByDateFinalError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -59,15 +59,15 @@ Accessor: `client.CfbV3Scores` · Source: `src/SportsDataIo/Api/CfbV3Scores.cs` 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `CfbV3ScoresGamesBasicByDateLiveFinal(CfbV3ScoresGamesBasicByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
-- **Returns**: `IReadOnlyList<ScoreBasic4>`
+- **Returns**: `IReadOnlyList<ScoreBasicCfbApi>`
 - **Error**: `ApiException<CfbV3ScoresGamesBasicByDateLiveFinalError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CfbV3ScoresGamesBasicByDateLiveFinalRequest` | `src/SportsDataIo/Requests/CfbV3Scores/CfbV3ScoresGamesBasicByDateLiveFinalRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `ScoreBasic4` | `src/SportsDataIo/Models/ScoreBasic4.cs` |
+| `ScoreBasicCfbApi` | `src/SportsDataIo/Models/ScoreBasicCfbApi.cs` |
 | `CfbV3ScoresGamesBasicByDateLiveFinalError` | `src/SportsDataIo/Errors/CfbV3ScoresGamesBasicByDateLiveFinalError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -76,15 +76,15 @@ Accessor: `client.CfbV3Scores` · Source: `src/SportsDataIo/Api/CfbV3Scores.cs` 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `CfbV3ScoresGamesBasicByWeekFinal(CfbV3ScoresGamesBasicByWeekFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`, `Week`
-- **Returns**: `IReadOnlyList<ScoreBasic4>`
+- **Returns**: `IReadOnlyList<ScoreBasicCfbApi>`
 - **Error**: `ApiException<CfbV3ScoresGamesBasicByWeekFinalError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CfbV3ScoresGamesBasicByWeekFinalRequest` | `src/SportsDataIo/Requests/CfbV3Scores/CfbV3ScoresGamesBasicByWeekFinalRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `ScoreBasic4` | `src/SportsDataIo/Models/ScoreBasic4.cs` |
+| `ScoreBasicCfbApi` | `src/SportsDataIo/Models/ScoreBasicCfbApi.cs` |
 | `CfbV3ScoresGamesBasicByWeekFinalError` | `src/SportsDataIo/Errors/CfbV3ScoresGamesBasicByWeekFinalError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -93,15 +93,15 @@ Accessor: `client.CfbV3Scores` · Source: `src/SportsDataIo/Api/CfbV3Scores.cs` 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `CfbV3ScoresGamesByDateFinal(CfbV3ScoresGamesByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
-- **Returns**: `IReadOnlyList<Game8>`
+- **Returns**: `IReadOnlyList<GameCfbApi>`
 - **Error**: `ApiException<CfbV3ScoresGamesByDateFinalError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CfbV3ScoresGamesByDateFinalRequest` | `src/SportsDataIo/Requests/CfbV3Scores/CfbV3ScoresGamesByDateFinalRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `Game8` | `src/SportsDataIo/Models/Game8.cs` |
+| `GameCfbApi` | `src/SportsDataIo/Models/GameCfbApi.cs` |
 | `CfbV3ScoresGamesByDateFinalError` | `src/SportsDataIo/Errors/CfbV3ScoresGamesByDateFinalError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -110,15 +110,15 @@ Accessor: `client.CfbV3Scores` · Source: `src/SportsDataIo/Api/CfbV3Scores.cs` 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `CfbV3ScoresGamesByDateLiveFinal(CfbV3ScoresGamesByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
-- **Returns**: `IReadOnlyList<Game8>`
+- **Returns**: `IReadOnlyList<GameCfbApi>`
 - **Error**: `ApiException<CfbV3ScoresGamesByDateLiveFinalError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CfbV3ScoresGamesByDateLiveFinalRequest` | `src/SportsDataIo/Requests/CfbV3Scores/CfbV3ScoresGamesByDateLiveFinalRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `Game8` | `src/SportsDataIo/Models/Game8.cs` |
+| `GameCfbApi` | `src/SportsDataIo/Models/GameCfbApi.cs` |
 | `CfbV3ScoresGamesByDateLiveFinalError` | `src/SportsDataIo/Errors/CfbV3ScoresGamesByDateLiveFinalError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -127,15 +127,15 @@ Accessor: `client.CfbV3Scores` · Source: `src/SportsDataIo/Api/CfbV3Scores.cs` 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `CfbV3ScoresGamesByWeekFinal(CfbV3ScoresGamesByWeekFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`, `Week`
-- **Returns**: `IReadOnlyList<Game8>`
+- **Returns**: `IReadOnlyList<GameCfbApi>`
 - **Error**: `ApiException<CfbV3ScoresGamesByWeekFinalError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CfbV3ScoresGamesByWeekFinalRequest` | `src/SportsDataIo/Requests/CfbV3Scores/CfbV3ScoresGamesByWeekFinalRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `Game8` | `src/SportsDataIo/Models/Game8.cs` |
+| `GameCfbApi` | `src/SportsDataIo/Models/GameCfbApi.cs` |
 | `CfbV3ScoresGamesByWeekFinalError` | `src/SportsDataIo/Errors/CfbV3ScoresGamesByWeekFinalError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -144,15 +144,15 @@ Accessor: `client.CfbV3Scores` · Source: `src/SportsDataIo/Api/CfbV3Scores.cs` 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `CfbV3ScoresGamesByWeekLiveFinal(CfbV3ScoresGamesByWeekLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`, `Week`
-- **Returns**: `IReadOnlyList<Game8>`
+- **Returns**: `IReadOnlyList<GameCfbApi>`
 - **Error**: `ApiException<CfbV3ScoresGamesByWeekLiveFinalError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CfbV3ScoresGamesByWeekLiveFinalRequest` | `src/SportsDataIo/Requests/CfbV3Scores/CfbV3ScoresGamesByWeekLiveFinalRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `Game8` | `src/SportsDataIo/Models/Game8.cs` |
+| `GameCfbApi` | `src/SportsDataIo/Models/GameCfbApi.cs` |
 | `CfbV3ScoresGamesByWeekLiveFinalError` | `src/SportsDataIo/Errors/CfbV3ScoresGamesByWeekLiveFinalError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -160,15 +160,15 @@ Accessor: `client.CfbV3Scores` · Source: `src/SportsDataIo/Api/CfbV3Scores.cs` 
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `CfbV3ScoresPlayerDetailsByActive(CfbV3ScoresPlayerDetailsByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `IReadOnlyList<Player4>`
+- **Returns**: `IReadOnlyList<PlayerCfbApi>`
 - **Error**: `ApiException<CfbV3ScoresPlayerDetailsByActiveError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CfbV3ScoresPlayerDetailsByActiveRequest` | `src/SportsDataIo/Requests/CfbV3Scores/CfbV3ScoresPlayerDetailsByActiveRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `Player4` | `src/SportsDataIo/Models/Player4.cs` |
+| `PlayerCfbApi` | `src/SportsDataIo/Models/PlayerCfbApi.cs` |
 | `CfbV3ScoresPlayerDetailsByActiveError` | `src/SportsDataIo/Errors/CfbV3ScoresPlayerDetailsByActiveError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -176,15 +176,15 @@ Accessor: `client.CfbV3Scores` · Source: `src/SportsDataIo/Api/CfbV3Scores.cs` 
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `CfbV3ScoresPlayerDetailsByActive2(CfbV3ScoresPlayerDetailsByActive2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `IReadOnlyList<PlayerBasic4>`
+- **Returns**: `IReadOnlyList<PlayerBasicCfbApi>`
 - **Error**: `ApiException<CfbV3ScoresPlayerDetailsByActive2Error>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CfbV3ScoresPlayerDetailsByActive2Request` | `src/SportsDataIo/Requests/CfbV3Scores/CfbV3ScoresPlayerDetailsByActive2Request.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `PlayerBasic4` | `src/SportsDataIo/Models/PlayerBasic4.cs` |
+| `PlayerBasicCfbApi` | `src/SportsDataIo/Models/PlayerBasicCfbApi.cs` |
 | `CfbV3ScoresPlayerDetailsByActive2Error` | `src/SportsDataIo/Errors/CfbV3ScoresPlayerDetailsByActive2Error.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -192,15 +192,15 @@ Accessor: `client.CfbV3Scores` · Source: `src/SportsDataIo/Api/CfbV3Scores.cs` 
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `CfbV3ScoresPlayerDetailsByInjured(CfbV3ScoresPlayerDetailsByInjuredRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `IReadOnlyList<Player4>`
+- **Returns**: `IReadOnlyList<PlayerCfbApi>`
 - **Error**: `ApiException<CfbV3ScoresPlayerDetailsByInjuredError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CfbV3ScoresPlayerDetailsByInjuredRequest` | `src/SportsDataIo/Requests/CfbV3Scores/CfbV3ScoresPlayerDetailsByInjuredRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `Player4` | `src/SportsDataIo/Models/Player4.cs` |
+| `PlayerCfbApi` | `src/SportsDataIo/Models/PlayerCfbApi.cs` |
 | `CfbV3ScoresPlayerDetailsByInjuredError` | `src/SportsDataIo/Errors/CfbV3ScoresPlayerDetailsByInjuredError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -209,15 +209,15 @@ Accessor: `client.CfbV3Scores` · Source: `src/SportsDataIo/Api/CfbV3Scores.cs` 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `CfbV3ScoresPlayerDetailsByTeam(CfbV3ScoresPlayerDetailsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Team`
-- **Returns**: `IReadOnlyList<Player4>`
+- **Returns**: `IReadOnlyList<PlayerCfbApi>`
 - **Error**: `ApiException<CfbV3ScoresPlayerDetailsByTeamError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CfbV3ScoresPlayerDetailsByTeamRequest` | `src/SportsDataIo/Requests/CfbV3Scores/CfbV3ScoresPlayerDetailsByTeamRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `Player4` | `src/SportsDataIo/Models/Player4.cs` |
+| `PlayerCfbApi` | `src/SportsDataIo/Models/PlayerCfbApi.cs` |
 | `CfbV3ScoresPlayerDetailsByTeamError` | `src/SportsDataIo/Errors/CfbV3ScoresPlayerDetailsByTeamError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -226,15 +226,15 @@ Accessor: `client.CfbV3Scores` · Source: `src/SportsDataIo/Api/CfbV3Scores.cs` 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `CfbV3ScoresPlayerProfilesByTeam(CfbV3ScoresPlayerProfilesByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Team`
-- **Returns**: `IReadOnlyList<PlayerBasic4>`
+- **Returns**: `IReadOnlyList<PlayerBasicCfbApi>`
 - **Error**: `ApiException<CfbV3ScoresPlayerProfilesByTeamError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CfbV3ScoresPlayerProfilesByTeamRequest` | `src/SportsDataIo/Requests/CfbV3Scores/CfbV3ScoresPlayerProfilesByTeamRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `PlayerBasic4` | `src/SportsDataIo/Models/PlayerBasic4.cs` |
+| `PlayerBasicCfbApi` | `src/SportsDataIo/Models/PlayerBasicCfbApi.cs` |
 | `CfbV3ScoresPlayerProfilesByTeamError` | `src/SportsDataIo/Errors/CfbV3ScoresPlayerProfilesByTeamError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -243,15 +243,15 @@ Accessor: `client.CfbV3Scores` · Source: `src/SportsDataIo/Api/CfbV3Scores.cs` 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `CfbV3ScoresSchedules(CfbV3ScoresSchedulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`
-- **Returns**: `IReadOnlyList<Game8>`
+- **Returns**: `IReadOnlyList<GameCfbApi>`
 - **Error**: `ApiException<CfbV3ScoresSchedulesError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CfbV3ScoresSchedulesRequest` | `src/SportsDataIo/Requests/CfbV3Scores/CfbV3ScoresSchedulesRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `Game8` | `src/SportsDataIo/Models/Game8.cs` |
+| `GameCfbApi` | `src/SportsDataIo/Models/GameCfbApi.cs` |
 | `CfbV3ScoresSchedulesError` | `src/SportsDataIo/Errors/CfbV3ScoresSchedulesError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -260,15 +260,15 @@ Accessor: `client.CfbV3Scores` · Source: `src/SportsDataIo/Api/CfbV3Scores.cs` 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `CfbV3ScoresSchedulesBasic(CfbV3ScoresSchedulesBasicRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`
-- **Returns**: `IReadOnlyList<ScheduleBasic4>`
+- **Returns**: `IReadOnlyList<ScheduleBasicCfbApi>`
 - **Error**: `ApiException<CfbV3ScoresSchedulesBasicError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CfbV3ScoresSchedulesBasicRequest` | `src/SportsDataIo/Requests/CfbV3Scores/CfbV3ScoresSchedulesBasicRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `ScheduleBasic4` | `src/SportsDataIo/Models/ScheduleBasic4.cs` |
+| `ScheduleBasicCfbApi` | `src/SportsDataIo/Models/ScheduleBasicCfbApi.cs` |
 | `CfbV3ScoresSchedulesBasicError` | `src/SportsDataIo/Errors/CfbV3ScoresSchedulesBasicError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -278,7 +278,7 @@ Accessor: `client.CfbV3Scores` · Source: `src/SportsDataIo/Api/CfbV3Scores.cs` 
 - **Signature**: `CfbV3ScoresSeasonCurrent(CfbV3ScoresSeasonCurrentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `int`
 - **Error**: `ApiException<CfbV3ScoresSeasonCurrentError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -291,15 +291,15 @@ Accessor: `client.CfbV3Scores` · Source: `src/SportsDataIo/Api/CfbV3Scores.cs` 
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `CfbV3ScoresSeasonCurrentDetails(CfbV3ScoresSeasonCurrentDetailsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `Season2`
+- **Returns**: `SeasonCfbApi`
 - **Error**: `ApiException<CfbV3ScoresSeasonCurrentDetailsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CfbV3ScoresSeasonCurrentDetailsRequest` | `src/SportsDataIo/Requests/CfbV3Scores/CfbV3ScoresSeasonCurrentDetailsRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `Season2` | `src/SportsDataIo/Models/Season2.cs` |
+| `SeasonCfbApi` | `src/SportsDataIo/Models/SeasonCfbApi.cs` |
 | `CfbV3ScoresSeasonCurrentDetailsError` | `src/SportsDataIo/Errors/CfbV3ScoresSeasonCurrentDetailsError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -309,7 +309,7 @@ Accessor: `client.CfbV3Scores` · Source: `src/SportsDataIo/Api/CfbV3Scores.cs` 
 - **Signature**: `CfbV3ScoresSeasonTypeCurrent(CfbV3ScoresSeasonTypeCurrentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `string?`
 - **Error**: `ApiException<CfbV3ScoresSeasonTypeCurrentError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -322,15 +322,15 @@ Accessor: `client.CfbV3Scores` · Source: `src/SportsDataIo/Api/CfbV3Scores.cs` 
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `CfbV3ScoresStadiums(CfbV3ScoresStadiumsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `IReadOnlyList<Stadium5>`
+- **Returns**: `IReadOnlyList<StadiumCfbApi>`
 - **Error**: `ApiException<CfbV3ScoresStadiumsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CfbV3ScoresStadiumsRequest` | `src/SportsDataIo/Requests/CfbV3Scores/CfbV3ScoresStadiumsRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `Stadium5` | `src/SportsDataIo/Models/Stadium5.cs` |
+| `StadiumCfbApi` | `src/SportsDataIo/Models/StadiumCfbApi.cs` |
 | `CfbV3ScoresStadiumsError` | `src/SportsDataIo/Errors/CfbV3ScoresStadiumsError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -339,15 +339,15 @@ Accessor: `client.CfbV3Scores` · Source: `src/SportsDataIo/Api/CfbV3Scores.cs` 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `CfbV3ScoresTeamGameLogsBySeason(CfbV3ScoresTeamGameLogsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`, `Teamid`, `Numberofgames`
-- **Returns**: `IReadOnlyList<TeamGame4>`
+- **Returns**: `IReadOnlyList<TeamGameCfbApi>`
 - **Error**: `ApiException<CfbV3ScoresTeamGameLogsBySeasonError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CfbV3ScoresTeamGameLogsBySeasonRequest` | `src/SportsDataIo/Requests/CfbV3Scores/CfbV3ScoresTeamGameLogsBySeasonRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `TeamGame4` | `src/SportsDataIo/Models/TeamGame4.cs` |
+| `TeamGameCfbApi` | `src/SportsDataIo/Models/TeamGameCfbApi.cs` |
 | `CfbV3ScoresTeamGameLogsBySeasonError` | `src/SportsDataIo/Errors/CfbV3ScoresTeamGameLogsBySeasonError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -356,15 +356,15 @@ Accessor: `client.CfbV3Scores` · Source: `src/SportsDataIo/Api/CfbV3Scores.cs` 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `CfbV3ScoresTeamGameStatsByWeekLiveFinal(CfbV3ScoresTeamGameStatsByWeekLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`, `Week`
-- **Returns**: `IReadOnlyList<TeamGame4>`
+- **Returns**: `IReadOnlyList<TeamGameCfbApi>`
 - **Error**: `ApiException<CfbV3ScoresTeamGameStatsByWeekLiveFinalError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CfbV3ScoresTeamGameStatsByWeekLiveFinalRequest` | `src/SportsDataIo/Requests/CfbV3Scores/CfbV3ScoresTeamGameStatsByWeekLiveFinalRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `TeamGame4` | `src/SportsDataIo/Models/TeamGame4.cs` |
+| `TeamGameCfbApi` | `src/SportsDataIo/Models/TeamGameCfbApi.cs` |
 | `CfbV3ScoresTeamGameStatsByWeekLiveFinalError` | `src/SportsDataIo/Errors/CfbV3ScoresTeamGameStatsByWeekLiveFinalError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -372,15 +372,15 @@ Accessor: `client.CfbV3Scores` · Source: `src/SportsDataIo/Api/CfbV3Scores.cs` 
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `CfbV3ScoresTeamProfilesAll(CfbV3ScoresTeamProfilesAllRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `IReadOnlyList<Team4>`
+- **Returns**: `IReadOnlyList<TeamCfbApi>`
 - **Error**: `ApiException<CfbV3ScoresTeamProfilesAllError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CfbV3ScoresTeamProfilesAllRequest` | `src/SportsDataIo/Requests/CfbV3Scores/CfbV3ScoresTeamProfilesAllRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `Team4` | `src/SportsDataIo/Models/Team4.cs` |
+| `TeamCfbApi` | `src/SportsDataIo/Models/TeamCfbApi.cs` |
 | `CfbV3ScoresTeamProfilesAllError` | `src/SportsDataIo/Errors/CfbV3ScoresTeamProfilesAllError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -389,15 +389,15 @@ Accessor: `client.CfbV3Scores` · Source: `src/SportsDataIo/Api/CfbV3Scores.cs` 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `CfbV3ScoresTeamSeasonStatsStandings(CfbV3ScoresTeamSeasonStatsStandingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`
-- **Returns**: `IReadOnlyList<TeamSeason4>`
+- **Returns**: `IReadOnlyList<TeamSeasonCfbApi>`
 - **Error**: `ApiException<CfbV3ScoresTeamSeasonStatsStandingsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CfbV3ScoresTeamSeasonStatsStandingsRequest` | `src/SportsDataIo/Requests/CfbV3Scores/CfbV3ScoresTeamSeasonStatsStandingsRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `TeamSeason4` | `src/SportsDataIo/Models/TeamSeason4.cs` |
+| `TeamSeasonCfbApi` | `src/SportsDataIo/Models/TeamSeasonCfbApi.cs` |
 | `CfbV3ScoresTeamSeasonStatsStandingsError` | `src/SportsDataIo/Errors/CfbV3ScoresTeamSeasonStatsStandingsError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -405,15 +405,15 @@ Accessor: `client.CfbV3Scores` · Source: `src/SportsDataIo/Api/CfbV3Scores.cs` 
 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `CfbV3ScoresTeamsBasicAll(CfbV3ScoresTeamsBasicAllRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `IReadOnlyList<TeamBasic1>`
+- **Returns**: `IReadOnlyList<TeamBasicCfbApi>`
 - **Error**: `ApiException<CfbV3ScoresTeamsBasicAllError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CfbV3ScoresTeamsBasicAllRequest` | `src/SportsDataIo/Requests/CfbV3Scores/CfbV3ScoresTeamsBasicAllRequest.cs` |
 | `Format` | `src/SportsDataIo/Models/Enums/Format.cs` |
-| `TeamBasic1` | `src/SportsDataIo/Models/TeamBasic1.cs` |
+| `TeamBasicCfbApi` | `src/SportsDataIo/Models/TeamBasicCfbApi.cs` |
 | `CfbV3ScoresTeamsBasicAllError` | `src/SportsDataIo/Errors/CfbV3ScoresTeamsBasicAllError.cs` |
 | `Unauthorized` | `src/SportsDataIo/Models/Unauthorized.cs` |
 
@@ -423,7 +423,7 @@ Accessor: `client.CfbV3Scores` · Source: `src/SportsDataIo/Api/CfbV3Scores.cs` 
 - **Signature**: `CfbV3ScoresWeekCurrent(CfbV3ScoresWeekCurrentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `int?`
 - **Error**: `ApiException<CfbV3ScoresWeekCurrentError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUnauthorized(out Unauthorized)` [401] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |

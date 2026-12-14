@@ -31,7 +31,7 @@ public sealed class NflV3PlayByPlay
     /// Play By Play - by Team [Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="PlayByPlay"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3PbpPlayByPlayByTeamFinalError"/> when the server returns an error response.</exception>
@@ -55,7 +55,7 @@ public sealed class NflV3PlayByPlay
             EmptyBody.Instance,
             JsonResponse.Create<PlayByPlay>(),
             NflV3PbpPlayByPlayByTeamFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -63,7 +63,7 @@ public sealed class NflV3PlayByPlay
     /// Play By Play - by Team [Live &amp; Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="PlayByPlay"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3PbpPlayByPlayByTeamLiveFinalError"/> when the server returns an error response.</exception>
@@ -87,7 +87,7 @@ public sealed class NflV3PlayByPlay
             EmptyBody.Instance,
             JsonResponse.Create<PlayByPlay>(),
             NflV3PbpPlayByPlayByTeamLiveFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -95,7 +95,7 @@ public sealed class NflV3PlayByPlay
     /// Play By Play [Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="PlayByPlay"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3PbpPlayByPlayFinalError"/> when the server returns an error response.</exception>
@@ -114,7 +114,7 @@ public sealed class NflV3PlayByPlay
             EmptyBody.Instance,
             JsonResponse.Create<PlayByPlay>(),
             NflV3PbpPlayByPlayFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -122,7 +122,7 @@ public sealed class NflV3PlayByPlay
     /// Play By Play [Live &amp; Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="PlayByPlay"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3PbpPlayByPlayLiveFinalError"/> when the server returns an error response.</exception>
@@ -141,7 +141,7 @@ public sealed class NflV3PlayByPlay
             EmptyBody.Instance,
             JsonResponse.Create<PlayByPlay>(),
             NflV3PbpPlayByPlayLiveFinalError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -149,7 +149,7 @@ public sealed class NflV3PlayByPlay
     /// Play By Play Delta
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayByPlay"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3PbpPlayByPlayDeltaError"/> when the server returns an error response.</exception>
@@ -173,7 +173,7 @@ public sealed class NflV3PlayByPlay
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<PlayByPlay>>(),
             NflV3PbpPlayByPlayDeltaError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 
@@ -181,7 +181,7 @@ public sealed class NflV3PlayByPlay
     /// Play By Play Simulation
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayByPlay"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NflV3PbpPlayByPlaySimulationError"/> when the server returns an error response.</exception>
@@ -200,7 +200,7 @@ public sealed class NflV3PlayByPlay
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<PlayByPlay>>(),
             NflV3PbpPlayByPlaySimulationError.Response,
-            [new AuthSchemeAny(_auth.ApiKeyHeader, _auth.ApiKeyQuery)],
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
 }
