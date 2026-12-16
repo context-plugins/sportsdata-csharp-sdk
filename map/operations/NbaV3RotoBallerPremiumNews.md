@@ -11,6 +11,7 @@ Accessor: `client.NbaV3RotoBallerPremiumNews` · Source: `src/SportsDataIo/Api/N
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NbaV3NewsRotoballerPremiumNews(NbaV3NewsRotoballerPremiumNewsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<NewsNbaApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<NewsNbaApi>, NbaV3NewsRotoballerPremiumNewsError>> NbaV3NewsRotoballerPremiumNewsAsResult(NbaV3NewsRotoballerPremiumNewsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NbaV3NewsRotoballerPremiumNewsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -28,6 +29,7 @@ Accessor: `client.NbaV3RotoBallerPremiumNews` · Source: `src/SportsDataIo/Api/N
 - **Signature**: `NbaV3NewsRotoballerPremiumNewsByDate(NbaV3NewsRotoballerPremiumNewsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
 - **Returns**: `IReadOnlyList<NewsNbaApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<NewsNbaApi>, NbaV3NewsRotoballerPremiumNewsByDateError>> NbaV3NewsRotoballerPremiumNewsByDateAsResult(NbaV3NewsRotoballerPremiumNewsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NbaV3NewsRotoballerPremiumNewsByDateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

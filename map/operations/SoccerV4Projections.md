@@ -12,6 +12,7 @@ Accessor: `client.SoccerV4Projections` · Source: `src/SportsDataIo/Api/SoccerV4
 - **Signature**: `SoccerV4ProjectionsDfsSlatesByDate(SoccerV4ProjectionsDfsSlatesByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Competition`, `Date`
 - **Returns**: `IReadOnlyList<DfsSlateSoccerApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<DfsSlateSoccerApi>, SoccerV4ProjectionsDfsSlatesByDateError>> SoccerV4ProjectionsDfsSlatesByDateAsResult(SoccerV4ProjectionsDfsSlatesByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SoccerV4ProjectionsDfsSlatesByDateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.SoccerV4Projections` · Source: `src/SportsDataIo/Api/SoccerV4
 - **Signature**: `SoccerV4ProjectionsPlayerDetailsByInjured(SoccerV4ProjectionsPlayerDetailsByInjuredRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Competition`
 - **Returns**: `IReadOnlyList<PlayerSoccerApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<PlayerSoccerApi>, SoccerV4ProjectionsPlayerDetailsByInjuredError>> SoccerV4ProjectionsPlayerDetailsByInjuredAsResult(SoccerV4ProjectionsPlayerDetailsByInjuredRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SoccerV4ProjectionsPlayerDetailsByInjuredError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -46,6 +48,7 @@ Accessor: `client.SoccerV4Projections` · Source: `src/SportsDataIo/Api/SoccerV4
 - **Signature**: `SoccerV4ProjectionsProjectedPlayerGameStatsByDate(SoccerV4ProjectionsProjectedPlayerGameStatsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Competition`, `Date`
 - **Returns**: `IReadOnlyList<PlayerGameProjectionSoccerApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<PlayerGameProjectionSoccerApi>, SoccerV4ProjectionsProjectedPlayerGameStatsByDateError>> SoccerV4ProjectionsProjectedPlayerGameStatsByDateAsResult(SoccerV4ProjectionsProjectedPlayerGameStatsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SoccerV4ProjectionsProjectedPlayerGameStatsByDateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -63,6 +66,7 @@ Accessor: `client.SoccerV4Projections` · Source: `src/SportsDataIo/Api/SoccerV4
 - **Signature**: `SoccerV4ProjectionsUpcomingDfsSlatesByCompetition(SoccerV4ProjectionsUpcomingDfsSlatesByCompetitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Competition`
 - **Returns**: `IReadOnlyList<DfsSlateSoccerApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<DfsSlateSoccerApi>, SoccerV4ProjectionsUpcomingDfsSlatesByCompetitionError>> SoccerV4ProjectionsUpcomingDfsSlatesByCompetitionAsResult(SoccerV4ProjectionsUpcomingDfsSlatesByCompetitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SoccerV4ProjectionsUpcomingDfsSlatesByCompetitionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

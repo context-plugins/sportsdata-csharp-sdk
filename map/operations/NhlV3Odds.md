@@ -12,6 +12,7 @@ Accessor: `client.NhlV3Odds` · Source: `src/SportsDataIo/Api/NhlV3Odds.cs` · 3
 - **Signature**: `NhlV3OddsBettingEventsByDate(NhlV3OddsBettingEventsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
 - **Returns**: `IReadOnlyList<BettingEventNhlApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<BettingEventNhlApi>, NhlV3OddsBettingEventsByDateError>> NhlV3OddsBettingEventsByDateAsResult(NhlV3OddsBettingEventsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NhlV3OddsBettingEventsByDateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.NhlV3Odds` · Source: `src/SportsDataIo/Api/NhlV3Odds.cs` · 3
 - **Signature**: `NhlV3OddsBettingEventsBySeason(NhlV3OddsBettingEventsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`
 - **Returns**: `IReadOnlyList<BettingEventNhlApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<BettingEventNhlApi>, NhlV3OddsBettingEventsBySeasonError>> NhlV3OddsBettingEventsBySeasonAsResult(NhlV3OddsBettingEventsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NhlV3OddsBettingEventsBySeasonError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -46,6 +48,7 @@ Accessor: `client.NhlV3Odds` · Source: `src/SportsDataIo/Api/NhlV3Odds.cs` · 3
 - **Signature**: `NhlV3OddsBettingFuturesBySeason(NhlV3OddsBettingFuturesBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`
 - **Returns**: `IReadOnlyList<BettingEventNhlApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<BettingEventNhlApi>, NhlV3OddsBettingFuturesBySeasonError>> NhlV3OddsBettingFuturesBySeasonAsResult(NhlV3OddsBettingFuturesBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NhlV3OddsBettingFuturesBySeasonError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -63,6 +66,7 @@ Accessor: `client.NhlV3Odds` · Source: `src/SportsDataIo/Api/NhlV3Odds.cs` · 3
 - **Signature**: `NhlV3OddsBettingFuturesBySeasonSportsbookGroup(NhlV3OddsBettingFuturesBySeasonSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`, `Sportsbookgroup`
 - **Returns**: `IReadOnlyList<BettingEventNhlApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<BettingEventNhlApi>, NhlV3OddsBettingFuturesBySeasonSportsbookGroupError>> NhlV3OddsBettingFuturesBySeasonSportsbookGroupAsResult(NhlV3OddsBettingFuturesBySeasonSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NhlV3OddsBettingFuturesBySeasonSportsbookGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -80,6 +84,7 @@ Accessor: `client.NhlV3Odds` · Source: `src/SportsDataIo/Api/NhlV3Odds.cs` · 3
 - **Signature**: `NhlV3OddsBettingMarket(NhlV3OddsBettingMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `MarketId`
 - **Returns**: `BettingMarketNhlApi`
+- **Result**: `Task<ApiResult<BettingMarketNhlApi, NhlV3OddsBettingMarketError>> NhlV3OddsBettingMarketAsResult(NhlV3OddsBettingMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NhlV3OddsBettingMarketError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -97,6 +102,7 @@ Accessor: `client.NhlV3Odds` · Source: `src/SportsDataIo/Api/NhlV3Odds.cs` · 3
 - **Signature**: `NhlV3OddsBettingMarketSportsbookGroup(NhlV3OddsBettingMarketSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `MarketId`, `Sportsbookgroup`
 - **Returns**: `BettingMarketNhlApi`
+- **Result**: `Task<ApiResult<BettingMarketNhlApi, NhlV3OddsBettingMarketSportsbookGroupError>> NhlV3OddsBettingMarketSportsbookGroupAsResult(NhlV3OddsBettingMarketSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NhlV3OddsBettingMarketSportsbookGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -115,6 +121,7 @@ Accessor: `client.NhlV3Odds` · Source: `src/SportsDataIo/Api/NhlV3Odds.cs` · 3
   - required: `EventId`
 - **Query params (wire ← C#)**: `include` ← `Include`
 - **Returns**: `IReadOnlyList<BettingMarketNhlApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<BettingMarketNhlApi>, NhlV3OddsBettingMarketsByEventError>> NhlV3OddsBettingMarketsByEventAsResult(NhlV3OddsBettingMarketsByEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NhlV3OddsBettingMarketsByEventError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -134,6 +141,7 @@ Accessor: `client.NhlV3Odds` · Source: `src/SportsDataIo/Api/NhlV3Odds.cs` · 3
   - required: `EventId`, `Sportsbookgroup`
 - **Query params (wire ← C#)**: `include` ← `Include`
 - **Returns**: `IReadOnlyList<BettingMarketNhlApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<BettingMarketNhlApi>, NhlV3OddsBettingMarketsByEventSportsbookGroupError>> NhlV3OddsBettingMarketsByEventSportsbookGroupAsResult(NhlV3OddsBettingMarketsByEventSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NhlV3OddsBettingMarketsByEventSportsbookGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -153,6 +161,7 @@ Accessor: `client.NhlV3Odds` · Source: `src/SportsDataIo/Api/NhlV3Odds.cs` · 3
   - required: `GameId`
 - **Query params (wire ← C#)**: `include` ← `Include`
 - **Returns**: `IReadOnlyList<BettingMarketNhlApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<BettingMarketNhlApi>, NhlV3OddsBettingMarketsByGameError>> NhlV3OddsBettingMarketsByGameAsResult(NhlV3OddsBettingMarketsByGameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NhlV3OddsBettingMarketsByGameError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -172,6 +181,7 @@ Accessor: `client.NhlV3Odds` · Source: `src/SportsDataIo/Api/NhlV3Odds.cs` · 3
   - required: `GameId`, `Sportsbookgroup`
 - **Query params (wire ← C#)**: `include` ← `Include`
 - **Returns**: `IReadOnlyList<BettingMarketNhlApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<BettingMarketNhlApi>, NhlV3OddsBettingMarketsByGameSportsbookGroupError>> NhlV3OddsBettingMarketsByGameSportsbookGroupAsResult(NhlV3OddsBettingMarketsByGameSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NhlV3OddsBettingMarketsByGameSportsbookGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -191,6 +201,7 @@ Accessor: `client.NhlV3Odds` · Source: `src/SportsDataIo/Api/NhlV3Odds.cs` · 3
   - required: `EventId`, `MarketTypeId`
 - **Query params (wire ← C#)**: `include` ← `Include`
 - **Returns**: `IReadOnlyList<BettingMarketNhlApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<BettingMarketNhlApi>, NhlV3OddsBettingMarketsByMarketTypeError>> NhlV3OddsBettingMarketsByMarketTypeAsResult(NhlV3OddsBettingMarketsByMarketTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NhlV3OddsBettingMarketsByMarketTypeError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -210,6 +221,7 @@ Accessor: `client.NhlV3Odds` · Source: `src/SportsDataIo/Api/NhlV3Odds.cs` · 3
   - required: `EventId`, `MarketTypeId`, `Sportsbookgroup`
 - **Query params (wire ← C#)**: `include` ← `Include`
 - **Returns**: `IReadOnlyList<BettingMarketNhlApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<BettingMarketNhlApi>, NhlV3OddsBettingMarketsByMarketTypeSportsbookGroupError>> NhlV3OddsBettingMarketsByMarketTypeSportsbookGroupAsResult(NhlV3OddsBettingMarketsByMarketTypeSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NhlV3OddsBettingMarketsByMarketTypeSportsbookGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -227,6 +239,7 @@ Accessor: `client.NhlV3Odds` · Source: `src/SportsDataIo/Api/NhlV3Odds.cs` · 3
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NhlV3OddsBettingMetadata(NhlV3OddsBettingMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `BettingEntityMetadataCollectionNhlApi`
+- **Result**: `Task<ApiResult<BettingEntityMetadataCollectionNhlApi, NhlV3OddsBettingMetadataError>> NhlV3OddsBettingMetadataAsResult(NhlV3OddsBettingMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NhlV3OddsBettingMetadataError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -245,6 +258,7 @@ Accessor: `client.NhlV3Odds` · Source: `src/SportsDataIo/Api/NhlV3Odds.cs` · 3
   - required: `GameId`
 - **Query params (wire ← C#)**: `include` ← `Include`
 - **Returns**: `IReadOnlyList<BettingMarketNhlApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<BettingMarketNhlApi>, NhlV3OddsBettingPlayerPropsByGameError>> NhlV3OddsBettingPlayerPropsByGameAsResult(NhlV3OddsBettingPlayerPropsByGameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NhlV3OddsBettingPlayerPropsByGameError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -264,6 +278,7 @@ Accessor: `client.NhlV3Odds` · Source: `src/SportsDataIo/Api/NhlV3Odds.cs` · 3
   - required: `GameId`, `Sportsbookgroup`
 - **Query params (wire ← C#)**: `include` ← `Include`
 - **Returns**: `IReadOnlyList<BettingMarketNhlApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<BettingMarketNhlApi>, NhlV3OddsBettingPlayerPropsByGameSportsbookGroupError>> NhlV3OddsBettingPlayerPropsByGameSportsbookGroupAsResult(NhlV3OddsBettingPlayerPropsByGameSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NhlV3OddsBettingPlayerPropsByGameSportsbookGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -282,6 +297,7 @@ Accessor: `client.NhlV3Odds` · Source: `src/SportsDataIo/Api/NhlV3Odds.cs` · 3
 - **Signature**: `NhlV3OddsBettingResultsByMarket(NhlV3OddsBettingResultsByMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `MarketId`
 - **Returns**: `BettingMarketResultNhlApi`
+- **Result**: `Task<ApiResult<BettingMarketResultNhlApi, NhlV3OddsBettingResultsByMarketError>> NhlV3OddsBettingResultsByMarketAsResult(NhlV3OddsBettingResultsByMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NhlV3OddsBettingResultsByMarketError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -299,6 +315,7 @@ Accessor: `client.NhlV3Odds` · Source: `src/SportsDataIo/Api/NhlV3Odds.cs` · 3
 - **Signature**: `NhlV3OddsBettingResultsByMarketSportsbookGroup(NhlV3OddsBettingResultsByMarketSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `MarketId`, `Sportsbookgroup`
 - **Returns**: `BettingMarketResultNhlApi`
+- **Result**: `Task<ApiResult<BettingMarketResultNhlApi, NhlV3OddsBettingResultsByMarketSportsbookGroupError>> NhlV3OddsBettingResultsByMarketSportsbookGroupAsResult(NhlV3OddsBettingResultsByMarketSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NhlV3OddsBettingResultsByMarketSportsbookGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -316,6 +333,7 @@ Accessor: `client.NhlV3Odds` · Source: `src/SportsDataIo/Api/NhlV3Odds.cs` · 3
 - **Signature**: `NhlV3OddsBettingSplitsByBettingMarket(NhlV3OddsBettingSplitsByBettingMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `MarketId`
 - **Returns**: `BettingMarketSplitNhlApi`
+- **Result**: `Task<ApiResult<BettingMarketSplitNhlApi, NhlV3OddsBettingSplitsByBettingMarketError>> NhlV3OddsBettingSplitsByBettingMarketAsResult(NhlV3OddsBettingSplitsByBettingMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NhlV3OddsBettingSplitsByBettingMarketError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -333,6 +351,7 @@ Accessor: `client.NhlV3Odds` · Source: `src/SportsDataIo/Api/NhlV3Odds.cs` · 3
 - **Signature**: `NhlV3OddsBettingSplitsByGame(NhlV3OddsBettingSplitsByGameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `GameId`
 - **Returns**: `GameBettingSplitNhlApi`
+- **Result**: `Task<ApiResult<GameBettingSplitNhlApi, NhlV3OddsBettingSplitsByGameError>> NhlV3OddsBettingSplitsByGameAsResult(NhlV3OddsBettingSplitsByGameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NhlV3OddsBettingSplitsByGameError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -350,6 +369,7 @@ Accessor: `client.NhlV3Odds` · Source: `src/SportsDataIo/Api/NhlV3Odds.cs` · 3
 - **Signature**: `NhlV3OddsBettingTrendsByMatchup(NhlV3OddsBettingTrendsByMatchupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Team`, `Opponent`
 - **Returns**: `MatchupTrendsNhlApi`
+- **Result**: `Task<ApiResult<MatchupTrendsNhlApi, NhlV3OddsBettingTrendsByMatchupError>> NhlV3OddsBettingTrendsByMatchupAsResult(NhlV3OddsBettingTrendsByMatchupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NhlV3OddsBettingTrendsByMatchupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -367,6 +387,7 @@ Accessor: `client.NhlV3Odds` · Source: `src/SportsDataIo/Api/NhlV3Odds.cs` · 3
 - **Signature**: `NhlV3OddsBettingTrendsByTeam(NhlV3OddsBettingTrendsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Team`
 - **Returns**: `TeamTrendsNhlApi`
+- **Result**: `Task<ApiResult<TeamTrendsNhlApi, NhlV3OddsBettingTrendsByTeamError>> NhlV3OddsBettingTrendsByTeamAsResult(NhlV3OddsBettingTrendsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NhlV3OddsBettingTrendsByTeamError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -384,6 +405,7 @@ Accessor: `client.NhlV3Odds` · Source: `src/SportsDataIo/Api/NhlV3Odds.cs` · 3
 - **Signature**: `NhlV3OddsInGameOddsByDate(NhlV3OddsInGameOddsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
 - **Returns**: `IReadOnlyList<GameInfoNhlApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<GameInfoNhlApi>, NhlV3OddsInGameOddsByDateError>> NhlV3OddsInGameOddsByDateAsResult(NhlV3OddsInGameOddsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NhlV3OddsInGameOddsByDateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -401,6 +423,7 @@ Accessor: `client.NhlV3Odds` · Source: `src/SportsDataIo/Api/NhlV3Odds.cs` · 3
 - **Signature**: `NhlV3OddsInGameOddsByDateSportsbookGroup(NhlV3OddsInGameOddsByDateSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`, `Sportsbookgroup`
 - **Returns**: `IReadOnlyList<GameInfoNhlApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<GameInfoNhlApi>, NhlV3OddsInGameOddsByDateSportsbookGroupError>> NhlV3OddsInGameOddsByDateSportsbookGroupAsResult(NhlV3OddsInGameOddsByDateSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NhlV3OddsInGameOddsByDateSportsbookGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -418,6 +441,7 @@ Accessor: `client.NhlV3Odds` · Source: `src/SportsDataIo/Api/NhlV3Odds.cs` · 3
 - **Signature**: `NhlV3OddsInGameOddsLineMovement(NhlV3OddsInGameOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Gameid`
 - **Returns**: `IReadOnlyList<GameInfoNhlApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<GameInfoNhlApi>, NhlV3OddsInGameOddsLineMovementError>> NhlV3OddsInGameOddsLineMovementAsResult(NhlV3OddsInGameOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NhlV3OddsInGameOddsLineMovementError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -435,6 +459,7 @@ Accessor: `client.NhlV3Odds` · Source: `src/SportsDataIo/Api/NhlV3Odds.cs` · 3
 - **Signature**: `NhlV3OddsInGameOddsLineMovementSportsbookGroup(NhlV3OddsInGameOddsLineMovementSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Gameid`, `Sportsbookgroup`
 - **Returns**: `IReadOnlyList<GameInfoNhlApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<GameInfoNhlApi>, NhlV3OddsInGameOddsLineMovementSportsbookGroupError>> NhlV3OddsInGameOddsLineMovementSportsbookGroupAsResult(NhlV3OddsInGameOddsLineMovementSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NhlV3OddsInGameOddsLineMovementSportsbookGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -452,6 +477,7 @@ Accessor: `client.NhlV3Odds` · Source: `src/SportsDataIo/Api/NhlV3Odds.cs` · 3
 - **Signature**: `NhlV3OddsInGameOddsLineMovementWithResultingSportsbookGroup(NhlV3OddsInGameOddsLineMovementWithResultingSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Gameid`, `Sportsbookgroup`
 - **Returns**: `IReadOnlyList<GameInfoResultNhlApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<GameInfoResultNhlApi>, NhlV3OddsInGameOddsLineMovementWithResultingSportsbookGroupError>> NhlV3OddsInGameOddsLineMovementWithResultingSportsbookGroupAsResult(NhlV3OddsInGameOddsLineMovementWithResultingSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NhlV3OddsInGameOddsLineMovementWithResultingSportsbookGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -469,6 +495,7 @@ Accessor: `client.NhlV3Odds` · Source: `src/SportsDataIo/Api/NhlV3Odds.cs` · 3
 - **Signature**: `NhlV3OddsPeriodGameOddsByDate(NhlV3OddsPeriodGameOddsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
 - **Returns**: `IReadOnlyList<GameInfoNhlApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<GameInfoNhlApi>, NhlV3OddsPeriodGameOddsByDateError>> NhlV3OddsPeriodGameOddsByDateAsResult(NhlV3OddsPeriodGameOddsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NhlV3OddsPeriodGameOddsByDateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -486,6 +513,7 @@ Accessor: `client.NhlV3Odds` · Source: `src/SportsDataIo/Api/NhlV3Odds.cs` · 3
 - **Signature**: `NhlV3OddsPeriodGameOddsLineMovement(NhlV3OddsPeriodGameOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Gameid`
 - **Returns**: `IReadOnlyList<GameInfoNhlApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<GameInfoNhlApi>, NhlV3OddsPeriodGameOddsLineMovementError>> NhlV3OddsPeriodGameOddsLineMovementAsResult(NhlV3OddsPeriodGameOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NhlV3OddsPeriodGameOddsLineMovementError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -503,6 +531,7 @@ Accessor: `client.NhlV3Odds` · Source: `src/SportsDataIo/Api/NhlV3Odds.cs` · 3
 - **Signature**: `NhlV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroup(NhlV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`, `Sportsbookgroup`
 - **Returns**: `IReadOnlyList<GameInfoNhlApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<GameInfoNhlApi>, NhlV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError>> NhlV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupAsResult(NhlV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NhlV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -520,6 +549,7 @@ Accessor: `client.NhlV3Odds` · Source: `src/SportsDataIo/Api/NhlV3Odds.cs` · 3
 - **Signature**: `NhlV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup(NhlV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Gameid`, `Sportsbookgroup`
 - **Returns**: `IReadOnlyList<GameInfoNhlApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<GameInfoNhlApi>, NhlV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError>> NhlV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupAsResult(NhlV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NhlV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -537,6 +567,7 @@ Accessor: `client.NhlV3Odds` · Source: `src/SportsDataIo/Api/NhlV3Odds.cs` · 3
 - **Signature**: `NhlV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroup(NhlV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Gameid`, `Sportsbookgroup`
 - **Returns**: `IReadOnlyList<GameInfoResultNhlApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<GameInfoResultNhlApi>, NhlV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError>> NhlV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupAsResult(NhlV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NhlV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -554,6 +585,7 @@ Accessor: `client.NhlV3Odds` · Source: `src/SportsDataIo/Api/NhlV3Odds.cs` · 3
 - **Signature**: `NhlV3OddsPreGameOddsByDate(NhlV3OddsPreGameOddsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
 - **Returns**: `IReadOnlyList<GameInfoNhlApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<GameInfoNhlApi>, NhlV3OddsPreGameOddsByDateError>> NhlV3OddsPreGameOddsByDateAsResult(NhlV3OddsPreGameOddsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NhlV3OddsPreGameOddsByDateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -571,6 +603,7 @@ Accessor: `client.NhlV3Odds` · Source: `src/SportsDataIo/Api/NhlV3Odds.cs` · 3
 - **Signature**: `NhlV3OddsPreGameOddsLineMovement(NhlV3OddsPreGameOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Gameid`
 - **Returns**: `IReadOnlyList<GameInfoNhlApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<GameInfoNhlApi>, NhlV3OddsPreGameOddsLineMovementError>> NhlV3OddsPreGameOddsLineMovementAsResult(NhlV3OddsPreGameOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NhlV3OddsPreGameOddsLineMovementError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -587,6 +620,7 @@ Accessor: `client.NhlV3Odds` · Source: `src/SportsDataIo/Api/NhlV3Odds.cs` · 3
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NhlV3OddsSportsbooksByActive(NhlV3OddsSportsbooksByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<SportsbookNhlApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<SportsbookNhlApi>, NhlV3OddsSportsbooksByActiveError>> NhlV3OddsSportsbooksByActiveAsResult(NhlV3OddsSportsbooksByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NhlV3OddsSportsbooksByActiveError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

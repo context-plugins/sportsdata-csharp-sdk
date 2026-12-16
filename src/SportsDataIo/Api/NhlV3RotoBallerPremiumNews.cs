@@ -55,6 +55,32 @@ public sealed class NhlV3RotoBallerPremiumNews
             cancellationToken);
 
     /// <summary>
+    /// Premium News
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="NewsNhlApi"/> of <see cref="NhlV3NewsRotoballerPremiumNewsError"/> instance.</returns>
+    /// <remarks>
+    /// RotoBaller's Premium News feed, with the latest updated stories in greater detail.
+    /// </remarks>
+    public Task<ApiResult<IReadOnlyList<NewsNhlApi>, NhlV3NewsRotoballerPremiumNewsError>> NhlV3NewsRotoballerPremiumNewsAsResult(NhlV3NewsRotoballerPremiumNewsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v3/nhl/news-rotoballer/{format}/RotoBallerPremiumNews"),
+            [new TemplateParam("format", request.Format)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyList<NewsNhlApi>>(),
+            NhlV3NewsRotoballerPremiumNewsError.Response,
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Premium News - by Date
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -69,6 +95,32 @@ public sealed class NhlV3RotoBallerPremiumNews
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v3/nhl/news-rotoballer/{format}/RotoBallerPremiumNewsByDate/{date}"),
+            [new TemplateParam("format", request.Format), new TemplateParam("date", request.Date)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyList<NewsNhlApi>>(),
+            NhlV3NewsRotoballerPremiumNewsByDateError.Response,
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Premium News - by Date
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="NewsNhlApi"/> of <see cref="NhlV3NewsRotoballerPremiumNewsByDateError"/> instance.</returns>
+    /// <remarks>
+    /// RotoBaller's Premium News feed, with the latest updated stories in greater detail called by date.
+    /// </remarks>
+    public Task<ApiResult<IReadOnlyList<NewsNhlApi>, NhlV3NewsRotoballerPremiumNewsByDateError>> NhlV3NewsRotoballerPremiumNewsByDateAsResult(NhlV3NewsRotoballerPremiumNewsByDateRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v3/nhl/news-rotoballer/{format}/RotoBallerPremiumNewsByDate/{date}"),
             [new TemplateParam("format", request.Format), new TemplateParam("date", request.Date)],
             [],

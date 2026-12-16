@@ -11,6 +11,7 @@ Accessor: `client.NflV3Scores` · Source: `src/SportsDataIo/Api/NflV3Scores.cs` 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NflV3ScoresAreGamesInProgress(NflV3ScoresAreGamesInProgressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `bool`
+- **Result**: `Task<ApiResult<bool, NflV3ScoresAreGamesInProgressError>> NflV3ScoresAreGamesInProgressAsResult(NflV3ScoresAreGamesInProgressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NflV3ScoresAreGamesInProgressError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.NflV3Scores` · Source: `src/SportsDataIo/Api/NflV3Scores.cs` 
 - **Signature**: `NflV3ScoresByeWeeks(NflV3ScoresByeWeeksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`
 - **Returns**: `IReadOnlyList<Bye>`
+- **Result**: `Task<ApiResult<IReadOnlyList<Bye>, NflV3ScoresByeWeeksError>> NflV3ScoresByeWeeksAsResult(NflV3ScoresByeWeeksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NflV3ScoresByeWeeksError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -43,6 +45,7 @@ Accessor: `client.NflV3Scores` · Source: `src/SportsDataIo/Api/NflV3Scores.cs` 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NflV3ScoresDepthChartsAll(NflV3ScoresDepthChartsAllRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<TeamDepthChart>`
+- **Result**: `Task<ApiResult<IReadOnlyList<TeamDepthChart>, NflV3ScoresDepthChartsAllError>> NflV3ScoresDepthChartsAllAsResult(NflV3ScoresDepthChartsAllRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NflV3ScoresDepthChartsAllError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -59,6 +62,7 @@ Accessor: `client.NflV3Scores` · Source: `src/SportsDataIo/Api/NflV3Scores.cs` 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NflV3ScoresDepthChartsByActive(NflV3ScoresDepthChartsByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<TeamDepthChart>`
+- **Result**: `Task<ApiResult<IReadOnlyList<TeamDepthChart>, NflV3ScoresDepthChartsByActiveError>> NflV3ScoresDepthChartsByActiveAsResult(NflV3ScoresDepthChartsByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NflV3ScoresDepthChartsByActiveError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -76,6 +80,7 @@ Accessor: `client.NflV3Scores` · Source: `src/SportsDataIo/Api/NflV3Scores.cs` 
 - **Signature**: `NflV3ScoresDepthChartsByWeek(NflV3ScoresDepthChartsByWeekRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`, `Week`
 - **Returns**: `IReadOnlyList<TeamDepthChartWeekly>`
+- **Result**: `Task<ApiResult<IReadOnlyList<TeamDepthChartWeekly>, NflV3ScoresDepthChartsByWeekError>> NflV3ScoresDepthChartsByWeekAsResult(NflV3ScoresDepthChartsByWeekRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NflV3ScoresDepthChartsByWeekError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -93,6 +98,7 @@ Accessor: `client.NflV3Scores` · Source: `src/SportsDataIo/Api/NflV3Scores.cs` 
 - **Signature**: `NflV3ScoresGamesBasicByWeekFinal(NflV3ScoresGamesBasicByWeekFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`, `Week`
 - **Returns**: `IReadOnlyList<ScoreBasic>`
+- **Result**: `Task<ApiResult<IReadOnlyList<ScoreBasic>, NflV3ScoresGamesBasicByWeekFinalError>> NflV3ScoresGamesBasicByWeekFinalAsResult(NflV3ScoresGamesBasicByWeekFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NflV3ScoresGamesBasicByWeekFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -110,6 +116,7 @@ Accessor: `client.NflV3Scores` · Source: `src/SportsDataIo/Api/NflV3Scores.cs` 
 - **Signature**: `NflV3ScoresGamesBasicByWeekLiveFinal(NflV3ScoresGamesBasicByWeekLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`, `Week`
 - **Returns**: `IReadOnlyList<ScoreBasic>`
+- **Result**: `Task<ApiResult<IReadOnlyList<ScoreBasic>, NflV3ScoresGamesBasicByWeekLiveFinalError>> NflV3ScoresGamesBasicByWeekLiveFinalAsResult(NflV3ScoresGamesBasicByWeekLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NflV3ScoresGamesBasicByWeekLiveFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -127,6 +134,7 @@ Accessor: `client.NflV3Scores` · Source: `src/SportsDataIo/Api/NflV3Scores.cs` 
 - **Signature**: `NflV3ScoresGamesByDateFinal(NflV3ScoresGamesByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
 - **Returns**: `IReadOnlyList<Score>`
+- **Result**: `Task<ApiResult<IReadOnlyList<Score>, NflV3ScoresGamesByDateFinalError>> NflV3ScoresGamesByDateFinalAsResult(NflV3ScoresGamesByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NflV3ScoresGamesByDateFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -144,6 +152,7 @@ Accessor: `client.NflV3Scores` · Source: `src/SportsDataIo/Api/NflV3Scores.cs` 
 - **Signature**: `NflV3ScoresGamesByDateLiveFinal(NflV3ScoresGamesByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
 - **Returns**: `IReadOnlyList<Score>`
+- **Result**: `Task<ApiResult<IReadOnlyList<Score>, NflV3ScoresGamesByDateLiveFinalError>> NflV3ScoresGamesByDateLiveFinalAsResult(NflV3ScoresGamesByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NflV3ScoresGamesByDateLiveFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -161,6 +170,7 @@ Accessor: `client.NflV3Scores` · Source: `src/SportsDataIo/Api/NflV3Scores.cs` 
 - **Signature**: `NflV3ScoresGamesBySeasonLiveFinal(NflV3ScoresGamesBySeasonLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`
 - **Returns**: `IReadOnlyList<Score>`
+- **Result**: `Task<ApiResult<IReadOnlyList<Score>, NflV3ScoresGamesBySeasonLiveFinalError>> NflV3ScoresGamesBySeasonLiveFinalAsResult(NflV3ScoresGamesBySeasonLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NflV3ScoresGamesBySeasonLiveFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -178,6 +188,7 @@ Accessor: `client.NflV3Scores` · Source: `src/SportsDataIo/Api/NflV3Scores.cs` 
 - **Signature**: `NflV3ScoresGamesByWeekFinal(NflV3ScoresGamesByWeekFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`, `Week`
 - **Returns**: `IReadOnlyList<Score>`
+- **Result**: `Task<ApiResult<IReadOnlyList<Score>, NflV3ScoresGamesByWeekFinalError>> NflV3ScoresGamesByWeekFinalAsResult(NflV3ScoresGamesByWeekFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NflV3ScoresGamesByWeekFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -195,6 +206,7 @@ Accessor: `client.NflV3Scores` · Source: `src/SportsDataIo/Api/NflV3Scores.cs` 
 - **Signature**: `NflV3ScoresGamesByWeekLiveFinal(NflV3ScoresGamesByWeekLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`, `Week`
 - **Returns**: `IReadOnlyList<Score>`
+- **Result**: `Task<ApiResult<IReadOnlyList<Score>, NflV3ScoresGamesByWeekLiveFinalError>> NflV3ScoresGamesByWeekLiveFinalAsResult(NflV3ScoresGamesByWeekLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NflV3ScoresGamesByWeekLiveFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -211,6 +223,7 @@ Accessor: `client.NflV3Scores` · Source: `src/SportsDataIo/Api/NflV3Scores.cs` 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NflV3ScoresNews(NflV3ScoresNewsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<News>`
+- **Result**: `Task<ApiResult<IReadOnlyList<News>, NflV3ScoresNewsError>> NflV3ScoresNewsAsResult(NflV3ScoresNewsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NflV3ScoresNewsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -228,6 +241,7 @@ Accessor: `client.NflV3Scores` · Source: `src/SportsDataIo/Api/NflV3Scores.cs` 
 - **Signature**: `NflV3ScoresNewsByDate(NflV3ScoresNewsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
 - **Returns**: `IReadOnlyList<News>`
+- **Result**: `Task<ApiResult<IReadOnlyList<News>, NflV3ScoresNewsByDateError>> NflV3ScoresNewsByDateAsResult(NflV3ScoresNewsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NflV3ScoresNewsByDateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -245,6 +259,7 @@ Accessor: `client.NflV3Scores` · Source: `src/SportsDataIo/Api/NflV3Scores.cs` 
 - **Signature**: `NflV3ScoresNewsByTeam(NflV3ScoresNewsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Team`
 - **Returns**: `IReadOnlyList<News>`
+- **Result**: `Task<ApiResult<IReadOnlyList<News>, NflV3ScoresNewsByTeamError>> NflV3ScoresNewsByTeamAsResult(NflV3ScoresNewsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NflV3ScoresNewsByTeamError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -261,6 +276,7 @@ Accessor: `client.NflV3Scores` · Source: `src/SportsDataIo/Api/NflV3Scores.cs` 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NflV3ScoresPlayerDetailsAll(NflV3ScoresPlayerDetailsAllRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<Player>`
+- **Result**: `Task<ApiResult<IReadOnlyList<Player>, NflV3ScoresPlayerDetailsAllError>> NflV3ScoresPlayerDetailsAllAsResult(NflV3ScoresPlayerDetailsAllRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NflV3ScoresPlayerDetailsAllError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -277,6 +293,7 @@ Accessor: `client.NflV3Scores` · Source: `src/SportsDataIo/Api/NflV3Scores.cs` 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NflV3ScoresPlayerDetailsByFreeAgents(NflV3ScoresPlayerDetailsByFreeAgentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<Player>`
+- **Result**: `Task<ApiResult<IReadOnlyList<Player>, NflV3ScoresPlayerDetailsByFreeAgentsError>> NflV3ScoresPlayerDetailsByFreeAgentsAsResult(NflV3ScoresPlayerDetailsByFreeAgentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NflV3ScoresPlayerDetailsByFreeAgentsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -294,6 +311,7 @@ Accessor: `client.NflV3Scores` · Source: `src/SportsDataIo/Api/NflV3Scores.cs` 
 - **Signature**: `NflV3ScoresPlayerDetailsByRookieDraftYear(NflV3ScoresPlayerDetailsByRookieDraftYearRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`
 - **Returns**: `IReadOnlyList<Player>`
+- **Result**: `Task<ApiResult<IReadOnlyList<Player>, NflV3ScoresPlayerDetailsByRookieDraftYearError>> NflV3ScoresPlayerDetailsByRookieDraftYearAsResult(NflV3ScoresPlayerDetailsByRookieDraftYearRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NflV3ScoresPlayerDetailsByRookieDraftYearError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -311,6 +329,7 @@ Accessor: `client.NflV3Scores` · Source: `src/SportsDataIo/Api/NflV3Scores.cs` 
 - **Signature**: `NflV3ScoresPlayerDetailsByTeam(NflV3ScoresPlayerDetailsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Team`
 - **Returns**: `IReadOnlyList<PlayerDetail>`
+- **Result**: `Task<ApiResult<IReadOnlyList<PlayerDetail>, NflV3ScoresPlayerDetailsByTeamError>> NflV3ScoresPlayerDetailsByTeamAsResult(NflV3ScoresPlayerDetailsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NflV3ScoresPlayerDetailsByTeamError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -328,6 +347,7 @@ Accessor: `client.NflV3Scores` · Source: `src/SportsDataIo/Api/NflV3Scores.cs` 
 - **Signature**: `NflV3ScoresPlayerGameLogsBySeason(NflV3ScoresPlayerGameLogsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`, `Teamid`, `Numberofgames`
 - **Returns**: `IReadOnlyList<TeamGame>`
+- **Result**: `Task<ApiResult<IReadOnlyList<TeamGame>, NflV3ScoresPlayerGameLogsBySeasonError>> NflV3ScoresPlayerGameLogsBySeasonAsResult(NflV3ScoresPlayerGameLogsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NflV3ScoresPlayerGameLogsBySeasonError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -344,6 +364,7 @@ Accessor: `client.NflV3Scores` · Source: `src/SportsDataIo/Api/NflV3Scores.cs` 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NflV3ScoresPlayerProfilesAll(NflV3ScoresPlayerProfilesAllRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<PlayerBasic>`
+- **Result**: `Task<ApiResult<IReadOnlyList<PlayerBasic>, NflV3ScoresPlayerProfilesAllError>> NflV3ScoresPlayerProfilesAllAsResult(NflV3ScoresPlayerProfilesAllRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NflV3ScoresPlayerProfilesAllError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -360,6 +381,7 @@ Accessor: `client.NflV3Scores` · Source: `src/SportsDataIo/Api/NflV3Scores.cs` 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NflV3ScoresPlayerProfilesByFreeAgent(NflV3ScoresPlayerProfilesByFreeAgentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<PlayerBasic>`
+- **Result**: `Task<ApiResult<IReadOnlyList<PlayerBasic>, NflV3ScoresPlayerProfilesByFreeAgentError>> NflV3ScoresPlayerProfilesByFreeAgentAsResult(NflV3ScoresPlayerProfilesByFreeAgentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NflV3ScoresPlayerProfilesByFreeAgentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -377,6 +399,7 @@ Accessor: `client.NflV3Scores` · Source: `src/SportsDataIo/Api/NflV3Scores.cs` 
 - **Signature**: `NflV3ScoresPlayerProfilesByRookieDraftYear(NflV3ScoresPlayerProfilesByRookieDraftYearRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`
 - **Returns**: `IReadOnlyList<PlayerBasic>`
+- **Result**: `Task<ApiResult<IReadOnlyList<PlayerBasic>, NflV3ScoresPlayerProfilesByRookieDraftYearError>> NflV3ScoresPlayerProfilesByRookieDraftYearAsResult(NflV3ScoresPlayerProfilesByRookieDraftYearRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NflV3ScoresPlayerProfilesByRookieDraftYearError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -394,6 +417,7 @@ Accessor: `client.NflV3Scores` · Source: `src/SportsDataIo/Api/NflV3Scores.cs` 
 - **Signature**: `NflV3ScoresPlayerProfilesByTeam(NflV3ScoresPlayerProfilesByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Team`
 - **Returns**: `IReadOnlyList<PlayerBasic>`
+- **Result**: `Task<ApiResult<IReadOnlyList<PlayerBasic>, NflV3ScoresPlayerProfilesByTeamError>> NflV3ScoresPlayerProfilesByTeamAsResult(NflV3ScoresPlayerProfilesByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NflV3ScoresPlayerProfilesByTeamError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -410,6 +434,7 @@ Accessor: `client.NflV3Scores` · Source: `src/SportsDataIo/Api/NflV3Scores.cs` 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NflV3ScoresReferees(NflV3ScoresRefereesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<Referee>`
+- **Result**: `Task<ApiResult<IReadOnlyList<Referee>, NflV3ScoresRefereesError>> NflV3ScoresRefereesAsResult(NflV3ScoresRefereesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NflV3ScoresRefereesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -427,6 +452,7 @@ Accessor: `client.NflV3Scores` · Source: `src/SportsDataIo/Api/NflV3Scores.cs` 
 - **Signature**: `NflV3ScoresSchedules(NflV3ScoresSchedulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`
 - **Returns**: `IReadOnlyList<Schedule>`
+- **Result**: `Task<ApiResult<IReadOnlyList<Schedule>, NflV3ScoresSchedulesError>> NflV3ScoresSchedulesAsResult(NflV3ScoresSchedulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NflV3ScoresSchedulesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -444,6 +470,7 @@ Accessor: `client.NflV3Scores` · Source: `src/SportsDataIo/Api/NflV3Scores.cs` 
 - **Signature**: `NflV3ScoresSchedulesBasic(NflV3ScoresSchedulesBasicRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`
 - **Returns**: `IReadOnlyList<ScheduleBasic>`
+- **Result**: `Task<ApiResult<IReadOnlyList<ScheduleBasic>, NflV3ScoresSchedulesBasicError>> NflV3ScoresSchedulesBasicAsResult(NflV3ScoresSchedulesBasicRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NflV3ScoresSchedulesBasicError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -461,6 +488,7 @@ Accessor: `client.NflV3Scores` · Source: `src/SportsDataIo/Api/NflV3Scores.cs` 
 - **Signature**: `NflV3ScoresScoresByWeekSimulation(NflV3ScoresScoresByWeekSimulationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Numberofplays`
 - **Returns**: `IReadOnlyList<Score>`
+- **Result**: `Task<ApiResult<IReadOnlyList<Score>, NflV3ScoresScoresByWeekSimulationError>> NflV3ScoresScoresByWeekSimulationAsResult(NflV3ScoresScoresByWeekSimulationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NflV3ScoresScoresByWeekSimulationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -477,6 +505,7 @@ Accessor: `client.NflV3Scores` · Source: `src/SportsDataIo/Api/NflV3Scores.cs` 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NflV3ScoresSeasonCurrent(NflV3ScoresSeasonCurrentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `int?`
+- **Result**: `Task<ApiResult<int?, NflV3ScoresSeasonCurrentError>> NflV3ScoresSeasonCurrentAsResult(NflV3ScoresSeasonCurrentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NflV3ScoresSeasonCurrentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -492,6 +521,7 @@ Accessor: `client.NflV3Scores` · Source: `src/SportsDataIo/Api/NflV3Scores.cs` 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NflV3ScoresSeasonLastCompleted(NflV3ScoresSeasonLastCompletedRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `int?`
+- **Result**: `Task<ApiResult<int?, NflV3ScoresSeasonLastCompletedError>> NflV3ScoresSeasonLastCompletedAsResult(NflV3ScoresSeasonLastCompletedRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NflV3ScoresSeasonLastCompletedError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -507,6 +537,7 @@ Accessor: `client.NflV3Scores` · Source: `src/SportsDataIo/Api/NflV3Scores.cs` 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NflV3ScoresSeasonUpcoming(NflV3ScoresSeasonUpcomingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `int?`
+- **Result**: `Task<ApiResult<int?, NflV3ScoresSeasonUpcomingError>> NflV3ScoresSeasonUpcomingAsResult(NflV3ScoresSeasonUpcomingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NflV3ScoresSeasonUpcomingError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -522,6 +553,7 @@ Accessor: `client.NflV3Scores` · Source: `src/SportsDataIo/Api/NflV3Scores.cs` 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NflV3ScoresStadiums(NflV3ScoresStadiumsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<Stadium>`
+- **Result**: `Task<ApiResult<IReadOnlyList<Stadium>, NflV3ScoresStadiumsError>> NflV3ScoresStadiumsAsResult(NflV3ScoresStadiumsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NflV3ScoresStadiumsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -539,6 +571,7 @@ Accessor: `client.NflV3Scores` · Source: `src/SportsDataIo/Api/NflV3Scores.cs` 
 - **Signature**: `NflV3ScoresStandings(NflV3ScoresStandingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`
 - **Returns**: `IReadOnlyList<Standing>`
+- **Result**: `Task<ApiResult<IReadOnlyList<Standing>, NflV3ScoresStandingsError>> NflV3ScoresStandingsAsResult(NflV3ScoresStandingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NflV3ScoresStandingsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -556,6 +589,7 @@ Accessor: `client.NflV3Scores` · Source: `src/SportsDataIo/Api/NflV3Scores.cs` 
 - **Signature**: `NflV3ScoresTeamGameStatsLiveFinal(NflV3ScoresTeamGameStatsLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`, `Week`
 - **Returns**: `IReadOnlyList<TeamGame>`
+- **Result**: `Task<ApiResult<IReadOnlyList<TeamGame>, NflV3ScoresTeamGameStatsLiveFinalError>> NflV3ScoresTeamGameStatsLiveFinalAsResult(NflV3ScoresTeamGameStatsLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NflV3ScoresTeamGameStatsLiveFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -572,6 +606,7 @@ Accessor: `client.NflV3Scores` · Source: `src/SportsDataIo/Api/NflV3Scores.cs` 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NflV3ScoresTeamProfilesAll(NflV3ScoresTeamProfilesAllRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<Team>`
+- **Result**: `Task<ApiResult<IReadOnlyList<Team>, NflV3ScoresTeamProfilesAllError>> NflV3ScoresTeamProfilesAllAsResult(NflV3ScoresTeamProfilesAllRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NflV3ScoresTeamProfilesAllError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -588,6 +623,7 @@ Accessor: `client.NflV3Scores` · Source: `src/SportsDataIo/Api/NflV3Scores.cs` 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NflV3ScoresTeamProfilesBasicAll(NflV3ScoresTeamProfilesBasicAllRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<TeamBasic>`
+- **Result**: `Task<ApiResult<IReadOnlyList<TeamBasic>, NflV3ScoresTeamProfilesBasicAllError>> NflV3ScoresTeamProfilesBasicAllAsResult(NflV3ScoresTeamProfilesBasicAllRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NflV3ScoresTeamProfilesBasicAllError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -604,6 +640,7 @@ Accessor: `client.NflV3Scores` · Source: `src/SportsDataIo/Api/NflV3Scores.cs` 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NflV3ScoresTeamProfilesByActive(NflV3ScoresTeamProfilesByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<Team>`
+- **Result**: `Task<ApiResult<IReadOnlyList<Team>, NflV3ScoresTeamProfilesByActiveError>> NflV3ScoresTeamProfilesByActiveAsResult(NflV3ScoresTeamProfilesByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NflV3ScoresTeamProfilesByActiveError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -621,6 +658,7 @@ Accessor: `client.NflV3Scores` · Source: `src/SportsDataIo/Api/NflV3Scores.cs` 
 - **Signature**: `NflV3ScoresTeamProfilesBySeason(NflV3ScoresTeamProfilesBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`
 - **Returns**: `IReadOnlyList<Team>`
+- **Result**: `Task<ApiResult<IReadOnlyList<Team>, NflV3ScoresTeamProfilesBySeasonError>> NflV3ScoresTeamProfilesBySeasonAsResult(NflV3ScoresTeamProfilesBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NflV3ScoresTeamProfilesBySeasonError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -638,6 +676,7 @@ Accessor: `client.NflV3Scores` · Source: `src/SportsDataIo/Api/NflV3Scores.cs` 
 - **Signature**: `NflV3ScoresTeamSeasonStats(NflV3ScoresTeamSeasonStatsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`
 - **Returns**: `IReadOnlyList<TeamSeason>`
+- **Result**: `Task<ApiResult<IReadOnlyList<TeamSeason>, NflV3ScoresTeamSeasonStatsError>> NflV3ScoresTeamSeasonStatsAsResult(NflV3ScoresTeamSeasonStatsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NflV3ScoresTeamSeasonStatsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -654,6 +693,7 @@ Accessor: `client.NflV3Scores` · Source: `src/SportsDataIo/Api/NflV3Scores.cs` 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NflV3ScoresTimeframes(NflV3ScoresTimeframesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<Timeframe>`
+- **Result**: `Task<ApiResult<IReadOnlyList<Timeframe>, NflV3ScoresTimeframesError>> NflV3ScoresTimeframesAsResult(NflV3ScoresTimeframesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NflV3ScoresTimeframesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -672,6 +712,7 @@ Accessor: `client.NflV3Scores` · Source: `src/SportsDataIo/Api/NflV3Scores.cs` 
 - **Signature**: `NflV3ScoresTransactionsByDate(NflV3ScoresTransactionsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
 - **Returns**: `IReadOnlyList<Transaction>`
+- **Result**: `Task<ApiResult<IReadOnlyList<Transaction>, NflV3ScoresTransactionsByDateError>> NflV3ScoresTransactionsByDateAsResult(NflV3ScoresTransactionsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NflV3ScoresTransactionsByDateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -688,6 +729,7 @@ Accessor: `client.NflV3Scores` · Source: `src/SportsDataIo/Api/NflV3Scores.cs` 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NflV3ScoresWeekCurrent(NflV3ScoresWeekCurrentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `int?`
+- **Result**: `Task<ApiResult<int?, NflV3ScoresWeekCurrentError>> NflV3ScoresWeekCurrentAsResult(NflV3ScoresWeekCurrentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NflV3ScoresWeekCurrentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -703,6 +745,7 @@ Accessor: `client.NflV3Scores` · Source: `src/SportsDataIo/Api/NflV3Scores.cs` 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NflV3ScoresWeekLastCompleted(NflV3ScoresWeekLastCompletedRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `int?`
+- **Result**: `Task<ApiResult<int?, NflV3ScoresWeekLastCompletedError>> NflV3ScoresWeekLastCompletedAsResult(NflV3ScoresWeekLastCompletedRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NflV3ScoresWeekLastCompletedError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -718,6 +761,7 @@ Accessor: `client.NflV3Scores` · Source: `src/SportsDataIo/Api/NflV3Scores.cs` 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NflV3ScoresWeekUpcoming(NflV3ScoresWeekUpcomingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `int?`
+- **Result**: `Task<ApiResult<int?, NflV3ScoresWeekUpcomingError>> NflV3ScoresWeekUpcomingAsResult(NflV3ScoresWeekUpcomingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NflV3ScoresWeekUpcomingError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

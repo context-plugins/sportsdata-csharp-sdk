@@ -12,6 +12,7 @@ Accessor: `client.NhlV3PlayByPlay` · Source: `src/SportsDataIo/Api/NhlV3PlayByP
 - **Signature**: `NhlV3PbpPlayByPlayDelta(NhlV3PbpPlayByPlayDeltaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`, `Minutes`
 - **Returns**: `IReadOnlyList<PlayByPlayNhlApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<PlayByPlayNhlApi>, NhlV3PbpPlayByPlayDeltaError>> NhlV3PbpPlayByPlayDeltaAsResult(NhlV3PbpPlayByPlayDeltaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NhlV3PbpPlayByPlayDeltaError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.NhlV3PlayByPlay` · Source: `src/SportsDataIo/Api/NhlV3PlayByP
 - **Signature**: `NhlV3PbpPlayByPlayFinal(NhlV3PbpPlayByPlayFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Gameid`
 - **Returns**: `PlayByPlayNhlApi`
+- **Result**: `Task<ApiResult<PlayByPlayNhlApi, NhlV3PbpPlayByPlayFinalError>> NhlV3PbpPlayByPlayFinalAsResult(NhlV3PbpPlayByPlayFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NhlV3PbpPlayByPlayFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -46,6 +48,7 @@ Accessor: `client.NhlV3PlayByPlay` · Source: `src/SportsDataIo/Api/NhlV3PlayByP
 - **Signature**: `NhlV3PbpPlayByPlayLiveFinal(NhlV3PbpPlayByPlayLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Gameid`
 - **Returns**: `PlayByPlayNhlApi`
+- **Result**: `Task<ApiResult<PlayByPlayNhlApi, NhlV3PbpPlayByPlayLiveFinalError>> NhlV3PbpPlayByPlayLiveFinalAsResult(NhlV3PbpPlayByPlayLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NhlV3PbpPlayByPlayLiveFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

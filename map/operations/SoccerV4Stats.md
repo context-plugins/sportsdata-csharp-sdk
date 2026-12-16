@@ -12,6 +12,7 @@ Accessor: `client.SoccerV4Stats` · Source: `src/SportsDataIo/Api/SoccerV4Stats.
 - **Signature**: `SoccerV4StatsBoxScoreFinal(SoccerV4StatsBoxScoreFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Competition`, `Gameid`
 - **Returns**: `IReadOnlyList<BoxScoreSoccerApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<BoxScoreSoccerApi>, SoccerV4StatsBoxScoreFinalError>> SoccerV4StatsBoxScoreFinalAsResult(SoccerV4StatsBoxScoreFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SoccerV4StatsBoxScoreFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.SoccerV4Stats` · Source: `src/SportsDataIo/Api/SoccerV4Stats.
 - **Signature**: `SoccerV4StatsBoxScoreLiveFinal(SoccerV4StatsBoxScoreLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Competition`, `Gameid`
 - **Returns**: `IReadOnlyList<BoxScoreSoccerApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<BoxScoreSoccerApi>, SoccerV4StatsBoxScoreLiveFinalError>> SoccerV4StatsBoxScoreLiveFinalAsResult(SoccerV4StatsBoxScoreLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SoccerV4StatsBoxScoreLiveFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -46,6 +48,7 @@ Accessor: `client.SoccerV4Stats` · Source: `src/SportsDataIo/Api/SoccerV4Stats.
 - **Signature**: `SoccerV4StatsBoxScoresByDateFinal(SoccerV4StatsBoxScoresByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Competition`, `Date`
 - **Returns**: `IReadOnlyList<BoxScoreSoccerApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<BoxScoreSoccerApi>, SoccerV4StatsBoxScoresByDateFinalError>> SoccerV4StatsBoxScoresByDateFinalAsResult(SoccerV4StatsBoxScoresByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SoccerV4StatsBoxScoresByDateFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -63,6 +66,7 @@ Accessor: `client.SoccerV4Stats` · Source: `src/SportsDataIo/Api/SoccerV4Stats.
 - **Signature**: `SoccerV4StatsBoxScoresByDateLiveFinal(SoccerV4StatsBoxScoresByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Competition`, `Date`
 - **Returns**: `IReadOnlyList<BoxScoreSoccerApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<BoxScoreSoccerApi>, SoccerV4StatsBoxScoresByDateLiveFinalError>> SoccerV4StatsBoxScoresByDateLiveFinalAsResult(SoccerV4StatsBoxScoresByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SoccerV4StatsBoxScoresByDateLiveFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -80,6 +84,7 @@ Accessor: `client.SoccerV4Stats` · Source: `src/SportsDataIo/Api/SoccerV4Stats.
 - **Signature**: `SoccerV4StatsBoxScoresDeltaByDate(SoccerV4StatsBoxScoresDeltaByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Competition`, `Date`, `Minutes`
 - **Returns**: `IReadOnlyList<BoxScoreSoccerApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<BoxScoreSoccerApi>, SoccerV4StatsBoxScoresDeltaByDateError>> SoccerV4StatsBoxScoresDeltaByDateAsResult(SoccerV4StatsBoxScoresDeltaByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SoccerV4StatsBoxScoresDeltaByDateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -97,6 +102,7 @@ Accessor: `client.SoccerV4Stats` · Source: `src/SportsDataIo/Api/SoccerV4Stats.
 - **Signature**: `SoccerV4StatsFantasyPointsByDate(SoccerV4StatsFantasyPointsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Competition`, `Date`
 - **Returns**: `IReadOnlyList<FantasyGameSoccerApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<FantasyGameSoccerApi>, SoccerV4StatsFantasyPointsByDateError>> SoccerV4StatsFantasyPointsByDateAsResult(SoccerV4StatsFantasyPointsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SoccerV4StatsFantasyPointsByDateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -114,6 +120,7 @@ Accessor: `client.SoccerV4Stats` · Source: `src/SportsDataIo/Api/SoccerV4Stats.
 - **Signature**: `SoccerV4StatsLineupsByDate(SoccerV4StatsLineupsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Competition`, `Date`
 - **Returns**: `IReadOnlyList<PlayerGameBasic>`
+- **Result**: `Task<ApiResult<IReadOnlyList<PlayerGameBasic>, SoccerV4StatsLineupsByDateError>> SoccerV4StatsLineupsByDateAsResult(SoccerV4StatsLineupsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SoccerV4StatsLineupsByDateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -131,6 +138,7 @@ Accessor: `client.SoccerV4Stats` · Source: `src/SportsDataIo/Api/SoccerV4Stats.
 - **Signature**: `SoccerV4StatsPlayerGameStatsByDateFinal(SoccerV4StatsPlayerGameStatsByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Competition`, `Date`
 - **Returns**: `IReadOnlyList<PlayerGameSoccerApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<PlayerGameSoccerApi>, SoccerV4StatsPlayerGameStatsByDateFinalError>> SoccerV4StatsPlayerGameStatsByDateFinalAsResult(SoccerV4StatsPlayerGameStatsByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SoccerV4StatsPlayerGameStatsByDateFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -148,6 +156,7 @@ Accessor: `client.SoccerV4Stats` · Source: `src/SportsDataIo/Api/SoccerV4Stats.
 - **Signature**: `SoccerV4StatsPlayerGameStatsByDateLiveFinal(SoccerV4StatsPlayerGameStatsByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Competition`, `Date`
 - **Returns**: `IReadOnlyList<PlayerGameSoccerApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<PlayerGameSoccerApi>, SoccerV4StatsPlayerGameStatsByDateLiveFinalError>> SoccerV4StatsPlayerGameStatsByDateLiveFinalAsResult(SoccerV4StatsPlayerGameStatsByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SoccerV4StatsPlayerGameStatsByDateLiveFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -165,6 +174,7 @@ Accessor: `client.SoccerV4Stats` · Source: `src/SportsDataIo/Api/SoccerV4Stats.
 - **Signature**: `SoccerV4StatsPlayerSeasonStats(SoccerV4StatsPlayerSeasonStatsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Competition`, `Season`
 - **Returns**: `IReadOnlyList<Round>`
+- **Result**: `Task<ApiResult<IReadOnlyList<Round>, SoccerV4StatsPlayerSeasonStatsError>> SoccerV4StatsPlayerSeasonStatsAsResult(SoccerV4StatsPlayerSeasonStatsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SoccerV4StatsPlayerSeasonStatsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -182,6 +192,7 @@ Accessor: `client.SoccerV4Stats` · Source: `src/SportsDataIo/Api/SoccerV4Stats.
 - **Signature**: `SoccerV4StatsTeamGameStatsByDateFinal(SoccerV4StatsTeamGameStatsByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Competition`, `Date`
 - **Returns**: `IReadOnlyList<TeamGameSoccerApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<TeamGameSoccerApi>, SoccerV4StatsTeamGameStatsByDateFinalError>> SoccerV4StatsTeamGameStatsByDateFinalAsResult(SoccerV4StatsTeamGameStatsByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SoccerV4StatsTeamGameStatsByDateFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

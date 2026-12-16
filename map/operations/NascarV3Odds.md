@@ -12,6 +12,7 @@ Accessor: `client.NascarV3Odds` · Source: `src/SportsDataIo/Api/NascarV3Odds.cs
 - **Signature**: `NascarV3OddsBettingEventsByDate(NascarV3OddsBettingEventsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
 - **Returns**: `IReadOnlyList<BettingEventNascarApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<BettingEventNascarApi>, NascarV3OddsBettingEventsByDateError>> NascarV3OddsBettingEventsByDateAsResult(NascarV3OddsBettingEventsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NascarV3OddsBettingEventsByDateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.NascarV3Odds` · Source: `src/SportsDataIo/Api/NascarV3Odds.cs
 - **Signature**: `NascarV3OddsBettingEventsBySeason(NascarV3OddsBettingEventsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`
 - **Returns**: `IReadOnlyList<BettingEventNascarApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<BettingEventNascarApi>, NascarV3OddsBettingEventsBySeasonError>> NascarV3OddsBettingEventsBySeasonAsResult(NascarV3OddsBettingEventsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NascarV3OddsBettingEventsBySeasonError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -46,6 +48,7 @@ Accessor: `client.NascarV3Odds` · Source: `src/SportsDataIo/Api/NascarV3Odds.cs
 - **Signature**: `NascarV3OddsBettingMarket(NascarV3OddsBettingMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `MarketId`
 - **Returns**: `BettingMarketNascarApi`
+- **Result**: `Task<ApiResult<BettingMarketNascarApi, NascarV3OddsBettingMarketError>> NascarV3OddsBettingMarketAsResult(NascarV3OddsBettingMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NascarV3OddsBettingMarketError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -64,6 +67,7 @@ Accessor: `client.NascarV3Odds` · Source: `src/SportsDataIo/Api/NascarV3Odds.cs
   - required: `EventId`
 - **Query params (wire ← C#)**: `include` ← `Include`
 - **Returns**: `IReadOnlyList<BettingMarketNascarApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<BettingMarketNascarApi>, NascarV3OddsBettingMarketsByEventError>> NascarV3OddsBettingMarketsByEventAsResult(NascarV3OddsBettingMarketsByEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NascarV3OddsBettingMarketsByEventError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -83,6 +87,7 @@ Accessor: `client.NascarV3Odds` · Source: `src/SportsDataIo/Api/NascarV3Odds.cs
   - required: `EventId`, `MarketTypeId`
 - **Query params (wire ← C#)**: `include` ← `Include`
 - **Returns**: `IReadOnlyList<BettingMarketNascarApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<BettingMarketNascarApi>, NascarV3OddsBettingMarketsByMarketTypeError>> NascarV3OddsBettingMarketsByMarketTypeAsResult(NascarV3OddsBettingMarketsByMarketTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NascarV3OddsBettingMarketsByMarketTypeError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -102,6 +107,7 @@ Accessor: `client.NascarV3Odds` · Source: `src/SportsDataIo/Api/NascarV3Odds.cs
   - required: `RaceId`
 - **Query params (wire ← C#)**: `include` ← `Include`
 - **Returns**: `IReadOnlyList<BettingMarketNascarApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<BettingMarketNascarApi>, NascarV3OddsBettingMarketsByRaceError>> NascarV3OddsBettingMarketsByRaceAsResult(NascarV3OddsBettingMarketsByRaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NascarV3OddsBettingMarketsByRaceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -119,6 +125,7 @@ Accessor: `client.NascarV3Odds` · Source: `src/SportsDataIo/Api/NascarV3Odds.cs
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NascarV3OddsBettingMetadata(NascarV3OddsBettingMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `BettingEntityMetadataCollectionNascarApi`
+- **Result**: `Task<ApiResult<BettingEntityMetadataCollectionNascarApi, NascarV3OddsBettingMetadataError>> NascarV3OddsBettingMetadataAsResult(NascarV3OddsBettingMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NascarV3OddsBettingMetadataError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -136,6 +143,7 @@ Accessor: `client.NascarV3Odds` · Source: `src/SportsDataIo/Api/NascarV3Odds.cs
 - **Signature**: `NascarV3OddsRaceOdds(NascarV3OddsRaceOddsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Raceid`
 - **Returns**: `RaceOdds`
+- **Result**: `Task<ApiResult<RaceOdds, NascarV3OddsRaceOddsError>> NascarV3OddsRaceOddsAsResult(NascarV3OddsRaceOddsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NascarV3OddsRaceOddsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -153,6 +161,7 @@ Accessor: `client.NascarV3Odds` · Source: `src/SportsDataIo/Api/NascarV3Odds.cs
 - **Signature**: `NascarV3OddsRaceOddsLineMovement(NascarV3OddsRaceOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Raceid`
 - **Returns**: `RaceOdds`
+- **Result**: `Task<ApiResult<RaceOdds, NascarV3OddsRaceOddsLineMovementError>> NascarV3OddsRaceOddsLineMovementAsResult(NascarV3OddsRaceOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NascarV3OddsRaceOddsLineMovementError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -169,6 +178,7 @@ Accessor: `client.NascarV3Odds` · Source: `src/SportsDataIo/Api/NascarV3Odds.cs
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NascarV3OddsSportsbooksByActive(NascarV3OddsSportsbooksByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<SportsbookCfbApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<SportsbookCfbApi>, NascarV3OddsSportsbooksByActiveError>> NascarV3OddsSportsbooksByActiveAsResult(NascarV3OddsSportsbooksByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NascarV3OddsSportsbooksByActiveError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

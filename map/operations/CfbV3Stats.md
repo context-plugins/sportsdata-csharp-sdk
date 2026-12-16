@@ -12,6 +12,7 @@ Accessor: `client.CfbV3Stats` · Source: `src/SportsDataIo/Api/CfbV3Stats.cs` ·
 - **Signature**: `CfbV3StatsBoxScoreFinal(CfbV3StatsBoxScoreFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Gameid`
 - **Returns**: `IReadOnlyList<BoxScoreCfbApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<BoxScoreCfbApi>, CfbV3StatsBoxScoreFinalError>> CfbV3StatsBoxScoreFinalAsResult(CfbV3StatsBoxScoreFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CfbV3StatsBoxScoreFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.CfbV3Stats` · Source: `src/SportsDataIo/Api/CfbV3Stats.cs` ·
 - **Signature**: `CfbV3StatsBoxScoreLiveFinal(CfbV3StatsBoxScoreLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Gameid`
 - **Returns**: `IReadOnlyList<BoxScoreCfbApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<BoxScoreCfbApi>, CfbV3StatsBoxScoreLiveFinalError>> CfbV3StatsBoxScoreLiveFinalAsResult(CfbV3StatsBoxScoreLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CfbV3StatsBoxScoreLiveFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -46,6 +48,7 @@ Accessor: `client.CfbV3Stats` · Source: `src/SportsDataIo/Api/CfbV3Stats.cs` ·
 - **Signature**: `CfbV3StatsBoxScoresByDateFinal(CfbV3StatsBoxScoresByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
 - **Returns**: `IReadOnlyList<BoxScoreCfbApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<BoxScoreCfbApi>, CfbV3StatsBoxScoresByDateFinalError>> CfbV3StatsBoxScoresByDateFinalAsResult(CfbV3StatsBoxScoresByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CfbV3StatsBoxScoresByDateFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -63,6 +66,7 @@ Accessor: `client.CfbV3Stats` · Source: `src/SportsDataIo/Api/CfbV3Stats.cs` ·
 - **Signature**: `CfbV3StatsBoxScoresByDateLiveFinal(CfbV3StatsBoxScoresByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
 - **Returns**: `IReadOnlyList<BoxScoreCfbApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<BoxScoreCfbApi>, CfbV3StatsBoxScoresByDateLiveFinalError>> CfbV3StatsBoxScoresByDateLiveFinalAsResult(CfbV3StatsBoxScoresByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CfbV3StatsBoxScoresByDateLiveFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -80,6 +84,7 @@ Accessor: `client.CfbV3Stats` · Source: `src/SportsDataIo/Api/CfbV3Stats.cs` ·
 - **Signature**: `CfbV3StatsBoxScoresByWeekFinal(CfbV3StatsBoxScoresByWeekFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`, `Week`
 - **Returns**: `IReadOnlyList<BoxScoreCfbApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<BoxScoreCfbApi>, CfbV3StatsBoxScoresByWeekFinalError>> CfbV3StatsBoxScoresByWeekFinalAsResult(CfbV3StatsBoxScoresByWeekFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CfbV3StatsBoxScoresByWeekFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -97,6 +102,7 @@ Accessor: `client.CfbV3Stats` · Source: `src/SportsDataIo/Api/CfbV3Stats.cs` ·
 - **Signature**: `CfbV3StatsBoxScoresByWeekLiveFinal(CfbV3StatsBoxScoresByWeekLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`, `Week`
 - **Returns**: `IReadOnlyList<BoxScoreCfbApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<BoxScoreCfbApi>, CfbV3StatsBoxScoresByWeekLiveFinalError>> CfbV3StatsBoxScoresByWeekLiveFinalAsResult(CfbV3StatsBoxScoresByWeekLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CfbV3StatsBoxScoresByWeekLiveFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -114,6 +120,7 @@ Accessor: `client.CfbV3Stats` · Source: `src/SportsDataIo/Api/CfbV3Stats.cs` ·
 - **Signature**: `CfbV3StatsBoxScoresDeltaByWeek(CfbV3StatsBoxScoresDeltaByWeekRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`, `Week`, `Minutes`
 - **Returns**: `IReadOnlyList<BoxScoreCfbApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<BoxScoreCfbApi>, CfbV3StatsBoxScoresDeltaByWeekError>> CfbV3StatsBoxScoresDeltaByWeekAsResult(CfbV3StatsBoxScoresDeltaByWeekRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CfbV3StatsBoxScoresDeltaByWeekError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -131,6 +138,7 @@ Accessor: `client.CfbV3Stats` · Source: `src/SportsDataIo/Api/CfbV3Stats.cs` ·
 - **Signature**: `CfbV3StatsPlayerGameLogsBySeason(CfbV3StatsPlayerGameLogsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`, `Playerid`, `Numberofgames`
 - **Returns**: `IReadOnlyList<PlayerGameCfbApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<PlayerGameCfbApi>, CfbV3StatsPlayerGameLogsBySeasonError>> CfbV3StatsPlayerGameLogsBySeasonAsResult(CfbV3StatsPlayerGameLogsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CfbV3StatsPlayerGameLogsBySeasonError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -148,6 +156,7 @@ Accessor: `client.CfbV3Stats` · Source: `src/SportsDataIo/Api/CfbV3Stats.cs` ·
 - **Signature**: `CfbV3StatsPlayerGameStatsByWeekFinal(CfbV3StatsPlayerGameStatsByWeekFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`, `Week`
 - **Returns**: `IReadOnlyList<PlayerGameCfbApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<PlayerGameCfbApi>, CfbV3StatsPlayerGameStatsByWeekFinalError>> CfbV3StatsPlayerGameStatsByWeekFinalAsResult(CfbV3StatsPlayerGameStatsByWeekFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CfbV3StatsPlayerGameStatsByWeekFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -165,6 +174,7 @@ Accessor: `client.CfbV3Stats` · Source: `src/SportsDataIo/Api/CfbV3Stats.cs` ·
 - **Signature**: `CfbV3StatsPlayerGameStatsByWeekLiveFinal(CfbV3StatsPlayerGameStatsByWeekLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`, `Week`
 - **Returns**: `IReadOnlyList<PlayerGameCfbApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<PlayerGameCfbApi>, CfbV3StatsPlayerGameStatsByWeekLiveFinalError>> CfbV3StatsPlayerGameStatsByWeekLiveFinalAsResult(CfbV3StatsPlayerGameStatsByWeekLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CfbV3StatsPlayerGameStatsByWeekLiveFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -182,6 +192,7 @@ Accessor: `client.CfbV3Stats` · Source: `src/SportsDataIo/Api/CfbV3Stats.cs` ·
 - **Signature**: `CfbV3StatsPlayerSeasonStats(CfbV3StatsPlayerSeasonStatsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`
 - **Returns**: `IReadOnlyList<PlayerSeasonCfbApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<PlayerSeasonCfbApi>, CfbV3StatsPlayerSeasonStatsError>> CfbV3StatsPlayerSeasonStatsAsResult(CfbV3StatsPlayerSeasonStatsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CfbV3StatsPlayerSeasonStatsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -199,6 +210,7 @@ Accessor: `client.CfbV3Stats` · Source: `src/SportsDataIo/Api/CfbV3Stats.cs` ·
 - **Signature**: `CfbV3StatsPlayerSeasonStatsByTeam(CfbV3StatsPlayerSeasonStatsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`, `Team`
 - **Returns**: `IReadOnlyList<PlayerSeasonCfbApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<PlayerSeasonCfbApi>, CfbV3StatsPlayerSeasonStatsByTeamError>> CfbV3StatsPlayerSeasonStatsByTeamAsResult(CfbV3StatsPlayerSeasonStatsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CfbV3StatsPlayerSeasonStatsByTeamError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -216,6 +228,7 @@ Accessor: `client.CfbV3Stats` · Source: `src/SportsDataIo/Api/CfbV3Stats.cs` ·
 - **Signature**: `CfbV3StatsTeamGameStatsByWeekFinal(CfbV3StatsTeamGameStatsByWeekFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`, `Week`
 - **Returns**: `IReadOnlyList<TeamGameCfbApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<TeamGameCfbApi>, CfbV3StatsTeamGameStatsByWeekFinalError>> CfbV3StatsTeamGameStatsByWeekFinalAsResult(CfbV3StatsTeamGameStatsByWeekFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CfbV3StatsTeamGameStatsByWeekFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

@@ -11,6 +11,7 @@ Accessor: `client.GolfV3RotoBallerPremiumNews` · Source: `src/SportsDataIo/Api/
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `GolfV3NewsRotoballerPremiumNews(GolfV3NewsRotoballerPremiumNewsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<NewsGolfApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<NewsGolfApi>, GolfV3NewsRotoballerPremiumNewsError>> GolfV3NewsRotoballerPremiumNewsAsResult(GolfV3NewsRotoballerPremiumNewsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GolfV3NewsRotoballerPremiumNewsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -28,6 +29,7 @@ Accessor: `client.GolfV3RotoBallerPremiumNews` · Source: `src/SportsDataIo/Api/
 - **Signature**: `GolfV3NewsRotoballerPremiumNewsByDate(GolfV3NewsRotoballerPremiumNewsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
 - **Returns**: `IReadOnlyList<NewsGolfApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<NewsGolfApi>, GolfV3NewsRotoballerPremiumNewsByDateError>> GolfV3NewsRotoballerPremiumNewsByDateAsResult(GolfV3NewsRotoballerPremiumNewsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GolfV3NewsRotoballerPremiumNewsByDateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

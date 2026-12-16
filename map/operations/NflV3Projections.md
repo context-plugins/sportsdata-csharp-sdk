@@ -12,6 +12,7 @@ Accessor: `client.NflV3Projections` · Source: `src/SportsDataIo/Api/NflV3Projec
 - **Signature**: `NflV3ProjectionsDfsSlateOwnershipProjectionsBySlate(NflV3ProjectionsDfsSlateOwnershipProjectionsBySlateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SlateId`
 - **Returns**: `DfsSlateWithOwnershipProjection`
+- **Result**: `Task<ApiResult<DfsSlateWithOwnershipProjection, NflV3ProjectionsDfsSlateOwnershipProjectionsBySlateError>> NflV3ProjectionsDfsSlateOwnershipProjectionsBySlateAsResult(NflV3ProjectionsDfsSlateOwnershipProjectionsBySlateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NflV3ProjectionsDfsSlateOwnershipProjectionsBySlateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -28,6 +29,7 @@ Accessor: `client.NflV3Projections` · Source: `src/SportsDataIo/Api/NflV3Projec
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NflV3ProjectionsDfsSlateOwnershipProjectionsUpcoming(NflV3ProjectionsDfsSlateOwnershipProjectionsUpcomingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<DfsSlateWithOwnershipProjection>`
+- **Result**: `Task<ApiResult<IReadOnlyList<DfsSlateWithOwnershipProjection>, NflV3ProjectionsDfsSlateOwnershipProjectionsUpcomingError>> NflV3ProjectionsDfsSlateOwnershipProjectionsUpcomingAsResult(NflV3ProjectionsDfsSlateOwnershipProjectionsUpcomingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NflV3ProjectionsDfsSlateOwnershipProjectionsUpcomingError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -45,6 +47,7 @@ Accessor: `client.NflV3Projections` · Source: `src/SportsDataIo/Api/NflV3Projec
 - **Signature**: `NflV3ProjectionsDfsSlatesByDate(NflV3ProjectionsDfsSlatesByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
 - **Returns**: `IReadOnlyList<DfsSlate>`
+- **Result**: `Task<ApiResult<IReadOnlyList<DfsSlate>, NflV3ProjectionsDfsSlatesByDateError>> NflV3ProjectionsDfsSlatesByDateAsResult(NflV3ProjectionsDfsSlatesByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NflV3ProjectionsDfsSlatesByDateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -62,6 +65,7 @@ Accessor: `client.NflV3Projections` · Source: `src/SportsDataIo/Api/NflV3Projec
 - **Signature**: `NflV3ProjectionsDfsSlatesByWeek(NflV3ProjectionsDfsSlatesByWeekRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`, `Week`
 - **Returns**: `IReadOnlyList<DfsSlate>`
+- **Result**: `Task<ApiResult<IReadOnlyList<DfsSlate>, NflV3ProjectionsDfsSlatesByWeekError>> NflV3ProjectionsDfsSlatesByWeekAsResult(NflV3ProjectionsDfsSlatesByWeekRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NflV3ProjectionsDfsSlatesByWeekError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -79,6 +83,7 @@ Accessor: `client.NflV3Projections` · Source: `src/SportsDataIo/Api/NflV3Projec
 - **Signature**: `NflV3ProjectionsIdpProjectedPlayerGameStatsByTeam(NflV3ProjectionsIdpProjectedPlayerGameStatsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`, `Week`, `Team`
 - **Returns**: `IReadOnlyList<PlayerGameProjection>`
+- **Result**: `Task<ApiResult<IReadOnlyList<PlayerGameProjection>, NflV3ProjectionsIdpProjectedPlayerGameStatsByTeamError>> NflV3ProjectionsIdpProjectedPlayerGameStatsByTeamAsResult(NflV3ProjectionsIdpProjectedPlayerGameStatsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NflV3ProjectionsIdpProjectedPlayerGameStatsByTeamError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -96,6 +101,7 @@ Accessor: `client.NflV3Projections` · Source: `src/SportsDataIo/Api/NflV3Projec
 - **Signature**: `NflV3ProjectionsIdpProjectedPlayerGameStatsByWeek(NflV3ProjectionsIdpProjectedPlayerGameStatsByWeekRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`, `Week`
 - **Returns**: `IReadOnlyList<PlayerGameProjection>`
+- **Result**: `Task<ApiResult<IReadOnlyList<PlayerGameProjection>, NflV3ProjectionsIdpProjectedPlayerGameStatsByWeekError>> NflV3ProjectionsIdpProjectedPlayerGameStatsByWeekAsResult(NflV3ProjectionsIdpProjectedPlayerGameStatsByWeekRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NflV3ProjectionsIdpProjectedPlayerGameStatsByWeekError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -112,6 +118,7 @@ Accessor: `client.NflV3Projections` · Source: `src/SportsDataIo/Api/NflV3Projec
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NflV3ProjectionsPlayerDetailsByInjured(NflV3ProjectionsPlayerDetailsByInjuredRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<Player>`
+- **Result**: `Task<ApiResult<IReadOnlyList<Player>, NflV3ProjectionsPlayerDetailsByInjuredError>> NflV3ProjectionsPlayerDetailsByInjuredAsResult(NflV3ProjectionsPlayerDetailsByInjuredRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NflV3ProjectionsPlayerDetailsByInjuredError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -129,6 +136,7 @@ Accessor: `client.NflV3Projections` · Source: `src/SportsDataIo/Api/NflV3Projec
 - **Signature**: `NflV3ProjectionsProjectedFantasyDefenseGameStatsWithDfsSalaries(NflV3ProjectionsProjectedFantasyDefenseGameStatsWithDfsSalariesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`, `Week`
 - **Returns**: `IReadOnlyList<FantasyDefenseGameProjection>`
+- **Result**: `Task<ApiResult<IReadOnlyList<FantasyDefenseGameProjection>, NflV3ProjectionsProjectedFantasyDefenseGameStatsWithDfsSalariesError>> NflV3ProjectionsProjectedFantasyDefenseGameStatsWithDfsSalariesAsResult(NflV3ProjectionsProjectedFantasyDefenseGameStatsWithDfsSalariesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NflV3ProjectionsProjectedFantasyDefenseGameStatsWithDfsSalariesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -146,6 +154,7 @@ Accessor: `client.NflV3Projections` · Source: `src/SportsDataIo/Api/NflV3Projec
 - **Signature**: `NflV3ProjectionsProjectedFantasyDefenseSeasonStatsWithAdp(NflV3ProjectionsProjectedFantasyDefenseSeasonStatsWithAdpRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`
 - **Returns**: `IReadOnlyList<FantasyDefenseSeasonProjection>`
+- **Result**: `Task<ApiResult<IReadOnlyList<FantasyDefenseSeasonProjection>, NflV3ProjectionsProjectedFantasyDefenseSeasonStatsWithAdpError>> NflV3ProjectionsProjectedFantasyDefenseSeasonStatsWithAdpAsResult(NflV3ProjectionsProjectedFantasyDefenseSeasonStatsWithAdpRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NflV3ProjectionsProjectedFantasyDefenseSeasonStatsWithAdpError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -163,6 +172,7 @@ Accessor: `client.NflV3Projections` · Source: `src/SportsDataIo/Api/NflV3Projec
 - **Signature**: `NflV3ProjectionsProjectedPlayerGameStatsByTeam(NflV3ProjectionsProjectedPlayerGameStatsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`, `Week`, `Team`
 - **Returns**: `IReadOnlyList<PlayerGameProjection>`
+- **Result**: `Task<ApiResult<IReadOnlyList<PlayerGameProjection>, NflV3ProjectionsProjectedPlayerGameStatsByTeamError>> NflV3ProjectionsProjectedPlayerGameStatsByTeamAsResult(NflV3ProjectionsProjectedPlayerGameStatsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NflV3ProjectionsProjectedPlayerGameStatsByTeamError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -180,6 +190,7 @@ Accessor: `client.NflV3Projections` · Source: `src/SportsDataIo/Api/NflV3Projec
 - **Signature**: `NflV3ProjectionsProjectedPlayerGameStatsByWeek(NflV3ProjectionsProjectedPlayerGameStatsByWeekRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`, `Week`
 - **Returns**: `IReadOnlyList<PlayerGameProjection>`
+- **Result**: `Task<ApiResult<IReadOnlyList<PlayerGameProjection>, NflV3ProjectionsProjectedPlayerGameStatsByWeekError>> NflV3ProjectionsProjectedPlayerGameStatsByWeekAsResult(NflV3ProjectionsProjectedPlayerGameStatsByWeekRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NflV3ProjectionsProjectedPlayerGameStatsByWeekError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -197,6 +208,7 @@ Accessor: `client.NflV3Projections` · Source: `src/SportsDataIo/Api/NflV3Projec
 - **Signature**: `NflV3ProjectionsProjectedPlayerSeasonStatsWithAdp(NflV3ProjectionsProjectedPlayerSeasonStatsWithAdpRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`
 - **Returns**: `IReadOnlyList<PlayerSeasonProjection>`
+- **Result**: `Task<ApiResult<IReadOnlyList<PlayerSeasonProjection>, NflV3ProjectionsProjectedPlayerSeasonStatsWithAdpError>> NflV3ProjectionsProjectedPlayerSeasonStatsWithAdpAsResult(NflV3ProjectionsProjectedPlayerSeasonStatsWithAdpRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NflV3ProjectionsProjectedPlayerSeasonStatsWithAdpError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -214,6 +226,7 @@ Accessor: `client.NflV3Projections` · Source: `src/SportsDataIo/Api/NflV3Projec
 - **Signature**: `NflV3ProjectionsProjectedPlayerSeasonStatsWithAdpByTeam(NflV3ProjectionsProjectedPlayerSeasonStatsWithAdpByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`, `Team`
 - **Returns**: `IReadOnlyList<PlayerSeasonProjection>`
+- **Result**: `Task<ApiResult<IReadOnlyList<PlayerSeasonProjection>, NflV3ProjectionsProjectedPlayerSeasonStatsWithAdpByTeamError>> NflV3ProjectionsProjectedPlayerSeasonStatsWithAdpByTeamAsResult(NflV3ProjectionsProjectedPlayerSeasonStatsWithAdpByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NflV3ProjectionsProjectedPlayerSeasonStatsWithAdpByTeamError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

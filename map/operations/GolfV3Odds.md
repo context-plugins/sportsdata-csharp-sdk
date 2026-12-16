@@ -12,6 +12,7 @@ Accessor: `client.GolfV3Odds` · Source: `src/SportsDataIo/Api/GolfV3Odds.cs` ·
 - **Signature**: `GolfV3OddsBettingEventsByDate(GolfV3OddsBettingEventsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
 - **Returns**: `IReadOnlyList<BettingEventGolfApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<BettingEventGolfApi>, GolfV3OddsBettingEventsByDateError>> GolfV3OddsBettingEventsByDateAsResult(GolfV3OddsBettingEventsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GolfV3OddsBettingEventsByDateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.GolfV3Odds` · Source: `src/SportsDataIo/Api/GolfV3Odds.cs` ·
 - **Signature**: `GolfV3OddsBettingEventsBySeason(GolfV3OddsBettingEventsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`
 - **Returns**: `IReadOnlyList<BettingEventGolfApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<BettingEventGolfApi>, GolfV3OddsBettingEventsBySeasonError>> GolfV3OddsBettingEventsBySeasonAsResult(GolfV3OddsBettingEventsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GolfV3OddsBettingEventsBySeasonError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -46,6 +48,7 @@ Accessor: `client.GolfV3Odds` · Source: `src/SportsDataIo/Api/GolfV3Odds.cs` ·
 - **Signature**: `GolfV3OddsBettingMarket(GolfV3OddsBettingMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `MarketId`
 - **Returns**: `BettingMarketGolfApi`
+- **Result**: `Task<ApiResult<BettingMarketGolfApi, GolfV3OddsBettingMarketError>> GolfV3OddsBettingMarketAsResult(GolfV3OddsBettingMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GolfV3OddsBettingMarketError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -63,6 +66,7 @@ Accessor: `client.GolfV3Odds` · Source: `src/SportsDataIo/Api/GolfV3Odds.cs` ·
 - **Signature**: `GolfV3OddsBettingMarketSportsbookGroup(GolfV3OddsBettingMarketSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `MarketId`, `Sportsbookgroup`
 - **Returns**: `BettingMarketGolfApi`
+- **Result**: `Task<ApiResult<BettingMarketGolfApi, GolfV3OddsBettingMarketSportsbookGroupError>> GolfV3OddsBettingMarketSportsbookGroupAsResult(GolfV3OddsBettingMarketSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GolfV3OddsBettingMarketSportsbookGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -81,6 +85,7 @@ Accessor: `client.GolfV3Odds` · Source: `src/SportsDataIo/Api/GolfV3Odds.cs` ·
   - required: `EventId`
 - **Query params (wire ← C#)**: `include` ← `Include`
 - **Returns**: `IReadOnlyList<BettingMarketGolfApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<BettingMarketGolfApi>, GolfV3OddsBettingMarketsByEventError>> GolfV3OddsBettingMarketsByEventAsResult(GolfV3OddsBettingMarketsByEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GolfV3OddsBettingMarketsByEventError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -100,6 +105,7 @@ Accessor: `client.GolfV3Odds` · Source: `src/SportsDataIo/Api/GolfV3Odds.cs` ·
   - required: `EventId`, `Sportsbookgroup`
 - **Query params (wire ← C#)**: `include` ← `Include`
 - **Returns**: `IReadOnlyList<BettingMarketGolfApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<BettingMarketGolfApi>, GolfV3OddsBettingMarketsByEventSportsbookGroupError>> GolfV3OddsBettingMarketsByEventSportsbookGroupAsResult(GolfV3OddsBettingMarketsByEventSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GolfV3OddsBettingMarketsByEventSportsbookGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -119,6 +125,7 @@ Accessor: `client.GolfV3Odds` · Source: `src/SportsDataIo/Api/GolfV3Odds.cs` ·
   - required: `EventId`, `MarketTypeId`
 - **Query params (wire ← C#)**: `include` ← `Include`
 - **Returns**: `IReadOnlyList<BettingMarketGolfApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<BettingMarketGolfApi>, GolfV3OddsBettingMarketsByMarketTypeError>> GolfV3OddsBettingMarketsByMarketTypeAsResult(GolfV3OddsBettingMarketsByMarketTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GolfV3OddsBettingMarketsByMarketTypeError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -138,6 +145,7 @@ Accessor: `client.GolfV3Odds` · Source: `src/SportsDataIo/Api/GolfV3Odds.cs` ·
   - required: `EventId`, `MarketTypeId`, `Sportsbookgroup`
 - **Query params (wire ← C#)**: `include` ← `Include`
 - **Returns**: `IReadOnlyList<BettingMarketGolfApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<BettingMarketGolfApi>, GolfV3OddsBettingMarketsByMarketTypeSportsbookGroupError>> GolfV3OddsBettingMarketsByMarketTypeSportsbookGroupAsResult(GolfV3OddsBettingMarketsByMarketTypeSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GolfV3OddsBettingMarketsByMarketTypeSportsbookGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -157,6 +165,7 @@ Accessor: `client.GolfV3Odds` · Source: `src/SportsDataIo/Api/GolfV3Odds.cs` ·
   - required: `Tournamentid`
 - **Query params (wire ← C#)**: `include` ← `Include`
 - **Returns**: `IReadOnlyList<BettingMarketGolfApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<BettingMarketGolfApi>, GolfV3OddsBettingMarketsByTournamentError>> GolfV3OddsBettingMarketsByTournamentAsResult(GolfV3OddsBettingMarketsByTournamentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GolfV3OddsBettingMarketsByTournamentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -176,6 +185,7 @@ Accessor: `client.GolfV3Odds` · Source: `src/SportsDataIo/Api/GolfV3Odds.cs` ·
   - required: `Tournamentid`, `Sportsbookgroup`
 - **Query params (wire ← C#)**: `include` ← `Include`
 - **Returns**: `IReadOnlyList<BettingMarketGolfApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<BettingMarketGolfApi>, GolfV3OddsBettingMarketsByTournamentSportsbookGroupError>> GolfV3OddsBettingMarketsByTournamentSportsbookGroupAsResult(GolfV3OddsBettingMarketsByTournamentSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GolfV3OddsBettingMarketsByTournamentSportsbookGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -193,6 +203,7 @@ Accessor: `client.GolfV3Odds` · Source: `src/SportsDataIo/Api/GolfV3Odds.cs` ·
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `GolfV3OddsBettingMetadata(GolfV3OddsBettingMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `BettingEntityMetadataCollectionGolfApi`
+- **Result**: `Task<ApiResult<BettingEntityMetadataCollectionGolfApi, GolfV3OddsBettingMetadataError>> GolfV3OddsBettingMetadataAsResult(GolfV3OddsBettingMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GolfV3OddsBettingMetadataError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -211,6 +222,7 @@ Accessor: `client.GolfV3Odds` · Source: `src/SportsDataIo/Api/GolfV3Odds.cs` ·
   - required: `Tournamentid`, `Sportsbookgroup`
 - **Query params (wire ← C#)**: `include` ← `Include`
 - **Returns**: `IReadOnlyList<BettingMarketGolfApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<BettingMarketGolfApi>, GolfV3OddsBettingPlayerPropsByTournamentSportsbookGroupError>> GolfV3OddsBettingPlayerPropsByTournamentSportsbookGroupAsResult(GolfV3OddsBettingPlayerPropsByTournamentSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GolfV3OddsBettingPlayerPropsByTournamentSportsbookGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -229,6 +241,7 @@ Accessor: `client.GolfV3Odds` · Source: `src/SportsDataIo/Api/GolfV3Odds.cs` ·
 - **Signature**: `GolfV3OddsInPlayTournamentOdds(GolfV3OddsInPlayTournamentOddsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Tournamentid`
 - **Returns**: `TournamentOdds`
+- **Result**: `Task<ApiResult<TournamentOdds, GolfV3OddsInPlayTournamentOddsError>> GolfV3OddsInPlayTournamentOddsAsResult(GolfV3OddsInPlayTournamentOddsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GolfV3OddsInPlayTournamentOddsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -246,6 +259,7 @@ Accessor: `client.GolfV3Odds` · Source: `src/SportsDataIo/Api/GolfV3Odds.cs` ·
 - **Signature**: `GolfV3OddsInPlayTournamentOddsLineMovement(GolfV3OddsInPlayTournamentOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Tournamentid`
 - **Returns**: `TournamentOdds`
+- **Result**: `Task<ApiResult<TournamentOdds, GolfV3OddsInPlayTournamentOddsLineMovementError>> GolfV3OddsInPlayTournamentOddsLineMovementAsResult(GolfV3OddsInPlayTournamentOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GolfV3OddsInPlayTournamentOddsLineMovementError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -263,6 +277,7 @@ Accessor: `client.GolfV3Odds` · Source: `src/SportsDataIo/Api/GolfV3Odds.cs` ·
 - **Signature**: `GolfV3OddsInPlayTournamentOddsLineMovementSportsbookGroup(GolfV3OddsInPlayTournamentOddsLineMovementSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Tournamentid`, `Sportsbookgroup`
 - **Returns**: `TournamentOdds`
+- **Result**: `Task<ApiResult<TournamentOdds, GolfV3OddsInPlayTournamentOddsLineMovementSportsbookGroupError>> GolfV3OddsInPlayTournamentOddsLineMovementSportsbookGroupAsResult(GolfV3OddsInPlayTournamentOddsLineMovementSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GolfV3OddsInPlayTournamentOddsLineMovementSportsbookGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -280,6 +295,7 @@ Accessor: `client.GolfV3Odds` · Source: `src/SportsDataIo/Api/GolfV3Odds.cs` ·
 - **Signature**: `GolfV3OddsInPlayTournamentOddsSportsbookGroup(GolfV3OddsInPlayTournamentOddsSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Tournamentid`, `Sportsbookgroup`
 - **Returns**: `TournamentOdds`
+- **Result**: `Task<ApiResult<TournamentOdds, GolfV3OddsInPlayTournamentOddsSportsbookGroupError>> GolfV3OddsInPlayTournamentOddsSportsbookGroupAsResult(GolfV3OddsInPlayTournamentOddsSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GolfV3OddsInPlayTournamentOddsSportsbookGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -296,6 +312,7 @@ Accessor: `client.GolfV3Odds` · Source: `src/SportsDataIo/Api/GolfV3Odds.cs` ·
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `GolfV3OddsSportsbooksByActive(GolfV3OddsSportsbooksByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<SportsbookGolfApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<SportsbookGolfApi>, GolfV3OddsSportsbooksByActiveError>> GolfV3OddsSportsbooksByActiveAsResult(GolfV3OddsSportsbooksByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GolfV3OddsSportsbooksByActiveError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -313,6 +330,7 @@ Accessor: `client.GolfV3Odds` · Source: `src/SportsDataIo/Api/GolfV3Odds.cs` ·
 - **Signature**: `GolfV3OddsTournamentOdds(GolfV3OddsTournamentOddsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Tournamentid`
 - **Returns**: `TournamentOdds`
+- **Result**: `Task<ApiResult<TournamentOdds, GolfV3OddsTournamentOddsError>> GolfV3OddsTournamentOddsAsResult(GolfV3OddsTournamentOddsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GolfV3OddsTournamentOddsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -330,6 +348,7 @@ Accessor: `client.GolfV3Odds` · Source: `src/SportsDataIo/Api/GolfV3Odds.cs` ·
 - **Signature**: `GolfV3OddsTournamentOddsLineMovement(GolfV3OddsTournamentOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Tournamentid`
 - **Returns**: `TournamentOdds`
+- **Result**: `Task<ApiResult<TournamentOdds, GolfV3OddsTournamentOddsLineMovementError>> GolfV3OddsTournamentOddsLineMovementAsResult(GolfV3OddsTournamentOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GolfV3OddsTournamentOddsLineMovementError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -347,6 +366,7 @@ Accessor: `client.GolfV3Odds` · Source: `src/SportsDataIo/Api/GolfV3Odds.cs` ·
 - **Signature**: `GolfV3OddsTournamentOddsLineMovementSportsbookGroup(GolfV3OddsTournamentOddsLineMovementSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Tournamentid`, `Sportsbookgroup`
 - **Returns**: `TournamentOdds`
+- **Result**: `Task<ApiResult<TournamentOdds, GolfV3OddsTournamentOddsLineMovementSportsbookGroupError>> GolfV3OddsTournamentOddsLineMovementSportsbookGroupAsResult(GolfV3OddsTournamentOddsLineMovementSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GolfV3OddsTournamentOddsLineMovementSportsbookGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -364,6 +384,7 @@ Accessor: `client.GolfV3Odds` · Source: `src/SportsDataIo/Api/GolfV3Odds.cs` ·
 - **Signature**: `GolfV3OddsTournamentOddsSportsbookGroup(GolfV3OddsTournamentOddsSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Tournamentid`, `Sportsbookgroup`
 - **Returns**: `TournamentOdds`
+- **Result**: `Task<ApiResult<TournamentOdds, GolfV3OddsTournamentOddsSportsbookGroupError>> GolfV3OddsTournamentOddsSportsbookGroupAsResult(GolfV3OddsTournamentOddsSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GolfV3OddsTournamentOddsSportsbookGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

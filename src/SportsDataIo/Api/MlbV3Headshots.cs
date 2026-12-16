@@ -53,4 +53,30 @@ public sealed class MlbV3Headshots
             AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
+
+    /// <summary>
+    /// Headshots
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="HeadshotMlbApi"/> of <see cref="MlbV3HeadshotsHeadshotsError"/> instance.</returns>
+    /// <remarks>
+    /// USA Today/IMAGN cropped action headshots for all active NFL players, delivered shortly after the season starts.
+    /// </remarks>
+    public Task<ApiResult<IReadOnlyList<HeadshotMlbApi>, MlbV3HeadshotsHeadshotsError>> MlbV3HeadshotsHeadshotsAsResult(MlbV3HeadshotsHeadshotsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v3/mlb/headshots/{format}/Headshots"),
+            [new TemplateParam("format", request.Format)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyList<HeadshotMlbApi>>(),
+            MlbV3HeadshotsHeadshotsError.Response,
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
+            requestOptions,
+            cancellationToken);
 }

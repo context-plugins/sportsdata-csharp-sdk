@@ -11,6 +11,7 @@ Accessor: `client.NflV3RotoBallerPremiumNews` · Source: `src/SportsDataIo/Api/N
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NflV3NewsRotoballerPremiumNews(NflV3NewsRotoballerPremiumNewsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<News>`
+- **Result**: `Task<ApiResult<IReadOnlyList<News>, NflV3NewsRotoballerPremiumNewsError>> NflV3NewsRotoballerPremiumNewsAsResult(NflV3NewsRotoballerPremiumNewsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NflV3NewsRotoballerPremiumNewsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -28,6 +29,7 @@ Accessor: `client.NflV3RotoBallerPremiumNews` · Source: `src/SportsDataIo/Api/N
 - **Signature**: `NflV3NewsRotoballerPremiumNewsByDate(NflV3NewsRotoballerPremiumNewsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
 - **Returns**: `IReadOnlyList<News>`
+- **Result**: `Task<ApiResult<IReadOnlyList<News>, NflV3NewsRotoballerPremiumNewsByDateError>> NflV3NewsRotoballerPremiumNewsByDateAsResult(NflV3NewsRotoballerPremiumNewsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NflV3NewsRotoballerPremiumNewsByDateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -45,6 +47,7 @@ Accessor: `client.NflV3RotoBallerPremiumNews` · Source: `src/SportsDataIo/Api/N
 - **Signature**: `NflV3NewsRotoballerPremiumNewsByTeam(NflV3NewsRotoballerPremiumNewsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Team`
 - **Returns**: `IReadOnlyList<News>`
+- **Result**: `Task<ApiResult<IReadOnlyList<News>, NflV3NewsRotoballerPremiumNewsByTeamError>> NflV3NewsRotoballerPremiumNewsByTeamAsResult(NflV3NewsRotoballerPremiumNewsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NflV3NewsRotoballerPremiumNewsByTeamError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

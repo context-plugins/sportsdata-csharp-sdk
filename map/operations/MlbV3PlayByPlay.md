@@ -12,6 +12,7 @@ Accessor: `client.MlbV3PlayByPlay` · Source: `src/SportsDataIo/Api/MlbV3PlayByP
 - **Signature**: `MlbV3PbpPlayByPlayDelta(MlbV3PbpPlayByPlayDeltaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`, `Minutes`
 - **Returns**: `IReadOnlyList<PlayByPlayMlbApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<PlayByPlayMlbApi>, MlbV3PbpPlayByPlayDeltaError>> MlbV3PbpPlayByPlayDeltaAsResult(MlbV3PbpPlayByPlayDeltaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MlbV3PbpPlayByPlayDeltaError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.MlbV3PlayByPlay` · Source: `src/SportsDataIo/Api/MlbV3PlayByP
 - **Signature**: `MlbV3PbpPlayByPlayFinal(MlbV3PbpPlayByPlayFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Gameid`
 - **Returns**: `PlayByPlayMlbApi`
+- **Result**: `Task<ApiResult<PlayByPlayMlbApi, MlbV3PbpPlayByPlayFinalError>> MlbV3PbpPlayByPlayFinalAsResult(MlbV3PbpPlayByPlayFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MlbV3PbpPlayByPlayFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -46,6 +48,7 @@ Accessor: `client.MlbV3PlayByPlay` · Source: `src/SportsDataIo/Api/MlbV3PlayByP
 - **Signature**: `MlbV3PbpPlayByPlayLiveFinal(MlbV3PbpPlayByPlayLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Gameid`
 - **Returns**: `PlayByPlayMlbApi`
+- **Result**: `Task<ApiResult<PlayByPlayMlbApi, MlbV3PbpPlayByPlayLiveFinalError>> MlbV3PbpPlayByPlayLiveFinalAsResult(MlbV3PbpPlayByPlayLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MlbV3PbpPlayByPlayLiveFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

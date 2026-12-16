@@ -11,6 +11,7 @@ Accessor: `client.NbaV3Headshots` · Source: `src/SportsDataIo/Api/NbaV3Headshot
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NbaV3HeadshotsHeadshots(NbaV3HeadshotsHeadshotsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<HeadshotNbaApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<HeadshotNbaApi>, NbaV3HeadshotsHeadshotsError>> NbaV3HeadshotsHeadshotsAsResult(NbaV3HeadshotsHeadshotsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NbaV3HeadshotsHeadshotsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

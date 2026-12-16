@@ -11,6 +11,7 @@ Accessor: `client.MlbV3Projections` · Source: `src/SportsDataIo/Api/MlbV3Projec
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MlbV3ProjectionsDepthCharts(MlbV3ProjectionsDepthChartsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<TeamDepthChartMlbApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<TeamDepthChartMlbApi>, MlbV3ProjectionsDepthChartsError>> MlbV3ProjectionsDepthChartsAsResult(MlbV3ProjectionsDepthChartsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MlbV3ProjectionsDepthChartsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -28,6 +29,7 @@ Accessor: `client.MlbV3Projections` · Source: `src/SportsDataIo/Api/MlbV3Projec
 - **Signature**: `MlbV3ProjectionsDfsSlateOwnershipProjectionsBySlate(MlbV3ProjectionsDfsSlateOwnershipProjectionsBySlateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SlateId`
 - **Returns**: `DfsSlateWithOwnershipProjectionMlbApi`
+- **Result**: `Task<ApiResult<DfsSlateWithOwnershipProjectionMlbApi, MlbV3ProjectionsDfsSlateOwnershipProjectionsBySlateError>> MlbV3ProjectionsDfsSlateOwnershipProjectionsBySlateAsResult(MlbV3ProjectionsDfsSlateOwnershipProjectionsBySlateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MlbV3ProjectionsDfsSlateOwnershipProjectionsBySlateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -44,6 +46,7 @@ Accessor: `client.MlbV3Projections` · Source: `src/SportsDataIo/Api/MlbV3Projec
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MlbV3ProjectionsDfsSlateOwnershipProjectionsUpcoming(MlbV3ProjectionsDfsSlateOwnershipProjectionsUpcomingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<DfsSlateWithOwnershipProjectionMlbApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<DfsSlateWithOwnershipProjectionMlbApi>, MlbV3ProjectionsDfsSlateOwnershipProjectionsUpcomingError>> MlbV3ProjectionsDfsSlateOwnershipProjectionsUpcomingAsResult(MlbV3ProjectionsDfsSlateOwnershipProjectionsUpcomingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MlbV3ProjectionsDfsSlateOwnershipProjectionsUpcomingError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -61,6 +64,7 @@ Accessor: `client.MlbV3Projections` · Source: `src/SportsDataIo/Api/MlbV3Projec
 - **Signature**: `MlbV3ProjectionsDfsSlatesByDate(MlbV3ProjectionsDfsSlatesByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
 - **Returns**: `IReadOnlyList<DfsSlateMlbApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<DfsSlateMlbApi>, MlbV3ProjectionsDfsSlatesByDateError>> MlbV3ProjectionsDfsSlatesByDateAsResult(MlbV3ProjectionsDfsSlatesByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MlbV3ProjectionsDfsSlatesByDateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -77,6 +81,7 @@ Accessor: `client.MlbV3Projections` · Source: `src/SportsDataIo/Api/MlbV3Projec
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MlbV3ProjectionsPlayerDetailsByInjured(MlbV3ProjectionsPlayerDetailsByInjuredRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<PlayerMlbApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<PlayerMlbApi>, MlbV3ProjectionsPlayerDetailsByInjuredError>> MlbV3ProjectionsPlayerDetailsByInjuredAsResult(MlbV3ProjectionsPlayerDetailsByInjuredRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MlbV3ProjectionsPlayerDetailsByInjuredError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -94,6 +99,7 @@ Accessor: `client.MlbV3Projections` · Source: `src/SportsDataIo/Api/MlbV3Projec
 - **Signature**: `MlbV3ProjectionsProjectedPlayerGameStatsByDate(MlbV3ProjectionsProjectedPlayerGameStatsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
 - **Returns**: `IReadOnlyList<PlayerGameProjectionMlbApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<PlayerGameProjectionMlbApi>, MlbV3ProjectionsProjectedPlayerGameStatsByDateError>> MlbV3ProjectionsProjectedPlayerGameStatsByDateAsResult(MlbV3ProjectionsProjectedPlayerGameStatsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MlbV3ProjectionsProjectedPlayerGameStatsByDateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -111,6 +117,7 @@ Accessor: `client.MlbV3Projections` · Source: `src/SportsDataIo/Api/MlbV3Projec
 - **Signature**: `MlbV3ProjectionsProjectedPlayerSeasonStatsWithAdp(MlbV3ProjectionsProjectedPlayerSeasonStatsWithAdpRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`
 - **Returns**: `IReadOnlyList<PlayerSeasonProjectionMlbApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<PlayerSeasonProjectionMlbApi>, MlbV3ProjectionsProjectedPlayerSeasonStatsWithAdpError>> MlbV3ProjectionsProjectedPlayerSeasonStatsWithAdpAsResult(MlbV3ProjectionsProjectedPlayerSeasonStatsWithAdpRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MlbV3ProjectionsProjectedPlayerSeasonStatsWithAdpError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -128,6 +135,7 @@ Accessor: `client.MlbV3Projections` · Source: `src/SportsDataIo/Api/MlbV3Projec
 - **Signature**: `MlbV3ProjectionsStartingLineupsByDate(MlbV3ProjectionsStartingLineupsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
 - **Returns**: `IReadOnlyList<StartingLineupsMlbApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<StartingLineupsMlbApi>, MlbV3ProjectionsStartingLineupsByDateError>> MlbV3ProjectionsStartingLineupsByDateAsResult(MlbV3ProjectionsStartingLineupsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MlbV3ProjectionsStartingLineupsByDateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

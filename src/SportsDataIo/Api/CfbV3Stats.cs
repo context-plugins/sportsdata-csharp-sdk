@@ -55,6 +55,32 @@ public sealed class CfbV3Stats
             cancellationToken);
 
     /// <summary>
+    /// Box Score [Final]
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BoxScoreCfbApi"/> of <see cref="CfbV3StatsBoxScoreFinalError"/> instance.</returns>
+    /// <remarks>
+    /// Full statistical information for a specified game, down to the team and player stat level, delivered after the game is complete.
+    /// </remarks>
+    public Task<ApiResult<IReadOnlyList<BoxScoreCfbApi>, CfbV3StatsBoxScoreFinalError>> CfbV3StatsBoxScoreFinalAsResult(CfbV3StatsBoxScoreFinalRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v3/cfb/stats/{format}/BoxScoreFinal/{gameid}"),
+            [new TemplateParam("format", request.Format), new TemplateParam("gameid", request.Gameid)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyList<BoxScoreCfbApi>>(),
+            CfbV3StatsBoxScoreFinalError.Response,
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Box Score [Live &amp; Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -69,6 +95,32 @@ public sealed class CfbV3Stats
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v3/cfb/stats/{format}/BoxScore/{gameid}"),
+            [new TemplateParam("format", request.Format), new TemplateParam("gameid", request.Gameid)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyList<BoxScoreCfbApi>>(),
+            CfbV3StatsBoxScoreLiveFinalError.Response,
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Box Score [Live &amp; Final]
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BoxScoreCfbApi"/> of <see cref="CfbV3StatsBoxScoreLiveFinalError"/> instance.</returns>
+    /// <remarks>
+    /// Full statistical information for a specified game, down to the team and player stat level, delivered live during the game, called per individual game. Note that defensive player stats update 1-2 hours after the game has ended.
+    /// </remarks>
+    public Task<ApiResult<IReadOnlyList<BoxScoreCfbApi>, CfbV3StatsBoxScoreLiveFinalError>> CfbV3StatsBoxScoreLiveFinalAsResult(CfbV3StatsBoxScoreLiveFinalRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v3/cfb/stats/{format}/BoxScore/{gameid}"),
             [new TemplateParam("format", request.Format), new TemplateParam("gameid", request.Gameid)],
             [],
@@ -109,6 +161,32 @@ public sealed class CfbV3Stats
             cancellationToken);
 
     /// <summary>
+    /// Box Scores - by Date [Final]
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BoxScoreCfbApi"/> of <see cref="CfbV3StatsBoxScoresByDateFinalError"/> instance.</returns>
+    /// <remarks>
+    /// Full statistical information for a specified date, down to the team and player stat level, delivered after the game is complete.
+    /// </remarks>
+    public Task<ApiResult<IReadOnlyList<BoxScoreCfbApi>, CfbV3StatsBoxScoresByDateFinalError>> CfbV3StatsBoxScoresByDateFinalAsResult(CfbV3StatsBoxScoresByDateFinalRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v3/cfb/stats/{format}/BoxScoresFinal/{date}"),
+            [new TemplateParam("format", request.Format), new TemplateParam("date", request.Date)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyList<BoxScoreCfbApi>>(),
+            CfbV3StatsBoxScoresByDateFinalError.Response,
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Box Scores - by Date [Live &amp; Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -136,6 +214,32 @@ public sealed class CfbV3Stats
             cancellationToken);
 
     /// <summary>
+    /// Box Scores - by Date [Live &amp; Final]
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BoxScoreCfbApi"/> of <see cref="CfbV3StatsBoxScoresByDateLiveFinalError"/> instance.</returns>
+    /// <remarks>
+    /// Full statistical information for a specified game, down to the team and player stat level, delivered live during the games, called for all games on a given date. Note that defensive player stats update 1-2 hours after the game has ended.
+    /// </remarks>
+    public Task<ApiResult<IReadOnlyList<BoxScoreCfbApi>, CfbV3StatsBoxScoresByDateLiveFinalError>> CfbV3StatsBoxScoresByDateLiveFinalAsResult(CfbV3StatsBoxScoresByDateLiveFinalRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v3/cfb/stats/{format}/BoxScoresByDate/{date}"),
+            [new TemplateParam("format", request.Format), new TemplateParam("date", request.Date)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyList<BoxScoreCfbApi>>(),
+            CfbV3StatsBoxScoresByDateLiveFinalError.Response,
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Box Scores - by Week [Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -150,6 +254,36 @@ public sealed class CfbV3Stats
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v3/cfb/stats/{format}/BoxScoresByWeekFinal/{season}/{week}"),
+            [
+                new TemplateParam("format", request.Format),
+                new TemplateParam("season", request.Season),
+                new TemplateParam("week", request.Week),
+            ],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyList<BoxScoreCfbApi>>(),
+            CfbV3StatsBoxScoresByWeekFinalError.Response,
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Box Scores - by Week [Final]
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BoxScoreCfbApi"/> of <see cref="CfbV3StatsBoxScoresByWeekFinalError"/> instance.</returns>
+    /// <remarks>
+    /// Full statistical information for a specified game week for each game that took place, down to the team and player stat level, delivered after the game is complete.
+    /// </remarks>
+    public Task<ApiResult<IReadOnlyList<BoxScoreCfbApi>, CfbV3StatsBoxScoresByWeekFinalError>> CfbV3StatsBoxScoresByWeekFinalAsResult(CfbV3StatsBoxScoresByWeekFinalRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v3/cfb/stats/{format}/BoxScoresByWeekFinal/{season}/{week}"),
             [
                 new TemplateParam("format", request.Format),
@@ -198,6 +332,36 @@ public sealed class CfbV3Stats
             cancellationToken);
 
     /// <summary>
+    /// Box Scores - by Week [Live &amp; Final]
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BoxScoreCfbApi"/> of <see cref="CfbV3StatsBoxScoresByWeekLiveFinalError"/> instance.</returns>
+    /// <remarks>
+    /// Full statistical information, down to the team and player stat level, delivered live during the games, called for all games on a given week of a given season. Note that defensive player stats update 1-2 hours after the game has ended.
+    /// </remarks>
+    public Task<ApiResult<IReadOnlyList<BoxScoreCfbApi>, CfbV3StatsBoxScoresByWeekLiveFinalError>> CfbV3StatsBoxScoresByWeekLiveFinalAsResult(CfbV3StatsBoxScoresByWeekLiveFinalRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v3/cfb/stats/{format}/BoxScoresByWeek/{season}/{week}"),
+            [
+                new TemplateParam("format", request.Format),
+                new TemplateParam("season", request.Season),
+                new TemplateParam("week", request.Week),
+            ],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyList<BoxScoreCfbApi>>(),
+            CfbV3StatsBoxScoresByWeekLiveFinalError.Response,
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Box Scores Delta - by Week
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -212,6 +376,37 @@ public sealed class CfbV3Stats
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v3/cfb/stats/{format}/BoxScoresByWeekDelta/{season}/{week}/{minutes}"),
+            [
+                new TemplateParam("format", request.Format),
+                new TemplateParam("season", request.Season),
+                new TemplateParam("week", request.Week),
+                new TemplateParam("minutes", request.Minutes),
+            ],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyList<BoxScoreCfbApi>>(),
+            CfbV3StatsBoxScoresDeltaByWeekError.Response,
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Box Scores Delta - by Week
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="BoxScoreCfbApi"/> of <see cref="CfbV3StatsBoxScoresDeltaByWeekError"/> instance.</returns>
+    /// <remarks>
+    /// This method returns all box scores for a given season and week, but only returns player stats that have changed in the last X minutes as specified in your API call. By definition this is a live endpoint, not final. Note that defensive player stats update 1-2 hours after the game has ended.
+    /// </remarks>
+    public Task<ApiResult<IReadOnlyList<BoxScoreCfbApi>, CfbV3StatsBoxScoresDeltaByWeekError>> CfbV3StatsBoxScoresDeltaByWeekAsResult(CfbV3StatsBoxScoresDeltaByWeekRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v3/cfb/stats/{format}/BoxScoresByWeekDelta/{season}/{week}/{minutes}"),
             [
                 new TemplateParam("format", request.Format),
@@ -262,6 +457,37 @@ public sealed class CfbV3Stats
             cancellationToken);
 
     /// <summary>
+    /// Player Game Logs - by Season
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerGameCfbApi"/> of <see cref="CfbV3StatsPlayerGameLogsBySeasonError"/> instance.</returns>
+    /// <remarks>
+    /// Specify a season, a player, and number of games (either an integer or &lt;code&gt;all&lt;/code&gt;) to see all of their box score logs. Refreshed after their most recent game is complete.
+    /// </remarks>
+    public Task<ApiResult<IReadOnlyList<PlayerGameCfbApi>, CfbV3StatsPlayerGameLogsBySeasonError>> CfbV3StatsPlayerGameLogsBySeasonAsResult(CfbV3StatsPlayerGameLogsBySeasonRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v3/cfb/stats/{format}/PlayerGameStatsBySeason/{season}/{playerid}/{numberofgames}"),
+            [
+                new TemplateParam("format", request.Format),
+                new TemplateParam("season", request.Season),
+                new TemplateParam("playerid", request.Playerid),
+                new TemplateParam("numberofgames", request.Numberofgames),
+            ],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyList<PlayerGameCfbApi>>(),
+            CfbV3StatsPlayerGameLogsBySeasonError.Response,
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Player Game Stats - by Week [Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -276,6 +502,36 @@ public sealed class CfbV3Stats
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v3/cfb/stats/{format}/PlayerGameStatsByWeekFinal/{season}/{week}"),
+            [
+                new TemplateParam("format", request.Format),
+                new TemplateParam("season", request.Season),
+                new TemplateParam("week", request.Week),
+            ],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyList<PlayerGameCfbApi>>(),
+            CfbV3StatsPlayerGameStatsByWeekFinalError.Response,
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Player Game Stats - by Week [Final]
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerGameCfbApi"/> of <see cref="CfbV3StatsPlayerGameStatsByWeekFinalError"/> instance.</returns>
+    /// <remarks>
+    /// Returns the box score statistical record for all involved players across all teams' games on a given week after each game has concluded.
+    /// </remarks>
+    public Task<ApiResult<IReadOnlyList<PlayerGameCfbApi>, CfbV3StatsPlayerGameStatsByWeekFinalError>> CfbV3StatsPlayerGameStatsByWeekFinalAsResult(CfbV3StatsPlayerGameStatsByWeekFinalRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v3/cfb/stats/{format}/PlayerGameStatsByWeekFinal/{season}/{week}"),
             [
                 new TemplateParam("format", request.Format),
@@ -324,6 +580,36 @@ public sealed class CfbV3Stats
             cancellationToken);
 
     /// <summary>
+    /// Player Game Stats - by Week [Live &amp; Final]
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerGameCfbApi"/> of <see cref="CfbV3StatsPlayerGameStatsByWeekLiveFinalError"/> instance.</returns>
+    /// <remarks>
+    /// Returns the box score statistical record for all involved players across a given week, updated live as the games take place. Note that defensive player stats update 1-2 hours after the game has ended.
+    /// </remarks>
+    public Task<ApiResult<IReadOnlyList<PlayerGameCfbApi>, CfbV3StatsPlayerGameStatsByWeekLiveFinalError>> CfbV3StatsPlayerGameStatsByWeekLiveFinalAsResult(CfbV3StatsPlayerGameStatsByWeekLiveFinalRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v3/cfb/stats/{format}/PlayerGameStatsByWeek/{season}/{week}"),
+            [
+                new TemplateParam("format", request.Format),
+                new TemplateParam("season", request.Season),
+                new TemplateParam("week", request.Week),
+            ],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyList<PlayerGameCfbApi>>(),
+            CfbV3StatsPlayerGameStatsByWeekLiveFinalError.Response,
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Player Season Stats
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -338,6 +624,32 @@ public sealed class CfbV3Stats
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v3/cfb/stats/{format}/PlayerSeasonStats/{season}"),
+            [new TemplateParam("format", request.Format), new TemplateParam("season", request.Season)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyList<PlayerSeasonCfbApi>>(),
+            CfbV3StatsPlayerSeasonStatsError.Response,
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Player Season Stats
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerSeasonCfbApi"/> of <see cref="CfbV3StatsPlayerSeasonStatsError"/> instance.</returns>
+    /// <remarks>
+    /// Returns all season-long stats (i.e. the season total, not each individual game record) for all players for a given season.
+    /// </remarks>
+    public Task<ApiResult<IReadOnlyList<PlayerSeasonCfbApi>, CfbV3StatsPlayerSeasonStatsError>> CfbV3StatsPlayerSeasonStatsAsResult(CfbV3StatsPlayerSeasonStatsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v3/cfb/stats/{format}/PlayerSeasonStats/{season}"),
             [new TemplateParam("format", request.Format), new TemplateParam("season", request.Season)],
             [],
@@ -382,6 +694,36 @@ public sealed class CfbV3Stats
             cancellationToken);
 
     /// <summary>
+    /// Player Season Stats - by Team
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PlayerSeasonCfbApi"/> of <see cref="CfbV3StatsPlayerSeasonStatsByTeamError"/> instance.</returns>
+    /// <remarks>
+    /// Returns all season-long stats (i.e. the season total, not each individual game record) for a given team's players in a given season.
+    /// </remarks>
+    public Task<ApiResult<IReadOnlyList<PlayerSeasonCfbApi>, CfbV3StatsPlayerSeasonStatsByTeamError>> CfbV3StatsPlayerSeasonStatsByTeamAsResult(CfbV3StatsPlayerSeasonStatsByTeamRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v3/cfb/stats/{format}/PlayerSeasonStatsByTeam/{season}/{team}"),
+            [
+                new TemplateParam("format", request.Format),
+                new TemplateParam("season", request.Season),
+                new TemplateParam("team", request.Team),
+            ],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyList<PlayerSeasonCfbApi>>(),
+            CfbV3StatsPlayerSeasonStatsByTeamError.Response,
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Team Game Stats - by Week [Final]
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -396,6 +738,36 @@ public sealed class CfbV3Stats
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v3/cfb/stats/{format}/TeamGameStatsByWeekFinal/{season}/{week}"),
+            [
+                new TemplateParam("format", request.Format),
+                new TemplateParam("season", request.Season),
+                new TemplateParam("week", request.Week),
+            ],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyList<TeamGameCfbApi>>(),
+            CfbV3StatsTeamGameStatsByWeekFinalError.Response,
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Team Game Stats - by Week [Final]
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamGameCfbApi"/> of <see cref="CfbV3StatsTeamGameStatsByWeekFinalError"/> instance.</returns>
+    /// <remarks>
+    /// Returns the box score statistical record team-wide (aggregated from all players) for games in a given week after the game has concluded.
+    /// </remarks>
+    public Task<ApiResult<IReadOnlyList<TeamGameCfbApi>, CfbV3StatsTeamGameStatsByWeekFinalError>> CfbV3StatsTeamGameStatsByWeekFinalAsResult(CfbV3StatsTeamGameStatsByWeekFinalRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v3/cfb/stats/{format}/TeamGameStatsByWeekFinal/{season}/{week}"),
             [
                 new TemplateParam("format", request.Format),

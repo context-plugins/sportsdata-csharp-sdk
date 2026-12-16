@@ -53,4 +53,30 @@ public sealed class SoccerV4Headshots
             AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
+
+    /// <summary>
+    /// Headshots
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="HeadshotSoccerApi"/> of <see cref="SoccerV4HeadshotsHeadshotsError"/> instance.</returns>
+    /// <remarks>
+    /// USA Today/IMAGN cropped action headshots for all active MLS players only, delivered shortly after the season starts.
+    /// </remarks>
+    public Task<ApiResult<IReadOnlyList<HeadshotSoccerApi>, SoccerV4HeadshotsHeadshotsError>> SoccerV4HeadshotsHeadshotsAsResult(SoccerV4HeadshotsHeadshotsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v4/soccer/headshots/{format}/Headshots"),
+            [new TemplateParam("format", request.Format)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyList<HeadshotSoccerApi>>(),
+            SoccerV4HeadshotsHeadshotsError.Response,
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
+            requestOptions,
+            cancellationToken);
 }

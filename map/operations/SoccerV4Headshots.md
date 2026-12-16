@@ -11,6 +11,7 @@ Accessor: `client.SoccerV4Headshots` · Source: `src/SportsDataIo/Api/SoccerV4He
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `SoccerV4HeadshotsHeadshots(SoccerV4HeadshotsHeadshotsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<HeadshotSoccerApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<HeadshotSoccerApi>, SoccerV4HeadshotsHeadshotsError>> SoccerV4HeadshotsHeadshotsAsResult(SoccerV4HeadshotsHeadshotsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SoccerV4HeadshotsHeadshotsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

@@ -11,6 +11,7 @@ Accessor: `client.GolfV3Headshots` · Source: `src/SportsDataIo/Api/GolfV3Headsh
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `GolfV3HeadshotsHeadshots(GolfV3HeadshotsHeadshotsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<HeadshotGolfApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<HeadshotGolfApi>, GolfV3HeadshotsHeadshotsError>> GolfV3HeadshotsHeadshotsAsResult(GolfV3HeadshotsHeadshotsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GolfV3HeadshotsHeadshotsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

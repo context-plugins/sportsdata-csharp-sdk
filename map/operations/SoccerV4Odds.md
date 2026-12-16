@@ -12,6 +12,7 @@ Accessor: `client.SoccerV4Odds` · Source: `src/SportsDataIo/Api/SoccerV4Odds.cs
 - **Signature**: `SoccerV4OddsBettingEventsByDate(SoccerV4OddsBettingEventsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Competition`, `Date`
 - **Returns**: `IReadOnlyList<BettingEventSoccerApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<BettingEventSoccerApi>, SoccerV4OddsBettingEventsByDateError>> SoccerV4OddsBettingEventsByDateAsResult(SoccerV4OddsBettingEventsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SoccerV4OddsBettingEventsByDateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.SoccerV4Odds` · Source: `src/SportsDataIo/Api/SoccerV4Odds.cs
 - **Signature**: `SoccerV4OddsBettingEventsBySeason(SoccerV4OddsBettingEventsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Competition`, `Season`
 - **Returns**: `IReadOnlyList<BettingEventSoccerApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<BettingEventSoccerApi>, SoccerV4OddsBettingEventsBySeasonError>> SoccerV4OddsBettingEventsBySeasonAsResult(SoccerV4OddsBettingEventsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SoccerV4OddsBettingEventsBySeasonError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -46,6 +48,7 @@ Accessor: `client.SoccerV4Odds` · Source: `src/SportsDataIo/Api/SoccerV4Odds.cs
 - **Signature**: `SoccerV4OddsBettingFuturesBySeason(SoccerV4OddsBettingFuturesBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Competition`, `Season`
 - **Returns**: `IReadOnlyList<BettingEventSoccerApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<BettingEventSoccerApi>, SoccerV4OddsBettingFuturesBySeasonError>> SoccerV4OddsBettingFuturesBySeasonAsResult(SoccerV4OddsBettingFuturesBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SoccerV4OddsBettingFuturesBySeasonError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -63,6 +66,7 @@ Accessor: `client.SoccerV4Odds` · Source: `src/SportsDataIo/Api/SoccerV4Odds.cs
 - **Signature**: `SoccerV4OddsBettingFuturesBySeasonSportsbookGroup(SoccerV4OddsBettingFuturesBySeasonSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Competition`, `Season`, `Sportsbookgroup`
 - **Returns**: `IReadOnlyList<BettingEventSoccerApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<BettingEventSoccerApi>, SoccerV4OddsBettingFuturesBySeasonSportsbookGroupError>> SoccerV4OddsBettingFuturesBySeasonSportsbookGroupAsResult(SoccerV4OddsBettingFuturesBySeasonSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SoccerV4OddsBettingFuturesBySeasonSportsbookGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -80,6 +84,7 @@ Accessor: `client.SoccerV4Odds` · Source: `src/SportsDataIo/Api/SoccerV4Odds.cs
 - **Signature**: `SoccerV4OddsBettingMarket(SoccerV4OddsBettingMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Competition`, `MarketId`
 - **Returns**: `BettingMarketSoccerApi`
+- **Result**: `Task<ApiResult<BettingMarketSoccerApi, SoccerV4OddsBettingMarketError>> SoccerV4OddsBettingMarketAsResult(SoccerV4OddsBettingMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SoccerV4OddsBettingMarketError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -97,6 +102,7 @@ Accessor: `client.SoccerV4Odds` · Source: `src/SportsDataIo/Api/SoccerV4Odds.cs
 - **Signature**: `SoccerV4OddsBettingMarketSportsbookGroup(SoccerV4OddsBettingMarketSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Competition`, `MarketId`, `Sportsbookgroup`
 - **Returns**: `BettingMarketSoccerApi`
+- **Result**: `Task<ApiResult<BettingMarketSoccerApi, SoccerV4OddsBettingMarketSportsbookGroupError>> SoccerV4OddsBettingMarketSportsbookGroupAsResult(SoccerV4OddsBettingMarketSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SoccerV4OddsBettingMarketSportsbookGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -114,6 +120,7 @@ Accessor: `client.SoccerV4Odds` · Source: `src/SportsDataIo/Api/SoccerV4Odds.cs
 - **Signature**: `SoccerV4OddsBettingMarketsByEvent(SoccerV4OddsBettingMarketsByEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Competition`, `EventId`
 - **Returns**: `IReadOnlyList<BettingMarketSoccerApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<BettingMarketSoccerApi>, SoccerV4OddsBettingMarketsByEventError>> SoccerV4OddsBettingMarketsByEventAsResult(SoccerV4OddsBettingMarketsByEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SoccerV4OddsBettingMarketsByEventError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -131,6 +138,7 @@ Accessor: `client.SoccerV4Odds` · Source: `src/SportsDataIo/Api/SoccerV4Odds.cs
 - **Signature**: `SoccerV4OddsBettingMarketsByEventSportsbookGroup(SoccerV4OddsBettingMarketsByEventSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Competition`, `EventId`, `Sportsbookgroup`
 - **Returns**: `IReadOnlyList<BettingMarketSoccerApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<BettingMarketSoccerApi>, SoccerV4OddsBettingMarketsByEventSportsbookGroupError>> SoccerV4OddsBettingMarketsByEventSportsbookGroupAsResult(SoccerV4OddsBettingMarketsByEventSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SoccerV4OddsBettingMarketsByEventSportsbookGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -148,6 +156,7 @@ Accessor: `client.SoccerV4Odds` · Source: `src/SportsDataIo/Api/SoccerV4Odds.cs
 - **Signature**: `SoccerV4OddsBettingMarketsByGame(SoccerV4OddsBettingMarketsByGameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Competition`, `Gameid`
 - **Returns**: `IReadOnlyList<BettingMarketSoccerApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<BettingMarketSoccerApi>, SoccerV4OddsBettingMarketsByGameError>> SoccerV4OddsBettingMarketsByGameAsResult(SoccerV4OddsBettingMarketsByGameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SoccerV4OddsBettingMarketsByGameError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -165,6 +174,7 @@ Accessor: `client.SoccerV4Odds` · Source: `src/SportsDataIo/Api/SoccerV4Odds.cs
 - **Signature**: `SoccerV4OddsBettingMarketsByGameSportsbookGroup(SoccerV4OddsBettingMarketsByGameSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Competition`, `Gameid`, `Sportsbookgroup`
 - **Returns**: `IReadOnlyList<BettingMarketSoccerApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<BettingMarketSoccerApi>, SoccerV4OddsBettingMarketsByGameSportsbookGroupError>> SoccerV4OddsBettingMarketsByGameSportsbookGroupAsResult(SoccerV4OddsBettingMarketsByGameSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SoccerV4OddsBettingMarketsByGameSportsbookGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -182,6 +192,7 @@ Accessor: `client.SoccerV4Odds` · Source: `src/SportsDataIo/Api/SoccerV4Odds.cs
 - **Signature**: `SoccerV4OddsBettingMarketsByMarketType(SoccerV4OddsBettingMarketsByMarketTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Competition`, `EventId`, `MarketTypeId`
 - **Returns**: `IReadOnlyList<BettingMarketSoccerApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<BettingMarketSoccerApi>, SoccerV4OddsBettingMarketsByMarketTypeError>> SoccerV4OddsBettingMarketsByMarketTypeAsResult(SoccerV4OddsBettingMarketsByMarketTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SoccerV4OddsBettingMarketsByMarketTypeError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -199,6 +210,7 @@ Accessor: `client.SoccerV4Odds` · Source: `src/SportsDataIo/Api/SoccerV4Odds.cs
 - **Signature**: `SoccerV4OddsBettingMarketsByMarketTypeSportsbookGroup(SoccerV4OddsBettingMarketsByMarketTypeSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Competition`, `EventId`, `MarketTypeId`, `Sportsbookgroup`
 - **Returns**: `IReadOnlyList<BettingMarketSoccerApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<BettingMarketSoccerApi>, SoccerV4OddsBettingMarketsByMarketTypeSportsbookGroupError>> SoccerV4OddsBettingMarketsByMarketTypeSportsbookGroupAsResult(SoccerV4OddsBettingMarketsByMarketTypeSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SoccerV4OddsBettingMarketsByMarketTypeSportsbookGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -215,6 +227,7 @@ Accessor: `client.SoccerV4Odds` · Source: `src/SportsDataIo/Api/SoccerV4Odds.cs
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `SoccerV4OddsBettingMetadata(SoccerV4OddsBettingMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `BettingEntityMetadataCollectionSoccerApi`
+- **Result**: `Task<ApiResult<BettingEntityMetadataCollectionSoccerApi, SoccerV4OddsBettingMetadataError>> SoccerV4OddsBettingMetadataAsResult(SoccerV4OddsBettingMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SoccerV4OddsBettingMetadataError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -232,6 +245,7 @@ Accessor: `client.SoccerV4Odds` · Source: `src/SportsDataIo/Api/SoccerV4Odds.cs
 - **Signature**: `SoccerV4OddsBettingPlayerPropsByGame(SoccerV4OddsBettingPlayerPropsByGameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Competition`, `GameId`
 - **Returns**: `IReadOnlyList<BettingMarketSoccerApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<BettingMarketSoccerApi>, SoccerV4OddsBettingPlayerPropsByGameError>> SoccerV4OddsBettingPlayerPropsByGameAsResult(SoccerV4OddsBettingPlayerPropsByGameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SoccerV4OddsBettingPlayerPropsByGameError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -249,6 +263,7 @@ Accessor: `client.SoccerV4Odds` · Source: `src/SportsDataIo/Api/SoccerV4Odds.cs
 - **Signature**: `SoccerV4OddsBettingPlayerPropsByGameSportsbookGroup(SoccerV4OddsBettingPlayerPropsByGameSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Competition`, `GameId`, `Sportsbookgroup`
 - **Returns**: `IReadOnlyList<BettingMarketSoccerApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<BettingMarketSoccerApi>, SoccerV4OddsBettingPlayerPropsByGameSportsbookGroupError>> SoccerV4OddsBettingPlayerPropsByGameSportsbookGroupAsResult(SoccerV4OddsBettingPlayerPropsByGameSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SoccerV4OddsBettingPlayerPropsByGameSportsbookGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -266,6 +281,7 @@ Accessor: `client.SoccerV4Odds` · Source: `src/SportsDataIo/Api/SoccerV4Odds.cs
 - **Signature**: `SoccerV4OddsInGameOddsByDate(SoccerV4OddsInGameOddsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Competition`, `Date`
 - **Returns**: `IReadOnlyList<GameInfoSoccerApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<GameInfoSoccerApi>, SoccerV4OddsInGameOddsByDateError>> SoccerV4OddsInGameOddsByDateAsResult(SoccerV4OddsInGameOddsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SoccerV4OddsInGameOddsByDateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -283,6 +299,7 @@ Accessor: `client.SoccerV4Odds` · Source: `src/SportsDataIo/Api/SoccerV4Odds.cs
 - **Signature**: `SoccerV4OddsInGameOddsByDateSportsbookGroup(SoccerV4OddsInGameOddsByDateSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Competition`, `Date`, `Sportsbookgroup`
 - **Returns**: `IReadOnlyList<GameInfoSoccerApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<GameInfoSoccerApi>, SoccerV4OddsInGameOddsByDateSportsbookGroupError>> SoccerV4OddsInGameOddsByDateSportsbookGroupAsResult(SoccerV4OddsInGameOddsByDateSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SoccerV4OddsInGameOddsByDateSportsbookGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -300,6 +317,7 @@ Accessor: `client.SoccerV4Odds` · Source: `src/SportsDataIo/Api/SoccerV4Odds.cs
 - **Signature**: `SoccerV4OddsInGameOddsLineMovement(SoccerV4OddsInGameOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Competition`, `Gameid`
 - **Returns**: `IReadOnlyList<GameInfoSoccerApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<GameInfoSoccerApi>, SoccerV4OddsInGameOddsLineMovementError>> SoccerV4OddsInGameOddsLineMovementAsResult(SoccerV4OddsInGameOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SoccerV4OddsInGameOddsLineMovementError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -317,6 +335,7 @@ Accessor: `client.SoccerV4Odds` · Source: `src/SportsDataIo/Api/SoccerV4Odds.cs
 - **Signature**: `SoccerV4OddsInGameOddsLineMovementSportsbookGroup(SoccerV4OddsInGameOddsLineMovementSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Competition`, `Gameid`, `Sportsbookgroup`
 - **Returns**: `IReadOnlyList<GameInfoSoccerApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<GameInfoSoccerApi>, SoccerV4OddsInGameOddsLineMovementSportsbookGroupError>> SoccerV4OddsInGameOddsLineMovementSportsbookGroupAsResult(SoccerV4OddsInGameOddsLineMovementSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SoccerV4OddsInGameOddsLineMovementSportsbookGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -334,6 +353,7 @@ Accessor: `client.SoccerV4Odds` · Source: `src/SportsDataIo/Api/SoccerV4Odds.cs
 - **Signature**: `SoccerV4OddsInGameOddsLineMovementWithResultingSportsbookGroup(SoccerV4OddsInGameOddsLineMovementWithResultingSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Competition`, `Gameid`, `Sportsbookgroup`
 - **Returns**: `IReadOnlyList<GameInfoResultSoccerApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<GameInfoResultSoccerApi>, SoccerV4OddsInGameOddsLineMovementWithResultingSportsbookGroupError>> SoccerV4OddsInGameOddsLineMovementWithResultingSportsbookGroupAsResult(SoccerV4OddsInGameOddsLineMovementWithResultingSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SoccerV4OddsInGameOddsLineMovementWithResultingSportsbookGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -351,6 +371,7 @@ Accessor: `client.SoccerV4Odds` · Source: `src/SportsDataIo/Api/SoccerV4Odds.cs
 - **Signature**: `SoccerV4OddsPeriodGameOddsByDate(SoccerV4OddsPeriodGameOddsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Competition`, `Date`
 - **Returns**: `IReadOnlyList<GameInfoSoccerApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<GameInfoSoccerApi>, SoccerV4OddsPeriodGameOddsByDateError>> SoccerV4OddsPeriodGameOddsByDateAsResult(SoccerV4OddsPeriodGameOddsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SoccerV4OddsPeriodGameOddsByDateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -368,6 +389,7 @@ Accessor: `client.SoccerV4Odds` · Source: `src/SportsDataIo/Api/SoccerV4Odds.cs
 - **Signature**: `SoccerV4OddsPeriodGameOddsLineMovement(SoccerV4OddsPeriodGameOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Competition`, `Gameid`
 - **Returns**: `IReadOnlyList<GameInfoSoccerApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<GameInfoSoccerApi>, SoccerV4OddsPeriodGameOddsLineMovementError>> SoccerV4OddsPeriodGameOddsLineMovementAsResult(SoccerV4OddsPeriodGameOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SoccerV4OddsPeriodGameOddsLineMovementError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -385,6 +407,7 @@ Accessor: `client.SoccerV4Odds` · Source: `src/SportsDataIo/Api/SoccerV4Odds.cs
 - **Signature**: `SoccerV4OddsPreGameAndPeriodGameOddsByDateSportsbookGroup(SoccerV4OddsPreGameAndPeriodGameOddsByDateSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Competition`, `Date`, `Sportsbookgroup`
 - **Returns**: `IReadOnlyList<GameInfoSoccerApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<GameInfoSoccerApi>, SoccerV4OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError>> SoccerV4OddsPreGameAndPeriodGameOddsByDateSportsbookGroupAsResult(SoccerV4OddsPreGameAndPeriodGameOddsByDateSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SoccerV4OddsPreGameAndPeriodGameOddsByDateSportsbookGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -402,6 +425,7 @@ Accessor: `client.SoccerV4Odds` · Source: `src/SportsDataIo/Api/SoccerV4Odds.cs
 - **Signature**: `SoccerV4OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroup(SoccerV4OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Competition`, `Gameid`, `Sportsbookgroup`
 - **Returns**: `IReadOnlyList<GameInfoSoccerApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<GameInfoSoccerApi>, SoccerV4OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError>> SoccerV4OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupAsResult(SoccerV4OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SoccerV4OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -419,6 +443,7 @@ Accessor: `client.SoccerV4Odds` · Source: `src/SportsDataIo/Api/SoccerV4Odds.cs
 - **Signature**: `SoccerV4OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroup(SoccerV4OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Competition`, `Gameid`, `Sportsbookgroup`
 - **Returns**: `IReadOnlyList<GameInfoResultSoccerApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<GameInfoResultSoccerApi>, SoccerV4OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError>> SoccerV4OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupAsResult(SoccerV4OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SoccerV4OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -436,6 +461,7 @@ Accessor: `client.SoccerV4Odds` · Source: `src/SportsDataIo/Api/SoccerV4Odds.cs
 - **Signature**: `SoccerV4OddsPreGameOddsByDate(SoccerV4OddsPreGameOddsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Competition`, `Date`
 - **Returns**: `IReadOnlyList<GameInfoSoccerApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<GameInfoSoccerApi>, SoccerV4OddsPreGameOddsByDateError>> SoccerV4OddsPreGameOddsByDateAsResult(SoccerV4OddsPreGameOddsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SoccerV4OddsPreGameOddsByDateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -453,6 +479,7 @@ Accessor: `client.SoccerV4Odds` · Source: `src/SportsDataIo/Api/SoccerV4Odds.cs
 - **Signature**: `SoccerV4OddsPreGameOddsLineMovement(SoccerV4OddsPreGameOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Competition`, `Gameid`
 - **Returns**: `IReadOnlyList<GameInfoSoccerApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<GameInfoSoccerApi>, SoccerV4OddsPreGameOddsLineMovementError>> SoccerV4OddsPreGameOddsLineMovementAsResult(SoccerV4OddsPreGameOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SoccerV4OddsPreGameOddsLineMovementError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -469,6 +496,7 @@ Accessor: `client.SoccerV4Odds` · Source: `src/SportsDataIo/Api/SoccerV4Odds.cs
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `SoccerV4OddsSportsbooksByActive(SoccerV4OddsSportsbooksByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<SportsbookWnbaApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<SportsbookWnbaApi>, SoccerV4OddsSportsbooksByActiveError>> SoccerV4OddsSportsbooksByActiveAsResult(SoccerV4OddsSportsbooksByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SoccerV4OddsSportsbooksByActiveError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

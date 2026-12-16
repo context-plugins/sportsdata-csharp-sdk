@@ -53,4 +53,30 @@ public sealed class NhlV3Headshots
             AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
             requestOptions,
             cancellationToken);
+
+    /// <summary>
+    /// Headshots
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="HeadshotNhlApi"/> of <see cref="NhlV3HeadshotsHeadshotsError"/> instance.</returns>
+    /// <remarks>
+    /// Headshots
+    /// </remarks>
+    public Task<ApiResult<IReadOnlyList<HeadshotNhlApi>, NhlV3HeadshotsHeadshotsError>> NhlV3HeadshotsHeadshotsAsResult(NhlV3HeadshotsHeadshotsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v3/nhl/headshots/{format}/Headshots"),
+            [new TemplateParam("format", request.Format)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyList<HeadshotNhlApi>>(),
+            NhlV3HeadshotsHeadshotsError.Response,
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
+            requestOptions,
+            cancellationToken);
 }

@@ -11,6 +11,7 @@ Accessor: `client.MlbV3Headshots` · Source: `src/SportsDataIo/Api/MlbV3Headshot
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MlbV3HeadshotsHeadshots(MlbV3HeadshotsHeadshotsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<HeadshotMlbApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<HeadshotMlbApi>, MlbV3HeadshotsHeadshotsError>> MlbV3HeadshotsHeadshotsAsResult(MlbV3HeadshotsHeadshotsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MlbV3HeadshotsHeadshotsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

@@ -12,6 +12,7 @@ Accessor: `client.NhlV3Projections` · Source: `src/SportsDataIo/Api/NhlV3Projec
 - **Signature**: `NhlV3ProjectionsDfsSlatesByDate(NhlV3ProjectionsDfsSlatesByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
 - **Returns**: `IReadOnlyList<DfsSlateNhlApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<DfsSlateNhlApi>, NhlV3ProjectionsDfsSlatesByDateError>> NhlV3ProjectionsDfsSlatesByDateAsResult(NhlV3ProjectionsDfsSlatesByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NhlV3ProjectionsDfsSlatesByDateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -28,6 +29,7 @@ Accessor: `client.NhlV3Projections` · Source: `src/SportsDataIo/Api/NhlV3Projec
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NhlV3ProjectionsPlayerDetailsByInjured(NhlV3ProjectionsPlayerDetailsByInjuredRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<PlayerNhlApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<PlayerNhlApi>, NhlV3ProjectionsPlayerDetailsByInjuredError>> NhlV3ProjectionsPlayerDetailsByInjuredAsResult(NhlV3ProjectionsPlayerDetailsByInjuredRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NhlV3ProjectionsPlayerDetailsByInjuredError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -45,6 +47,7 @@ Accessor: `client.NhlV3Projections` · Source: `src/SportsDataIo/Api/NhlV3Projec
 - **Signature**: `NhlV3ProjectionsProjectedPlayerGameStatsByDate(NhlV3ProjectionsProjectedPlayerGameStatsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
 - **Returns**: `IReadOnlyList<PlayerGameProjectionNhlApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<PlayerGameProjectionNhlApi>, NhlV3ProjectionsProjectedPlayerGameStatsByDateError>> NhlV3ProjectionsProjectedPlayerGameStatsByDateAsResult(NhlV3ProjectionsProjectedPlayerGameStatsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NhlV3ProjectionsProjectedPlayerGameStatsByDateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -62,6 +65,7 @@ Accessor: `client.NhlV3Projections` · Source: `src/SportsDataIo/Api/NhlV3Projec
 - **Signature**: `NhlV3ProjectionsStartingGoaltendersByDate(NhlV3ProjectionsStartingGoaltendersByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
 - **Returns**: `IReadOnlyList<StartingGoaltenders>`
+- **Result**: `Task<ApiResult<IReadOnlyList<StartingGoaltenders>, NhlV3ProjectionsStartingGoaltendersByDateError>> NhlV3ProjectionsStartingGoaltendersByDateAsResult(NhlV3ProjectionsStartingGoaltendersByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NhlV3ProjectionsStartingGoaltendersByDateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

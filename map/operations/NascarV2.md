@@ -12,6 +12,7 @@ Accessor: `client.NascarV2` · Source: `src/SportsDataIo/Api/NascarV2.cs` · 13 
 - **Signature**: `NascarV2DriverDriverProfilesByDriver(NascarV2DriverDriverProfilesByDriverRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Driverid`
 - **Returns**: `Driver`
+- **Result**: `Task<ApiResult<Driver, NascarV2DriverDriverProfilesByDriverError>> NascarV2DriverDriverProfilesByDriverAsResult(NascarV2DriverDriverProfilesByDriverRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NascarV2DriverDriverProfilesByDriverError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.NascarV2` · Source: `src/SportsDataIo/Api/NascarV2.cs` · 13 
 - **Signature**: `NascarV2DriverraceprojectionsProjectedPlayerRaceStatsByRace(NascarV2DriverraceprojectionsProjectedPlayerRaceStatsByRaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Raceid`
 - **Returns**: `IReadOnlyList<DriverRaceProjection>`
+- **Result**: `Task<ApiResult<IReadOnlyList<DriverRaceProjection>, NascarV2DriverraceprojectionsProjectedPlayerRaceStatsByRaceError>> NascarV2DriverraceprojectionsProjectedPlayerRaceStatsByRaceAsResult(NascarV2DriverraceprojectionsProjectedPlayerRaceStatsByRaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NascarV2DriverraceprojectionsProjectedPlayerRaceStatsByRaceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -45,6 +47,7 @@ Accessor: `client.NascarV2` · Source: `src/SportsDataIo/Api/NascarV2.cs` · 13 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NascarV2DriversDriverProfilesAll(NascarV2DriversDriverProfilesAllRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<Driver>`
+- **Result**: `Task<ApiResult<IReadOnlyList<Driver>, NascarV2DriversDriverProfilesAllError>> NascarV2DriversDriverProfilesAllAsResult(NascarV2DriversDriverProfilesAllRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NascarV2DriversDriverProfilesAllError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -61,6 +64,7 @@ Accessor: `client.NascarV2` · Source: `src/SportsDataIo/Api/NascarV2.cs` · 13 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NascarV2DriversbyactiveDriversByActive(NascarV2DriversbyactiveDriversByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<DriverBasic>`
+- **Result**: `Task<ApiResult<IReadOnlyList<DriverBasic>, NascarV2DriversbyactiveDriversByActiveError>> NascarV2DriversbyactiveDriversByActiveAsResult(NascarV2DriversbyactiveDriversByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NascarV2DriversbyactiveDriversByActiveError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -78,6 +82,7 @@ Accessor: `client.NascarV2` · Source: `src/SportsDataIo/Api/NascarV2.cs` · 13 
 - **Signature**: `NascarV2EntrylistbyraceEntryListByRace(NascarV2EntrylistbyraceEntryListByRaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Raceid`
 - **Returns**: `IReadOnlyList<DriverRaceBasic>`
+- **Result**: `Task<ApiResult<IReadOnlyList<DriverRaceBasic>, NascarV2EntrylistbyraceEntryListByRaceError>> NascarV2EntrylistbyraceEntryListByRaceAsResult(NascarV2EntrylistbyraceEntryListByRaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NascarV2EntrylistbyraceEntryListByRaceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -95,6 +100,7 @@ Accessor: `client.NascarV2` · Source: `src/SportsDataIo/Api/NascarV2.cs` · 13 
 - **Signature**: `NascarV2FantasygamestatsbyraceFantasyPointsByRace(NascarV2FantasygamestatsbyraceFantasyPointsByRaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Raceid`
 - **Returns**: `FantasyRace`
+- **Result**: `Task<ApiResult<FantasyRace, NascarV2FantasygamestatsbyraceFantasyPointsByRaceError>> NascarV2FantasygamestatsbyraceFantasyPointsByRaceAsResult(NascarV2FantasygamestatsbyraceFantasyPointsByRaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NascarV2FantasygamestatsbyraceFantasyPointsByRaceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -112,6 +118,7 @@ Accessor: `client.NascarV2` · Source: `src/SportsDataIo/Api/NascarV2.cs` · 13 
 - **Signature**: `NascarV2LeaderboardbasicLeaderboardBasic(NascarV2LeaderboardbasicLeaderboardBasicRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Raceid`
 - **Returns**: `RaceResultBasic`
+- **Result**: `Task<ApiResult<RaceResultBasic, NascarV2LeaderboardbasicLeaderboardBasicError>> NascarV2LeaderboardbasicLeaderboardBasicAsResult(NascarV2LeaderboardbasicLeaderboardBasicRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NascarV2LeaderboardbasicLeaderboardBasicError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -129,6 +136,7 @@ Accessor: `client.NascarV2` · Source: `src/SportsDataIo/Api/NascarV2.cs` · 13 
 - **Signature**: `NascarV2LeaderboardbasicfinalLeaderboardBasicFinal(NascarV2LeaderboardbasicfinalLeaderboardBasicFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Raceid`
 - **Returns**: `RaceResultBasic`
+- **Result**: `Task<ApiResult<RaceResultBasic, NascarV2LeaderboardbasicfinalLeaderboardBasicFinalError>> NascarV2LeaderboardbasicfinalLeaderboardBasicFinalAsResult(NascarV2LeaderboardbasicfinalLeaderboardBasicFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NascarV2LeaderboardbasicfinalLeaderboardBasicFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -146,6 +154,7 @@ Accessor: `client.NascarV2` · Source: `src/SportsDataIo/Api/NascarV2.cs` · 13 
 - **Signature**: `NascarV2RaceresultLeaderboardLiveFinal(NascarV2RaceresultLeaderboardLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Raceid`
 - **Returns**: `RaceResult`
+- **Result**: `Task<ApiResult<RaceResult, NascarV2RaceresultLeaderboardLiveFinalError>> NascarV2RaceresultLeaderboardLiveFinalAsResult(NascarV2RaceresultLeaderboardLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NascarV2RaceresultLeaderboardLiveFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -163,6 +172,7 @@ Accessor: `client.NascarV2` · Source: `src/SportsDataIo/Api/NascarV2.cs` · 13 
 - **Signature**: `NascarV2RaceresultfinalLeaderboardFinal(NascarV2RaceresultfinalLeaderboardFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Raceid`
 - **Returns**: `RaceResult`
+- **Result**: `Task<ApiResult<RaceResult, NascarV2RaceresultfinalLeaderboardFinalError>> NascarV2RaceresultfinalLeaderboardFinalAsResult(NascarV2RaceresultfinalLeaderboardFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NascarV2RaceresultfinalLeaderboardFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -180,6 +190,7 @@ Accessor: `client.NascarV2` · Source: `src/SportsDataIo/Api/NascarV2.cs` · 13 
 - **Signature**: `NascarV2RacesSchedules(NascarV2RacesSchedulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`
 - **Returns**: `IReadOnlyList<Race>`
+- **Result**: `Task<ApiResult<IReadOnlyList<Race>, NascarV2RacesSchedulesError>> NascarV2RacesSchedulesAsResult(NascarV2RacesSchedulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NascarV2RacesSchedulesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -196,6 +207,7 @@ Accessor: `client.NascarV2` · Source: `src/SportsDataIo/Api/NascarV2.cs` · 13 
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `NascarV2SeriesSeries(NascarV2SeriesSeriesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<SeriesNascarApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<SeriesNascarApi>, NascarV2SeriesSeriesError>> NascarV2SeriesSeriesAsResult(NascarV2SeriesSeriesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NascarV2SeriesSeriesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -213,6 +225,7 @@ Accessor: `client.NascarV2` · Source: `src/SportsDataIo/Api/NascarV2.cs` · 13 
 - **Signature**: `NascarV2TracksTracks(NascarV2TracksTracksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`
 - **Returns**: `IReadOnlyList<Tracks>`
+- **Result**: `Task<ApiResult<IReadOnlyList<Tracks>, NascarV2TracksTracksError>> NascarV2TracksTracksAsResult(NascarV2TracksTracksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NascarV2TracksTracksError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

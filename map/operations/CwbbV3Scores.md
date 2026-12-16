@@ -11,6 +11,7 @@ Accessor: `client.CwbbV3Scores` · Source: `src/SportsDataIo/Api/CwbbV3Scores.cs
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `CwbbV3ScoresAreAnyGamesInProgress(CwbbV3ScoresAreAnyGamesInProgressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `bool`
+- **Result**: `Task<ApiResult<bool, CwbbV3ScoresAreAnyGamesInProgressError>> CwbbV3ScoresAreAnyGamesInProgressAsResult(CwbbV3ScoresAreAnyGamesInProgressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CwbbV3ScoresAreAnyGamesInProgressError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.CwbbV3Scores` · Source: `src/SportsDataIo/Api/CwbbV3Scores.cs
 - **Signature**: `CwbbV3ScoresGamesByDateFinal(CwbbV3ScoresGamesByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
 - **Returns**: `IReadOnlyList<GameCwbbApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<GameCwbbApi>, CwbbV3ScoresGamesByDateFinalError>> CwbbV3ScoresGamesByDateFinalAsResult(CwbbV3ScoresGamesByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CwbbV3ScoresGamesByDateFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -44,6 +46,7 @@ Accessor: `client.CwbbV3Scores` · Source: `src/SportsDataIo/Api/CwbbV3Scores.cs
 - **Signature**: `CwbbV3ScoresGamesByDateLiveFinal(CwbbV3ScoresGamesByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
 - **Returns**: `IReadOnlyList<GameCwbbApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<GameCwbbApi>, CwbbV3ScoresGamesByDateLiveFinalError>> CwbbV3ScoresGamesByDateLiveFinalAsResult(CwbbV3ScoresGamesByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CwbbV3ScoresGamesByDateLiveFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -60,6 +63,7 @@ Accessor: `client.CwbbV3Scores` · Source: `src/SportsDataIo/Api/CwbbV3Scores.cs
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `CwbbV3ScoresLeagueHierarchy(CwbbV3ScoresLeagueHierarchyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<ConferenceCwbbApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<ConferenceCwbbApi>, CwbbV3ScoresLeagueHierarchyError>> CwbbV3ScoresLeagueHierarchyAsResult(CwbbV3ScoresLeagueHierarchyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CwbbV3ScoresLeagueHierarchyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -77,6 +81,7 @@ Accessor: `client.CwbbV3Scores` · Source: `src/SportsDataIo/Api/CwbbV3Scores.cs
 - **Signature**: `CwbbV3ScoresSchedules(CwbbV3ScoresSchedulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`
 - **Returns**: `IReadOnlyList<GameCwbbApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<GameCwbbApi>, CwbbV3ScoresSchedulesError>> CwbbV3ScoresSchedulesAsResult(CwbbV3ScoresSchedulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CwbbV3ScoresSchedulesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -94,6 +99,7 @@ Accessor: `client.CwbbV3Scores` · Source: `src/SportsDataIo/Api/CwbbV3Scores.cs
 - **Signature**: `CwbbV3ScoresSchedulesBasic(CwbbV3ScoresSchedulesBasicRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`
 - **Returns**: `IReadOnlyList<ScheduleBasicCwbbApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<ScheduleBasicCwbbApi>, CwbbV3ScoresSchedulesBasicError>> CwbbV3ScoresSchedulesBasicAsResult(CwbbV3ScoresSchedulesBasicRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CwbbV3ScoresSchedulesBasicError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -110,6 +116,7 @@ Accessor: `client.CwbbV3Scores` · Source: `src/SportsDataIo/Api/CwbbV3Scores.cs
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `CwbbV3ScoresSeasonCurrent(CwbbV3ScoresSeasonCurrentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `SeasonCwbbApi`
+- **Result**: `Task<ApiResult<SeasonCwbbApi, CwbbV3ScoresSeasonCurrentError>> CwbbV3ScoresSeasonCurrentAsResult(CwbbV3ScoresSeasonCurrentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CwbbV3ScoresSeasonCurrentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -126,6 +133,7 @@ Accessor: `client.CwbbV3Scores` · Source: `src/SportsDataIo/Api/CwbbV3Scores.cs
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `CwbbV3ScoresTeamProfilesAll(CwbbV3ScoresTeamProfilesAllRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<TeamCwbbApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<TeamCwbbApi>, CwbbV3ScoresTeamProfilesAllError>> CwbbV3ScoresTeamProfilesAllAsResult(CwbbV3ScoresTeamProfilesAllRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CwbbV3ScoresTeamProfilesAllError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

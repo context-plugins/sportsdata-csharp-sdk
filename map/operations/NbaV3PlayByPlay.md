@@ -12,6 +12,7 @@ Accessor: `client.NbaV3PlayByPlay` · Source: `src/SportsDataIo/Api/NbaV3PlayByP
 - **Signature**: `NbaV3PbpPlayByPlayDelta(NbaV3PbpPlayByPlayDeltaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`, `Minutes`
 - **Returns**: `IReadOnlyList<PlayByPlayNbaApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<PlayByPlayNbaApi>, NbaV3PbpPlayByPlayDeltaError>> NbaV3PbpPlayByPlayDeltaAsResult(NbaV3PbpPlayByPlayDeltaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NbaV3PbpPlayByPlayDeltaError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.NbaV3PlayByPlay` · Source: `src/SportsDataIo/Api/NbaV3PlayByP
 - **Signature**: `NbaV3PbpPlayByPlayFinal(NbaV3PbpPlayByPlayFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Gameid`
 - **Returns**: `PlayByPlayNbaApi`
+- **Result**: `Task<ApiResult<PlayByPlayNbaApi, NbaV3PbpPlayByPlayFinalError>> NbaV3PbpPlayByPlayFinalAsResult(NbaV3PbpPlayByPlayFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NbaV3PbpPlayByPlayFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -46,6 +48,7 @@ Accessor: `client.NbaV3PlayByPlay` · Source: `src/SportsDataIo/Api/NbaV3PlayByP
 - **Signature**: `NbaV3PbpPlayByPlayLiveFinal(NbaV3PbpPlayByPlayLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Gameid`
 - **Returns**: `PlayByPlayNbaApi`
+- **Result**: `Task<ApiResult<PlayByPlayNbaApi, NbaV3PbpPlayByPlayLiveFinalError>> NbaV3PbpPlayByPlayLiveFinalAsResult(NbaV3PbpPlayByPlayLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NbaV3PbpPlayByPlayLiveFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

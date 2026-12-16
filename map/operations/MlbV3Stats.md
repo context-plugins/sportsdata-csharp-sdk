@@ -12,6 +12,7 @@ Accessor: `client.MlbV3Stats` · Source: `src/SportsDataIo/Api/MlbV3Stats.cs` ·
 - **Signature**: `MlbV3StatsBatterVsPitcherStats(MlbV3StatsBatterVsPitcherStatsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Hitterid`, `Pitcherid`
 - **Returns**: `IReadOnlyList<PlayerSeasonMlbApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<PlayerSeasonMlbApi>, MlbV3StatsBatterVsPitcherStatsError>> MlbV3StatsBatterVsPitcherStatsAsResult(MlbV3StatsBatterVsPitcherStatsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MlbV3StatsBatterVsPitcherStatsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.MlbV3Stats` · Source: `src/SportsDataIo/Api/MlbV3Stats.cs` ·
 - **Signature**: `MlbV3StatsBoxScoreFinal(MlbV3StatsBoxScoreFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Gameid`
 - **Returns**: `BoxScoreMlbApi`
+- **Result**: `Task<ApiResult<BoxScoreMlbApi, MlbV3StatsBoxScoreFinalError>> MlbV3StatsBoxScoreFinalAsResult(MlbV3StatsBoxScoreFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MlbV3StatsBoxScoreFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -46,6 +48,7 @@ Accessor: `client.MlbV3Stats` · Source: `src/SportsDataIo/Api/MlbV3Stats.cs` ·
 - **Signature**: `MlbV3StatsBoxScoreLiveFinal(MlbV3StatsBoxScoreLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Gameid`
 - **Returns**: `BoxScoreMlbApi`
+- **Result**: `Task<ApiResult<BoxScoreMlbApi, MlbV3StatsBoxScoreLiveFinalError>> MlbV3StatsBoxScoreLiveFinalAsResult(MlbV3StatsBoxScoreLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MlbV3StatsBoxScoreLiveFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -63,6 +66,7 @@ Accessor: `client.MlbV3Stats` · Source: `src/SportsDataIo/Api/MlbV3Stats.cs` ·
 - **Signature**: `MlbV3StatsBoxScoresByDateFinal(MlbV3StatsBoxScoresByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
 - **Returns**: `IReadOnlyList<BoxScoreMlbApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<BoxScoreMlbApi>, MlbV3StatsBoxScoresByDateFinalError>> MlbV3StatsBoxScoresByDateFinalAsResult(MlbV3StatsBoxScoresByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MlbV3StatsBoxScoresByDateFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -80,6 +84,7 @@ Accessor: `client.MlbV3Stats` · Source: `src/SportsDataIo/Api/MlbV3Stats.cs` ·
 - **Signature**: `MlbV3StatsBoxScoresByDateLiveFinal(MlbV3StatsBoxScoresByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
 - **Returns**: `IReadOnlyList<BoxScoreMlbApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<BoxScoreMlbApi>, MlbV3StatsBoxScoresByDateLiveFinalError>> MlbV3StatsBoxScoresByDateLiveFinalAsResult(MlbV3StatsBoxScoresByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MlbV3StatsBoxScoresByDateLiveFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -97,6 +102,7 @@ Accessor: `client.MlbV3Stats` · Source: `src/SportsDataIo/Api/MlbV3Stats.cs` ·
 - **Signature**: `MlbV3StatsBoxScoresDeltaByDate(MlbV3StatsBoxScoresDeltaByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`, `Minutes`
 - **Returns**: `IReadOnlyList<BoxScoreMlbApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<BoxScoreMlbApi>, MlbV3StatsBoxScoresDeltaByDateError>> MlbV3StatsBoxScoresDeltaByDateAsResult(MlbV3StatsBoxScoresDeltaByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MlbV3StatsBoxScoresDeltaByDateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -114,6 +120,7 @@ Accessor: `client.MlbV3Stats` · Source: `src/SportsDataIo/Api/MlbV3Stats.cs` ·
 - **Signature**: `MlbV3StatsFantasyPointsByDate(MlbV3StatsFantasyPointsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
 - **Returns**: `IReadOnlyList<FantasyGameMlbApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<FantasyGameMlbApi>, MlbV3StatsFantasyPointsByDateError>> MlbV3StatsFantasyPointsByDateAsResult(MlbV3StatsFantasyPointsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MlbV3StatsFantasyPointsByDateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -131,6 +138,7 @@ Accessor: `client.MlbV3Stats` · Source: `src/SportsDataIo/Api/MlbV3Stats.cs` ·
 - **Signature**: `MlbV3StatsPlayerGameLogsBySeason(MlbV3StatsPlayerGameLogsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`, `Playerid`, `Numberofgames`
 - **Returns**: `IReadOnlyList<PlayerGameMlbApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<PlayerGameMlbApi>, MlbV3StatsPlayerGameLogsBySeasonError>> MlbV3StatsPlayerGameLogsBySeasonAsResult(MlbV3StatsPlayerGameLogsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MlbV3StatsPlayerGameLogsBySeasonError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -148,6 +156,7 @@ Accessor: `client.MlbV3Stats` · Source: `src/SportsDataIo/Api/MlbV3Stats.cs` ·
 - **Signature**: `MlbV3StatsPlayerGameStatsByDateFinal(MlbV3StatsPlayerGameStatsByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
 - **Returns**: `IReadOnlyList<PlayerGameMlbApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<PlayerGameMlbApi>, MlbV3StatsPlayerGameStatsByDateFinalError>> MlbV3StatsPlayerGameStatsByDateFinalAsResult(MlbV3StatsPlayerGameStatsByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MlbV3StatsPlayerGameStatsByDateFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -165,6 +174,7 @@ Accessor: `client.MlbV3Stats` · Source: `src/SportsDataIo/Api/MlbV3Stats.cs` ·
 - **Signature**: `MlbV3StatsPlayerGameStatsByDateLiveFinal(MlbV3StatsPlayerGameStatsByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
 - **Returns**: `IReadOnlyList<PlayerGameMlbApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<PlayerGameMlbApi>, MlbV3StatsPlayerGameStatsByDateLiveFinalError>> MlbV3StatsPlayerGameStatsByDateLiveFinalAsResult(MlbV3StatsPlayerGameStatsByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MlbV3StatsPlayerGameStatsByDateLiveFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -182,6 +192,7 @@ Accessor: `client.MlbV3Stats` · Source: `src/SportsDataIo/Api/MlbV3Stats.cs` ·
 - **Signature**: `MlbV3StatsPlayerSeasonSplitStats(MlbV3StatsPlayerSeasonSplitStatsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`
 - **Returns**: `IReadOnlyList<PlayerSeasonMlbApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<PlayerSeasonMlbApi>, MlbV3StatsPlayerSeasonSplitStatsError>> MlbV3StatsPlayerSeasonSplitStatsAsResult(MlbV3StatsPlayerSeasonSplitStatsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MlbV3StatsPlayerSeasonSplitStatsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -200,6 +211,7 @@ Accessor: `client.MlbV3Stats` · Source: `src/SportsDataIo/Api/MlbV3Stats.cs` ·
 - **Signature**: `MlbV3StatsPlayerSeasonStats(MlbV3StatsPlayerSeasonStatsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`
 - **Returns**: `IReadOnlyList<PlayerSeasonMlbApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<PlayerSeasonMlbApi>, MlbV3StatsPlayerSeasonStatsError>> MlbV3StatsPlayerSeasonStatsAsResult(MlbV3StatsPlayerSeasonStatsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MlbV3StatsPlayerSeasonStatsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -217,6 +229,7 @@ Accessor: `client.MlbV3Stats` · Source: `src/SportsDataIo/Api/MlbV3Stats.cs` ·
 - **Signature**: `MlbV3StatsPlayerSeasonStatsByAway(MlbV3StatsPlayerSeasonStatsByAwayRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`
 - **Returns**: `IReadOnlyList<PlayerSeasonMlbApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<PlayerSeasonMlbApi>, MlbV3StatsPlayerSeasonStatsByAwayError>> MlbV3StatsPlayerSeasonStatsByAwayAsResult(MlbV3StatsPlayerSeasonStatsByAwayRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MlbV3StatsPlayerSeasonStatsByAwayError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -234,6 +247,7 @@ Accessor: `client.MlbV3Stats` · Source: `src/SportsDataIo/Api/MlbV3Stats.cs` ·
 - **Signature**: `MlbV3StatsPlayerSeasonStatsByHome(MlbV3StatsPlayerSeasonStatsByHomeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`
 - **Returns**: `IReadOnlyList<PlayerSeasonMlbApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<PlayerSeasonMlbApi>, MlbV3StatsPlayerSeasonStatsByHomeError>> MlbV3StatsPlayerSeasonStatsByHomeAsResult(MlbV3StatsPlayerSeasonStatsByHomeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MlbV3StatsPlayerSeasonStatsByHomeError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -251,6 +265,7 @@ Accessor: `client.MlbV3Stats` · Source: `src/SportsDataIo/Api/MlbV3Stats.cs` ·
 - **Signature**: `MlbV3StatsPlayerSeasonStatsByTeam(MlbV3StatsPlayerSeasonStatsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`, `Team`
 - **Returns**: `IReadOnlyList<PlayerSeasonMlbApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<PlayerSeasonMlbApi>, MlbV3StatsPlayerSeasonStatsByTeamError>> MlbV3StatsPlayerSeasonStatsByTeamAsResult(MlbV3StatsPlayerSeasonStatsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MlbV3StatsPlayerSeasonStatsByTeamError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -268,6 +283,7 @@ Accessor: `client.MlbV3Stats` · Source: `src/SportsDataIo/Api/MlbV3Stats.cs` ·
 - **Signature**: `MlbV3StatsPlayerSeasonStatsSplitByTeam(MlbV3StatsPlayerSeasonStatsSplitByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`
 - **Returns**: `IReadOnlyList<PlayerSeasonMlbApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<PlayerSeasonMlbApi>, MlbV3StatsPlayerSeasonStatsSplitByTeamError>> MlbV3StatsPlayerSeasonStatsSplitByTeamAsResult(MlbV3StatsPlayerSeasonStatsSplitByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MlbV3StatsPlayerSeasonStatsSplitByTeamError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -285,6 +301,7 @@ Accessor: `client.MlbV3Stats` · Source: `src/SportsDataIo/Api/MlbV3Stats.cs` ·
 - **Signature**: `MlbV3StatsTeamHittingVsStartingPitcher(MlbV3StatsTeamHittingVsStartingPitcherRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Gameid`, `Team`
 - **Returns**: `IReadOnlyList<PlayerSeasonMlbApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<PlayerSeasonMlbApi>, MlbV3StatsTeamHittingVsStartingPitcherError>> MlbV3StatsTeamHittingVsStartingPitcherAsResult(MlbV3StatsTeamHittingVsStartingPitcherRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MlbV3StatsTeamHittingVsStartingPitcherError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

@@ -11,6 +11,7 @@ Accessor: `client.MlbV3RotoBallerPremiumNews` · Source: `src/SportsDataIo/Api/M
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MlbV3NewsRotoballerPremiumNews(MlbV3NewsRotoballerPremiumNewsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<NewsMlbApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<NewsMlbApi>, MlbV3NewsRotoballerPremiumNewsError>> MlbV3NewsRotoballerPremiumNewsAsResult(MlbV3NewsRotoballerPremiumNewsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MlbV3NewsRotoballerPremiumNewsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -28,6 +29,7 @@ Accessor: `client.MlbV3RotoBallerPremiumNews` · Source: `src/SportsDataIo/Api/M
 - **Signature**: `MlbV3NewsRotoballerPremiumNewsByDate(MlbV3NewsRotoballerPremiumNewsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
 - **Returns**: `IReadOnlyList<NewsMlbApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<NewsMlbApi>, MlbV3NewsRotoballerPremiumNewsByDateError>> MlbV3NewsRotoballerPremiumNewsByDateAsResult(MlbV3NewsRotoballerPremiumNewsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MlbV3NewsRotoballerPremiumNewsByDateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

@@ -12,6 +12,7 @@ Accessor: `client.MmaV3Odds` · Source: `src/SportsDataIo/Api/MmaV3Odds.cs` · 1
 - **Signature**: `MmaV3OddsBettingEventsByEvent(MmaV3OddsBettingEventsByEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `EventId`
 - **Returns**: `IReadOnlyList<BettingEventMmaApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<BettingEventMmaApi>, MmaV3OddsBettingEventsByEventError>> MmaV3OddsBettingEventsByEventAsResult(MmaV3OddsBettingEventsByEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MmaV3OddsBettingEventsByEventError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -28,6 +29,7 @@ Accessor: `client.MmaV3Odds` · Source: `src/SportsDataIo/Api/MmaV3Odds.cs` · 1
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MmaV3OddsBettingEventsUpcoming(MmaV3OddsBettingEventsUpcomingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<BettingEventMmaApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<BettingEventMmaApi>, MmaV3OddsBettingEventsUpcomingError>> MmaV3OddsBettingEventsUpcomingAsResult(MmaV3OddsBettingEventsUpcomingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MmaV3OddsBettingEventsUpcomingError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -46,6 +48,7 @@ Accessor: `client.MmaV3Odds` · Source: `src/SportsDataIo/Api/MmaV3Odds.cs` · 1
   - required: `EventId`
 - **Query params (wire ← C#)**: `include` ← `Include`
 - **Returns**: `IReadOnlyList<BettingMarketMmaApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<BettingMarketMmaApi>, MmaV3OddsBettingFighterPropsByEventError>> MmaV3OddsBettingFighterPropsByEventAsResult(MmaV3OddsBettingFighterPropsByEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MmaV3OddsBettingFighterPropsByEventError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -64,6 +67,7 @@ Accessor: `client.MmaV3Odds` · Source: `src/SportsDataIo/Api/MmaV3Odds.cs` · 1
 - **Signature**: `MmaV3OddsBettingMarket(MmaV3OddsBettingMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `MarketId`
 - **Returns**: `BettingMarketMmaApi`
+- **Result**: `Task<ApiResult<BettingMarketMmaApi, MmaV3OddsBettingMarketError>> MmaV3OddsBettingMarketAsResult(MmaV3OddsBettingMarketRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MmaV3OddsBettingMarketError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -82,6 +86,7 @@ Accessor: `client.MmaV3Odds` · Source: `src/SportsDataIo/Api/MmaV3Odds.cs` · 1
   - required: `BettingEventId`
 - **Query params (wire ← C#)**: `include` ← `Include`
 - **Returns**: `IReadOnlyList<BettingMarketMmaApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<BettingMarketMmaApi>, MmaV3OddsBettingMarketsByEventError>> MmaV3OddsBettingMarketsByEventAsResult(MmaV3OddsBettingMarketsByEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MmaV3OddsBettingMarketsByEventError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -101,6 +106,7 @@ Accessor: `client.MmaV3Odds` · Source: `src/SportsDataIo/Api/MmaV3Odds.cs` · 1
   - required: `EventId`, `MarketTypeId`
 - **Query params (wire ← C#)**: `include` ← `Include`
 - **Returns**: `IReadOnlyList<BettingMarketMmaApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<BettingMarketMmaApi>, MmaV3OddsBettingMarketsByMarketTypeError>> MmaV3OddsBettingMarketsByMarketTypeAsResult(MmaV3OddsBettingMarketsByMarketTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MmaV3OddsBettingMarketsByMarketTypeError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -118,6 +124,7 @@ Accessor: `client.MmaV3Odds` · Source: `src/SportsDataIo/Api/MmaV3Odds.cs` · 1
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MmaV3OddsBettingMetadata(MmaV3OddsBettingMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `BettingEntityMetadataCollectionMmaApi`
+- **Result**: `Task<ApiResult<BettingEntityMetadataCollectionMmaApi, MmaV3OddsBettingMetadataError>> MmaV3OddsBettingMetadataAsResult(MmaV3OddsBettingMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MmaV3OddsBettingMetadataError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -135,6 +142,7 @@ Accessor: `client.MmaV3Odds` · Source: `src/SportsDataIo/Api/MmaV3Odds.cs` · 1
 - **Signature**: `MmaV3OddsEventFightOdds(MmaV3OddsEventFightOddsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Eventid`
 - **Returns**: `EventOdds`
+- **Result**: `Task<ApiResult<EventOdds, MmaV3OddsEventFightOddsError>> MmaV3OddsEventFightOddsAsResult(MmaV3OddsEventFightOddsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MmaV3OddsEventFightOddsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -152,6 +160,7 @@ Accessor: `client.MmaV3Odds` · Source: `src/SportsDataIo/Api/MmaV3Odds.cs` · 1
 - **Signature**: `MmaV3OddsEventFightOddsLineMovement(MmaV3OddsEventFightOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Eventid`
 - **Returns**: `EventOdds`
+- **Result**: `Task<ApiResult<EventOdds, MmaV3OddsEventFightOddsLineMovementError>> MmaV3OddsEventFightOddsLineMovementAsResult(MmaV3OddsEventFightOddsLineMovementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MmaV3OddsEventFightOddsLineMovementError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -168,6 +177,7 @@ Accessor: `client.MmaV3Odds` · Source: `src/SportsDataIo/Api/MmaV3Odds.cs` · 1
 - **Auth**: `options.ApiKeyHeader` OR `options.ApiKeyQuery`
 - **Signature**: `MmaV3OddsSportsbooksByActive(MmaV3OddsSportsbooksByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<SportsbookWnbaApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<SportsbookWnbaApi>, MmaV3OddsSportsbooksByActiveError>> MmaV3OddsSportsbooksByActiveAsResult(MmaV3OddsSportsbooksByActiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MmaV3OddsSportsbooksByActiveError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

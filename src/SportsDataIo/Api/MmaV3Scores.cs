@@ -55,6 +55,32 @@ public sealed class MmaV3Scores
             cancellationToken);
 
     /// <summary>
+    /// Event
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="EventDetail"/> of <see cref="MmaV3ScoresEventError"/> instance.</returns>
+    /// <remarks>
+    /// Returns all fights that will take place within a given EventId (fight card.)
+    /// </remarks>
+    public Task<ApiResult<EventDetail, MmaV3ScoresEventError>> MmaV3ScoresEventAsResult(MmaV3ScoresEventRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v3/mma/scores/{format}/Event/{eventid}"),
+            [new TemplateParam("format", request.Format), new TemplateParam("eventid", request.Eventid)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<EventDetail>(),
+            MmaV3ScoresEventError.Response,
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Fighter Profile - By Fighter
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -69,6 +95,32 @@ public sealed class MmaV3Scores
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v3/mma/scores/{format}/Fighter/{fighterid}"),
+            [new TemplateParam("format", request.Format), new TemplateParam("fighterid", request.Fighterid)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<Fighter>(),
+            MmaV3ScoresFighterProfileByFighterError.Response,
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Fighter Profile - By Fighter
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="Fighter"/> of <see cref="MmaV3ScoresFighterProfileByFighterError"/> instance.</returns>
+    /// <remarks>
+    /// An individual fighter profile.
+    /// </remarks>
+    public Task<ApiResult<Fighter, MmaV3ScoresFighterProfileByFighterError>> MmaV3ScoresFighterProfileByFighterAsResult(MmaV3ScoresFighterProfileByFighterRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v3/mma/scores/{format}/Fighter/{fighterid}"),
             [new TemplateParam("format", request.Format), new TemplateParam("fighterid", request.Fighterid)],
             [],
@@ -109,6 +161,32 @@ public sealed class MmaV3Scores
             cancellationToken);
 
     /// <summary>
+    /// Fighter Profiles - All
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Fighter"/> of <see cref="MmaV3ScoresFighterProfilesAllError"/> instance.</returns>
+    /// <remarks>
+    /// A list of all fighters with their basic biographical information and career records.
+    /// </remarks>
+    public Task<ApiResult<IReadOnlyList<Fighter>, MmaV3ScoresFighterProfilesAllError>> MmaV3ScoresFighterProfilesAllAsResult(MmaV3ScoresFighterProfilesAllRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v3/mma/scores/{format}/Fighters"),
+            [new TemplateParam("format", request.Format)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyList<Fighter>>(),
+            MmaV3ScoresFighterProfilesAllError.Response,
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Fighter Profiles (Basic) - All
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -123,6 +201,32 @@ public sealed class MmaV3Scores
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v3/mma/scores/{format}/FightersBasic"),
+            [new TemplateParam("format", request.Format)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyList<FighterBasic>>(),
+            MmaV3ScoresFighterProfilesBasicAllError.Response,
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Fighter Profiles (Basic) - All
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="FighterBasic"/> of <see cref="MmaV3ScoresFighterProfilesBasicAllError"/> instance.</returns>
+    /// <remarks>
+    /// A stripped-down list of all fighters with basic profile information, ideal for simple applications.
+    /// </remarks>
+    public Task<ApiResult<IReadOnlyList<FighterBasic>, MmaV3ScoresFighterProfilesBasicAllError>> MmaV3ScoresFighterProfilesBasicAllAsResult(MmaV3ScoresFighterProfilesBasicAllRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v3/mma/scores/{format}/FightersBasic"),
             [new TemplateParam("format", request.Format)],
             [],
@@ -163,6 +267,32 @@ public sealed class MmaV3Scores
             cancellationToken);
 
     /// <summary>
+    /// Leagues
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="League"/> of <see cref="MmaV3ScoresLeaguesError"/> instance.</returns>
+    /// <remarks>
+    /// A list of all leagues (currently this returns just UFC.)
+    /// </remarks>
+    public Task<ApiResult<IReadOnlyList<League>, MmaV3ScoresLeaguesError>> MmaV3ScoresLeaguesAsResult(MmaV3ScoresLeaguesRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v3/mma/scores/{format}/Leagues"),
+            [new TemplateParam("format", request.Format)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyList<League>>(),
+            MmaV3ScoresLeaguesError.Response,
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Schedules
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -177,6 +307,36 @@ public sealed class MmaV3Scores
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v3/mma/scores/{format}/Schedule/{league}/{season}"),
+            [
+                new TemplateParam("format", request.Format),
+                new TemplateParam("league", request.League),
+                new TemplateParam("season", request.Season),
+            ],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyList<Event>>(),
+            MmaV3ScoresSchedulesError.Response,
+            AuthScheme.Any(_auth.ApiKeyHeader, _auth.ApiKeyQuery),
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Schedules
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Event"/> of <see cref="MmaV3ScoresSchedulesError"/> instance.</returns>
+    /// <remarks>
+    /// A list of all upcoming Events, from which the Fights can be discovered.
+    /// </remarks>
+    public Task<ApiResult<IReadOnlyList<Event>, MmaV3ScoresSchedulesError>> MmaV3ScoresSchedulesAsResult(MmaV3ScoresSchedulesRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v3/mma/scores/{format}/Schedule/{league}/{season}"),
             [
                 new TemplateParam("format", request.Format),

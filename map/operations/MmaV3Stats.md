@@ -12,6 +12,7 @@ Accessor: `client.MmaV3Stats` · Source: `src/SportsDataIo/Api/MmaV3Stats.cs` ·
 - **Signature**: `MmaV3StatsFightBasicFinal(MmaV3StatsFightBasicFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Fightid`
 - **Returns**: `FightBasic`
+- **Result**: `Task<ApiResult<FightBasic, MmaV3StatsFightBasicFinalError>> MmaV3StatsFightBasicFinalAsResult(MmaV3StatsFightBasicFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MmaV3StatsFightBasicFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.MmaV3Stats` · Source: `src/SportsDataIo/Api/MmaV3Stats.cs` ·
 - **Signature**: `MmaV3StatsFightBasicLiveFinal(MmaV3StatsFightBasicLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Fightid`
 - **Returns**: `FightBasic`
+- **Result**: `Task<ApiResult<FightBasic, MmaV3StatsFightBasicLiveFinalError>> MmaV3StatsFightBasicLiveFinalAsResult(MmaV3StatsFightBasicLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MmaV3StatsFightBasicLiveFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -46,6 +48,7 @@ Accessor: `client.MmaV3Stats` · Source: `src/SportsDataIo/Api/MmaV3Stats.cs` ·
 - **Signature**: `MmaV3StatsFightFinal(MmaV3StatsFightFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Fightid`
 - **Returns**: `FightDetail`
+- **Result**: `Task<ApiResult<FightDetail, MmaV3StatsFightFinalError>> MmaV3StatsFightFinalAsResult(MmaV3StatsFightFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MmaV3StatsFightFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -63,6 +66,7 @@ Accessor: `client.MmaV3Stats` · Source: `src/SportsDataIo/Api/MmaV3Stats.cs` ·
 - **Signature**: `MmaV3StatsFightLiveFinal(MmaV3StatsFightLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Fightid`
 - **Returns**: `FightDetail`
+- **Result**: `Task<ApiResult<FightDetail, MmaV3StatsFightLiveFinalError>> MmaV3StatsFightLiveFinalAsResult(MmaV3StatsFightLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MmaV3StatsFightLiveFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

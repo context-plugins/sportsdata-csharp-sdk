@@ -12,6 +12,7 @@ Accessor: `client.NhlV3Stats` · Source: `src/SportsDataIo/Api/NhlV3Stats.cs` ·
 - **Signature**: `NhlV3StatsBoxScoreFinal(NhlV3StatsBoxScoreFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Gameid`
 - **Returns**: `BoxScoreNhlApi`
+- **Result**: `Task<ApiResult<BoxScoreNhlApi, NhlV3StatsBoxScoreFinalError>> NhlV3StatsBoxScoreFinalAsResult(NhlV3StatsBoxScoreFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NhlV3StatsBoxScoreFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.NhlV3Stats` · Source: `src/SportsDataIo/Api/NhlV3Stats.cs` ·
 - **Signature**: `NhlV3StatsBoxScoreLiveFinal(NhlV3StatsBoxScoreLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Gameid`
 - **Returns**: `BoxScoreNhlApi`
+- **Result**: `Task<ApiResult<BoxScoreNhlApi, NhlV3StatsBoxScoreLiveFinalError>> NhlV3StatsBoxScoreLiveFinalAsResult(NhlV3StatsBoxScoreLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NhlV3StatsBoxScoreLiveFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -46,6 +48,7 @@ Accessor: `client.NhlV3Stats` · Source: `src/SportsDataIo/Api/NhlV3Stats.cs` ·
 - **Signature**: `NhlV3StatsBoxScoresByDateFinal(NhlV3StatsBoxScoresByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
 - **Returns**: `IReadOnlyList<BoxScoreNhlApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<BoxScoreNhlApi>, NhlV3StatsBoxScoresByDateFinalError>> NhlV3StatsBoxScoresByDateFinalAsResult(NhlV3StatsBoxScoresByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NhlV3StatsBoxScoresByDateFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -63,6 +66,7 @@ Accessor: `client.NhlV3Stats` · Source: `src/SportsDataIo/Api/NhlV3Stats.cs` ·
 - **Signature**: `NhlV3StatsBoxScoresByDateLiveFinal(NhlV3StatsBoxScoresByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
 - **Returns**: `IReadOnlyList<BoxScoreNhlApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<BoxScoreNhlApi>, NhlV3StatsBoxScoresByDateLiveFinalError>> NhlV3StatsBoxScoresByDateLiveFinalAsResult(NhlV3StatsBoxScoresByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NhlV3StatsBoxScoresByDateLiveFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -80,6 +84,7 @@ Accessor: `client.NhlV3Stats` · Source: `src/SportsDataIo/Api/NhlV3Stats.cs` ·
 - **Signature**: `NhlV3StatsBoxScoresDeltaByDate(NhlV3StatsBoxScoresDeltaByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`, `Minutes`
 - **Returns**: `IReadOnlyList<BoxScoreNhlApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<BoxScoreNhlApi>, NhlV3StatsBoxScoresDeltaByDateError>> NhlV3StatsBoxScoresDeltaByDateAsResult(NhlV3StatsBoxScoresDeltaByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NhlV3StatsBoxScoresDeltaByDateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -97,6 +102,7 @@ Accessor: `client.NhlV3Stats` · Source: `src/SportsDataIo/Api/NhlV3Stats.cs` ·
 - **Signature**: `NhlV3StatsFantasyPointsByDate(NhlV3StatsFantasyPointsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
 - **Returns**: `IReadOnlyList<FantasyGameNhlApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<FantasyGameNhlApi>, NhlV3StatsFantasyPointsByDateError>> NhlV3StatsFantasyPointsByDateAsResult(NhlV3StatsFantasyPointsByDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NhlV3StatsFantasyPointsByDateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -114,6 +120,7 @@ Accessor: `client.NhlV3Stats` · Source: `src/SportsDataIo/Api/NhlV3Stats.cs` ·
 - **Signature**: `NhlV3StatsLineCombinationsBySeason(NhlV3StatsLineCombinationsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`
 - **Returns**: `IReadOnlyList<TeamLine>`
+- **Result**: `Task<ApiResult<IReadOnlyList<TeamLine>, NhlV3StatsLineCombinationsBySeasonError>> NhlV3StatsLineCombinationsBySeasonAsResult(NhlV3StatsLineCombinationsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NhlV3StatsLineCombinationsBySeasonError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -131,6 +138,7 @@ Accessor: `client.NhlV3Stats` · Source: `src/SportsDataIo/Api/NhlV3Stats.cs` ·
 - **Signature**: `NhlV3StatsPlayerGameLogsBySeason(NhlV3StatsPlayerGameLogsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`, `Playerid`, `Numberofgames`
 - **Returns**: `IReadOnlyList<PlayerGameNhlApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<PlayerGameNhlApi>, NhlV3StatsPlayerGameLogsBySeasonError>> NhlV3StatsPlayerGameLogsBySeasonAsResult(NhlV3StatsPlayerGameLogsBySeasonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NhlV3StatsPlayerGameLogsBySeasonError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -148,6 +156,7 @@ Accessor: `client.NhlV3Stats` · Source: `src/SportsDataIo/Api/NhlV3Stats.cs` ·
 - **Signature**: `NhlV3StatsPlayerGameStatsByDateFinal(NhlV3StatsPlayerGameStatsByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
 - **Returns**: `IReadOnlyList<PlayerGameNhlApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<PlayerGameNhlApi>, NhlV3StatsPlayerGameStatsByDateFinalError>> NhlV3StatsPlayerGameStatsByDateFinalAsResult(NhlV3StatsPlayerGameStatsByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NhlV3StatsPlayerGameStatsByDateFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -165,6 +174,7 @@ Accessor: `client.NhlV3Stats` · Source: `src/SportsDataIo/Api/NhlV3Stats.cs` ·
 - **Signature**: `NhlV3StatsPlayerGameStatsByDateLiveFinal(NhlV3StatsPlayerGameStatsByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
 - **Returns**: `IReadOnlyList<PlayerGameNhlApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<PlayerGameNhlApi>, NhlV3StatsPlayerGameStatsByDateLiveFinalError>> NhlV3StatsPlayerGameStatsByDateLiveFinalAsResult(NhlV3StatsPlayerGameStatsByDateLiveFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NhlV3StatsPlayerGameStatsByDateLiveFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -182,6 +192,7 @@ Accessor: `client.NhlV3Stats` · Source: `src/SportsDataIo/Api/NhlV3Stats.cs` ·
 - **Signature**: `NhlV3StatsPlayerSeasonStats(NhlV3StatsPlayerSeasonStatsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`
 - **Returns**: `IReadOnlyList<PlayerSeasonNhlApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<PlayerSeasonNhlApi>, NhlV3StatsPlayerSeasonStatsError>> NhlV3StatsPlayerSeasonStatsAsResult(NhlV3StatsPlayerSeasonStatsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NhlV3StatsPlayerSeasonStatsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -199,6 +210,7 @@ Accessor: `client.NhlV3Stats` · Source: `src/SportsDataIo/Api/NhlV3Stats.cs` ·
 - **Signature**: `NhlV3StatsPlayerSeasonStatsByTeam(NhlV3StatsPlayerSeasonStatsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`, `Team`
 - **Returns**: `IReadOnlyList<PlayerSeasonNhlApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<PlayerSeasonNhlApi>, NhlV3StatsPlayerSeasonStatsByTeamError>> NhlV3StatsPlayerSeasonStatsByTeamAsResult(NhlV3StatsPlayerSeasonStatsByTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NhlV3StatsPlayerSeasonStatsByTeamError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -216,6 +228,7 @@ Accessor: `client.NhlV3Stats` · Source: `src/SportsDataIo/Api/NhlV3Stats.cs` ·
 - **Signature**: `NhlV3StatsTeamGameStatsByDateFinal(NhlV3StatsTeamGameStatsByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Date`
 - **Returns**: `IReadOnlyList<TeamGameNhlApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<TeamGameNhlApi>, NhlV3StatsTeamGameStatsByDateFinalError>> NhlV3StatsTeamGameStatsByDateFinalAsResult(NhlV3StatsTeamGameStatsByDateFinalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NhlV3StatsTeamGameStatsByDateFinalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -233,6 +246,7 @@ Accessor: `client.NhlV3Stats` · Source: `src/SportsDataIo/Api/NhlV3Stats.cs` ·
 - **Signature**: `NhlV3StatsTeamStatsAllowedByPosition(NhlV3StatsTeamStatsAllowedByPositionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Season`
 - **Returns**: `IReadOnlyList<TeamSeasonNhlApi>`
+- **Result**: `Task<ApiResult<IReadOnlyList<TeamSeasonNhlApi>, NhlV3StatsTeamStatsAllowedByPositionError>> NhlV3StatsTeamStatsAllowedByPositionAsResult(NhlV3StatsTeamStatsAllowedByPositionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<NhlV3StatsTeamStatsAllowedByPositionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnauthorized([NotNullWhen(true)] out Unauthorized? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
